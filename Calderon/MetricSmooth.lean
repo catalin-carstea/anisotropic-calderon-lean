@@ -15,9 +15,6 @@ theorem contDiff_matrix_det_of_entries (g : MatrixField)
   exact ContDiff.sum (fun σ _ => contDiff_const.mul
     (contDiff_prod (fun i _ => hs (σ i) i)))
 
-theorem contDiff_metric (g : MatrixField) (hg : IsAdmissibleMetric g) :
-    ContDiff ℝ ∞ g :=
-  contDiff_pi.mpr (fun i => contDiff_pi.mpr (fun j => hg.smooth i j))
 
 theorem contDiff_metric_det (g : MatrixField) (hg : IsAdmissibleMetric g) :
     ContDiff ℝ ∞ (fun x => (g x).det) :=

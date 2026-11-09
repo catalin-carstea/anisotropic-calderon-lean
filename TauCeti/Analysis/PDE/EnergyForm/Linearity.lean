@@ -171,15 +171,6 @@ lemma energyIntegrand_eq_one_zero_baseMass_add_perturbation_apply :
   rw [energyIntegrand_eq_one_zero_baseMass_add_perturbation]
   rfl
 
-/-- The full energy integrand is the sum of a shifted Laplacian model and a perturbation of
-the principal and drift coefficients. -/
-lemma energyIntegrand_eq_one_zero_mass_add_perturbation :
-    energyIntegrand A b c =
-      energyIntegrand (1 : Matrix n n ℝ) 0 c +
-        energyIntegrand (A - 1) b 0 := by
-  simpa using
-    (energyIntegrand_eq_one_zero_baseMass_add_perturbation
-      (A := A) (b := b) (c := c) (m := c))
 
 end PDE
 

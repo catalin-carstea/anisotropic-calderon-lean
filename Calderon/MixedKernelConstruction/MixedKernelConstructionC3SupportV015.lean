@@ -331,54 +331,8 @@ theorem orthonormal_normalized_image {E F : Type*}
     rw [if_pos rfl, if_pos rfl, ← mul_assoc, ← mul_inv, ← sq, inv_mul_cancel₀ (pow_ne_zero 2 h0)]
   · rw [if_neg h, if_neg h, mul_zero, mul_zero]
 
-/-- C3-D7a.2: Bessel for the slice coefficients against the normalized images. -/
-theorem normalized_coeff_bessel {E F : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (R : E →L[ℝ] F) {ι : Type*} (w : ι → E) (μ : ι → ℝ) (hμ : ∀ i, 0 < μ i)
-    (hgram : ∀ i j, inner ℝ (R (w i)) (R (w j)) = if i = j then μ i ^ 2 else 0) (G : F) :
-    Summable (fun i => (inner ℝ ((μ i)⁻¹ • R (w i)) G) ^ 2) ∧
-      ∑' i, (inner ℝ ((μ i)⁻¹ • R (w i)) G) ^ 2 ≤ ‖G‖ ^ 2 := by
-  have hv := orthonormal_normalized_image R w μ hμ hgram
-  have h1 := hv.inner_products_summable (x := G)
-  have h2 := hv.tsum_inner_products_le (x := G)
-  simp only [Real.norm_eq_abs, sq_abs] at h1 h2
-  exact ⟨h1, h2⟩
 
-/-- C3-D7a.2′: the extended coefficient `b_i = μ_i⁻² ⟪R w_i, G⟫` of
-(cross:coefficient-extension) is bounded by `μ_i⁻¹ ‖G‖`. -/
-theorem extended_coeff_bound {E F : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (R : E →L[ℝ] F) {ι : Type*} (w : ι → E) (μ : ι → ℝ) (hμ : ∀ i, 0 < μ i)
-    (hgram : ∀ i j, inner ℝ (R (w i)) (R (w j)) = if i = j then μ i ^ 2 else 0) (G : F) (i : ι) :
-    |(μ i ^ 2)⁻¹ * inner ℝ (R (w i)) G| ≤ (μ i)⁻¹ * ‖G‖ := by
-  have hv := orthonormal_normalized_image R w μ hμ hgram
-  have hn : ‖(μ i)⁻¹ • R (w i)‖ = 1 := hv.1 i
-  have h1 : |inner ℝ ((μ i)⁻¹ • R (w i)) G| ≤ ‖G‖ := by
-    calc |inner ℝ ((μ i)⁻¹ • R (w i)) G| ≤ ‖(μ i)⁻¹ • R (w i)‖ * ‖G‖ :=
-          abs_real_inner_le_norm _ _
-      _ = ‖G‖ := by rw [hn, one_mul]
-  have hinv : 0 < (μ i)⁻¹ := inv_pos.mpr (hμ i)
-  have heq : (μ i ^ 2)⁻¹ * inner ℝ (R (w i)) G =
-      (μ i)⁻¹ * inner ℝ ((μ i)⁻¹ • R (w i)) G := by
-    rw [real_inner_smul_left, ← mul_assoc, ← mul_inv, ← sq]
-  rw [heq, abs_mul, abs_of_pos hinv]
-  exact mul_le_mul_of_nonneg_left h1 hinv.le
 
-/-- C3-D7a.3 (actual): any Banach-valued family dominated by a positive power of the ACTUAL
-singular values of the native restriction is summable (the summand bound `CMμ^(γ₁+γ₂−1)`). -/
-theorem harmonicRestrict_summable_of_norm_le_rpow (D : Set R3) (hD : IsOpen D)
-    (A : R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (hA : ContDiffOn ℝ ∞ A D) (hpos : ∀ x ∈ D, (A x).PosDef)
-    (S : Set R3) (hS : MeasurableSet S) (K0 : Set R3) (hK0 : IsCompact K0)
-    (hSK0 : S ⊆ K0) (hK0D : K0 ⊆ D)
-    {ι : Type*} (w : ι → harmonicSub D hD A hA) (hw : Orthonormal ℝ w) (μ : ι → ℝ)
-    (hμ : ∀ i, 0 < μ i) (hμR : ∀ i, μ i ≤ ‖harmonicRestrict D hD A hA S (hSK0.trans hK0D)‖)
-    (hgram : ∀ i j, inner ℝ (harmonicRestrict D hD A hA S (hSK0.trans hK0D) (w i))
-        (harmonicRestrict D hD A hA S (hSK0.trans hK0D) (w j)) = if i = j then μ i ^ 2 else 0)
-    {X : Type*} [NormedAddCommGroup X] [CompleteSpace X] (f : ι → X) (K γ : ℝ) (hγ : 0 < γ)
-    (hf : ∀ i, ‖f i‖ ≤ K * μ i ^ γ) : Summable f :=
-  ((harmonicRestrict_summable_rpow D hD A hA hpos S hS K0 hK0 hSK0 hK0D w hw μ hμ hμR hgram γ
-    hγ).mul_left K).of_norm_bounded hf
 
 end C3CrossCoefficients
 
@@ -700,31 +654,6 @@ theorem crossSum_productSolution (S : KnownSideSourceData) (L lam : ℝ)
           divCoeffGrad (principalCoefficient (dilatedMetric S.g2 lam)) (b i) v.2) := by ring
       _ = 0 := by rw [h, mul_zero]
 
-/-- C3-D9c (actual): the partial sums of the cross series built from the SAME native harmonic
-singular vectors `wᵢ` (smooth representatives on `D`) and their ACTUAL extended coefficients
-`bᵢ(y) = μᵢ⁻² ∫_U F(x,y) (R wᵢ)(x) dx` are literal product solutions on `D ×ˢ V`. -/
-theorem actualCrossPartialSum_productSolution (S : KnownSideSourceData) (L lam : ℝ)
-    (hlam : 0 < lam) (D : Set R3) (hD : IsOpen D)
-    (U V K J : Set R3) (hU : IsOpen U) (hV : IsOpen V)
-    (hK : IsCompact K) (hJ : IsCompact J) (hUK : U ⊆ K) (hVJ : V ⊆ J) (hUD : U ⊆ D)
-    (hcross : K ×ˢ J ⊆ initialCross S lam) {ι : Type*}
-    (w : ι → harmonicSub D hD (dilatedFirstPrincipal S lam)
-      (contDiff_dilatedFirstPrincipal S lam).contDiffOn)
-    (μ : ι → ℝ) (s : Finset ι) :
-    ProductSolutionOn S L lam (fun v => ∑ i ∈ s,
-      harmonicRep D hD (dilatedFirstPrincipal S lam)
-        (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-        (fun x _ => principalCoefficient_posDef S.g1 S.g1_admissible (lam • x)) (w i) v.1 *
-      initialCoefficient S lam U (μ i)
-        (harmonicRestrict D hD (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn U hUD (w i)) v.2) (D ×ˢ V) := by
-  refine crossSum_productSolution S L lam s _ _ D V hD hV
-    (fun i => (harmonicRep_spec D hD _ _ _ (w i)).1)
-    (fun i => (harmonicRep_spec D hD _ _ _ (w i)).2.2)
-    (fun i => (initialCoefficient_secondPDE S L lam hlam U V K J hU hV hK hJ hUK hVJ hcross
-      (μ i) _ (Lp.memLp _)).1)
-    (fun i => (initialCoefficient_secondPDE S L lam hlam U V K J hU hV hK hJ hUK hVJ hcross
-      (μ i) _ (Lp.memLp _)).2)
 
 end C3CrossPartialSums
 
@@ -834,18 +763,6 @@ theorem tensorLp_finset_sum_ae {α β : Type*} [MeasurableSpace α] [MeasurableS
       tensorLp_ae (f i) (g i), ih] with z h1 h2 h3
     rw [h1, Pi.add_apply, h2, h3]
 
-/-- C3-D10e: an arbitrary-index `HasSum` yields a genuine Nat-indexed sequence of actual finite
-partial sums converging to the same limit (no enumeration of the index type is imposed). -/
-theorem exists_finset_seq_tendsto_of_hasSum {ι E : Type*} [NormedAddCommGroup E]
-    (v : ι → E) (S : E) (h : HasSum v S) :
-    ∃ s : ℕ → Finset ι, Tendsto (fun k => ∑ i ∈ s k, v i) atTop (𝓝 S) := by
-  have hk : ∀ k : ℕ, ∃ t : Finset ι, dist (∑ i ∈ t, v i) S < 1 / ((k : ℝ) + 1) := fun k =>
-    (Filter.Tendsto.eventually h (Metric.ball_mem_nhds S (by positivity))).exists
-  choose s hs using hk
-  refine ⟨s, ?_⟩
-  rw [tendsto_iff_dist_tendsto_zero]
-  exact squeeze_zero (fun k => dist_nonneg) (fun k => (hs k).le)
-    tendsto_one_div_add_atTop_nhds_zero_nat
 
 end C3CrossTensor
 
@@ -1040,10 +957,6 @@ theorem strictHeight_interpolation_of_weighted {κ l e C τ0 A S D : ℝ} (hκ :
   rw [hg] at hbal
   exact ⟨2 * C + Real.exp ((p0 - pD) * τ0), by positivity, hbal⟩
 
-/-- G2 exponent bookkeeping (basis arm): observed norm `mu`, large norm `1` gives `C' mu^g`. -/
-theorem interp_basis_bound {C' g μ A : ℝ} (h : A ≤ C' * (μ ^ g * (1 : ℝ) ^ (1 - g))) :
-    A ≤ C' * μ ^ g := by
-  simpa [Real.one_rpow] using h
 
 /-- G2 exponent bookkeeping (coefficient arm): observed norm `<= M`, large norm `<= M/mu`
 gives `C' M mu^(g-1)` (the unnormalized `b_i` exponent `g-1`, source convention). -/
@@ -2122,104 +2035,6 @@ end MetricHessianCoordinates
 section LocalPhase
 variable {a : Fin 3 → Fin 3 → R3 → ℝ}
 
-/-- P: T9 for a phase that is smooth only on an open `Ω ∋ p`. The phase is globalized by a bump
-(`Θ = χϑ`, equal to `ϑ` on `ball p ρ`); the estimate is returned for the ORIGINAL `ϑ` on a ball
-inside `Ω`. No global smoothness of `ϑ` is assumed. -/
-theorem local_strict_weight_carleman_of_local_phase (ha : ∀ i k, ContDiff ℝ ∞ (a i k))
-    (hsymm : ∀ i k, a i k = a k i) {ϑ : R3 → ℝ} {Ω : Set R3} (hΩ : IsOpen Ω)
-    (hϑ : ContDiffOn ℝ ∞ ϑ Ω) (p : R3) (hp : p ∈ Ω)
-    (hN : 0 < phaseNorm a ϑ p)
-    (hstrict : ∀ ξ : Fin 3 → ℝ, ξ ≠ 0 → ∑ j, phaseField a ϑ j p * ξ j = 0 →
-      0 < Mgrad a (phaseField a ϑ) p ξ +
-        4 * ((∑ j, phaseField a ϑ j p * pd j (phaseNorm a ϑ) p) / (2 * phaseNorm a ϑ p)) *
-          quad a p ξ) :
-    ∃ m r C τ0 : ℝ, 0 < r ∧ 0 < C ∧ 1 ≤ τ0 ∧ Metric.closedBall p r ⊆ Ω ∧
-      ∀ τ : ℝ, τ0 ≤ τ → ∀ w : R3 → ℝ,
-      ContDiff ℝ ∞ w → HasCompactSupport w → tsupport w ⊆ Metric.closedBall p r →
-      τ * (∫ x, ∑ i, pd i (fun y => Real.exp (τ * ϑ y) * w y) x ^ 2) +
-        τ ^ 3 * (∫ x, (Real.exp (τ * ϑ x) * w x) ^ 2) ≤
-        C * ∫ x, Real.exp (2 * (τ * ϑ x)) * Lop a w x ^ 2 := by
-  obtain ⟨ε, hε, hεΩ⟩ := Metric.isOpen_iff.mp hΩ p hp
-  set ρ : ℝ := ε / 4 with hρdef
-  have hρ : 0 < ρ := by positivity
-  let χ : ContDiffBump p := ⟨ρ, 2 * ρ, hρ, by linarith⟩
-  set Θ : R3 → ℝ := fun y => χ y * ϑ y with hΘdef
-  -- global smoothness of the bumped phase
-  have hsub : tsupport Θ ⊆ Ω := by
-    refine (tsupport_mul_subset_left (f := fun y => χ y) (g := ϑ)).trans ?_
-    have h1 : tsupport (fun y => χ y) = Metric.closedBall p (2 * ρ) := χ.tsupport_eq
-    rw [h1]
-    exact (Metric.closedBall_subset_ball (by linarith : 2 * ρ < ε)).trans hεΩ
-  have hΘΩ : ContDiffOn ℝ ∞ Θ Ω := (χ.contDiff (n := ⊤)).contDiffOn.mul hϑ
-  have hΘ : ContDiff ℝ ∞ Θ := by
-    refine contDiff_of_contDiffOn_union_of_isOpen hΘΩ (t := (tsupport Θ)ᶜ)
-      ((contDiffOn_const (c := (0 : ℝ))).congr fun x hx => image_eq_zero_of_notMem_tsupport hx)
-      ?_ hΩ (isClosed_tsupport Θ).isOpen_compl
-    ext x; by_cases hx : x ∈ tsupport Θ
-    · simp [hsub hx]
-    · simp [hx]
-  -- `Θ = ϑ` on the open ball, hence all jets agree there
-  have hEq : ∀ y ∈ Metric.ball p ρ, Θ y = ϑ y := fun y hy => by
-    have h1 : χ y = 1 := χ.one_of_mem_closedBall (Metric.ball_subset_closedBall hy)
-    simp only [hΘdef, h1, one_mul]
-  have hpd1 : ∀ k, ∀ y ∈ Metric.ball p ρ, pd k Θ y = pd k ϑ y := fun k y hy => by
-    unfold pd
-    rw [(Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hy) hEq).fderiv_eq]
-  have hWb : ∀ j, ∀ y ∈ Metric.ball p ρ, phaseField a Θ j y = phaseField a ϑ j y :=
-    fun j y hy => by simp only [phaseField, hpd1 _ y hy]
-  have hNb : ∀ y ∈ Metric.ball p ρ, phaseNorm a Θ y = phaseNorm a ϑ y :=
-    fun y hy => by simp only [phaseNorm, hpd1 _ y hy]
-  have hpb : p ∈ Metric.ball p ρ := Metric.mem_ball_self hρ
-  have hnhds : Metric.ball p ρ ∈ nhds p := Metric.isOpen_ball.mem_nhds hpb
-  have hdW : ∀ i j, pd i (phaseField a Θ j) p = pd i (phaseField a ϑ j) p := fun i j => by
-    unfold pd
-    rw [(Filter.eventuallyEq_of_mem hnhds (hWb j)).fderiv_eq]
-  have hdN : ∀ j, pd j (phaseNorm a Θ) p = pd j (phaseNorm a ϑ) p := fun j => by
-    unfold pd
-    rw [(Filter.eventuallyEq_of_mem hnhds hNb).fderiv_eq]
-  have hMg : ∀ ξ, Mgrad a (phaseField a Θ) p ξ = Mgrad a (phaseField a ϑ) p ξ := fun ξ => by
-    simp only [Mgrad, hdW, hWb _ p hpb]
-  have hNΘ : 0 < phaseNorm a Θ p := by rw [hNb p hpb]; exact hN
-  have hstrictΘ : ∀ ξ : Fin 3 → ℝ, ξ ≠ 0 → ∑ j, phaseField a Θ j p * ξ j = 0 →
-      0 < Mgrad a (phaseField a Θ) p ξ +
-        4 * ((∑ j, phaseField a Θ j p * pd j (phaseNorm a Θ) p) / (2 * phaseNorm a Θ p)) *
-          quad a p ξ := by
-    intro ξ hξ hker
-    simp only [hWb _ p hpb] at hker
-    rw [hMg]
-    simp only [hWb _ p hpb, hdN, hNb p hpb]
-    exact hstrict ξ hξ hker
-  obtain ⟨m, r0, C, τ0, hr0, hC, hτ0, hest⟩ :=
-    local_strict_weight_carleman_of_point_strictness ha hsymm hΘ p hNΘ hstrictΘ
-  set r : ℝ := min r0 (ρ / 2) with hrdef
-  have hr : 0 < r := lt_min hr0 (half_pos hρ)
-  have hrball : Metric.closedBall p r ⊆ Metric.ball p ρ :=
-    (Metric.closedBall_subset_closedBall (min_le_right _ _)).trans
-      (Metric.closedBall_subset_ball (half_lt_self hρ))
-  have hrΩ : Metric.closedBall p r ⊆ Ω :=
-    hrball.trans ((Metric.ball_subset_ball (by linarith : ρ ≤ ε)).trans hεΩ)
-  refine ⟨m, r, C, τ0, hr, hC, hτ0, hrΩ, fun τ hτ w hw hwc hKw => ?_⟩
-  have h := hest τ hτ w hw hwc
-    (hKw.trans (Metric.closedBall_subset_closedBall (min_le_left _ _)))
-  have hoff : ∀ y, y ∉ Metric.ball p ρ → y ∉ tsupport w := fun y hy hyw => hy (hrball (hKw hyw))
-  have hfun : (fun y => Real.exp (τ * Θ y) * w y) = (fun y => Real.exp (τ * ϑ y) * w y) := by
-    funext y
-    by_cases hy : y ∈ Metric.ball p ρ
-    · rw [hEq y hy]
-    · simp [image_eq_zero_of_notMem_tsupport (hoff y hy)]
-  have hres : ∀ x, Real.exp (2 * (τ * Θ x)) * Lop a w x ^ 2 =
-      Real.exp (2 * (τ * ϑ x)) * Lop a w x ^ 2 := by
-    intro x
-    by_cases hx : x ∈ Metric.ball p ρ
-    · rw [hEq x hx]
-    · have h0 := Sop_vanish (a := a) (X := fun _ _ => 0) (q := fun _ => 0) (θ := fun _ => 0) ha
-        (fun _ => contDiff_const) contDiff_const contDiff_const hw (hoff x hx)
-      have hL : Lop a w x = 0 := by simpa [Sop] using h0
-      simp [hL]
-  have hmass : ∀ x, (Real.exp (τ * Θ x) * w x) ^ 2 = (Real.exp (τ * ϑ x) * w x) ^ 2 :=
-    fun x => by rw [congrFun hfun x]
-  simp only [hfun, hmass, hres] at h
-  exact h
 
 end LocalPhase
 

@@ -2,7 +2,6 @@ import Mathlib.Data.Sigma.Basic
 import Calderon.NativeH3ThreeHalfRadialTrace
 import Calderon.NativeHighStrongSobolevTopology
 import Calderon.NativeHighStrongH3StructureEquality
-import Calderon.InnerProductMeasureSpaceProjectionData
 import Calderon.NativeOutwardActualCarrierEquality
 
 /-! Exact original native public carrier versus its stored full-data CLM13 expansion. -/

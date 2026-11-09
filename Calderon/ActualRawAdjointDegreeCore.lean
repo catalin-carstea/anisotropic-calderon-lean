@@ -270,9 +270,6 @@ lemma gainedHighFamily_lower_compatibility (p : ℝ × (R3 × ℝ)) (hp : p ∈ 
     (fun u k l => distribution_witness
       g L y0 Φ B ε C ρ H a w hData hcalc hreg hF hO hD τ0 k l p hp u)
 
-lemma norm_gainedHighFamily_le (p : ℝ × (R3 × ℝ)) :
-    ‖Gt p‖ ≤ 19*‖Ct p‖ + Real.sqrt 2*∑ k : Fin 3, ∑ l : Fin 3, ‖Wt k l p‖ :=
-  norm_sphereSobolevRotationCommutatorHighLiftL_le _ _
 
 include hreg in
 lemma contDiffAt_lowFamily (p : ℝ × (R3 × ℝ)) (hp : p ∈ Ω) :

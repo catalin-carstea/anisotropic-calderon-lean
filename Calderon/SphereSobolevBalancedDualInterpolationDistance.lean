@@ -7,7 +7,6 @@ open Set
 open scoped ContDiff
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
 namespace OAI.AnisotropicCalderon.SphereHarmonic
-open DirichletFamily.DriftBootstrap
 
 lemma dist_sphereSobolevBalancedDualInterpolation_le
     (T S : sphereSobolevBalancedDualCompatibleEndpoints) :

@@ -1,6 +1,5 @@
 import Calderon.ActualHigherSAdjointCoefficientExtraction
 import Calderon.ActualZeroCoefficientLinearity
-import Calderon.ClmInheritedStructureData
 
 /-! Native reverse collected-zero algebra on opaque Sobolev CLMs and density arrays. -/
 noncomputable section
@@ -37,9 +36,6 @@ theorem native_reverse_collected_zero
     ((El j).comp (Ahi i)+(Alo j).comp (E i)))
   let Rs : Hi →L[ℝ] Neg := r^3 • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • (El j).comp (E i))
   have hSplit0 := ActualZeroCoefficientLinearity.reverse_zero_split (V := Hi) (H := Half) (N := Neg)
-  try simp only [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hSplit0
   have hSplit := hSplit0 JL r Q b f Gamma d1 d2 E D T Ra Rs
   unfold ActualHigherSAdjointCoefficientExtraction.adjointZeroCoefficient
   exact hSplit

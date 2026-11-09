@@ -155,36 +155,6 @@ lemma contDiff_physicalMixedProfileCoefficient (g : MatrixField) (hg : IsAdmissi
       (contDiff_directionalFDeriv (coordinateDirection j) _
         (contDiff_log_referenceRadius_profile δ R L p hδ hR)))
 
-lemma physicalMixedProfileCoefficient_bound (g : MatrixField) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (hδ : 0 < δ) (hR : 0 < R) (x : R3) (eps M F : ℝ)
-    (heps : 0 ≤ eps) (hM : 0 ≤ M) (hF : 0 ≤ F)
-    (hh : ∀ i j, |h x i j| ≤ eps*referenceRadius δ R p L x)
-    (hframe : ∀ i a, |referenceCoFrameEntry g L i a (lam,x)| ≤ M)
-    (hf : ∀ j, |directionalFDeriv (coordinateDirection j)
-      (fun y => Real.log (referenceRadius δ R p L y)) x| ≤ F) (a : Fin 3) :
-    |physicalMixedProfileCoefficient g L lam δ R p h a x| ≤ 18*M*F*eps*referenceRadius δ R p L x := by
-  have hr := referenceRadius_pos δ R p L x hδ hR
-  have ht (i j : Fin 3) : |h x i j*referenceCoFrameEntry g L i a (lam,x)*
-      directionalFDeriv (coordinateDirection j) (fun y => Real.log (referenceRadius δ R p L y)) x| ≤
-      eps*referenceRadius δ R p L x*M*F := by
-    rw [abs_mul,abs_mul]
-    exact mul_le_mul
-      (mul_le_mul (hh i j) (hframe i a) (abs_nonneg _) (mul_nonneg heps hr.le))
-      (hf j) (abs_nonneg _) (mul_nonneg (mul_nonneg heps hr.le) hM)
-  rw [physicalMixedProfileCoefficient,abs_mul]
-  rw [show |(2 : ℝ)| = 2 by norm_num]
-  calc
-    _ ≤ 2*∑ i : Fin 3, |∑ j : Fin 3, h x i j*referenceCoFrameEntry g L i a (lam,x)*
-        directionalFDeriv (coordinateDirection j) (fun y => Real.log (referenceRadius δ R p L y)) x| :=
-      mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by norm_num)
-    _ ≤ 2*∑ i : Fin 3, ∑ j : Fin 3, |h x i j*referenceCoFrameEntry g L i a (lam,x)*
-        directionalFDeriv (coordinateDirection j) (fun y => Real.log (referenceRadius δ R p L y)) x| :=
-      mul_le_mul_of_nonneg_left
-        (Finset.sum_le_sum (fun _ _ => Finset.abs_sum_le_sum_abs _ _)) (by norm_num)
-    _ ≤ 2*∑ i : Fin 3, ∑ j : Fin 3, eps*referenceRadius δ R p L x*M*F :=
-      mul_le_mul_of_nonneg_left
-        (Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => ht i j))) (by norm_num)
-    _ = 18*M*F*eps*referenceRadius δ R p L x := by simp only [Fin.sum_univ_three]; ring
 
 def physicalMixedProfileRaising
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -324,18 +294,5 @@ theorem physicalMixedProfileDefect_quadratic_zero
       _ = _ := (physicalMixedProfile_inner_adjoint hF hO hD g L lam δ R p h G G hG hG x).symm
   rw [physicalMixedProfileDefect,inner_sub_left,hAdj,sub_self]
 
-theorem integral_physicalMixedProfileDefect_quadratic_zero
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (hg : IsAdmissibleMetric g) (hδ : 0 < δ) (hR : 0 < R)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    (∫ x, referenceDensityFamily g L (lam,x) *
-      ⟪physicalMixedProfileDefect hF hO hD g L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ) = 0 := by
-  have hi := (integrable_physicalMixedProfile_density_pairs hF hO hD g L lam δ R p h
-    hg hδ hR hh G G hG hG K hK hz).2.2
-  simp only [physicalMixedProfileDefect_quadratic_zero hF hO hD g L lam δ R p h G hG,
-    mul_zero,integral_zero]
 
 end OAI.AnisotropicCalderon.ActualPhysicalMixedProfile

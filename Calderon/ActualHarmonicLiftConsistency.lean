@@ -98,39 +98,5 @@ theorem referenceHarmonicLiftFamily_firstOrder_eq
   rw [map_sub,map_sub]
   exact congrArg₂ (fun u v : BallH1 => u-v) hFirstOrder hc
 
-theorem exists_reference_commonRadius_allOrder_harmonicLift_consistent
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) :
-    ∃ delta : ℝ, 0 < delta ∧ delta ≤ ρ ∧
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ y : R3, ‖y-y0‖ ≤ ρ → ∀ r : ℝ, |r| ≤ delta →
-        (∀ (s : ℕ) (E : BallSobolev (s+2)),
-          referenceOrdinaryStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r)
-            (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r) E) = 0) ∧
-        ∀ (s t : ℕ) (E : BallSobolev (s+2)) (F : BallSobolev (t+2)),
-          TauCeti.Wkp.firstOrder (s+1) E = TauCeti.Wkp.firstOrder (t+1) F →
-          TauCeti.Wkp.firstOrder (s+1)
-            (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r) E) =
-          TauCeti.Wkp.firstOrder (t+1)
-            (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc t q (y,r) F) := by
-  obtain ⟨lam,Lam,delta,hlam,hd,hdρ,hUE,hWeak⟩ :=
-    exists_reference_commonRadius_weakDriftData g L y0 Φ B ε C ρ H a w hData
-  refine ⟨delta,hd,hdρ,?_⟩
-  intro q hq y hy r hr
-  have hrρ : |r| ≤ ρ := hr.trans hdρ
-  have hyBall : y ∈ closedBall y0 ρ := by
-    simpa only [mem_closedBall,dist_eq_norm] using hy
-  have hp : (q,(y,r)) ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ) :=
-    ⟨hq,hyBall,abs_le.mp hrρ⟩
-  have hweak := hWeak q hq y hy r hr
-  constructor
-  · intro s E
-    have hi := referenceStrongDriftFamily_isInvertible_of_smallDrift
-      g L y0 Φ B ε C ρ H a w hData hcalc hreg s q (y,r) lam Lam (hUE _ hp) hweak.1
-    rw [referenceHarmonicLiftFamily_eq_strongHarmonicProjection
-      g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r) hi]
-    exact strongHarmonicProjectionL_equation s _ hi E
-  · intro s t E F hFirstOrder
-    exact referenceHarmonicLiftFamily_firstOrder_eq
-      g L y0 Φ B ε C ρ H a w hData hcalc hreg s t q (y,r) lam Lam
-      (hUE _ hp) hweak.1 E F hFirstOrder
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

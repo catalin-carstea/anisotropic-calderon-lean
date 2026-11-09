@@ -55,8 +55,5 @@ theorem strongDirichletProjectionL_injective (s : ℕ) :
     TauCeti.Wkp.firstOrder (s + 1) (v : BallSobolev (s + 2)) at hfirst
   simpa only [TauCeti.Wkp.value_firstOrder] using congrArg TauCeti.W1p.value hfirst
 
-theorem norm_strongDirichletProjectionL_apply_le (s : ℕ) (u : StrongDirichletSpace s) :
-    ‖strongDirichletProjectionL s u‖ ≤ ‖u‖ :=
-  norm_unitBall_firstOrder_le (s + 1) (u : BallSobolev (s + 2))
 
 end OAI.AnisotropicCalderon.DirichletFamily

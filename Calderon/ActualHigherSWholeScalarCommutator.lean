@@ -238,18 +238,6 @@ theorem exists_actual_whole_scalar_physical_reference_form
     _ = (K1+K0)*eps*(∫ x, referenceDensityFamily g L (q,x)*
         finiteCoreReferenceProfileEnergy hO hD g hg L q (BETA q δr Ar p x) F x) := by ring
 
-theorem exists_retained_actual_whole_scalar_physical_reference_form
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → WholeForm hreg δ0 W δ g2 := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_whole_scalar_physical_reference_form g L y0 Φ B ε C ρ H a w hData hg hcalc
-    hF hO hD τ0 hreg δ0 W δ Cm hJac hL g2 hg2
 
 
 local notation "JL" => sphereSobolevInclusionL (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
@@ -343,47 +331,6 @@ theorem nativeWholeScalarCommutatorHalf_negative_graph
   rw [map_sub]
   exact congrArg₂ (fun u v : Neg => u-v) hLeft hRight
 
-/-- Full smooth compact physical output; no finite-output angular restriction is imposed. -/
-theorem nativeWholeScalarCommutatorOut_regular
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (h : MatrixField) (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) :
-    ContDiff ℝ ∞ (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F) ∧
-      tsupport (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F) ⊆ tsupport F.val ∧
-      HasCompactSupport (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F) := by
-  have hr := nativeWholeScalarCommutatorHalf_regular g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hJac g2 hg2 δr Ar p hδr hAr q hq h hh F hTF
-  have hs : ContDiff ℝ ∞ (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F) :=
-    (sphereSobolevHalfToSphereL2L hO hD).contDiff.comp hr.1
-  have hSupp : Function.support (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F) ⊆ tsupport F.val := by
-    intro x hx
-    by_contra hx'
-    apply hx
-    have hz : WC hreg δ0 W g2 δr Ar p hδr hAr q h hh F x = 0 :=
-      image_eq_zero_of_notMem_tsupport (fun ht => hx' (hr.2.1 ht))
-    simp only [nativeWholeScalarCommutatorOut,hz,map_zero]
-  exact ⟨hs,closure_minimal hSupp (isClosed_tsupport F.val),F.property.2.1.mono' hSupp⟩
 
-theorem nativeWholeScalarCommutatorOut_negative_graph
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (h : MatrixField) (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) (x : R3) :
-    sphereSobolevInclusionL 0 (-(1/2 : ℝ)) (by norm_num)
-      (sphereSobolevZeroEquiv hO hD (WO hreg δ0 W g2 δr Ar p hδr hAr q h hh F x)) =
-      SN g2 q (referenceRadius δr Ar p L) (coordinateSecondAction
-        (fun i j y => actualPrincipalMatrix g L q δr Ar p h y i j) (UF F)) x-
-      coordinateSecondAction (fun i j y => actualPrincipalMatrix g L q δr Ar p h y i j)
-        (fun y => SN g2 q (referenceRadius δr Ar p L) (UF F) y) x :=
-  (sphereSobolevHalfToSphereL2L_negative_compatibility hO hD _).trans
-    (nativeWholeScalarCommutatorHalf_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hJac g2 hg2 δr Ar p hδr hAr q hq h hh F hTF x)
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSWholeScalarCommutator

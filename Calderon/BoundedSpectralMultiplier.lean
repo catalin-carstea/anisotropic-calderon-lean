@@ -104,11 +104,6 @@ theorem casimirBesselMultiplier_graph (hO : OrthogonalSphereHarmonics)
     sphereHarmonicCoordinate hO hD k u = _
   rw [div_mul_cancel₀ _ (casimirWeight_pos k).ne']
 
-lemma norm_casimirBesselMultiplier_apply_le (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (s : ℝ) (hs : s ≤ 2) (v : SphereL2) :
-    ‖casimirBesselMultiplier hO hD s hs v‖ ≤ 2 * ‖v‖ :=
-  norm_boundedSpectralOutput_le hO hD (casimirBesselRatio s) 2 (by norm_num)
-    (abs_casimirBesselRatio_le_two s hs) v
 
 lemma contDiff_casimirBesselMultiplier (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (s : ℝ) (hs : s ≤ 2) (V : R3 → SphereL2)

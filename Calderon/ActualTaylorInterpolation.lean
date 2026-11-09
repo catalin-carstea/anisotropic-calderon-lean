@@ -799,18 +799,6 @@ namespace OAI.AnisotropicCalderon.LocalPolynomialInterpolation
 open Set Metric MeasureTheory Nat
 open scoped ENNReal
 
-/-- Real-valued form of the exact physical-ball L² scaling factor. -/
-theorem eLpNorm_affine_unitBall_toReal_eq_scaled_physicalBall
-    (F : R3 → ℝ) (hF : Measurable F) (y : R3) (s : ℝ) (hs : 0 < s) :
-    (eLpNorm (fun z : R3 => F (y + s • z)) 2
-        (volume.restrict (ball (0 : R3) 1))).toReal =
-      ((s^3)⁻¹) ^ ((1 : ℝ) / 2) *
-        (eLpNorm F 2 (volume.restrict (ball y s))).toReal := by
-  rw [eLpNorm_affine_unitBall_eq_scaled_physicalBall F hF y s hs,
-    ENNReal.toReal_mul, ← ENNReal.toReal_rpow]
-  have hs3 : 0 ≤ s^3 := (pow_pos hs 3).le
-  simp only [ENNReal.toReal_ofReal (inv_nonneg.mpr hs3)]
-  norm_num
 
 end OAI.AnisotropicCalderon.LocalPolynomialInterpolation
 

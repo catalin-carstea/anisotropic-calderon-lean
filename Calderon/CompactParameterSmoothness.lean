@@ -52,15 +52,6 @@ def transposeContinuousFamily :
 lemma transposeContinuousFamily_apply (A : C(K,H →L[ℝ] E)) (h : H) (theta : K) :
     transposeContinuousFamily A h theta = A theta h := rfl
 
-lemma norm_transposeContinuousFamily_le :
-    @norm (C(K,H →L[ℝ] E) →L[ℝ] (H →L[ℝ] C(K,E)))
-      (ContinuousLinearMap.hasOpNorm (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ)
-        (E := C(K,H →L[ℝ] E)) (F := H →L[ℝ] C(K,E)))
-      (transposeContinuousFamily (K := K) (H := H) (E := E)) ≤ 1 := by
-  unfold transposeContinuousFamily
-  exact LinearMap.mkContinuous_norm_le (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (σ₁₂ := RingHom.id ℝ) (E := C(K,H →L[ℝ] E)) (F := H →L[ℝ] C(K,E))
-    _ zero_le_one _
 
 theorem hasFDerivAt_of_uniform_slice_derivative
     (F : H → C(K,E)) (D : H → C(K,H →L[ℝ] E)) (x : H)
@@ -105,8 +96,6 @@ variable {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
 def compactPullback (g : H × V → E) (hg : Continuous g) (v : C(K,V)) : H → C(K,E) :=
   fun x => ⟨fun theta => g (x,v theta),hg.comp (continuous_const.prodMk v.continuous)⟩
 
-lemma compactPullback_apply (g : H × V → E) (hg : Continuous g) (v : C(K,V))
-    (x : H) (theta : K) : compactPullback g hg v x theta = g (x,v theta) := rfl
 
 lemma continuous_compactPullback (g : H × V → E) (hg : Continuous g) (v : C(K,V)) :
     Continuous (compactPullback g hg v) := by

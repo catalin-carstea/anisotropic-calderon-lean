@@ -387,46 +387,5 @@ private lemma use_high_graph_room {D G : Type*} {A B C K : D → Prop} {P : D �
   rcases h with ⟨d,ha,hb,hc,hk,g,hp⟩
   exact use d g ha hb hc hk hp
 
-/-- Genuine balanced mixed angular endpoint on one actual room and one original W.
-The low endpoint has BOTH inclusion identities and a cap by its two actual high parents. -/
-theorem exists_commonRoom_actual_mixedAngular_paired_endpoints
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-      ∃ G : Fin 3 → Pphys → Half →L[ℝ] Half,
-      ∃ Bl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg,
-        ∀ i j : Fin 3, ∀ t ∈ ParamRoom δ,
-          (∀ u : Hi, JL (CH hreg G δ0 W i j t u)=aL i (EH j t u)-EL j t (aH i u)) ∧
-          (∀ u : Hi, JL (HH hreg δ0 W i j t u)=AL i (eH j t u)-eL j t (AH i u)) ∧
-          (Bl i j t).comp IH=(JL).comp (CH hreg G δ0 W i j t) ∧
-          (sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)).comp (Bl i j t)=
-            (v016TransposeL (-(HH hreg δ0 W i j t))).comp JL ∧
-          ‖Bl i j t‖ ≤ (‖HH hreg δ0 W i j t‖+‖CH hreg G δ0 W i j t‖)/2 := by
-  classical
-  apply use_high_graph_room
-    (exists_commonRoom_actual_mixedAngular_high_graphs
-      hF hO hD hcalc τ0 g L y0 Φ B ε C ρ H a w hData hg hreg hKernel δ0 hδ0 W)
-  intro δ G hδ hδ0le hδρ hRoom hGraphs
-  have hSub := commonRoom_mono y0 ρ hδ0le
-  have hLow (i j : Fin 3) (t : Tpar) (ht : t ∈ ParamRoom δ) :
-      ∃ Bf : Half →L[ℝ] Neg,
-        Bf.comp IH=(JL).comp (CH hreg G δ0 W i j t) ∧
-        (sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)).comp Bf=
-          (v016TransposeL (-(HH hreg δ0 W i j t))).comp JL ∧
-        ‖Bf‖ ≤ (‖HH hreg δ0 W i j t‖+‖CH hreg G δ0 W i j t‖)/2 := by
-    have hSeg := segment_of_mem_commonRoom hcalc hF hO hD τ0 g L y0 Φ B ε C ρ H a w hData
-      hRoom t.1 ht.1
-    have hAdj := mixed_high_pairing_of_graphs hF hO hD hcalc τ0 g L y0 Φ B ε C ρ H a w hData hg
-      hreg δ0 W i j t ⟨hSub ht.1,ht.2⟩ hSeg
-      (CH hreg G δ0 W i j t) (HH hreg δ0 W i j t) (hGraphs i j t ht).1 (hGraphs i j t ht).2
-    simpa only [ContinuousLinearMap.opNorm_neg] using balanced_low_exists
-      (CH hreg G δ0 W i j t) (-(HH hreg δ0 W i j t)) hAdj
-  let Bl (i j : Fin 3) (t : Tpar) : Half →L[ℝ] Neg :=
-    if ht : t ∈ ParamRoom δ then Classical.choose (hLow i j t ht) else 0
-  refine ⟨δ,hδ,hδ0le,hδρ,G,Bl,?_⟩
-  intro i j t ht
-  have hAt := Classical.choose_spec (hLow i j t ht)
-  have hBl : Bl i j t=Classical.choose (hLow i j t ht) := dif_pos ht
-  exact ⟨(hGraphs i j t ht).1,(hGraphs i j t ht).2,by simpa only [hBl] using hAt⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualMixedAngularPairedGains

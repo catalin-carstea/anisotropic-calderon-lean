@@ -37,14 +37,6 @@ theorem contDiff_framedNormalizedEndpointDerivative (Θ : R3 × R3 → R3) (F : 
   ((contDiff_normalizedEndpointDerivative Θ hΘ).comp (contDiff_framedEndpointParameter F hF)).clm_comp
     (hF.comp contDiff_fst.fst)
 
-theorem contDiff_framedNormalizedEndpointMetric (Θ : R3 × R3 → R3) (M F : R3 → R3 →L[ℝ] R3)
-    (hΘ : ContDiff ℝ ∞ Θ) (hM : ContDiff ℝ ∞ M) (hF : ContDiff ℝ ∞ F) :
-    ContDiff ℝ ∞ (framedNormalizedEndpointMetric Θ M F) := by
-  have hA : ContDiff ℝ ∞ (fun L : R3 →L[ℝ] R3 => L.adjoint) :=
-    (ContinuousLinearMap.adjoint : (R3 →L[ℝ] R3) ≃ₗᵢ[ℝ] (R3 →L[ℝ] R3)).contDiff
-  exact (hA.comp (hF.comp contDiff_fst.fst)).clm_comp
-    (((contDiff_normalizedEndpointMetric Θ M hΘ hM).comp
-      (contDiff_framedEndpointParameter F hF)).clm_comp (hF.comp contDiff_fst.fst))
 
 theorem framedNormalizedEndpointMetric_inner (Θ : R3 × R3 → R3) (M F : R3 → R3 →L[ℝ] R3)
     (p : (R3 × ℝ) × R3) (u v : R3) :
@@ -67,15 +59,6 @@ theorem hasFDerivAt_framedScaledEndpoint_slice (Θ : R3 × R3 → R3) (F : R3 �
     intro u
     simp [framedNormalizedEndpointDerivative,framedEndpointParameter]
 
-theorem framedScaledEndpoint_pullback_inner (Θ : R3 × R3 → R3) (M F : R3 → R3 →L[ℝ] R3)
-    (hΘ : ContDiff ℝ ∞ Θ) (y z u v : R3) (r : ℝ) :
-    inner ℝ (M (Θ (y,r • F y z)) (fderiv ℝ (fun w => Θ (y,r • F y w)) z u))
-      (fderiv ℝ (fun w => Θ (y,r • F y w)) z v) =
-      r^2 * inner ℝ (framedNormalizedEndpointMetric Θ M F ((y,r),z) u) v := by
-  rw [(hasFDerivAt_framedScaledEndpoint_slice Θ F hΘ y z r).fderiv,
-    framedNormalizedEndpointMetric_inner]
-  simp [framedScaledEndpoint,framedEndpointParameter,scaledEndpoint,
-    real_inner_smul_left,real_inner_smul_right,pow_two,mul_assoc]
 
 theorem framedNormalizedEndpointMetric_zero (Θ : R3 × R3 → R3) (M : R3 → R3 →L[ℝ] R3)
     (e : R3 → Fin 3 → R3) (y z : R3) (hzero : Θ (y,0) = y)

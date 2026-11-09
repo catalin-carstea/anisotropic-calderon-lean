@@ -1,6 +1,5 @@
 import Calderon.ActualSourceFreeMetricJetBounds
 import Calderon.ActualUniformNativeFiveSourceMoments
-import Calderon.ActualSourceFiniteCoverTaylorFamily
 import Calderon.ActualGlobalNativeDensityNormalizedSourceMoment
 import Calderon.ActualSourceFreeKnownSideRestriction
 

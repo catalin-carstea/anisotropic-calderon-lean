@@ -65,10 +65,6 @@ lemma softplus_le_log_exp_upper (δ t T : ℝ) (hδ : 0 < δ) (hδ₁ : δ ≤ 1
     ((strictMono_softplus 1 (by norm_num)).monotone ht)
   simpa only [softplus,div_one,one_mul] using h
 
-lemma softplus_small_of_nonpos (δ t ε : ℝ) (hδ : 0 < δ) (ht : t ≤ 0)
-    (hsmall : δ ≤ ε / Real.log 2) : softplus δ t ≤ ε := by
-  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  exact (softplus_le_delta_log_two δ t hδ ht).trans ((le_div_iff₀ hlog).mp hsmall)
 
 theorem radius_gradient_scale_bound (δ t R C b : ℝ) (p : ℕ)
     (hδ : 0 < δ) (hR : 0 ≤ R) (hC : 0 ≤ C) (hb : 0 ≤ b)

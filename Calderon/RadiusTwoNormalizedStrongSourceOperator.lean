@@ -25,16 +25,6 @@ theorem exists_radiusTwoNormalizedStrongSourceOperator
   trace "PROOFENTER strong-domain actual H2 source operator"
   have hBuild := exists_radiusTwoNativeStrongH2_operator_of_weak_bounded_solve
   trace "CACHED SOURCE FREE COMBINED OPERATOR"
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hBuild
   trace "CACHED COMBINED OPERATOR DICTIONARIES NORMALIZED"
   let B : RadiusTwoL2 → BallH1Zero := fun f =>
     radiusTwoNativeZeroDilation (radiusTwoSourceSolution g hg f)

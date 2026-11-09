@@ -67,25 +67,6 @@ local notation "CZc" => ActualHigherSZeroCoefficientJets.canonicalZeroCoefficien
 local notation "ZH" => nativeZeroHalf g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
 local notation "ZO" => nativeZeroOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
 
-/-- The apparent base derivatives in the residual definition cancel exactly:
-the actual full Half output depends only on the finite high input at x. -/
-theorem nativeZeroHalf_eq_of_finite_lift_eq
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (dr Ar : ℝ) (p : ℕ)
-    (hdr : 0 < dr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (F G : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq dr Ar p q) x ∈ ParamRoom δ)
-    (hTG : ∀ x ∈ tsupport G.val, (Tq dr Ar p q) x ∈ ParamRoom δ)
-    (x : R3) (he : UF F x = UF G x) :
-    ZH hreg δ0 W g2 dr Ar p hdr hAr q F x =
-      ZH hreg δ0 W g2 dr Ar p hdr hAr q G x := by
-  apply sphereSobolevInclusionL_injective (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
-  rw [nativeZeroHalf_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      hreg δ0 W δ Cm hJac g2 hg2 dr Ar p hdr hAr q hq F hTF x,
-    nativeZeroHalf_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      hreg δ0 W δ Cm hJac g2 hg2 dr Ar p hdr hAr q hq G hTG x,he]
 
 /-- Angular scalar centrality is proved through the canonical negative graph,
 not by treating the cancelled residual derivatives as angular operators. -/
@@ -113,20 +94,5 @@ theorem nativeZeroHalf_coreScalar
     finiteCoreSobolevLift_coreScalar hO hD (3/2 : ℝ) c hc F x
   rw [hLift,map_smul]
 
-/-- The same scalar centrality for the genuine SphereL2 physical output. -/
-theorem nativeZeroOut_coreScalar
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (dr Ar : ℝ) (p : ℕ)
-    (hdr : 0 < dr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (c : R3 → ℝ) (hc : ContDiff ℝ ∞ c)
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq dr Ar p q) x ∈ ParamRoom δ) (x : R3) :
-    ZO hreg δ0 W g2 dr Ar p hdr hAr q (coreScalar hO hD c hc F) x =
-      c x • ZO hreg δ0 W g2 dr Ar p hdr hAr q F x := by
-  unfold nativeZeroOut
-  rw [nativeZeroHalf_coreScalar g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac g2 hg2 dr Ar p hdr hAr q hq c hc F hTF x,map_smul]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSZeroAngularLocality

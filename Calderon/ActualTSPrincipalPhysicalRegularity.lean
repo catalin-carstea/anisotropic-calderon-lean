@@ -1,7 +1,6 @@
 import Calderon.ActualTSPrincipalGreen
 import Calderon.ActualTSPrincipalOrdinaryRoom
 import Calderon.ActualTSPrincipalWeightedCoefficients
-import Calderon.ActualMixedAngularFullOutputForm
 import Calderon.ActualHigherSScalarCommutatorNativeForm
 import Calderon.ActualHigherSIntegratedPairing
 
@@ -167,7 +166,6 @@ lemma gained_physical_coordinate_regular (hreg : FixedDirichletRegularity)
       (fun i j => contDiffAt_const.clm_comp (hCH i j))
   · exact weighted_contDiffAt _ _ _ _ x hR ha hw
       (fun i j => contDiffAt_const.clm_comp (hHH i j).neg)
-
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualTSPrincipalPhysicalGreen

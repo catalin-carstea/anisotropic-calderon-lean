@@ -108,15 +108,5 @@ theorem iteratedGradient_smoothBallSobolev_ae (k : ℕ) (f : SmoothData) :
     (smoothBallSobolev (k + 1) f) ((f.2.of_le (by simp)).contDiffOn)
     (value_smoothBallSobolev_ae (k + 1) f)
 
-/-- Restriction uses the actual native iterated graph norm. -/
-theorem norm_smoothBallSobolev_le_wholeSpace (k : ℕ) (f : SmoothData) :
-    ‖smoothBallSobolev k f‖ ≤
-      ‖TauCeti.Wkp.ofTestFunctionₗ (mu := (volume : Measure R3))
-        (Omega := (⊤ : Opens R3)) (p := 2) k (smoothWholeSpaceTestFunction f)‖ := by
-  exact TauCeti.Wkp.norm_restrictL_le
-    (mu := (volume : Measure R3)) (p := 2)
-    (le_top : ballOpens ≤ (⊤ : Opens R3)) k
-    (TauCeti.Wkp.ofTestFunctionₗ (mu := (volume : Measure R3))
-      (Omega := (⊤ : Opens R3)) (p := 2) k (smoothWholeSpaceTestFunction f))
 
 end OAI.AnisotropicCalderon.DirichletFamily

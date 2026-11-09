@@ -218,20 +218,6 @@ theorem contDiff_actualReferenceHalfGaugedResidualLpFamily
     (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
     (fun x => (referencePhysicalHalfGauge_pos g L Φ x).ne') χ hχ hCompact c0 R
 
-theorem exists_compact_uniform_actualReferenceHalfGaugedResidualLpFamily_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) :
-    ∃ D : ℝ, 1 ≤ D ∧ ∀ p ∈ K,
-      ‖actualReferenceHalfGaugedResidualLpFamily g hg L y0 Φ B ε C ρ H a w hData
-        χ hχ hCompact c0 R p‖ ≤ D := by
-  exact exists_compact_uniform_halfGaugedNormalResidualLpFamily_bound a hData.1.2.2.2.2.2.2.2.2.1
-    (referencePhysicalHalfGauge g L Φ)
-    (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
-    (fun x => (referencePhysicalHalfGauge_pos g L Φ x).ne') χ hχ hCompact c0 R K hK
 
 theorem actualReferenceHalfGaugedResidualLpFamily_ae_divergence
     (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)

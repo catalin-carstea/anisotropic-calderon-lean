@@ -28,13 +28,5 @@ theorem radiusTwoCompactMetricTestDensity_eq_zero_of_notMem_tsupport
   have hNot : x ∉ tsupport (radiusTwoCompactMetricFlux g φ i) := fun h => hx (hFluxSupport i h)
   rw [fderiv_of_notMem_tsupport ℝ hNot,ContinuousLinearMap.zero_apply]
 
-theorem tsupport_radiusTwoCompactMetricTestDensity_subset
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (φ : 𝓓(radiusTwoOpens, ℝ)) :
-    tsupport (radiusTwoCompactMetricTestDensity g hg φ).1 ⊆ tsupport (φ : R3 → ℝ) := by
-  apply closure_minimal _ (isClosed_tsupport _)
-  intro x hx
-  change (radiusTwoCompactMetricTestDensity g hg φ).1 x ≠ 0 at hx
-  by_contra h
-  exact hx (radiusTwoCompactMetricTestDensity_eq_zero_of_notMem_tsupport g hg φ x h)
 
 end OAI.AnisotropicCalderon.ExteriorSource

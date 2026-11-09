@@ -53,8 +53,6 @@ def radiusTwoTestPullback (phi : 𝓓(radiusTwoOpens, ℝ)) : 𝓓(ballOpens, �
     rw [mem_ball, dist_zero_right]
     linarith
 
-theorem radiusTwoTestPullback_apply (phi : 𝓓(radiusTwoOpens, ℝ)) (x : R3) :
-    radiusTwoTestPullback phi x = phi ((2 : ℝ) • x) := rfl
 
 def radiusTwoTestPullbackLinear : 𝓓(radiusTwoOpens, ℝ) →ₗ[ℝ] 𝓓(ballOpens, ℝ) where
   toFun := radiusTwoTestPullback

@@ -18,16 +18,6 @@ theorem exists_radiusTwoNormalizedH2SourceOperator
       TauCeti.Wkp.firstOrder 1 (R f) =
         (radiusTwoNativeZeroDilation (radiusTwoSourceSolution g hg f) : BallH1) := by
   have hForget := exists_nativeH2_operator_of_strong_projection
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hForget
   trace "CACHED GENERIC INCLUSION NORMALIZED"
   obtain ⟨R,hR⟩ := exists_radiusTwoNormalizedStrongSourceOperator hreg g hg
   trace "ACTUAL STRONG SOURCE HEAD OBTAINED"

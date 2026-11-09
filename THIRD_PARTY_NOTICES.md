@@ -5,13 +5,17 @@ This authorship credit does not attribute upstream library code to them.
 
 ## Tau Ceti
 
-All 96 Lean files under `TauCeti/` are unmodified sources from the
+The 91 Lean files under `TauCeti/` derive from the
 [Tau Ceti project](https://github.com/TauCetiProject/TauCeti), revision
 `d87e7f1676050bccc88913a473d5aae77156313c`.
 They were written by the Tau Ceti contributors, whose original copyright and
 author notices are preserved in each file. They are distributed under the
 [Apache License, Version 2.0](TauCeti/LICENSE). These files are bundled to make
 the used analytic library available without a separate Tau Ceti checkout.
+
+The reductions changed imports or removed unused declarations in 18 of the 91
+bundled modules. The list below marks each modified file. The other 73 files
+match the versions bundled at commit `d6704c4`.
 
 The file list below identifies the bundled upstream code; it is not a claim
 that this project authored that code. Modules outside this subset are omitted.
@@ -37,39 +41,35 @@ copyright and license terms.
 ## Bundled Tau Ceti files
 
 - [`TauCeti/Analysis/Calculus/BumpFunction/Average.lean`](TauCeti/Analysis/Calculus/BumpFunction/Average.lean)
-- [`TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean`](TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean)
+- [`TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean`](TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean) (modified)
 - [`TauCeti/Analysis/Calculus/BumpFunction/FiniteDimension.lean`](TauCeti/Analysis/Calculus/BumpFunction/FiniteDimension.lean)
 - [`TauCeti/Analysis/Calculus/ContinuousMap.lean`](TauCeti/Analysis/Calculus/ContinuousMap.lean)
 - [`TauCeti/Analysis/Calculus/Gradient.lean`](TauCeti/Analysis/Calculus/Gradient.lean)
-- [`TauCeti/Analysis/Calculus/IteratedGradient.lean`](TauCeti/Analysis/Calculus/IteratedGradient.lean)
+- [`TauCeti/Analysis/Calculus/IteratedGradient.lean`](TauCeti/Analysis/Calculus/IteratedGradient.lean) (modified)
 - [`TauCeti/Analysis/Calculus/SegmentIncrement.lean`](TauCeti/Analysis/Calculus/SegmentIncrement.lean)
 - [`TauCeti/Analysis/Distribution/TestFunction/Translation.lean`](TauCeti/Analysis/Distribution/TestFunction/Translation.lean)
 - [`TauCeti/Analysis/Holder/Basic.lean`](TauCeti/Analysis/Holder/Basic.lean)
 - [`TauCeti/Analysis/Holder/Lp.lean`](TauCeti/Analysis/Holder/Lp.lean)
 - [`TauCeti/Analysis/Holder/Normed.lean`](TauCeti/Analysis/Holder/Normed.lean)
 - [`TauCeti/Analysis/InnerProductSpace/Laplacian/Basic.lean`](TauCeti/Analysis/InnerProductSpace/Laplacian/Basic.lean)
-- [`TauCeti/Analysis/InnerProductSpace/LaxMilgram.lean`](TauCeti/Analysis/InnerProductSpace/LaxMilgram.lean)
-- [`TauCeti/Analysis/Normed/Group/Prod.lean`](TauCeti/Analysis/Normed/Group/Prod.lean)
+- [`TauCeti/Analysis/InnerProductSpace/LaxMilgram.lean`](TauCeti/Analysis/InnerProductSpace/LaxMilgram.lean) (modified)
 - [`TauCeti/Analysis/Normed/Lp/ProdLp.lean`](TauCeti/Analysis/Normed/Lp/ProdLp.lean)
 - [`TauCeti/Analysis/ODE/GlobalSolution.lean`](TauCeti/Analysis/ODE/GlobalSolution.lean)
 - [`TauCeti/Analysis/ODE/InitialCondition.lean`](TauCeti/Analysis/ODE/InitialCondition.lean)
 - [`TauCeti/Analysis/ODE/SmoothParameter.lean`](TauCeti/Analysis/ODE/SmoothParameter.lean)
 - [`TauCeti/Analysis/PDE/Caccioppoli/Basic.lean`](TauCeti/Analysis/PDE/Caccioppoli/Basic.lean)
 - [`TauCeti/Analysis/PDE/DirichletProblem.lean`](TauCeti/Analysis/PDE/DirichletProblem.lean)
-- [`TauCeti/Analysis/PDE/Ellipticity/Basic.lean`](TauCeti/Analysis/PDE/Ellipticity/Basic.lean)
-- [`TauCeti/Analysis/PDE/Ellipticity/Energy.lean`](TauCeti/Analysis/PDE/Ellipticity/Energy.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Basic.lean`](TauCeti/Analysis/PDE/EnergyForm/Basic.lean)
+- [`TauCeti/Analysis/PDE/Ellipticity/Basic.lean`](TauCeti/Analysis/PDE/Ellipticity/Basic.lean) (modified)
+- [`TauCeti/Analysis/PDE/EnergyForm/Basic.lean`](TauCeti/Analysis/PDE/EnergyForm/Basic.lean) (modified)
 - [`TauCeti/Analysis/PDE/EnergyForm/Continuity.lean`](TauCeti/Analysis/PDE/EnergyForm/Continuity.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Integrability.lean`](TauCeti/Analysis/PDE/EnergyForm/Integrability.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Integrated/Basic.lean`](TauCeti/Analysis/PDE/EnergyForm/Integrated/Basic.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Integrated/Symmetry.lean`](TauCeti/Analysis/PDE/EnergyForm/Integrated/Symmetry.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Linearity.lean`](TauCeti/Analysis/PDE/EnergyForm/Linearity.lean)
+- [`TauCeti/Analysis/PDE/EnergyForm/Integrated/Basic.lean`](TauCeti/Analysis/PDE/EnergyForm/Integrated/Basic.lean) (modified)
+- [`TauCeti/Analysis/PDE/EnergyForm/Integrated/Symmetry.lean`](TauCeti/Analysis/PDE/EnergyForm/Integrated/Symmetry.lean) (modified)
+- [`TauCeti/Analysis/PDE/EnergyForm/Linearity.lean`](TauCeti/Analysis/PDE/EnergyForm/Linearity.lean) (modified)
 - [`TauCeti/Analysis/PDE/EnergyForm/Measurability.lean`](TauCeti/Analysis/PDE/EnergyForm/Measurability.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/Sobolev.lean`](TauCeti/Analysis/PDE/EnergyForm/Sobolev.lean)
-- [`TauCeti/Analysis/PDE/EnergyForm/VariableLp.lean`](TauCeti/Analysis/PDE/EnergyForm/VariableLp.lean)
-- [`TauCeti/Analysis/PDE/EnergyLowerBounds.lean`](TauCeti/Analysis/PDE/EnergyLowerBounds.lean)
+- [`TauCeti/Analysis/PDE/EnergyForm/Sobolev.lean`](TauCeti/Analysis/PDE/EnergyForm/Sobolev.lean) (modified)
+- [`TauCeti/Analysis/PDE/EnergyForm/VariableLp.lean`](TauCeti/Analysis/PDE/EnergyForm/VariableLp.lean) (modified)
+- [`TauCeti/Analysis/PDE/EnergyLowerBounds.lean`](TauCeti/Analysis/PDE/EnergyLowerBounds.lean) (modified)
 - [`TauCeti/Analysis/PDE/LowerOrder.lean`](TauCeti/Analysis/PDE/LowerOrder.lean)
-- [`TauCeti/Analysis/PDE/Regularity/Basic.lean`](TauCeti/Analysis/PDE/Regularity/Basic.lean)
 - [`TauCeti/Analysis/PDE/SymmetricEnergy.lean`](TauCeti/Analysis/PDE/SymmetricEnergy.lean)
 - [`TauCeti/Analysis/Sobolev/CompactSupport.lean`](TauCeti/Analysis/Sobolev/CompactSupport.lean)
 - [`TauCeti/Analysis/Sobolev/DifferenceQuotient.lean`](TauCeti/Analysis/Sobolev/DifferenceQuotient.lean)
@@ -82,10 +82,10 @@ copyright and license terms.
 - [`TauCeti/Analysis/Sobolev/Poincare/Potential.lean`](TauCeti/Analysis/Sobolev/Poincare/Potential.lean)
 - [`TauCeti/Analysis/Sobolev/Poincare/Slab.lean`](TauCeti/Analysis/Sobolev/Poincare/Slab.lean)
 - [`TauCeti/Analysis/Sobolev/Poincare/W1p0.lean`](TauCeti/Analysis/Sobolev/Poincare/W1p0.lean)
-- [`TauCeti/Analysis/Sobolev/TestFunctionLp.lean`](TauCeti/Analysis/Sobolev/TestFunctionLp.lean)
+- [`TauCeti/Analysis/Sobolev/TestFunctionLp.lean`](TauCeti/Analysis/Sobolev/TestFunctionLp.lean) (modified)
 - [`TauCeti/Analysis/Sobolev/Translation.lean`](TauCeti/Analysis/Sobolev/Translation.lean)
 - [`TauCeti/Analysis/Sobolev/W1p/Basic.lean`](TauCeti/Analysis/Sobolev/W1p/Basic.lean)
-- [`TauCeti/Analysis/Sobolev/W1p/ChainRule.lean`](TauCeti/Analysis/Sobolev/W1p/ChainRule.lean)
+- [`TauCeti/Analysis/Sobolev/W1p/ChainRule.lean`](TauCeti/Analysis/Sobolev/W1p/ChainRule.lean) (modified)
 - [`TauCeti/Analysis/Sobolev/W1p/CompactSupport.lean`](TauCeti/Analysis/Sobolev/W1p/CompactSupport.lean)
 - [`TauCeti/Analysis/Sobolev/W1p/Density.lean`](TauCeti/Analysis/Sobolev/W1p/Density.lean)
 - [`TauCeti/Analysis/Sobolev/W1p/DifferenceQuotient.lean`](TauCeti/Analysis/Sobolev/W1p/DifferenceQuotient.lean)
@@ -104,18 +104,18 @@ copyright and license terms.
 - [`TauCeti/Analysis/Sobolev/WeakDeriv/Local.lean`](TauCeti/Analysis/Sobolev/WeakDeriv/Local.lean)
 - [`TauCeti/Analysis/Sobolev/WeakDeriv/Translation.lean`](TauCeti/Analysis/Sobolev/WeakDeriv/Translation.lean)
 - [`TauCeti/Analysis/Sobolev/Wkp/Approximation.lean`](TauCeti/Analysis/Sobolev/Wkp/Approximation.lean)
-- [`TauCeti/Analysis/Sobolev/Wkp/Basic.lean`](TauCeti/Analysis/Sobolev/Wkp/Basic.lean)
-- [`TauCeti/Analysis/Sobolev/Wkp/Classical.lean`](TauCeti/Analysis/Sobolev/Wkp/Classical.lean)
+- [`TauCeti/Analysis/Sobolev/Wkp/Basic.lean`](TauCeti/Analysis/Sobolev/Wkp/Basic.lean) (modified)
+- [`TauCeti/Analysis/Sobolev/Wkp/Classical.lean`](TauCeti/Analysis/Sobolev/Wkp/Classical.lean) (modified)
 - [`TauCeti/Analysis/Sobolev/Wkp/LocalApproximation.lean`](TauCeti/Analysis/Sobolev/Wkp/LocalApproximation.lean)
 - [`TauCeti/Analysis/Sobolev/Wkp/Mollification.lean`](TauCeti/Analysis/Sobolev/Wkp/Mollification.lean)
 - [`TauCeti/Analysis/Sobolev/Wkp/Restriction.lean`](TauCeti/Analysis/Sobolev/Wkp/Restriction.lean)
 - [`TauCeti/Analysis/Sobolev/Wkp/SecondOrder.lean`](TauCeti/Analysis/Sobolev/Wkp/SecondOrder.lean)
-- [`TauCeti/Analysis/Sobolev/Wkp/Zero.lean`](TauCeti/Analysis/Sobolev/Wkp/Zero.lean)
+- [`TauCeti/Analysis/Sobolev/Wkp/Zero.lean`](TauCeti/Analysis/Sobolev/Wkp/Zero.lean) (modified)
 - [`TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean`](TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean)
 - [`TauCeti/LinearAlgebra/Matrix/ToQuadraticForm.lean`](TauCeti/LinearAlgebra/Matrix/ToQuadraticForm.lean)
 - [`TauCeti/MeasureTheory/Function/LocallyIntegrable.lean`](TauCeti/MeasureTheory/Function/LocallyIntegrable.lean)
 - [`TauCeti/MeasureTheory/Function/Lp/ApproximateIdentity.lean`](TauCeti/MeasureTheory/Function/Lp/ApproximateIdentity.lean)
-- [`TauCeti/MeasureTheory/Function/Lp/BallAverage.lean`](TauCeti/MeasureTheory/Function/Lp/BallAverage.lean)
+- [`TauCeti/MeasureTheory/Function/Lp/BallAverage.lean`](TauCeti/MeasureTheory/Function/Lp/BallAverage.lean) (modified)
 - [`TauCeti/MeasureTheory/Function/Lp/BilinearForm.lean`](TauCeti/MeasureTheory/Function/Lp/BilinearForm.lean)
 - [`TauCeti/MeasureTheory/Function/Lp/CompMeasurePreservingEquiv.lean`](TauCeti/MeasureTheory/Function/Lp/CompMeasurePreservingEquiv.lean)
 - [`TauCeti/MeasureTheory/Function/Lp/DominatedConvergence.lean`](TauCeti/MeasureTheory/Function/Lp/DominatedConvergence.lean)
@@ -126,9 +126,8 @@ copyright and license terms.
 - [`TauCeti/MeasureTheory/Function/Lp/MollificationBridge.lean`](TauCeti/MeasureTheory/Function/Lp/MollificationBridge.lean)
 - [`TauCeti/MeasureTheory/Function/Lp/Norm.lean`](TauCeti/MeasureTheory/Function/Lp/Norm.lean)
 - [`TauCeti/MeasureTheory/Function/Lp/Restriction.lean`](TauCeti/MeasureTheory/Function/Lp/Restriction.lean)
-- [`TauCeti/MeasureTheory/Function/Lp/Translation.lean`](TauCeti/MeasureTheory/Function/Lp/Translation.lean)
+- [`TauCeti/MeasureTheory/Function/Lp/Translation.lean`](TauCeti/MeasureTheory/Function/Lp/Translation.lean) (modified)
 - [`TauCeti/MeasureTheory/Integral/Cosh.lean`](TauCeti/MeasureTheory/Integral/Cosh.lean)
 - [`TauCeti/MeasureTheory/Integral/Dilation.lean`](TauCeti/MeasureTheory/Integral/Dilation.lean)
 - [`TauCeti/MeasureTheory/Integral/NormRpow.lean`](TauCeti/MeasureTheory/Integral/NormRpow.lean)
-- [`TauCeti/Topology/Instances/ENNReal.lean`](TauCeti/Topology/Instances/ENNReal.lean)
 - [`TauCeti/Topology/MetricSpace/Holder.lean`](TauCeti/Topology/MetricSpace/Holder.lean)

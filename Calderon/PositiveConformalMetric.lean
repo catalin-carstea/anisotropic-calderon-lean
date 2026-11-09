@@ -93,23 +93,8 @@ lemma principalCoefficient_conformalMatrix (g : MatrixField) (f : R3 → ℝ)
     _ = (Real.exp (3 * f x) * Real.exp (-2 * f x)) * (vol g x * (g x)⁻¹ i j) := by ring
     _ = _ := by rw [he]
 
-lemma contDiff_conformalMatrix_inverse (g : MatrixField) (f : R3 → ℝ)
-    (hs : ∀ i j, ContDiff ℝ ∞ (fun x => g x i j)) (hp : ∀ x, (g x).PosDef)
-    (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (fun x => (conformalMatrix g f x)⁻¹) :=
-  contDiff_inverse_of_smooth_posDef _ (conformalMatrix_smooth_entries g f hs hf)
-    (conformalMatrix_posDef g f hp)
 
-lemma contDiff_vol_conformalMatrix (g : MatrixField) (f : R3 → ℝ)
-    (hs : ∀ i j, ContDiff ℝ ∞ (fun x => g x i j)) (hp : ∀ x, (g x).PosDef)
-    (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (vol (conformalMatrix g f)) :=
-  contDiff_vol_of_smooth_posDef _ (conformalMatrix_smooth_entries g f hs hf)
-    (conformalMatrix_posDef g f hp)
 
-lemma contDiff_principalCoefficient_conformalMatrix (g : MatrixField) (f : R3 → ℝ)
-    (hs : ∀ i j, ContDiff ℝ ∞ (fun x => g x i j)) (hp : ∀ x, (g x).PosDef)
-    (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (principalCoefficient (conformalMatrix g f)) :=
-  contDiff_principalCoefficient_of_smooth_posDef _ (conformalMatrix_smooth_entries g f hs hf)
-    (conformalMatrix_posDef g f hp)
 
 end OAI.AnisotropicCalderon.EnergyBridge
 #print axioms OAI.AnisotropicCalderon.EnergyBridge.contDiff_inverse_of_smooth_posDef

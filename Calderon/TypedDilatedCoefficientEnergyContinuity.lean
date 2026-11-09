@@ -31,11 +31,6 @@ theorem continuous_dilatedCoefficientEnergyLp (A : MatrixField) (hA : Continuous
     Continuous (dilatedCoefficientEnergyLp A hA) := by
   have hh := continuous_unitBallContinuousFieldLp
     (V := ((ℝ × R3) →L[ℝ] (ℝ × R3) →L[ℝ] ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hh
   exact hh _ (continuous_dilatedCoefficientEnergyIntegrand_joint A hA)
 
 def dilatedCoefficientNativeEnergy (A : MatrixField) (hA : Continuous A) (R : ℝ) :

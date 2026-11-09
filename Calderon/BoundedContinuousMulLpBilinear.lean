@@ -74,18 +74,12 @@ def boundedContinuousMulLpBilin (μ : Measure R3) :
     simpa only [one_mul] using norm_boundedContinuousMulLpL_apply_le μ phi f)
 
 
-theorem boundedContinuousMulLpBilin_apply
-    (μ : Measure R3) (phi : R3 →ᵇ ℝ) (f : Lp ℝ 2 μ) :
-    boundedContinuousMulLpBilin μ phi f = boundedContinuousMulLpL μ f phi := by rfl
 
 theorem boundedContinuousMulLpBilin_apply_ae
     (μ : Measure R3) (phi : R3 →ᵇ ℝ) (f : Lp ℝ 2 μ) :
     boundedContinuousMulLpBilin μ phi f =ᵐ[μ] (fun z => phi z * f z) := by
   exact boundedContinuousMulLpL_apply_ae μ f phi
 
-theorem norm_boundedContinuousMulLpBilin_le (μ : Measure R3) :
-    ‖boundedContinuousMulLpBilin μ‖ ≤ 1 := by
-  exact LinearMap.mkContinuous₂_norm_le _ (by norm_num) _
 
 theorem contDiff_boundedContinuousMulLpBilin_comp
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]

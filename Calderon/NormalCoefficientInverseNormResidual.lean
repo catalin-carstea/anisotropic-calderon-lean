@@ -111,36 +111,5 @@ theorem coordinateFluxDivergence_inverseNormPotential_of_normal_coefficient_jets
   intro i j
   exact ((E i j).hasFDerivAt.comp z (hSlice.differentiable (by simp) z).hasFDerivAt).differentiableAt
 
-theorem referenceNativePrincipalCoefficient_inverseNormPotential_residual
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : DirichletFamily.DriftBootstrap.JointConformalReferenceFramedDriftData
-      g L y0 Φ B ε C ρ H a w)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
-    -coordinateFluxDivergence
-      (fun x => matrixOperatorMap (a ((q,(y,r)),x)) (gradient (inverseNormPotential c0) x)) z =
-      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
-        c0 * (spatialFirstDerivativeRemainderTensor a ((q,(y,r)),z)
-          (NormalCoordinatesFrame.coordinateVector k)
-          (NormalCoordinatesFrame.coordinateVector i)) i j * (z k * z j / ‖z‖^3)) +
-      (∑ i : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-        c0 * (spatialSecondTaylorTensor a ((q,(y,r)),z)
-          (NormalCoordinatesFrame.coordinateVector k)
-          (NormalCoordinatesFrame.coordinateVector l)) i i * (z k * z l / ‖z‖^3)) -
-      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-        3*c0 * (spatialSecondTaylorTensor a ((q,(y,r)),z)
-          (NormalCoordinatesFrame.coordinateVector k)
-          (NormalCoordinatesFrame.coordinateVector l)) i j *
-          (z k * z l * z i * z j / ‖z‖^5)) := by
-  have hJets := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  have hSmooth : ContDiff ℝ ∞ a := by
-    rcases hData.1 with ⟨_,_,_,_,_,_,_,_,ha,_,_,_,_,_,_⟩
-    exact ha
-  exact coordinateFluxDivergence_inverseNormPotential_of_normal_coefficient_jets
-    a hSmooth (q,(y,r)) hJets.1 hJets.2.fderiv c0 z hz
 
 end OAI.AnisotropicCalderon.ConnectionError

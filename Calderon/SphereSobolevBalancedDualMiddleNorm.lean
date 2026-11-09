@@ -1,6 +1,5 @@
 import Calderon.SphereSobolevBalancedDualInterpolationLinear
 import Calderon.SphereSobolevBalancedDualInterpolationValueBound
-import Calderon.SphereSobolevBalancedDualEndpointStructure
 import Calderon.SphereSobolevBesselOrderCompatibility
 set_option autoImplicit false
 noncomputable section

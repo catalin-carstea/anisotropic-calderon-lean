@@ -87,24 +87,6 @@ theorem packet_normal_pair_derivative_isInvertible
   simpa only [hi] using h
 
 
-/-- The actual native normal pair image of the full open center/angular room is open. -/
-theorem isOpen_packet_normal_pair_image
-    (S : KnownSideSourceData) (L : ℝ) (P : NativeNormalPacket S L)
-    (lam : ℝ) (hlam : lam ∈ Icc (0 : ℝ) 1)
-    (r : ℝ) (hrpos : 0 < r) (hr : r ≤ 4*P.rho) :
-    IsOpen ((fun a : R3 × R3 => (packetEndpoint S L P lam a.1 r a.2,a.1)) ''
-      (P.centers ×ˢ ball (0 : R3) 2)) := by
-  let f : R3 × R3 → R3 := fun a => packetEndpoint S L P lam a.1 r a.2
-  have hEnd : ConformalReferenceGeodesicEndpointData S.g1 L P.y0 P.Phi P.B := P.native_data.1.1.1
-  have hTheta : ContDiff ℝ ∞ (fun a : ℝ × (R3 × R3) => (P.Phi a.1 a.2 1).1) := hEnd.2.2.2.2.2.2.2.1
-  have hf : ContDiff ℝ ∞ f := by
-    exact (contDiff_referenceFramedPhysicalEndpoint S.g1 S.g1_admissible L P.Phi hTheta).comp
-      (contDiff_const.prodMk ((contDiff_fst.prodMk contDiff_const).prodMk contDiff_snd))
-  apply isOpen_image_of_actual_invertible_derivative (fun a : R3 × R3 => (f a,a.1))
-    (hf.prodMk contDiff_fst) _ (P.centers_open.prod isOpen_ball)
-  intro a ha
-  exact packet_normal_pair_derivative_isInvertible S L P lam hlam r hrpos hr a.1 ha.1 a.2
-    (ball_subset_closedBall ha.2)
 
 /-- Equality of pullback germs through a genuine local inverse gives equality of physical germs. -/
 theorem eventuallyEq_of_comp_of_actual_local_inverse

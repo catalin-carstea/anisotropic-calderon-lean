@@ -36,16 +36,6 @@ lemma exists_continuousLinearMap_of_bounded_solve
 
 def nativeDirichletForcingL : BallSobolev 0 →L[ℝ] StrongDual ℝ BallH1Zero := by
   have hg := forcingFromValueL (V := BallH1Zero) (H := BallSobolev 0)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg (TauCeti.W1p0.valueL (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2))
 
 lemma nativeDirichletForcingL_apply (f : BallSobolev 0) :
@@ -151,16 +141,6 @@ lemma exists_nativeStrong_solutionCLM_of_bounded_solve
     hA.injective.comp (strongDirichletProjectionL_injective 0)
   have hg := exists_continuousLinearMap_of_bounded_solve (X := StrongDirichletSpace 0)
     (Y := StrongDual ℝ BallH1Zero) (Z := BallSobolev 0)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   obtain ⟨R,hR,hNorm⟩ := hg (A.comp (strongDirichletProjectionL 0)) hQ nativeDirichletForcingL D hD hs
   refine ⟨R,?_⟩
   intro f

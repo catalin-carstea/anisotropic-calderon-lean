@@ -36,28 +36,6 @@ lemma sphereCoordinateMulL_comm_apply (j k : Fin 3) (f : SphereL2) :
   rw [h2,h4]
   ring
 
-lemma sphereSobolevCoordinateMul_comm_apply
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (s : ℝ) (hs : 0 ≤ s)
-    (j k : Fin 3) (f : SphereSobolev s) :
-    sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single j 1)
-      (sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single k 1) f) =
-    sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single k 1)
-      (sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single j 1) f) := by
-  let I := sphereSobolevInclusionL s 0 hs
-  let Z := sphereSobolevZeroEquiv hO hD
-  let v := Z.symm (I f)
-  have hf : I f = Z v := (Z.apply_symm_apply (I f)).symm
-  apply sphereSobolevInclusionL_injective s 0 hs
-  simp only [sphereSobolevInclusionL_linearCoordinateMul]
-  change sphereSobolevLinearCoordinateMulL hF hO hD 0 (EuclideanSpace.single j 1)
-      (sphereSobolevLinearCoordinateMulL hF hO hD 0 (EuclideanSpace.single k 1) (I f)) =
-    sphereSobolevLinearCoordinateMulL hF hO hD 0 (EuclideanSpace.single k 1)
-      (sphereSobolevLinearCoordinateMulL hF hO hD 0 (EuclideanSpace.single j 1) (I f))
-  rw [hf]
-  dsimp only [Z]
-  simp only [sphereSobolevLinearCoordinateMulL_zeroEquiv,sphereLinearCoordinateMulL_single]
-  exact congrArg Z (sphereCoordinateMulL_comm_apply j k v)
 
 lemma nativeHalfTraceL_coordinate_product
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)

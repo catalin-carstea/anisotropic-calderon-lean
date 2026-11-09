@@ -1,5 +1,4 @@
 import Calderon.ContinuousLinearSectionSupport
-import Calderon.RealNormedGroupProjectionData
 
 /-! SAME canonical decoding map. -/
 set_option autoImplicit false

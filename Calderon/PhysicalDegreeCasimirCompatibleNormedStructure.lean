@@ -1,13 +1,8 @@
 import Calderon.PhysicalDegreeCasimirCompatibilitySpace
-import Calderon.ProdInheritedStructureData
-import Calderon.PiInheritedStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 set_option autoImplicit false
 noncomputable section
 namespace OAI.AnisotropicCalderon.PhysicalDegreeCasimirCompatibility
-open SphereHarmonic DirichletFamily.DriftBootstrap
+open SphereHarmonic
 /-! Two exact canonical scalar caches are additional derived instances. Explicit caches of the
 original canonical inherited subtype structures, verified below by `rfl`.
 No alternative norm, module, topology, or closure premise is introduced. -/
@@ -25,51 +20,9 @@ instance (priority := 1100) physicalDegreeCasimirCompatibleData_normedAddCommGro
     NormedAddCommGroup (physicalDegreeCasimirCompatibleData hO hD) := by
   have hCanonical := Submodule.normedAddCommGroup (𝕜 := ℝ) (E := PhysicalDegreeCasimirData)
   run_tac do let out ← IO.getStdout; out.putStrLn "COMPATIBLE_CANONICAL_GROUP_CACHED"; out.flush
-  try simp only [PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] at hCanonical
+  try simp only [PhysicalDegreeCasimirData, SphereSobolevEndpointPair] at hCanonical
   run_tac do let out ← IO.getStdout; out.putStrLn "COMPATIBLE_CANONICAL_GROUP_NORMALIZED"; out.flush
-  simpa only [id_eq, PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] using
+  simpa only [id_eq, PhysicalDegreeCasimirData, SphereSobolevEndpointPair] using
     hCanonical (physicalDegreeCasimirCompatibleData hO hD)
 
 instance (priority := 1100) physicalDegreeCasimirCompatibleData_seminormedAddCommGroup
@@ -93,52 +46,9 @@ instance (priority := 1100) physicalDegreeCasimirCompatibleData_normedSpace
     NormedSpace ℝ (physicalDegreeCasimirCompatibleData hO hD) := by
   have hCanonical := Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (E := PhysicalDegreeCasimirData)
   run_tac do let out ← IO.getStdout; out.putStrLn "COMPATIBLE_CANONICAL_SPACE_CACHED"; out.flush
-  try simp only [PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] at hCanonical
+  try simp only [PhysicalDegreeCasimirData, SphereSobolevEndpointPair] at hCanonical
   run_tac do let out ← IO.getStdout; out.putStrLn "COMPATIBLE_CANONICAL_SPACE_NORMALIZED"; out.flush
-  simpa only [id_eq, physicalDegreeCasimirCompatibleData_seminormedAddCommGroup,
-      physicalDegreeCasimirCompatibleData_normedAddCommGroup, PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] using
+  simpa only [id_eq, physicalDegreeCasimirCompatibleData_seminormedAddCommGroup, physicalDegreeCasimirCompatibleData_normedAddCommGroup, PhysicalDegreeCasimirData, SphereSobolevEndpointPair] using
     hCanonical (physicalDegreeCasimirCompatibleData hO hD)
 
 lemma physicalDegreeCasimirCompatibleData_norm_coe

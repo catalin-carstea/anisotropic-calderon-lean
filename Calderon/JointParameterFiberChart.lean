@@ -20,15 +20,7 @@ def parameterFiberDerivative (f : P × V → V) (a : P × V) : V →L[ℝ] V :=
 
 def parameterFiberMap (f : P × V → V) (a : P × V) : P × V := (a.1,f a)
 
-theorem contDiff_parameterFiberDerivative (f : P × V → V) (hf : ContDiff ℝ ∞ f) :
-    ContDiff ℝ ∞ (parameterFiberDerivative f) :=
-  (hf.fderiv_right (m := ∞) (by simp)).clm_comp contDiff_const
 
-theorem hasFDerivAt_parameter_fiber_slice (f : P × V → V)
-    (hf : ContDiff ℝ ∞ f) (p : P) (z : V) :
-    HasFDerivAt (fun w => f (p,w)) (parameterFiberDerivative f (p,z)) z :=
-  (hf.differentiable (by simp) (p,z)).hasFDerivAt.comp z
-    (hasFDerivAt_prodMk_right p z)
 
 theorem contDiff_parameterFiberMap (f : P × V → V) (hf : ContDiff ℝ ∞ f) :
     ContDiff ℝ ∞ (parameterFiberMap f) := contDiff_fst.prodMk hf
@@ -56,68 +48,6 @@ theorem isInvertible_fderiv_parameterFiberMap (f : P × V → V)
 
 variable [CompleteSpace P] [CompleteSpace V]
 
-theorem exists_joint_open_chart_parameter_family (f : P × V → V)
-    (hf : ContDiff ℝ ∞ f) (U : Set P) (Z : Set V) (hU : IsOpen U) (hZ : IsOpen Z)
-    (hi : ∀ p ∈ U, InjOn (fun z => f (p,z)) Z)
-    (hD : ∀ a ∈ U ×ˢ Z, (parameterFiberDerivative f a).IsInvertible) :
-    ∃ e : OpenPartialHomeomorph (P × V) (P × V),
-      (e : P × V → P × V) = parameterFiberMap f ∧
-      e.source = U ×ˢ Z ∧ e.target = parameterFiberMap f '' (U ×ˢ Z) ∧
-      ContDiffOn ℝ ∞ e.symm e.target ∧
-      (∀ a ∈ U ×ˢ Z, e.symm (parameterFiberMap f a) = a) ∧
-      (∀ b ∈ e.target, parameterFiberMap f (e.symm b) = b) ∧
-      ∀ b ∈ e.target, (e.symm b).1 = b.1 := by
-  let S := parameterFiberMap f
-  let W : Set (P × V) := U ×ˢ Z
-  have hW : IsOpen W := hU.prod hZ
-  have hS : ContDiff ℝ ∞ S := contDiff_parameterFiberMap f hf
-  have hInj : InjOn S W := by
-    intro a ha b hb hab
-    have hp : a.1 = b.1 := by
-      simpa only [S,parameterFiberMap] using congrArg (fun x : P × V => x.1) hab
-    have hv : f (a.1,a.2) = f (b.1,b.2) := by
-      simpa only [S,parameterFiberMap] using congrArg (fun x : P × V => x.2) hab
-    apply Prod.ext hp
-    rw [← hp] at hv
-    exact (hi a.1 ha.1) ha.2 hb.2 hv
-  have hFull (a : P × V) (ha : a ∈ W) : (fderiv ℝ S a).IsInvertible :=
-    isInvertible_fderiv_parameterFiberMap f hf a (hD a ha)
-  have ho : IsOpenMap (W.domRestrict S) := by
-    apply isOpenMap_iff_nhds_le.mpr
-    intro x
-    obtain ⟨D,hDeq⟩ := hFull x x.property
-    have hfd : HasFDerivAt S (D : P × V →L[ℝ] P × V) (x : P × V) := by
-      rw [hDeq]
-      exact (hS.differentiable (by simp) (x : P × V)).hasFDerivAt
-    have hmap : Filter.map S (𝓝 (x : P × V)) = 𝓝 (S (x : P × V)) :=
-      (hS.contDiffAt.hasStrictFDerivAt' hfd (by simp)).map_nhds_eq_of_equiv
-    have hsub : Filter.map ((↑) : W → P × V) (𝓝 x) = 𝓝 (x : P × V) :=
-      map_nhds_subtype_coe_eq_nhds x.property (hW.mem_nhds x.property)
-    change 𝓝 (S (x : P × V)) ≤ Filter.map (S ∘ ((↑) : W → P × V)) (𝓝 x)
-    rw [← Filter.map_map,hsub,hmap]
-  let pe : PartialEquiv (P × V) (P × V) := hInj.toPartialEquiv S W
-  let e : OpenPartialHomeomorph (P × V) (P × V) :=
-    OpenPartialHomeomorph.ofContinuousOpenRestrict pe hS.continuous.continuousOn ho hW
-  have heq : (e : P × V → P × V) = S := rfl
-  have hs : e.source = W := rfl
-  have ht : e.target = S '' W := rfl
-  refine ⟨e,heq,hs,ht,?_,?_,?_,?_⟩
-  · intro b hb
-    have ha : e.symm b ∈ W := by simpa only [hs] using e.map_target hb
-    obtain ⟨D,hDeq⟩ := hFull (e.symm b) ha
-    have hfd : HasFDerivAt e (D : P × V →L[ℝ] P × V) (e.symm b) := by
-      change HasFDerivAt S (D : P × V →L[ℝ] P × V) (e.symm b)
-      rw [hDeq]
-      exact (hS.differentiable (by simp) (e.symm b)).hasFDerivAt
-    exact (e.contDiffAt_symm hb hfd hS.contDiffAt).contDiffWithinAt
-  · intro a ha
-    have hasource : a ∈ e.source := by simpa only [hs] using ha
-    exact e.left_inv hasource
-  · intro b hb
-    exact e.right_inv hb
-  · intro b hb
-    have hinv : S (e.symm b) = b := e.right_inv hb
-    simpa only [S,parameterFiberMap] using congrArg (fun x : P × V => x.1) hinv
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]

@@ -43,15 +43,6 @@ theorem contDiff_nativeFiniteForcingEnergy
   have hT := contDiff_nativeFiniteClmSandwich
     D (fun i => nativeFiniteForcingValueL J (D i))
     (nativeFiniteForcingValueL J value) M Mc hM hMc
-  simpa only [nativeFiniteForcingValueL_eq, real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using hT
+  simpa only [nativeFiniteForcingValueL_eq] using hT
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

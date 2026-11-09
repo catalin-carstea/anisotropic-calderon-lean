@@ -2,10 +2,6 @@ import Calderon.RealNormedCarrierContinuityTransport
 import Mathlib.Topology.Instances.RealVectorSpace
 import Calderon.ActualReferenceTwoAngleFullWeakEnergyTopology
 import Calderon.ActualReferenceRotationWeakEnergy
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.ClmNaturalStructureData
-import Calderon.SubmoduleRealNaturalStructureData
 import Calderon.NativeWeakOperatorNormedStructures
 import Calderon.NativeTwoAngleDualTestPostcompositionTopology
 
@@ -112,7 +108,6 @@ lemma contDiff_referenceTwoAngleWeakDirichletEnergyFamily (hcalc : FixedSobolevC
     rfl
   · trace "FUNCTION_HEQUALITY"
     exact heq_of_eq hLiteral.symm
-
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

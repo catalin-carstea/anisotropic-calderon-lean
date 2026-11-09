@@ -182,22 +182,8 @@ theorem ballAverage_zero (mu : Measure E) (r : ℝ) (x : E) :
     ballAverage mu r (0 : E → F) x = 0 :=
   average_zero (mu.restrict (ball x r))
 
-/-- The ball average commutes with addition when both summands are integrable on the ball. -/
-theorem ballAverage_add {g : E → F} {x : E} (hf : IntegrableOn f (ball x r) mu)
-    (hg : IntegrableOn g (ball x r) mu) :
-    ballAverage mu r (f + g) x = ballAverage mu r f x + ballAverage mu r g x :=
-  setAverage_add hf hg
 
-/-- The ball average commutes with subtraction when both terms are integrable on the ball. -/
-theorem ballAverage_sub {g : E → F} {x : E} (hf : IntegrableOn f (ball x r) mu)
-    (hg : IntegrableOn g (ball x r) mu) :
-    ballAverage mu r (f - g) x = ballAverage mu r f x - ballAverage mu r g x :=
-  setAverage_sub hf hg
 
-/-- The ball average commutes with scalar multiplication. -/
-theorem ballAverage_smul (c : ℝ) (x : E) :
-    ballAverage mu r (c • f) x = c • ballAverage mu r f x :=
-  average_const_smul (mu.restrict (ball x r)) c f
 
 /-- The ball average depends on `f` only through its almost-everywhere class. -/
 theorem ballAverage_congr_ae [OpensMeasurableSpace E] {g : E → F} (h : f =ᵐ[mu] g) :

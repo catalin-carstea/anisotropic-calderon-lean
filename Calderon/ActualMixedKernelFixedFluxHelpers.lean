@@ -103,15 +103,6 @@ theorem fixedFlux_metricDivergenceFlux_eq_sum (g : MatrixField) (v : R3 → ℝ)
   rw [fixedFlux_gradient_eq_sum v x, map_sum]
   simp only [map_smul]
 
-theorem fixedFlux_wronskian_germ
-    (g : MatrixField) (u v w : R3 → ℝ) (x : R3) (h : v =ᶠ[𝓝 x] w) :
-    metricWronskianFlux g u v x = metricWronskianFlux g u w x := by
-  have hGrad : gradient v x = gradient w x := by
-    apply ext_inner_right ℝ
-    intro W
-    rw [inner_gradient_left,inner_gradient_left,h.fderiv_eq]
-  unfold metricWronskianFlux metricDivergenceFlux
-  rw [h.eq_of_nhds,hGrad]
 
 /-- Fixed adjugate contraction in coordinates. -/
 theorem fixedFlux_inner_signedPiola_eq (X W : R3 → R3) (z : R3) :

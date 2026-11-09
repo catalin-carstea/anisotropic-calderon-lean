@@ -1,8 +1,6 @@
 import Calderon.SphereSobolevBalancedDualEndpointKernel
-import Calderon.SmoothKernelCodomainStructureTransport
 import Calderon.SphereSobolevBalancedDualEndpointExtension
 import Calderon.SphereSobolevCompatibleInterpolationTopology
-import Calderon.ProdInheritedStructureData
 
 set_option autoImplicit false
 noncomputable section

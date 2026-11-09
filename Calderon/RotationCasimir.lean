@@ -64,29 +64,5 @@ lemma polynomialRotation_sphere_inner_skew_all (hF : SphereFischerInner)
       simp [polynomialRotation]
   | succ k => exact polynomialRotation_sphere_inner_skew hF _ (by omega) i j p q hp hq
 
-theorem sum_rotation_sphere_norm_sq (hF : SphereFischerInner)
-    (k : ℕ) (p : MvPolynomial (Fin 3) ℝ) (hp : p ∈ harmonicHomogeneous k) :
-    (∑ i : Fin 3, ∑ j : Fin 3, ‖polynomialSphereL2 (polynomialRotation i j p)‖^2) =
-      (2*(k:ℝ)*((k:ℝ)+1))*‖polynomialSphereL2 p‖^2 := by
-  have hterm (i j : Fin 3) :
-      ‖polynomialSphereL2 (polynomialRotation i j p)‖^2 =
-        -⟪polynomialSphereL2 p,
-          polynomialSphereL2 (polynomialRotation i j (polynomialRotation i j p))⟫_ℝ := by
-    rw [← real_inner_self_eq_norm_sq]
-    exact polynomialRotation_sphere_inner_skew_all hF k i j p _ hp
-      (polynomialRotation_harmonic_all k i j p hp)
-  simp_rw [hterm]
-  simp_rw [Finset.sum_neg_distrib]
-  simp_rw [← inner_sum,← map_sum]
-  have hrot := sum_double_rotation_eq p
-  rw [hrot,polynomialEuler_homogeneous k p hp.1,polynomialEuler_C_mul,
-    polynomialEuler_homogeneous k p hp.1,hp.2]
-  have he : 2 * ((radiusSq : MvPolynomial (Fin 3) ℝ) * 0 -
-      C (k:ℝ) * (C (k:ℝ)*p) - C (k:ℝ)*p) =
-      C (-(2*(k:ℝ)*((k:ℝ)+1))) * p := by
-    simp only [map_neg,map_mul,map_add,map_ofNat,map_one]
-    ring
-  rw [he,← smul_eq_C_mul,map_smul,real_inner_smul_right,real_inner_self_eq_norm_sq]
-  ring
 
 end OAI.AnisotropicCalderon.RotationCasimir

@@ -8,7 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.SegmentIncrement
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreservingEquiv
 public import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
-public import TauCeti.Topology.Instances.ENNReal
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Group.LIntegral
@@ -351,17 +352,5 @@ theorem ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv [SecondCountableTopo
             rw [mul_comm]
             exact ContinuousLinearMap.le_opENorm _ _)
 
-/-- **Continuity of translation in `Lᵖ`** for a `C¹` function with `Lᵖ` derivative: the `Lᵖ`
-distance between `u` and its translate tends to `0`. This is the qualitative corollary of
-`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, which gives the linear modulus.
-
-For a `u` that is itself in `Lᵖ` this is `MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub`,
-which needs no derivative; the content here is that a `C¹` function with `Lᵖ` derivative
-translates continuously in `Lᵖ` even when it is not in `Lᵖ`. -/
-theorem ContDiff.tendsto_eLpNorm_comp_add_sub [SecondCountableTopology E] (hu : ContDiff ℝ 1 u)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (hfin : eLpNorm (fderiv ℝ u) p mu ≠ ∞) :
-    Filter.Tendsto (fun h : E => eLpNorm (fun x => u (x + h) - u x) p mu) (nhds 0) (nhds 0) :=
-  TauCeti.tendsto_nhds_zero_of_le_enorm_mul hfin fun h =>
-    hu.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv hp hp' h
 
 end Translation

@@ -29,9 +29,6 @@ theorem finiteCoreSupportPreserving_zero : FiniteCoreSupportPreserving hO hD (0 
   intro F x _h
   rfl
 
-theorem finiteCoreSupportPreserving_one : FiniteCoreSupportPreserving hO hD (1 : EndFC) := by
-  intro F
-  exact Set.Subset.rfl
 
 theorem finiteCoreSupportPreserving_add (A B : EndFC)
     (hA : FiniteCoreSupportPreserving hO hD A) (hB : FiniteCoreSupportPreserving hO hD B) :

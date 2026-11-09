@@ -1,6 +1,6 @@
 import Calderon.ActualReferenceAdjointMassFamily
 import Calderon.ActualReferenceRotationCoefficientJets
-import Calderon.NativeFormalAdjointOrthogonalCoefficients
+import Calderon.NativeSupportedDriftDivergenceOrthogonalCovariance
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
 noncomputable section

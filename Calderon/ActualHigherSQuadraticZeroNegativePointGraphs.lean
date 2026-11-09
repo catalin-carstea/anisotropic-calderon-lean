@@ -56,22 +56,6 @@ private lemma weighted_word_graph {E H N ι κ : Type*} [Fintype ι]
         ((hA (left z) (V (right z))).trans (congrArg (B (left z)) (hV (right z))))
     _ = W := hW.symm
 
-/-- Complete support closure, using only proved on-support graphs and off-support zeros. -/
-lemma negative_graph_pair_of_support {E H N X : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup N] [NormedSpace ℝ N]
-    (J : E →L[ℝ] N) (F R : X → E) (A B : X → H →L[ℝ] N)
-    (U : X → H) (S : Set X)
-    (hOn : ∀ x ∈ S, J (F x) = A x (U x) ∧ J (R x) = B x (U x))
-    (hOff : ∀ x ∉ S, F x = 0 ∧ R x = 0)
-    (hInput : ∀ x ∉ S, U x = 0) :
-    ∀ x, J (F x) = A x (U x) ∧ J (R x) = B x (U x) := by
-  intro x
-  by_cases hx : x ∈ S
-  · exact hOn x hx
-  · exact ⟨map_eq_of_values_zero J (A x) (hOff x hx).1 (hInput x hx),
-      map_eq_of_values_zero J (B x) (hOff x hx).2 (hInput x hx)⟩
 
 variable (g : MatrixField) (L : ℝ) (y0 : R3)
   (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)

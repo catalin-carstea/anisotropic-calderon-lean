@@ -453,25 +453,6 @@ theorem nativeFirstPhysicalCommutator_smooth_compact
   exact ⟨hc,HasCompactSupport.intro F0.property.2.1 hz⟩
 
 
-/-- Full physical output smoothness/compactness, with no output angular band. -/
-theorem nativeFirstPhysicalCommutatorOut_smooth_compact
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (h : MatrixField)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (F0 : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F0.val, (Tq δr Ar p q) x ∈ ParamRoom δ) :
-    ContDiff ℝ ∞ (PO g2 δr Ar p q h F0) ∧ HasCompactSupport (PO g2 δr Ar p q h F0) := by
-  have hc := nativeFirstPhysicalCommutator_smooth_compact g L y0 Φ B ε C ρ H a w hData
-    hg hcalc hF hO hD τ0 hreg δ0 W δ Cm g2 hg2 δr Ar p hδr hAr q h hh F0 hTF
-  have hs : ContDiff ℝ ∞ (PO g2 δr Ar p q h F0) :=
-    (sphereSobolevHalfToSphereL2L hO hD).contDiff.comp hc.1
-  have h0 : ∀ x ∉ tsupport (PC g2 δr Ar p q h F0), PO g2 δr Ar p q h F0 x = 0 := by
-    intro x hx
-    have hz := image_eq_zero_of_notMem_tsupport hx
-    simp only [nativeFirstPhysicalCommutatorOut,hz,map_zero]
-  exact ⟨hs,HasCompactSupport.intro hc.2 h0⟩
 
 local notation "BETA" => actualReferenceBeta g L
 local notation "TS" F0:max => tsupport (F0 : R3 → SphereL2)
@@ -527,19 +508,6 @@ theorem exists_actual_scalar_first_physical_reference_form
         (halfInput hO hD F0 x) (NC g2 δr Ar p q h F0 x)| := (congrArg abs hi).symm
     _ ≤ _ := hn.2.2
 
-/-- Same chosen W and delta before the second metric, profiles and all finite inputs. -/
-theorem exists_retained_actual_scalar_first_physical_reference_form
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → PhysicalForm δ g2 := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_scalar_first_physical_reference_form g L y0 Φ B ε C ρ H a w hData
-    hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hL g2 hg2
 
 end Native
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSFirstPhysicalCommutatorGraph

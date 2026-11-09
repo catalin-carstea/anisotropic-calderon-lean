@@ -224,33 +224,7 @@ lemma norm_sq_weighted_raising_le (hF : SphereFischerInner)
 def sphereSmoothWeightedCore (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) :
     Set SphereL2 := {u | ∀ n : ℕ, hasSphereBesselWeight hO hD (n:ℝ) u}
 
-lemma sphereSmoothWeightedCore_derivative (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (u : SphereL2) (hu : u ∈ sphereSmoothWeightedCore hO hD) :
-    ∃ du : SphereL2, (u,du) ∈ sphereDerivativeGraph hF hO hD i ∧
-      du ∈ sphereSmoothWeightedCore hO hD := by
-  obtain ⟨du,hdu,_⟩ := exists_sphereDerivativeGraph_hasWeight hF hO hD i 0 (by norm_num) u
-    (by simpa using hu 1)
-  refine ⟨du,hdu,?_⟩
-  intro n
-  obtain ⟨dn,hdn,hn⟩ := exists_sphereDerivativeGraph_hasWeight hF hO hD i (n:ℝ)
-    (Nat.cast_nonneg n) u (by simpa only [Nat.cast_add,Nat.cast_one] using hu (n+1))
-  have he := sphereDerivativeGraph_output_unique hF hO hD i u du dn hdu hdn
-  simpa only [he] using hn
 
-lemma sphereSmoothWeightedCore_raising (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (u : SphereL2) (hu : u ∈ sphereSmoothWeightedCore hO hD) :
-    ∃ ru : SphereL2, (u,ru) ∈ sphereRaisingGraph hF hO hD i ∧
-      ru ∈ sphereSmoothWeightedCore hO hD := by
-  obtain ⟨ru,hru,_⟩ := exists_sphereRaisingGraph_hasWeight hF hO hD i 0 (by norm_num) u
-    (by simpa using hu 1)
-  refine ⟨ru,hru,?_⟩
-  intro n
-  obtain ⟨rn,hrn,hn⟩ := exists_sphereRaisingGraph_hasWeight hF hO hD i (n:ℝ)
-    (Nat.cast_nonneg n) u (by simpa only [Nat.cast_add,Nat.cast_one] using hu (n+1))
-  have he := sphereRaisingGraph_output_unique hF hO hD i u ru rn hru hrn
-  simpa only [he] using hn
 
 lemma hasSphereBesselWeight_of_finite (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (s : ℝ) (u : SphereL2) (n : ℕ)
@@ -271,21 +245,6 @@ lemma sphereHarmonicPartialSum_mem_sphereSmoothWeightedCore
   intro k hk
   simp only [sphereHarmonicCoordinate_partialSum,if_neg (not_lt.mpr hk)]
 
-/-- Finite common-core approximants converge in each exact Bessel graph. -/
-lemma sphereBesselGraph_common_core_partialSum (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (s : ℝ) (u wu : SphereL2)
-    (hwu : (u,wu) ∈ sphereBesselGraph hO hD s) (n : ℕ) :
-    (sphereHarmonicPartialSum hO hD n u,sphereHarmonicPartialSum hO hD n wu) ∈
-        sphereBesselGraph hO hD s ∧
-      sphereHarmonicPartialSum hO hD n u ∈ sphereSmoothWeightedCore hO hD :=
-  ⟨spectralGraph_partialSum hO hD (besselWeight s) (u,wu) hwu n,
-    sphereHarmonicPartialSum_mem_sphereSmoothWeightedCore hO hD n u⟩
 
-lemma dense_sphereSmoothWeightedCore (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) : Dense (sphereSmoothWeightedCore hO hD) := by
-  intro u
-  exact isClosed_closure.mem_of_tendsto (tendsto_sphereHarmonicPartialSum hO hD u)
-    (Eventually.of_forall (fun n => subset_closure
-      (sphereHarmonicPartialSum_mem_sphereSmoothWeightedCore hO hD n u)))
 
 end OAI.AnisotropicCalderon.AngularWeightedCore

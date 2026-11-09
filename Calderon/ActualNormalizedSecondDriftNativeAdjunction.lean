@@ -1,5 +1,4 @@
 import Calderon.ActualNormalizedSecondDriftAngularAllocation
-import Calderon.ActualReferenceConnectionAngular
 import Calderon.BaseDensityAdjoint
 import Calderon.ActualUnboundedFirstPrincipalFormBound
 
@@ -11,7 +10,7 @@ namespace OAI.AnisotropicCalderon.ActualNormalizedSecondDriftNativeAdjunction
 open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity SpectralWeightedGraph
   AngularShiftGraph BoundedAngularShift BoundedSpectralMultiplier SmoothSphereFields SmoothAngularApplication
   AmbientAngularShift AmbientReferenceRaising SmoothMetricFrame MovingFrameConnection
-  ActualReferenceParallelRaising ActualNormalizedSphereRotation ActualReferenceScaledRaisingTransport
+  ActualReferenceParallelRaising ActualNormalizedSphereRotation
   ActualReferenceModelTrace ActualReferenceDecomposition ActualReferenceOrdinaryPrincipal
   ActualNormalizedSecondMetricDrift ActualNormalizedSecondDriftAngularAllocation
   ReferenceDensityBounds PrincipalCommutator ConformalDepth RadiusProfile ActualScalarPrincipalAdjoint
@@ -332,17 +331,6 @@ lemma normalizedSecondDriftDegreeField_eq_zero_outside (hO : OrthogonalSphereHar
     ambientSphereL2_eq_zero G hG x (hz x hx)]
   simp only [sub_self, smul_zero, Finset.sum_const_zero]
 
-lemma normalizedSecondWeightedDriftAdjointField_eq_zero_outside (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) (x : R3) (hx : x ∉ K) :
-  normalizedSecondWeightedDriftAdjointField hO hD g1 g2 hg1 L lam δ R p G hG x = 0 := by
-  unfold normalizedSecondWeightedDriftAdjointField
-  rw [normalizedSecondDriftFirstAdjointField_eq_zero_outside hO hD g1 g2 hg1 L lam δ R p G hG K hK hz x hx,
-    normalizedSecondDriftAngularConnectionField_eq_zero_outside hO hD g1 g2 hg1 L lam δ R p G hG K hK hz x hx,
-    normalizedSecondDriftDegreeField_eq_zero_outside hO hD g1 g2 hg1 L lam δ R p G hG K hK hz x hx]
-  simp
 
 theorem compact_normalizedSecondDriftFirstBase_adjoint (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)

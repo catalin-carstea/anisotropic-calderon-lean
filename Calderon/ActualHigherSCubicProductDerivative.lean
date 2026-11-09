@@ -1,6 +1,4 @@
 import Calderon.PrincipalDirectional
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 noncomputable section
@@ -18,21 +16,12 @@ variable {E H N : Type*}
   norm T := ContinuousLinearMap.opNorm
     (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ) T
 
-lemma fullCubicDerivativeOperatorNorm_norm_def
-    (T : R3 →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :
-    @Norm.norm _ (fullCubicDerivativeOperatorNorm (E := E)) T =
-      ContinuousLinearMap.opNorm
-        (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ) T := rfl
 
 private lemma fullCubicDerivative_opNorm_le_bound
     (T : R3 →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) (C0 : ℝ) (hC0 : 0 ≤ C0)
     (hT : ∀ X : R3, ‖T X‖ ≤ C0*‖X‖) : ‖T‖ ≤ C0 := by
   have h := ContinuousLinearMap.opNorm_le_bound
     (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h T hC0 hT
 
 private lemma forms_differentiableAt_add
@@ -41,10 +30,6 @@ private lemma forms_differentiableAt_add
     DifferentiableAt ℝ (fun y => f y+g y) x := by
   have h := DifferentiableAt.add (𝕜 := ℝ) (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (f := f) (g := g) (x := x)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h hf hg
 
 private lemma forms_fderiv_add
@@ -53,10 +38,6 @@ private lemma forms_fderiv_add
     fderiv ℝ (fun y => f y+g y) x=fderiv ℝ f x+fderiv ℝ g x := by
   have h := fderiv_fun_add (𝕜 := ℝ) (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (f := f) (g := g) (x := x)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h hf hg
 
 private lemma r3_addCommGroup_eq :
@@ -71,19 +52,11 @@ private lemma r3_topologicalSpace_eq :
 
 private lemma forms_isBoundedSMul : IsBoundedSMul ℝ (E →L[ℝ] E →L[ℝ] ℝ) := by
   have h := NormedSpace.toIsBoundedSMul (𝕜 := ℝ) (E := E →L[ℝ] E →L[ℝ] ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h
 
 private lemma forms_norm_smul (c : ℝ) (T : E →L[ℝ] E →L[ℝ] ℝ) :
     ‖c • T‖=|c| *‖T‖ := by
   have h := NormedSpace.toNormSMulClass (𝕜 := ℝ) (E := E →L[ℝ] E →L[ℝ] ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   letI : NormSMulClass ℝ (E →L[ℝ] E →L[ℝ] ℝ) := h
   simpa only [Real.norm_eq_abs] using norm_smul c T
 
@@ -95,10 +68,6 @@ private lemma forms_fderiv_smul
   letI : IsBoundedSMul ℝ (E →L[ℝ] E →L[ℝ] ℝ) := forms_isBoundedSMul
   have h := fderiv_fun_smul (𝕜 := ℝ) (E := R3) (F := E →L[ℝ] E →L[ℝ] ℝ)
     (c := s) (f := f) (x := x)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h hs hf
 
 def cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ) (A C : E →L[ℝ] H) (B : H →L[ℝ] N) : E →L[ℝ] E →L[ℝ] ℝ :=
@@ -194,20 +163,12 @@ theorem differentiableAt_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
     (differentiableAt_const P).clm_comp hA
   have hLin1 := ContinuousLinearMap.differentiableAt (𝕜 := ℝ)
     (E := E →L[ℝ] N →L[ℝ] ℝ) (F := N →L[ℝ] E →L[ℝ] ℝ) (x := P.comp (A x))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hLin1
   have hF1 : DifferentiableAt ℝ
       (fun T : E →L[ℝ] N →L[ℝ] ℝ => F1 T) (P.comp (A x)) := hLin1 F1
   have hCompose1 := DifferentiableAt.comp (𝕜 := ℝ) (E := R3)
     (F := E →L[ℝ] N →L[ℝ] ℝ) (G := N →L[ℝ] E →L[ℝ] ℝ)
     (f := fun y : R3 => P.comp (A y)) (g := fun T => F1 T) x
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    r3_addCommGroup_eq, r3_module_eq, r3_topologicalSpace_eq] at hCompose1
+  try simp only [r3_addCommGroup_eq, r3_module_eq, r3_topologicalSpace_eq] at hCompose1
   have hComposed := hCompose1 hF1 hPA
   have hFlipFn : ((fun T : E →L[ℝ] N →L[ℝ] ℝ => F1 T) ∘
       (fun y : R3 => P.comp (A y)))=(fun y : R3 => (P.comp (A y)).flip) := by
@@ -221,10 +182,6 @@ theorem differentiableAt_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
       (fun y : R3 => ((P.comp (A y)).flip).comp ((B y).comp (C y))) x := hFlip.clm_comp hBC
   have hLin2 := ContinuousLinearMap.differentiableAt (𝕜 := ℝ)
     (E := E →L[ℝ] E →L[ℝ] ℝ) (F := E →L[ℝ] E →L[ℝ] ℝ) (x := ((P.comp (A x)).flip).comp ((B x).comp (C x)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hLin2
   have hF2 : DifferentiableAt ℝ
       (fun T : E →L[ℝ] E →L[ℝ] ℝ => F2 T)
       (((P.comp (A x)).flip).comp ((B x).comp (C x))) := hLin2 F2
@@ -232,11 +189,7 @@ theorem differentiableAt_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
     (F := E →L[ℝ] E →L[ℝ] ℝ) (G := E →L[ℝ] E →L[ℝ] ℝ)
     (f := fun y : R3 => ((P.comp (A y)).flip).comp ((B y).comp (C y)))
     (g := fun T => F2 T) x
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    r3_addCommGroup_eq, r3_module_eq, r3_topologicalSpace_eq] at hCompose2
+  try simp only [r3_addCommGroup_eq, r3_module_eq, r3_topologicalSpace_eq] at hCompose2
   have hDone := hCompose2 hF2 hMid
   have hDoneFn : ((fun T : E →L[ℝ] E →L[ℝ] ℝ => F2 T) ∘
       (fun y : R3 => ((P.comp (A y)).flip).comp ((B y).comp (C y))))=
@@ -263,10 +216,6 @@ theorem contDiffAt_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
   have hPA : ContDiffAt ℝ ∞ (fun y => P.comp (A y)) x := contDiffAt_const.clm_comp hA
   have hLin1 := ContinuousLinearMap.contDiff (𝕜 := ℝ)
     (E := E →L[ℝ] N →L[ℝ] ℝ) (F := N →L[ℝ] E →L[ℝ] ℝ) (n := ∞)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hLin1
   have hF1 : ContDiffAt ℝ ∞
       (fun T : E →L[ℝ] N →L[ℝ] ℝ => F1 T) (P.comp (A x)) := (hLin1 F1).contDiffAt
   have hComposed := hF1.comp x hPA
@@ -282,10 +231,6 @@ theorem contDiffAt_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
       (fun y : R3 => ((P.comp (A y)).flip).comp ((B y).comp (C y))) x := hFlip.clm_comp hBC
   have hLin2 := ContinuousLinearMap.contDiff (𝕜 := ℝ)
     (E := E →L[ℝ] E →L[ℝ] ℝ) (F := E →L[ℝ] E →L[ℝ] ℝ) (n := ∞)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hLin2
   have hF2 : ContDiffAt ℝ ∞
       (fun T : E →L[ℝ] E →L[ℝ] ℝ => F2 T)
       (((P.comp (A x)).flip).comp ((B x).comp (C x))) := (hLin2 F2).contDiffAt
@@ -327,24 +272,6 @@ theorem directional_cubicForm (P : H →L[ℝ] N →L[ℝ] ℝ)
     simp only [cubicDerivative,cubicForm,ContinuousLinearMap.add_apply,ContinuousLinearMap.bilinearComp_apply,ContinuousLinearMap.comp_apply]
     abel))
 
-private lemma norm_fderiv_cubicForm_le (P : H →L[ℝ] N →L[ℝ] ℝ)
-    (A C : R3 → E →L[ℝ] H) (B : R3 → H →L[ℝ] N) (x : R3)
-    (hA : DifferentiableAt ℝ A x) (hC : DifferentiableAt ℝ C x) (hB : DifferentiableAt ℝ B x)
-    (M M1 : ℝ) (hM : 0 ≤ M) (hM1 : 0 ≤ M1)
-    (hAv : ‖A x‖ ≤ M) (hCv : ‖C x‖ ≤ M) (hBv : ‖B x‖ ≤ M)
-    (hAd : ‖fderiv ℝ A x‖ ≤ M1) (hCd : ‖fderiv ℝ C x‖ ≤ M1) (hBd : ‖fderiv ℝ B x‖ ≤ M1) :
-    ‖(fderiv ℝ (fun y : R3 => cubicForm P (A y) (C y) (B y)) x : R3 →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)‖ ≤ 3*‖P‖*M^2*M1 := by
-  refine fullCubicDerivative_opNorm_le_bound _ _ (by positivity) (fun X => ?_)
-  have hDA : ‖directionalFDeriv X A x‖ ≤ M1*‖X‖ :=
-    ((fderiv ℝ A x).le_opNorm X).trans (mul_le_mul_of_nonneg_right hAd (norm_nonneg X))
-  have hDC : ‖directionalFDeriv X C x‖ ≤ M1*‖X‖ :=
-    ((fderiv ℝ C x).le_opNorm X).trans (mul_le_mul_of_nonneg_right hCd (norm_nonneg X))
-  have hDB : ‖directionalFDeriv X B x‖ ≤ M1*‖X‖ :=
-    ((fderiv ℝ B x).le_opNorm X).trans (mul_le_mul_of_nonneg_right hBd (norm_nonneg X))
-  change ‖directionalFDeriv X (fun y => cubicForm P (A y) (C y) (B y)) x‖ ≤ _
-  rw [directional_cubicForm P A C B x X hA hC hB]
-  exact (norm_cubicDerivative_le P (A x) (C x) _ _ (B x) _ M (M1*‖X‖)
-    hM (mul_nonneg hM1 (norm_nonneg _)) hAv hCv hBv hDA hDC hDB).trans (le_of_eq (by ring))
 
 variable (P : H →L[ℝ] N →L[ℝ] ℝ)
   (A1 C1 A2 C2 : R3 → E →L[ℝ] H) (B1 B2 : R3 → H →L[ℝ] N) (x X : R3)
@@ -464,16 +391,6 @@ private lemma norm_directional_pairedCubicForm_le (M M1 : ℝ) (hM : 0 ≤ M) (h
     _ ≤ 3*‖P‖*M^2*(M1*‖X‖)+3*‖P‖*M^2*(M1*‖X‖) := add_le_add h1 h2
     _ = (6*‖P‖*M^2*M1)*‖X‖ := by ring
 
-theorem norm_fderiv_pairedCubicForm_le (M M1 : ℝ) (hM : 0 ≤ M) (hM1 : 0 ≤ M1)
-    (hAv1 : ‖A1 x‖ ≤ M) (hCv1 : ‖C1 x‖ ≤ M) (hAv2 : ‖A2 x‖ ≤ M) (hCv2 : ‖C2 x‖ ≤ M)
-    (hBv1 : ‖B1 x‖ ≤ M) (hBv2 : ‖B2 x‖ ≤ M)
-    (hAd1 : ‖fderiv ℝ A1 x‖ ≤ M1) (hCd1 : ‖fderiv ℝ C1 x‖ ≤ M1)
-    (hAd2 : ‖fderiv ℝ A2 x‖ ≤ M1) (hCd2 : ‖fderiv ℝ C2 x‖ ≤ M1)
-    (hBd1 : ‖fderiv ℝ B1 x‖ ≤ M1) (hBd2 : ‖fderiv ℝ B2 x‖ ≤ M1) :
-    ‖(fderiv ℝ Q x : R3 →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)‖ ≤ 6*‖P‖*M^2*M1 := by
-  refine fullCubicDerivative_opNorm_le_bound _ _ (by positivity) (fun X => ?_)
-  exact norm_directional_pairedCubicForm_le P A1 C1 A2 C2 B1 B2 x X hA1 hC1 hA2 hC2 hB1 hB2
-    M M1 hM hM1 hAv1 hCv1 hAv2 hCv2 hBv1 hBv2 hAd1 hCd1 hAd2 hCd2 hBd1 hBd2
 
 theorem norm_fderiv_weightedPairedCubicForm_le (s : R3 → ℝ) (hs : DifferentiableAt ℝ s x)
     (M M1 : ℝ) (hM : 0 ≤ M) (hM1 : 0 ≤ M1)

@@ -17,15 +17,7 @@ theorem polynomialEuclideanMap_apply (x : Fin 3 → ℝ) (i : Fin 3) :
   classical
   simp [polynomialEuclideanMap,coordinateVector,Pi.single_apply,mul_ite]
 
-theorem polynomialCoordinateMap_polynomialEuclideanMap (x : Fin 3 → ℝ) :
-    polynomialCoordinateMap (polynomialEuclideanMap x) = x := by
-  funext i
-  exact polynomialEuclideanMap_apply x i
 
-theorem polynomialEuclideanMap_polynomialCoordinateMap (x : R3) :
-    polynomialEuclideanMap (polynomialCoordinateMap x) = x := by
-  ext i
-  exact polynomialEuclideanMap_apply (polynomialCoordinateMap x) i
 
 theorem fderiv_polynomialEval_eq_pi (p : MvPolynomial (Fin 3) ℝ) (x v : R3) :
     fderiv ℝ (fun y : R3 => eval (polynomialCoordinateMap y) p) x v =
@@ -105,25 +97,6 @@ theorem referenceOrdinaryStrongDriftFamily_zero_polynomial
     -polynomialBallSobolevLinearMap s (AngularPolynomial.laplacian p)
   rw [AngularPolynomial.laplacian,map_sum]
 
-theorem hasDerivAt_referenceOrdinaryStrongDriftFamily_polynomial_zero
-    (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (y : R3) (hy : ‖y-y0‖ ≤ ρ) (p : MvPolynomial (Fin 3) ℝ) :
-    HasDerivAt
-      (fun r : ℝ => referenceOrdinaryStrongDriftFamily g L y0 Φ B ε C ρ H a w hData
-        hcalc s q (y,r) (polynomialBallSobolev (s+2) p))
-      (-polynomialBallSobolev s (GreenRadialTrace.driftDerivative
-        (polynomialCoordinateMap (referenceCenterDrift g L q y)) p)) 0 := by
-  have hj := (hasDerivAt_referenceOrdinaryStrongDriftFamily_zero g L y0 Φ B ε C ρ H a w
-    hData hcalc s q hq y hy).clm_apply (hasDerivAt_const (0 : ℝ) (polynomialBallSobolev (s+2) p))
-  have hjet : HasDerivAt
-      (fun r : ℝ => referenceOrdinaryStrongDriftFamily g L y0 Φ B ε C ρ H a w hData
-        hcalc s q (y,r) (polynomialBallSobolev (s+2) p))
-      (-((∑ i : Fin 3, (referenceCenterDrift g L q y i) •
-        ordinaryLowerOrderCoordinateDerivativeL hcalc s i)
-          (polynomialBallSobolev (s+2) p))) 0 := by
-    simpa only [ContinuousLinearMap.neg_apply,ContinuousLinearMap.map_zero,add_zero] using hj
-  rw [nativePolynomial_drift_operator hcalc s (referenceCenterDrift g L q y) p] at hjet
-  exact hjet
 
 theorem referenceOrdinaryStrongDriftFamily_driftFirstVariation_forcing
     (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
@@ -158,28 +131,6 @@ theorem referenceOrdinaryStrongDriftFamily_driftFirstVariation_forcing
   simp only [GreenRadialTrace.driftDerivative,map_sum,map_mul,eval_C]
   linarith
 
-theorem polynomialEval_driftFirstVariation_zero_on_sphere
-    (k : ℕ) (d : R3) (p : MvPolynomial (Fin 3) ℝ) (z : R3) (hz : ‖z‖ = 1) :
-    eval (polynomialCoordinateMap z)
-      (GreenRadialTrace.driftFirstVariation k (polynomialCoordinateMap d) p) = 0 := by
-  have hs : ∑ i : Fin 3, (polynomialCoordinateMap z i)^2 = 1 := by
-    simpa only [polynomialCoordinateMap_apply,hz,one_pow] using
-      (EuclideanSpace.real_norm_sq_eq z).symm
-  exact GreenRadialTrace.eval_driftFirstVariation_eq_zero k (polynomialCoordinateMap d) p
-    (polynomialCoordinateMap z) hs
 
-theorem fderiv_polynomialEval_driftFirstVariation_radial
-    (k : ℕ) (hk : 1 ≤ k) (d : R3) (p : MvPolynomial (Fin 3) ℝ)
-    (z : R3) (hz : ‖z‖ = 1) :
-    fderiv ℝ (fun x : R3 => eval (polynomialCoordinateMap x)
-      (GreenRadialTrace.driftFirstVariation k (polynomialCoordinateMap d) p)) z z =
-      -(2*(k : ℝ)+1)⁻¹ * fderiv ℝ
-        (fun x : R3 => eval (polynomialCoordinateMap x) p) z d := by
-  have hs : ∑ i : Fin 3, (polynomialCoordinateMap z i)^2 = 1 := by
-    simpa only [polynomialCoordinateMap_apply,hz,one_pow] using
-      (EuclideanSpace.real_norm_sq_eq z).symm
-  rw [fderiv_polynomialEval_eq_pi,fderiv_polynomialEval_eq_pi]
-  exact GreenRadialTrace.fderiv_driftFirstVariation_three_at_sphere hk
-    (polynomialCoordinateMap d) p (polynomialCoordinateMap z) hs
 
 end OAI.AnisotropicCalderon.DirichletFamily

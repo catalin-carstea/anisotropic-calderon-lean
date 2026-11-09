@@ -1,5 +1,4 @@
 import Calderon.ActualCommonFirstWordQuadraticAdjoint
-import Calderon.ActualAngularCoordinateTransposePairing
 set_option autoImplicit false
 noncomputable section
 open Set Filter Metric
@@ -22,7 +21,6 @@ local notation "JL" => sphereSobolevInclusionL (1/2 : ℝ) (-(1/2 : ℝ)) (by no
 local notation "PP" => sphereSobolevDualPairing (1/2 : ℝ)
 local notation "I33" => sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)
 attribute [local instance] v017PiHighComplete v017PiHalfComplete v017PiNegativeComplete
-
 
 
 open SphereHarmonic.DegreeGraphLifting ActualFiniteHarmonicCore

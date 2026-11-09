@@ -160,30 +160,7 @@ theorem fderiv_eq_spatialFirstDerivativeRemainderTensor
   rw [hFTC]
   abel
 
-theorem spatialSecondTaylorTensor_zero (a : P × R3 → V) (p : P) :
-    spatialSecondTaylorTensor a (p,0) = (1/2 : ℝ) • spatialHessian a (p,0) := by
-  simp only [spatialSecondTaylorTensor, smul_zero]
-  rw [intervalIntegral.integral_smul_const,
-    intervalIntegral.integral_sub
-      (f := fun _ : ℝ => (1 : ℝ)) (g := fun t : ℝ => t)
-      intervalIntegrable_const (continuous_id.intervalIntegrable 0 1), integral_one, integral_id]
-  norm_num
 
-theorem spatialFirstDerivativeRemainderTensor_zero (a : P × R3 → V) (p : P) :
-    spatialFirstDerivativeRemainderTensor a (p,0) = spatialHessian a (p,0) := by
-  simp only [spatialFirstDerivativeRemainderTensor, smul_zero,
-    intervalIntegral.integral_const, sub_zero, one_smul]
 
-theorem exists_smooth_spatial_quadratic_factorization
-    (a : P × R3 → V) (ha : ContDiff ℝ ∞ a) :
-    ∃ T U : P × R3 → R3 →L[ℝ] R3 →L[ℝ] V,
-      ContDiff ℝ ∞ T ∧ ContDiff ℝ ∞ U ∧
-      (∀ p : P, ∀ z : R3, a (p,z) = a (p,0) +
-        fderiv ℝ (fun w : R3 => a (p,w)) 0 z + T (p,z) z z) ∧
-      ∀ p : P, ∀ z : R3, fderiv ℝ (fun w : R3 => a (p,w)) z =
-        fderiv ℝ (fun w : R3 => a (p,w)) 0 + U (p,z) z := by
-  exact ⟨spatialSecondTaylorTensor a, spatialFirstDerivativeRemainderTensor a,
-    contDiff_spatialSecondTaylorTensor a ha, contDiff_spatialFirstDerivativeRemainderTensor a ha,
-    eq_spatialSecondTaylorTensor a ha, fderiv_eq_spatialFirstDerivativeRemainderTensor a ha⟩
 
 end OAI.AnisotropicCalderon.ConnectionError

@@ -1,4 +1,6 @@
-import Calderon.ActualOriginalNormalizedSourceMean
+import Calderon.ActualAnyEligiblePsiMeanZero
+import Calderon.ActualEligibleDensityRepresentationTransport
+import Calderon.ActualOriginalDensitySourceNormShift
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
 noncomputable section

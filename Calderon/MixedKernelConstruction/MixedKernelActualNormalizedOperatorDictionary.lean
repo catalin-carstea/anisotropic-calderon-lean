@@ -80,15 +80,6 @@ theorem contDiff_actual_normalized_principal_operator
   have hj := contDiff_referenceNormalizedPrincipalMatrix_entry_joint S.g1 S.g2 S.g1_admissible S.g2_admissible L i j
   simpa only [Function.comp_def,id_eq] using hj.comp (contDiff_const.prodMk contDiff_id)
 
-theorem contDiff_actual_covariant_second_operator
-    (S : KnownSideSourceData) (L lam : ℝ) :
-    ContDiff ℝ ∞ (metricOperatorField (fun Y => (referenceNormalizedPrincipalMatrix S.g1 S.g2 L lam Y)⁻¹)) := by
-  have heq : metricOperatorField (fun Y => (referenceNormalizedPrincipalMatrix S.g1 S.g2 L lam Y)⁻¹)=
-      (fun Y => Ring.inverse (metricOperatorField (referenceNormalizedPrincipalMatrix S.g1 S.g2 L lam) Y)) :=
-    funext (actual_covariant_second_operator_eq_ringInverse S L lam)
-  rw [heq]
-  exact contDiff_actual_operatorRingInverse _ (contDiff_actual_normalized_principal_operator S L lam)
-    (isUnit_normalized_principal_operator S L lam)
 
 /-- The inverse metric field in the original second connection is the SAME actual principal operator. -/
 theorem inverse_actual_covariant_second_operator_eq_principal

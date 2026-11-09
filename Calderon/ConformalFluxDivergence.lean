@@ -104,17 +104,4 @@ theorem conformalReferenceMatrix_eq_conformalMatrix (g : MatrixField) (L lam : �
   congr 2
   ring
 
-theorem actual_reference_original_harmonic_flux_iff (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (u : R3 → ℝ) (hu : ContDiff ℝ ∞ u) (x : R3) :
-    coordinateFluxDivergence (metricDivergenceFlux (fun y => g (lam • y)) u) x = 0 ↔
-      coordinateFluxDivergence (metricDivergenceFlux (conformalReferenceMatrix g L lam) u) x +
-        L*fderiv ℝ conformalReferenceCoordinateDepth x
-          (metricDivergenceFlux (conformalReferenceMatrix g L lam) u x) = 0 := by
-  rw [conformalReferenceMatrix_eq_conformalMatrix]
-  have hdil : ContDiff ℝ ∞ (fun y : R3 => lam • y) :=
-    (lam • (ContinuousLinearMap.id ℝ R3)).contDiff
-  exact metricDivergenceFlux_conformal_zero_iff (fun y => g (lam • y))
-    (fun i j => (hg.smooth i j).comp hdil)
-    (fun y => hg.posDef (lam • y)) conformalReferenceCoordinateDepth u
-    contDiff_conformalReferenceCoordinateDepth hu L x
 end OAI.AnisotropicCalderon.ConnectionError

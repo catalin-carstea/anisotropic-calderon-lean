@@ -9,7 +9,7 @@ open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity SpectralWe
   AngularShiftGraph BoundedAngularShift BoundedSpectralMultiplier SmoothSphereFields SmoothAngularApplication
   SmoothAmbientAngularCasimir AmbientAngularShift SmoothMetricFrame MovingFrameConnection
   AmbientReferenceRaising AmbientReferenceCovariantCore ActualReferenceParallelRaising
-  ActualReferenceScaledRaisingTransport ActualReferenceModelTrace ActualReferenceDecomposition
+   ActualReferenceModelTrace ActualReferenceDecomposition
   ActualReferenceOrdinaryPrincipal ActualReferenceDDNormalizedCoefficient ActualReferenceDDGeometryBounds
   ActualPhysicalPureAngular ActualPhysicalPureReferenceCancellation
   ActualPhysicalMixedReferenceCancellation ActualPhysicalMixedNative ActualPhysicalMixedFirst
@@ -344,54 +344,5 @@ lemma norm_referenceWeightedZeroBaseNormalizedCoefficientTrace_le
   have ht := mul_le_mul_of_nonneg_left hsum hr.le
   convert ht using 1 <;> dsimp [C] <;> ring
 
-theorem exists_referenceDD_normalized_coefficient_smallness
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ Cfirst Czero : ℝ, 0 < Cfirst ∧ 0 < Czero ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R → ∀ p : ℕ, 1 ≤ p → ∀ x ∈ K,
-      ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 → ∀ h : MatrixField,
-      (∀ i j, |h x i j| ≤ eps*referenceRadius δ R p L x) →
-      let beta := metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-        (fun y => Real.log (referenceRadius δ R p L y)) x
-      1 ≤ beta → referenceRadius δ R p L x*beta^2 ≤ eps →
-      (∀ j, ‖referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j x‖ ≤ Cfirst*eps/beta) ∧
-      ‖referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h x‖ ≤ Czero*eps := by
-  obtain ⟨M,hM,hgeom⟩ := exists_referenceDD_fixed_geometry_uniform_bounds hO hD g hg L K hK
-  obtain ⟨F,hF,hprofile⟩ := exists_referenceDD_logRadius_frame_uniform_bounds hO hD g hg L hL K hK
-  let Q : ℝ := 1+9*M^2
-  let Cfirst : ℝ := 9*Q*(M+2*M^2+4*F*M)
-  let Czero : ℝ := 9*Q*(M+2*F)*(1+4*M+2*F)
-  have hM0 : 0 ≤ M := by linarith
-  have hF0 : 0 ≤ F := by linarith
-  have hQ0 : 0 ≤ Q := by dsimp [Q]; positivity
-  have hCfirst : 0 < Cfirst := by dsimp [Cfirst,Q]; positivity
-  have hCzero : 0 < Czero := by dsimp [Czero,Q]; positivity
-  refine ⟨Cfirst,Czero,hCfirst,hCzero,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh beta hb hsmall
-  have hG := hgeom lam hlam x hx
-  have hP := hprofile lam hlam δ hδ hδ1 R hR p hp x hx hb
-  have hh1 := weighted_h_zero_le_one δ R L p x hδ hR beta eps hb heps1 hsmall h hh
-  have hcQ (a b : Fin 3) : |physicalMixedQFrameCoefficient g L lam h a b x| ≤ Q :=
-    physicalMixedQFrameCoefficient_bound g hg L lam h x M hM0 hG.2.2.2.2.2.2.1 hh1 a b
-  have hrb := referenceRadius_mul_beta_le_eps_div δ R L p x hδ hR beta eps hb hsmall
-  have hGamma := hG.2.2.1
-  have he := hG.2.2.2.2.2.2.2
-  have hKa := hG.2.2.2.1
-  have hDK := hG.2.2.2.2.1
-  have hkappa := hG.2.2.2.2.2.1
-  refine ⟨?_,?_⟩
-  · intro j
-    have ht := norm_referenceWeightedFirstBaseNormalizedCoefficient_le hO hD g hg L lam δ R p hδ hR x M F beta hM hF hb h Q hQ0 hcQ hGamma he hKa hP.1 j
-    have hw := mul_le_mul_of_nonneg_left hrb hCfirst.le
-    calc
-      _ ≤ Cfirst*(referenceRadius δ R p L x*beta) := by convert ht using 1 <;> dsimp [Cfirst] <;> ring
-      _ ≤ Cfirst*(eps/beta) := hw
-      _ = Cfirst*eps/beta := by ring
-  · have ht := norm_referenceWeightedZeroBaseNormalizedCoefficientTrace_le hO hD g hg L lam δ R p hδ hR x M F beta hM hF hb h Q hQ0 hcQ hKa hDK hkappa hP.1 hP.2
-    calc
-      _ ≤ Czero*(referenceRadius δ R p L x*beta^2) := by convert ht using 1 <;> dsimp [Czero] <;> ring
-      _ ≤ Czero*eps := mul_le_mul_of_nonneg_left hsmall hCzero.le
 
 end OAI.AnisotropicCalderon.ActualReferenceDDCoefficientSmallness

@@ -1,5 +1,5 @@
 import Calderon.ActualReferenceTwoAngleNativeWeakHalfLiftCore
-import Calderon.ActualReferenceTwoAngleWeakOperatorTopology
+import Calderon.ActualReferenceTwoAngleWeakOperatorContinuity
 import Calderon.NativeParameterWeakLiftTopology
 
 set_option autoImplicit false

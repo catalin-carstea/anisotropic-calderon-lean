@@ -1,5 +1,5 @@
-import Calderon.ActualWeightedHorizontalActionBounds
-import Calderon.ActualOriginalDoubleEForm
+import Calderon.ActualHigherSAdjointCoefficientBounds
+import Calderon.ActualRaisingEHighGraph
 import Calderon.MetricFrameDivergence
 set_option autoImplicit false
 noncomputable section
@@ -64,24 +64,6 @@ lemma weighted_frame_divergence_eq_density_trace (g : MatrixField) (hg : IsAdmis
     (fun y => referenceMetricGramFrame g L (q,y) i) x = _
   exact reference_weightedCoordinateDivergence_gramFrame g hg L q i x
 
-/-- Uniform divergence/density bound directly from the native connection trace. -/
-theorem exists_weighted_frame_divergence_bound (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L : ℝ) (K : Set R3) (hK : IsCompact K) :
-    ∃ Cdiv : ℝ, 0 ≤ Cdiv ∧ ∀ q ∈ Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ i : Fin 3,
-      |referenceWeightedFrameDivergence g L q i x| ≤ Cdiv*referenceDensityFamily g L (q,x) := by
-  obtain ⟨M,hM,hGeo⟩ := ActualHorizontalNormBridge.exists_reference_geometry_uniform_bounds g hg L K hK
-  refine ⟨3*M,mul_nonneg (by norm_num) (zero_le_one.trans hM),?_⟩
-  intro q hq x hx i
-  rw [weighted_frame_divergence_eq_density_trace g hg L q i x,abs_mul,
-    abs_of_pos (referenceDensityFamily_pos g hg L (q,x))]
-  have hs : |∑ a : Fin 3, referenceFrameConnectionCoefficient g L q x
-      (referenceMetricGramFrame g L (q,x) a) a i| ≤ 3*M := by
-    calc
-      _ ≤ ∑ a : Fin 3, |referenceFrameConnectionCoefficient g L q x
-        (referenceMetricGramFrame g L (q,x) a) a i| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _a : Fin 3, M := Finset.sum_le_sum (fun a _ => (hGeo q hq x hx).2.2.2 a a i)
-      _ = _ := by simp
-  exact (mul_le_mul_of_nonneg_left hs (referenceDensityFamily_pos g hg L (q,x)).le).trans_eq (mul_comm _ _)
 
 private lemma fderiv_slice_apply (f : (ℝ × R3) → ℝ) (hf : Differentiable ℝ f)
     (q : ℝ) (x v : R3) :

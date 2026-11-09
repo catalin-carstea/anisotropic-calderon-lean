@@ -66,11 +66,6 @@ def movingFrameAmbient (M : R3 → R3 →L[ℝ] R3) (e : R3 → Fin 3 → R3)
     (G : R3 × R3 → ℝ) (q : R3 × R3) : ℝ :=
   G (q.1,movingFrameCoordinateVector M e q)
 
-lemma contDiff_movingFrameAmbient (M : R3 → R3 →L[ℝ] R3)
-    (e : R3 → Fin 3 → R3) (hM : ContDiff ℝ ∞ M)
-    (hE : ∀ i, ContDiff ℝ ∞ (fun x => e x i)) (G : R3 × R3 → ℝ)
-    (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (movingFrameAmbient M e G) :=
-  hG.comp (contDiff_fst.prodMk (contDiff_movingFrameCoordinateVector M e hM hE))
 
 def ambientBaseDirectional (X : R3 → R3) (G : R3 × R3 → ℝ) (q : R3 × R3) : ℝ :=
   fderiv ℝ G q (X q.1,0)
@@ -113,28 +108,6 @@ lemma ambientFrameHorizontal_eq_base_add_rotation (C : R3 → Fin 3 → Fin 3 �
   rw [he]
   simp only [map_add,map_smul,map_sum,smul_eq_mul,ambientAngularRotation]
 
-/-- True physical moving-frame chain rule for a genuinely base-dependent ambient smooth field. -/
-theorem fderiv_movingFrameAmbient_horizontal
-    (M : R3 → R3 →L[ℝ] R3) (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3)
-    (e : R3 → Fin 3 → R3) (hM : ContDiff ℝ ∞ M)
-    (hE : ∀ i, ContDiff ℝ ∞ (fun y => e y i))
-    (hsym : ∀ y U V, ⟪M y U,V⟫_ℝ = ⟪M y V,U⟫_ℝ)
-    (he : ∀ y, IsMetricOrthonormalFrame (M y) (e y))
-    (hcomp : ∀ y X U V, ⟪M y (Γ y X U),V⟫_ℝ + ⟪M y U,Γ y X V⟫_ℝ =
-      ⟪fderiv ℝ M y X U,V⟫_ℝ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (x v X : R3) :
-    fderiv ℝ (movingFrameAmbient M e G) (x,v) (X,-Γ x X v) =
-      ambientFrameHorizontal (fun y => frameConnectionCoefficient M Γ e y X)
-        (fun _ => X) G (x,movingFrameCoordinateVector M e (x,v)) := by
-  have hz := ((contDiff_movingFrameCoordinateVector M e hM hE).differentiable (by simp) (x,v)).hasFDerivAt
-  have hp := (hasFDerivAt_fst (p := (x,v))).prodMk hz
-  have hd := ((hG.differentiable (by simp)) (x,movingFrameCoordinateVector M e (x,v))).hasFDerivAt.comp (x,v) hp
-  change HasFDerivAt (movingFrameAmbient M e G) _ (x,v) at hd
-  rw [hd.fderiv]
-  change fderiv ℝ G (x,movingFrameCoordinateVector M e (x,v))
-    (X,fderiv ℝ (movingFrameCoordinateVector M e) (x,v) (X,-Γ x X v)) = _
-  rw [fderiv_movingFrameCoordinateVector_horizontal M Γ e hM hE hsym he hcomp x v X]
-  rfl
 
 lemma ambientSphereL2_baseDirectional (X : R3 → R3) (hX : ContDiff ℝ ∞ X)
     (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
@@ -229,22 +202,7 @@ lemma ambientFrameHorizontal_sphere_zero (C : R3 → Fin 3 → Fin 3 → ℝ)
     ambientAngularRotation_sphere_zero _ _ G hG K hz x hx theta,mul_zero,
     Finset.sum_const_zero,zero_add]
 
-lemma hasCompactSupport_frameHorizontalLift (C : R3 → Fin 3 → Fin 3 → ℝ)
-    (hC : ∀ i j, ContDiff ℝ ∞ (fun x => C x i j))
-    (hskew : ∀ x i j, C x i j = -C x j i) (X : R3 → R3) (hX : ContDiff ℝ ∞ X)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (ambientSphereL2 (ambientFrameHorizontal C X G)
-      (contDiff_ambientFrameHorizontal C hC X hX G hG)) :=
-  hasCompactSupport_ambientSphereL2 _ (contDiff_ambientFrameHorizontal C hC X hX G hG) K hK
-    (ambientFrameHorizontal_sphere_zero C hskew X G hG K hK.isClosed hz)
 
-lemma contDiff_frameHorizontalLift (C : R3 → Fin 3 → Fin 3 → ℝ)
-    (hC : ∀ i j, ContDiff ℝ ∞ (fun x => C x i j)) (X : R3 → R3) (hX : ContDiff ℝ ∞ X)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (ambientSphereL2 (ambientFrameHorizontal C X G)
-      (contDiff_ambientFrameHorizontal C hC X hX G hG)) :=
-  contDiff_ambientSphereL2 _ (contDiff_ambientFrameHorizontal C hC X hX G hG)
 
 lemma contDiff_frameConnectionCoefficient_field (M : R3 → R3 →L[ℝ] R3)
     (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3) (e : R3 → Fin 3 → R3)
@@ -259,30 +217,5 @@ lemma contDiff_frameConnectionCoefficient_field (M : R3 → R3 →L[ℝ] R3)
   exact (hM.clm_apply (he.add hg)).inner ℝ (hE i)
 
 
-/-- Actual metric-compatible source frame specializes the derived commutation without a skew premise. -/
-theorem sphereHarmonicCoordinate_movingFrameHorizontal (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (k : ℕ)
-    (M : R3 → R3 →L[ℝ] R3) (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3)
-    (e : R3 → Fin 3 → R3) (hM : ContDiff ℝ ∞ M) (hΓ : ContDiff ℝ ∞ Γ)
-    (hE : ∀ i, ContDiff ℝ ∞ (fun y => e y i))
-    (hsym : ∀ y U V, ⟪M y U,V⟫_ℝ = ⟪M y V,U⟫_ℝ)
-    (he : ∀ y, IsMetricOrthonormalFrame (M y) (e y))
-    (hcomp : ∀ y X U V, ⟪M y (Γ y X U),V⟫_ℝ + ⟪M y U,Γ y X V⟫_ℝ =
-      ⟪fderiv ℝ M y X U,V⟫_ℝ)
-    (X : R3 → R3) (hX : ContDiff ℝ ∞ X) (G : R3 × R3 → ℝ)
-    (hG : ContDiff ℝ ∞ G) (x : R3) :
-    sphereHarmonicCoordinate hO hD k
-      (ambientSphereL2
-        (ambientFrameHorizontal (fun y => frameConnectionCoefficient M Γ e y (X y)) X G)
-        (contDiff_ambientFrameHorizontal _
-          (fun i j => contDiff_frameConnectionCoefficient_field M Γ e hM hΓ hE X hX i j)
-          X hX G hG) x) =
-      fderiv ℝ (fun y => sphereHarmonicCoordinate hO hD k (ambientSphereL2 G hG y)) x (X x) +
-        (1/2 : ℝ) • ∑ i : Fin 3, ∑ j : Fin 3, frameConnectionCoefficient M Γ e x (X x) i j •
-          harmonicSphereRotation k i j (sphereHarmonicCoordinate hO hD k (ambientSphereL2 G hG x)) :=
-  sphereHarmonicCoordinate_frameHorizontal hO hD k _
-    (fun i j => contDiff_frameConnectionCoefficient_field M Γ e hM hΓ hE X hX i j)
-    (fun y i j => frameConnectionCoefficient_skew M Γ e hM hE hsym he hcomp y (X y) i j)
-    X hX G hG x
 
 end OAI.AnisotropicCalderon.SmoothMovingFrameFields

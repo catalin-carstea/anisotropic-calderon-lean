@@ -196,37 +196,5 @@ theorem parameterGeodesicPhaseField_zero_velocity (Q M : P × E → E →L[ℝ] 
 
 variable [CompleteSpace P] [FiniteDimensional ℝ P] [FiniteDimensional ℝ E]
 
-/-- One jointly smooth family and one phase room work for every parameter in
-K, with the exact frozen-slice geodesic equation and stationary endpoint. -/
-theorem exists_smooth_parameter_geodesic_flow_on_unit_interval
-    (Q M : P × E → E →L[ℝ] E)
-    (hQ : ContDiff ℝ ∞ Q) (hM : ContDiff ℝ ∞ M)
-    (K : Set P) (hK : IsCompact K) (y0 : E) :
-    ∃ (Φ : P → (E × E) → ℝ → E × E) (B : Set (E × E)),
-      IsOpen B ∧ (y0,0) ∈ B ∧
-      ContDiff ℝ ∞ (fun p : (P × (E × E)) × ℝ => Φ p.1.1 p.1.2 p.2) ∧
-      (∀ q z, Φ q z 0 = z) ∧
-      (∀ q z t u, Φ q z (t + u) = Φ q (Φ q z t) u) ∧
-      (∀ q ∈ K, ∀ y, (y,0) ∈ B → ∀ t, Φ q (y,0) t = (y,0)) ∧
-      (∀ q ∈ K, ∀ z ∈ B, ∀ t ∈ Icc (0 : ℝ) 1,
-        HasDerivAt (Φ q z)
-          (geodesicPhaseField (fun y => Q (q,y)) (fun y => M (q,y)) (Φ q z t)) t) ∧
-      ContDiff ℝ ∞ (fun p : P × (E × E) => (Φ p.1 p.2 1).1) ∧
-      ∀ q ∈ K, ∀ y, (y,0) ∈ B → (Φ q (y,0) 1).1 = y := by
-  obtain ⟨Φ,B,hB,hy0,hΦ,hinit,hadd,hstat,hODE⟩ :=
-    exists_smooth_parameter_preserving_flow_on_unit_interval
-      (parameterGeodesicPhaseField Q M)
-      (contDiff_parameterGeodesicPhaseField Q M hQ hM)
-      (parameterGeodesicPhaseField_fst Q M) K hK (y0,0)
-      (fun q _ => parameterGeodesicPhaseField_zero_velocity Q M q y0)
-  refine ⟨Φ,B,hB,hy0,hΦ,hinit,hadd,?_,?_,?_,?_⟩
-  · intro q hq y hy t
-    exact hstat q hq (y,0) hy (parameterGeodesicPhaseField_zero_velocity Q M q y) t
-  · intro q hq z hz t ht
-    simpa only [parameterGeodesicPhaseField_eq] using hODE q hq z hz t ht
-  · exact contDiff_fst.comp (hΦ.comp (contDiff_id.prodMk contDiff_const))
-  · intro q hq y hy
-    exact congrArg Prod.fst
-      (hstat q hq (y,0) hy (parameterGeodesicPhaseField_zero_velocity Q M q y) 1)
 end Geodesic
 end OAI.AnisotropicCalderon.ConnectionError

@@ -64,10 +64,6 @@ For `F : V`, `solutionOfInner hB F` is the unique vector `u` satisfying
 def solutionOfInner (hB : IsCoercive B) (F : V) : V :=
   hB.continuousLinearEquivOfBilin.symm F
 
-/-- The represented-forcing solution is the inverse Lax--Milgram operator. -/
-theorem solutionOfInner_def (hB : IsCoercive B) (F : V) :
-    solutionOfInner hB F = hB.continuousLinearEquivOfBilin.symm F :=
-  by simp [solutionOfInner]
 
 /-- Applying the Lax--Milgram equivalence to the represented-forcing solution returns the
 forcing vector. -/
@@ -108,10 +104,6 @@ theorem existsUnique_forall_eq_inner (hB : IsCoercive B) (F : V) :
   ⟨solutionOfInner hB F, apply_solutionOfInner_eq_inner hB F,
     fun _ hu => eq_solutionOfInner hB hu⟩
 
-/-- Lax--Milgram as an existence theorem for represented functionals. -/
-theorem exists_forall_eq_inner (hB : IsCoercive B) (F : V) :
-    ∃ u : V, ∀ v : V, B u v = ⟪F, v⟫_ℝ :=
-  (existsUnique_forall_eq_inner hB F).exists
 
 /-- The Lax--Milgram solution for an arbitrary continuous linear functional.
 
@@ -119,11 +111,6 @@ This is `solutionOfInner` applied to the Fréchet--Riesz representative of the f
 def solutionOfFunctional (hB : IsCoercive B) (ℓ : StrongDual ℝ V) : V :=
   solutionOfInner hB ((InnerProductSpace.toDual ℝ V).symm ℓ)
 
-/-- The functional solution is obtained by solving against the Fréchet--Riesz representative. -/
-theorem solutionOfFunctional_def (hB : IsCoercive B) (ℓ : StrongDual ℝ V) :
-    solutionOfFunctional hB ℓ =
-      solutionOfInner hB ((InnerProductSpace.toDual ℝ V).symm ℓ) :=
-  by simp [solutionOfFunctional]
 
 /-- For represented functionals, the functional solution agrees with `solutionOfInner`. -/
 @[simp]
@@ -154,9 +141,5 @@ theorem existsUnique_forall_eq (hB : IsCoercive B) (ℓ : StrongDual ℝ V) :
   ⟨solutionOfFunctional hB ℓ, apply_solutionOfFunctional_eq hB ℓ,
     fun _ hu => eq_solutionOfFunctional hB hu⟩
 
-/-- Lax--Milgram as an existence theorem for arbitrary continuous linear functionals. -/
-theorem exists_forall_eq (hB : IsCoercive B) (ℓ : StrongDual ℝ V) :
-    ∃ u : V, ∀ v : V, B u v = ℓ v :=
-  (existsUnique_forall_eq hB ℓ).exists
 
 end IsCoercive

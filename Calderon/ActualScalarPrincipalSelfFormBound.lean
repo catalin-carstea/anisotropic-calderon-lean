@@ -8,8 +8,8 @@ open scoped ContDiff Topology InnerProductSpace
 namespace OAI.AnisotropicCalderon.ActualScalarPrincipalSelfFormBound
 open PrincipalCommutator ScalarBaseAdjoint ReferenceDensityBounds PerturbedDensityAdjoint
   ConformalDepth ActualScalarPrincipalAdjoint ActualPerturbedDefect
-  ActualPrincipalErrorCoefficient ActualPrincipalAdjointDerivative
-  ActualPrincipalAdjointHigherJets NaturalAngularAdjoint ActualScalarPrincipalSelfCommutator
+  ActualPrincipalErrorCoefficient
+   NaturalAngularAdjoint ActualScalarPrincipalSelfCommutator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
@@ -112,81 +112,8 @@ def ScalarCoefficientBudget (mu : R3 → ℝ) (a : MatrixField) (b : Fin 3 → R
   |c x| ≤ Z*eps ∧
   ∀ k, |directionalFDeriv (coordinateDirection k) c x| ≤ Zd*eps*beta
 
-/-- All scalar self-commutator coefficient jets come from actual fixed geometry and radius jets. -/
-theorem exists_actual_scalar_coefficient_budget (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ M A0 A1 B Bd Z Zd : ℝ,
-      0 < M ∧ 0 < A0 ∧ 0 < A1 ∧ 0 < B ∧ 0 < Bd ∧ 0 < Z ∧ 0 < Zd ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-      ∀ R : ℝ, 0 < R → ∀ p : ℕ, 1 ≤ p → ∀ x ∈ K,
-      ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 → ∀ h : MatrixField,
-      (∀ i j, ContDiff ℝ ∞ (fun y => h y i j)) →
-      (∀ i j, CoordinateThreeJetBound (fun y => h y i j) x
-        (eps*referenceRadius δ R p L x)) →
-      let beta := metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-        (fun y => Real.log (referenceRadius δ R p L y)) x
-      1 ≤ beta → referenceRadius δ R p L x*beta^2 ≤ eps →
-      ScalarCoefficientBudget (fun y => referenceDensityFamily g L (lam,y))
-        (actualPrincipalMatrix g L lam δ R p h)
-        (fun l y => adjointFirstCoefficient coordinateDirection
-          (fun z => referenceDensityFamily g L (lam,z)) (actualPrincipalMatrix g L lam δ R p h) y l)
-        (adjointZeroCoefficient coordinateDirection (fun z => referenceDensityFamily g L (lam,z))
-          (actualPrincipalMatrix g L lam δ R p h)) x M A0 A1 B Bd Z Zd eps beta := by
-  obtain ⟨A0,A1,A2,hA0,hA1,hA2,hajet⟩ := exists_actual_principal_uniform_two_jet_bound g hg L hL K hK
-  obtain ⟨B,Z,hB,hZ,hbc⟩ := exists_actual_adjoint_coefficients_uniform_bounds g hg L hL K hK
-  obtain ⟨Bd,hBd,hbd⟩ := exists_actual_adjoint_first_derivative_uniform_bound g hg L hL K hK
-  obtain ⟨Bdd,Zd,hBdd,hZd,hczd⟩ := exists_actual_adjoint_higher_derivatives_uniform_bounds g hg L hL K hK
-  obtain ⟨M,hM,hbackground⟩ := exists_referenceBackground_uniform_three_jet_bound g hg L K hK
-  refine ⟨M^2,A0,A1,B,Bd,Z,Zd,by positivity,hA0,hA1,hB,hBd,hZ,hZd,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh hhjet beta hb hsmall
-  have htwo (i j k l : Fin 3) := coordinateThreeJetBound_twoJetBound _ _ _ (hhjet i j) k l
-  have ha' := hajet lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh htwo hb hsmall
-  obtain ⟨hb',hc'⟩ := hbc lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh htwo hb hsmall
-  have hbd' := hbd lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh htwo hb hsmall
-  obtain ⟨_,hcd'⟩ := hczd lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh hhjet hb hsmall
-  let mu : R3 → ℝ := fun y => referenceDensityFamily g L (lam,y)
-  have hmpos : 0 < mu x := referenceDensityFamily_pos g hg L (lam,x)
-  have hmjet : CoordinateThreeJetBound mu x M := by
-    simpa [mu,referenceBackgroundFamily] using hbackground lam hlam x hx (.inl 0)
-  have hnjet : CoordinateThreeJetBound (fun y => (mu y)⁻¹) x M := by
-    simpa [mu,referenceBackgroundFamily] using hbackground lam hlam x hx (.inl 1)
-  have hMn : 1 ≤ M*mu x := by
-    have hn : (mu x)⁻¹ ≤ M := by simpa [abs_of_pos (inv_pos.mpr hmpos)] using hnjet.1
-    have ht := mul_le_mul_of_nonneg_right hn hmpos.le
-    rw [inv_mul_cancel₀ hmpos.ne'] at ht
-    exact ht
-  refine ⟨?_,?_,?_,?_,?_,hc',hcd'⟩
-  · intro k
-    have ht := mul_le_mul_of_nonneg_left hMn (show 0 ≤ M by linarith)
-    exact (hmjet.2.1 k).trans (by nlinarith)
-  · intro i j
-    simpa only [div_eq_mul_inv,inv_pow] using (ha' i j 0 0).1
-  · intro i j k
-    simpa only [div_eq_mul_inv] using (ha' i j k k).2.1
-  · intro l
-    simpa only [div_eq_mul_inv] using hb' l
-  · exact hbd'
 
-lemma continuous_actual_profile_beta (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R) :
-    Continuous (metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-      (fun y => Real.log (referenceRadius δ R p L y))) :=
-  continuous_metricDifferentialNorm _ (dilatedReferenceMetric_smooth_entries g hg lam L)
-    (dilatedReferenceMetric_posDef g hg lam L)
-    _ (contDiff_log_referenceRadius_profile δ R L p hδ hR)
 
-lemma actual_profile_beta_pos (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam δ R : ℝ) (p : ℕ) (hL : 0 < L) (hδ : 0 < δ) (hR : 0 < R) (hp : 1 ≤ p)
-    (x : R3) : 0 < metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-      (fun y => Real.log (referenceRadius δ R p L y)) x := by
-  rw [log_referenceRadius δ R p L hδ hR,
-    metricDifferentialNorm_logProfile _ δ (Real.log R) p (referenceDepth L) x hδ
-      ((contDiff_referenceDepth L).differentiable (by simp) x)]
-  have ht := metricDifferentialNorm_pos _ (dilatedReferenceMetric_posDef g hg lam L)
-    (referenceDepth L) x (fderiv_referenceDepth_ne_zero L (ne_of_gt hL) x)
-  have hp0 : 0 < p := by omega
-  exact mul_pos (mul_pos (by exact_mod_cast hp0 : (0 : ℝ) < (p : ℝ))
-    (RadiusProfile.logSlope_pos δ _ hδ)) ht
 
 lemma abs_ac_product_derivative_le (mu dmu a da c dc M A0 A1 Z Zd eps beta t : ℝ)
     (hm : 0 ≤ mu) (hM : 0 ≤ M) (hA0 : 0 ≤ A0) (hA1 : 0 ≤ A1)
@@ -489,157 +416,7 @@ lemma abs_add_sub_le_of_bounds (X Y Z A B C : ℝ)
 def selfFormConstant (M A0 A1 B Bd Z Zd : ℝ) : ℝ :=
   81*(M*A0*B+A1*B+A0*Bd)+9*(M*A0*Z+A1*Z+A0*Zd)+18*A0*Z+6*B^2+2*Z^2
 
-lemma selfFormConstant_pos (M A0 A1 B Bd Z Zd : ℝ)
-    (hM : 0 < M) (hA0 : 0 < A0) (hA1 : 0 < A1) (hB : 0 < B)
-    (hBd : 0 < Bd) (hZ : 0 < Z) (hZd : 0 < Zd) :
-    0 < selfFormConstant M A0 A1 B Bd Z Zd := by
-  unfold selfFormConstant
-  positivity
 
-/-- The form mechanics require only actual first/zero adjoint jets and scalar principal first jets.
-The budget hypothesis here is discharged by `exists_actual_scalar_coefficient_budget`. -/
-theorem compact_scalarReducedSelfForm_bound (mu beta : R3 → ℝ) (a : MatrixField)
-    (b : Fin 3 → R3 → ℝ) (c : R3 → ℝ) (u : R3 → E) (K : Set R3)
-    (M A0 A1 B Bd Z Zd eps : ℝ) (hm : ContDiff ℝ ∞ mu)
-    (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j))
-    (hb : ∀ l, ContDiff ℝ ∞ (b l)) (hc : ContDiff ℝ ∞ c)
-    (hbetacont : Continuous beta) (hmupos : ∀ x, 0 < mu x) (hbetapos : ∀ x, 0 < beta x)
-    (hM : 0 ≤ M) (hA0 : 0 ≤ A0) (hA1 : 0 ≤ A1) (hB : 0 ≤ B)
-    (hBd : 0 ≤ Bd) (hZ : 0 ≤ Z) (hZd : 0 ≤ Zd) (heps : 0 ≤ eps)
-    (hbeta : ∀ x ∈ K, 1 ≤ beta x)
-    (hbudget : ∀ x ∈ K, ScalarCoefficientBudget mu a b c x M A0 A1 B Bd Z Zd eps (beta x))
-    (hu : ContDiff ℝ ∞ u) (hcompact : HasCompactSupport u) (hsub : tsupport u ⊆ K) :
-    |scalarReducedSelfForm coordinateDirection mu a b c u| ≤
-      (selfFormConstant M A0 A1 B Bd Z Zd*eps^2)*coordinateEnergy coordinateDirection mu beta u := by
-  let Qa := M*A0*B+A1*B+A0*Bd
-  let Qc := M*A0*Z+A1*Z+A0*Zd
-  let energy := coordinateEnergy coordinateDirection mu beta u
-  have hQa : 0 ≤ Qa := by dsimp [Qa]; positivity
-  have hQc : 0 ≤ Qc := by dsimp [Qc]; positivity
-  have hprod (x : R3) (hx : x ∈ K) := coefficient_budget_product_bounds mu a b c x
-    M A0 A1 B Bd Z Zd eps (beta x) hm ha hb hc (hmupos x).le
-    hM hA0 hA1 hB hBd hZ hZd heps (hbeta x hx) (hbudget x hx)
-  have hab (i j l k m n : Fin 3) :
-      |∫ x, directionalFDeriv (coordinateDirection k) (fun y => mu y*a y i j*b l y) x *
-        ⟪directionalFDeriv (coordinateDirection m) u x,
-          directionalFDeriv (coordinateDirection n) u x⟫_ℝ| ≤ (Qa*eps^2)*energy :=
-    compact_gradient_pair_integral_bound mu beta _ u K Qa eps hm.continuous hbetacont
-      (contDiff_directionalFDeriv _ _ ((hm.mul (ha i j)).mul (hb l))).continuous
-      hmupos hbetapos hQa heps hbeta hu hcompact hsub m n
-      (fun x hx => (hprod x hx).1 i j l k)
-  have hac (i j : Fin 3) :
-      |2*(∫ x, directionalFDeriv (coordinateDirection i) (fun y => mu y*a y i j*c y) x *
-        ⟪directionalFDeriv (coordinateDirection j) u x,u x⟫_ℝ)| ≤ (Qc*eps^2)*energy :=
-    compact_twice_mixed_integral_bound mu beta _ u K Qc eps hm.continuous hbetacont
-      (contDiff_directionalFDeriv _ _ ((hm.mul (ha i j)).mul hc)).continuous
-      hmupos hbetapos hQc heps hbeta hu hcompact hsub j
-      (fun x hx => (hprod x hx).2.1 i j i)
-  have hz (i j : Fin 3) :
-      |2*(∫ x, mu x*a x i j*c x *
-        ⟪directionalFDeriv (coordinateDirection i) u x,
-          directionalFDeriv (coordinateDirection j) u x⟫_ℝ)| ≤ 2*((A0*Z*eps^2)*energy) := by
-    rw [abs_mul,abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-    exact mul_le_mul_of_nonneg_left
-      (compact_gradient_pair_integral_bound mu beta _ u K (A0*Z) eps hm.continuous hbetacont
-        (((hm.mul (ha i j)).mul hc).continuous) hmupos hbetapos (by positivity) heps
-        hbeta hu hcompact hsub i j (fun x hx => (hprod x hx).2.2 i j)) (by norm_num)
-  have hdef : |∫ x, mu x*‖scalarFirstZeroBase coordinateDirection b c u x‖^2| ≤
-      ((6*B^2+2*Z^2)*eps^2)*energy :=
-    compact_first_zero_square_integral_bound mu beta b c u K B Z eps hm hbetacont hb hc
-      hmupos hbetapos hB hZ heps hbeta hu hcompact hsub
-      (fun x hx => (hbudget x hx).2.2.2.1) (fun x hx => (hbudget x hx).2.2.2.2.2.1)
-  let F (i j l : Fin 3) : ℝ :=
-    (∫ x, directionalFDeriv (coordinateDirection i) (fun y => mu y*a y i j*b l y) x *
-      ⟪directionalFDeriv (coordinateDirection j) u x,directionalFDeriv (coordinateDirection l) u x⟫_ℝ)+
-    (∫ x, directionalFDeriv (coordinateDirection j) (fun y => mu y*a y i j*b l y) x *
-      ⟪directionalFDeriv (coordinateDirection i) u x,directionalFDeriv (coordinateDirection l) u x⟫_ℝ)-
-    (∫ x, directionalFDeriv (coordinateDirection l) (fun y => mu y*a y i j*b l y) x *
-      ⟪directionalFDeriv (coordinateDirection i) u x,directionalFDeriv (coordinateDirection j) u x⟫_ℝ)
-  let G (i j : Fin 3) : ℝ :=
-    2*(∫ x, directionalFDeriv (coordinateDirection i) (fun y => mu y*a y i j*c y) x *
-      ⟪directionalFDeriv (coordinateDirection j) u x,u x⟫_ℝ)+
-    2*(∫ x, mu x*a x i j*c x *
-      ⟪directionalFDeriv (coordinateDirection i) u x,directionalFDeriv (coordinateDirection j) u x⟫_ℝ)
-  have hF (i j l : Fin 3) : |F i j l| ≤ 3*((Qa*eps^2)*energy) := by
-    have ht := abs_add_sub_le_of_bounds _ _ _ _ _ _
-      (hab i j l i j l) (hab i j l j i l) (hab i j l l i j)
-    convert ht using 1 <;> ring
-  have hG (i j : Fin 3) : |G i j| ≤ (Qc*eps^2)*energy+2*((A0*Z*eps^2)*energy) := by
-    exact (abs_add_le _ _).trans (add_le_add (hac i j) (hz i j))
-  have hFsum : |∑ i, ∑ j, ∑ l, F i j l| ≤ 81*((Qa*eps^2)*energy) := by
-    have ht := abs_sum_fin_three_le _ _ (fun i => abs_sum_fin_three_le _ _
-      (fun j => abs_sum_fin_three_le _ _ (hF i j)))
-    convert ht using 1 <;> ring
-  have hGsum : |∑ i, ∑ j, G i j| ≤ 9*((Qc*eps^2)*energy+2*((A0*Z*eps^2)*energy)) := by
-    have ht := abs_sum_fin_three_le _ _ (fun i => abs_sum_fin_three_le _ _ (hG i))
-    convert ht using 1 <;> ring
-  have ht := abs_add_sub_le_of_bounds _ _ _ _ _ _ hFsum hGsum hdef
-  change |(∑ i, ∑ j, ∑ l, F i j l)+(∑ i, ∑ j, G i j)-
-    (∫ x, mu x*‖scalarFirstZeroBase coordinateDirection b c u x‖^2)| ≤ _
-  convert ht using 1 <;> dsimp [selfFormConstant,Qa,Qc] <;> ring
 
-/-- A uniform bound for the genuine actual scalar-principal self-commutator. The constant is
-selected from fixed geometry before every dilation, profile, perturbation, or test section.
-The sole perturbation-size premise is the literal finite coordinate three-jet condition. -/
-theorem exists_actual_scalar_principal_self_commutator_form_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-      ∀ R : ℝ, 0 < R → ∀ p : ℕ, 1 ≤ p → ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 →
-      ∀ h : MatrixField, (∀ i j, ContDiff ℝ ∞ (fun y => h y i j)) →
-      (∀ x, (h x).IsHermitian) →
-      (∀ x ∈ K, ∀ i j, CoordinateThreeJetBound (fun y => h y i j) x
-        (eps*referenceRadius δ R p L x)) →
-      let beta : R3 → ℝ := metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-        (fun y => Real.log (referenceRadius δ R p L y))
-      (∀ x ∈ K, 1 ≤ beta x) →
-      (∀ x ∈ K, referenceRadius δ R p L x*(beta x)^2 ≤ eps) →
-      ∀ u : R3 → E, ContDiff ℝ ∞ u → HasCompactSupport u → tsupport u ⊆ K →
-      |∫ x, referenceDensityFamily g L (lam,x)*
-        ⟪scalarPrincipalSelfCommutator coordinateDirection
-          (fun y => referenceDensityFamily g L (lam,y))
-          (actualPrincipalMatrix g L lam δ R p h) u x,u x⟫_ℝ| ≤
-        (C*eps)*coordinateEnergy coordinateDirection
-          (fun y => referenceDensityFamily g L (lam,y)) beta u := by
-  obtain ⟨M,A0,A1,B,Bd,Z,Zd,hM,hA0,hA1,hB,hBd,hZ,hZd,hactual⟩ :=
-    exists_actual_scalar_coefficient_budget g hg L hL K hK
-  let C := selfFormConstant M A0 A1 B Bd Z Zd
-  have hC : 0 < C := selfFormConstant_pos M A0 A1 B Bd Z Zd hM hA0 hA1 hB hBd hZ hZd
-  refine ⟨C,hC,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp eps heps heps1 h hh hs hhjet beta hbeta hsmall u hu hc hsub
-  let mu : R3 → ℝ := fun y => referenceDensityFamily g L (lam,y)
-  let a : MatrixField := actualPrincipalMatrix g L lam δ R p h
-  let b : Fin 3 → R3 → ℝ := fun l y => adjointFirstCoefficient coordinateDirection mu a y l
-  let c : R3 → ℝ := adjointZeroCoefficient coordinateDirection mu a
-  have hslice : ContDiff ℝ ∞ (fun y : R3 => (lam,y)) := contDiff_const.prodMk contDiff_id
-  have hm : ContDiff ℝ ∞ mu := (contDiff_referenceDensityFamily g hg L).comp hslice
-  have hmu : ∀ x, 0 < mu x := fun x => referenceDensityFamily_pos g hg L (lam,x)
-  have hmu0 : ∀ x, mu x ≠ 0 := fun x => ne_of_gt (hmu x)
-  have ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j) :=
-    contDiff_actualPrincipalMatrix_entry g hg L lam δ R p h hδ hR hh
-  have hbc : ∀ l, ContDiff ℝ ∞ (b l) := ActualScalarPrincipalSelfCommutator.contDiff_adjointFirstCoefficient coordinateDirection mu a hm ha hmu0
-  have hcc : ContDiff ℝ ∞ c := ActualScalarPrincipalSelfCommutator.contDiff_adjointZeroCoefficient coordinateDirection mu a hm ha hmu0
-  have hasym : ∀ x, (a x).IsHermitian :=
-    fun x => actualPrincipalMatrix_isHermitian g hg L lam δ R p h x (hs x)
-  have hbetacont : Continuous beta := continuous_actual_profile_beta g hg L lam δ R p hδ hR
-  have hbetapos : ∀ x, 0 < beta x := actual_profile_beta_pos g hg L lam δ R p hL hδ hR hp
-  have hbudget (x : R3) (hx : x ∈ K) :
-      ScalarCoefficientBudget mu a b c x M A0 A1 B Bd Z Zd eps (beta x) :=
-    hactual lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh (hhjet x hx)
-      (hbeta x hx) (hsmall x hx)
-  have hbound := compact_scalarReducedSelfForm_bound mu beta a b c u K M A0 A1 B Bd Z Zd eps
-    hm ha hbc hcc hbetacont hmu hbetapos hM.le hA0.le hA1.le hB.le hBd.le hZ.le hZd.le heps
-    hbeta hbudget hu hc hsub
-  have hidentity := compact_scalarPrincipalSelfCommutator_reduced_form coordinateDirection mu a u
-    hm ha hu hc hmu hasym
-  change |∫ x, mu x*⟪scalarPrincipalSelfCommutator coordinateDirection mu a u x,u x⟫_ℝ| ≤
-    (C*eps)*coordinateEnergy coordinateDirection mu beta u
-  rw [hidentity]
-  have hepssq : eps^2 ≤ eps := by nlinarith
-  have henergy : 0 ≤ coordinateEnergy coordinateDirection mu beta u :=
-    coordinateEnergy_nonneg coordinateDirection mu beta u (fun x => (hmu x).le) (fun x => (hbetapos x).le)
-  exact hbound.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left hepssq hC.le) henergy)
 
 end OAI.AnisotropicCalderon.ActualScalarPrincipalSelfFormBound

@@ -82,16 +82,6 @@ theorem iteratedGradientChain_sub {f g : E → ℝ} {x : E}
         (by simp [add_comm, add_left_comm])
       exact fderiv_sub (hfs.differentiableAt (by simp)) (hgs.differentiableAt (by simp))
 
-/-- The order-`k + 1` iterated-gradient fields of two scalar functions that are `C^{k+1}` at
-a point have the same difference norm there as their multilinear derivatives. This identifies
-the error seminorms in smooth approximation. -/
-theorem norm_iteratedGradientChain_sub {f g : E → ℝ} {x : E}
-    (k : ℕ) (hf : ContDiffAt ℝ (k + 1) f x) (hg : ContDiffAt ℝ (k + 1) g x) :
-    ‖iteratedGradientChain f k x - iteratedGradientChain g k x‖ =
-      ‖iteratedFDeriv ℝ (k + 1) f x - iteratedFDeriv ℝ (k + 1) g x‖ := by
-  rw [← iteratedGradientChain_sub k hf hg, norm_iteratedGradientChain]
-  exact congrArg norm (fun_iteratedFDeriv_sub_apply
-    (hf.of_le (by simp)) (hg.of_le (by simp)))
 
 end Classical
 

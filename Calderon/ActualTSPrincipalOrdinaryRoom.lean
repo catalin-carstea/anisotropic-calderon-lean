@@ -1,5 +1,4 @@
 import Calderon.ActualTSPrincipalWeightedCoefficients
-import Calderon.ActualMixedAngularFullOutputForm
 import Calderon.ActualHigherSScalarCommutatorNativeForm
 import Calderon.ActualHigherSIntegratedPairing
 

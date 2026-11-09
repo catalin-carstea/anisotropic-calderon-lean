@@ -1,4 +1,4 @@
-import Calderon.ActualCofinalModelAbsorption
+import Calderon.ActualFiniteHarmonicModelNormComparison
 import Calderon.ActualCofinalReferenceEnergy
 import Calderon.ActualFiniteHarmonicModelFullErrorHorizontalEnergy
 

@@ -223,22 +223,7 @@ lemma opNorm_energyIntegrand_le_of_bounds (hLam : 0 ≤ Lam)
   intro U V
   exact norm_energyIntegrand_apply_le_of_bounds hLam ha hb hc U V
 
-/-- Pointwise boundedness of the shifted Laplacian jet form with constant `1 + ‖c‖`. -/
-lemma norm_energyIntegrand_one_zero_mass_apply_le (c : ℝ) (U V : ℝ × EuclideanSpace ℝ n) :
-    ‖energyIntegrand (1 : Matrix n n ℝ) 0 c U V‖ ≤
-      (1 + ‖c‖) * ‖U‖ * ‖V‖ := by
-  simpa using
-    norm_energyIntegrand_apply_le_of_bounds (n := n) (Lam := 1) (beta := 0) (b₀ := 0)
-      (gamma := ‖c‖) zero_le_one
-      (fun η ξ => abs_dotProduct_one_mulVec_le η ξ) (by simp) le_rfl U V
 
-/-- Operator-norm boundedness of the shifted Laplacian jet form with constant `1 + ‖c‖`. -/
-lemma opNorm_energyIntegrand_one_zero_mass_le (c : ℝ) :
-    ‖energyIntegrand (1 : Matrix n n ℝ) 0 c‖ ≤ 1 + ‖c‖ := by
-  simpa using
-    opNorm_energyIntegrand_le_of_bounds (n := n) (Lam := 1) (beta := 0) (b₀ := 0)
-      (gamma := ‖c‖) zero_le_one
-      (fun η ξ => abs_dotProduct_one_mulVec_le η ξ) (by simp) le_rfl
 
 /-- The pointwise Gårding bound with a free positive Young parameter. The gradient coefficient
 is `λ - ε`, and the mass defect is `β²/(4ε)`. No sign condition on `λ - ε` is needed. -/

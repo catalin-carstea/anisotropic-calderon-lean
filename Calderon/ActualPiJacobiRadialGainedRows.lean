@@ -27,17 +27,6 @@ section Algebra
 variable {E F N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup N] [NormedSpace ℝ N]
 
-private lemma radialAngularPair_graph
-    (I : E →L[ℝ] F) (J : F →L[ℝ] N) (sH : E →L[ℝ] F) (sL : F →L[ℝ] N)
-    (AH : E →L[ℝ] F) (AL : F →L[ℝ] N) (NH : E →L[ℝ] E) (NL : F →L[ℝ] F)
-    (D : E →L[ℝ] F) (G : E →L[ℝ] E)
-    (hD : ∀ u, J (D u) = sL (AH u)-AL (sH u))
-    (hA : ∀ u, J (AH u) = AL (I u))
-    (hG : ∀ u, I (G u) = sH (NH u)-NL (sH u)) (u : E) :
-    J ((D.comp NH + AH.comp G) u) = sL (AH (NH u))-AL (NL (sH u)) := by
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,map_add,
-    hD,hA,hG,map_sub]
-  abel
 
 private lemma angularRadialPair_graph
     (J : F →L[ℝ] N) (RH : E →L[ℝ] F) (RL : F →L[ℝ] N)
@@ -138,34 +127,24 @@ attribute [local irreducible] originalRadialHigh originalRadialLow originalRadia
 @[instance_reducible] private def piOriginalHalfMapModule : NormedSpace ℝ (Half →L[ℝ] Half) := inferInstance
 @[instance_reducible] private def piValueNormed : NormedAddCommGroup (Hi) := piOriginalValueNormed
 attribute [local instance] piValueNormed
-private theorem piValueNormed_canonical : piValueNormed = piOriginalValueNormed := rfl
 @[instance_reducible] private def piValueModule : NormedSpace ℝ (Hi) := piOriginalValueModule
 attribute [local instance] piValueModule
-private theorem piValueModule_canonical : piValueModule = piOriginalValueModule := rfl
 @[instance_reducible] private def piHalfValueNormed : NormedAddCommGroup (Half) := piOriginalHalfValueNormed
 attribute [local instance] piHalfValueNormed
-private theorem piHalfValueNormed_canonical : piHalfValueNormed = piOriginalHalfValueNormed := rfl
 @[instance_reducible] private def piHalfValueModule : NormedSpace ℝ (Half) := piOriginalHalfValueModule
 attribute [local instance] piHalfValueModule
-private theorem piHalfValueModule_canonical : piHalfValueModule = piOriginalHalfValueModule := rfl
 @[instance_reducible] private def piNegValueNormed : NormedAddCommGroup (Neg) := piOriginalNegValueNormed
 attribute [local instance] piNegValueNormed
-private theorem piNegValueNormed_canonical : piNegValueNormed = piOriginalNegValueNormed := rfl
 @[instance_reducible] private def piNegValueModule : NormedSpace ℝ (Neg) := piOriginalNegValueModule
 attribute [local instance] piNegValueModule
-private theorem piNegValueModule_canonical : piNegValueModule = piOriginalNegValueModule := rfl
 @[instance_reducible] private def piMapNormed : NormedAddCommGroup (Hi →L[ℝ] Half) := piOriginalMapNormed
 attribute [local instance] piMapNormed
-private theorem piMapNormed_canonical : piMapNormed = piOriginalMapNormed := rfl
 @[instance_reducible] private def piMapModule : NormedSpace ℝ (Hi →L[ℝ] Half) := piOriginalMapModule
 attribute [local instance] piMapModule
-private theorem piMapModule_canonical : piMapModule = piOriginalMapModule := rfl
 @[instance_reducible] private def piHalfMapNormed : NormedAddCommGroup (Half →L[ℝ] Half) := piOriginalHalfMapNormed
 attribute [local instance] piHalfMapNormed
-private theorem piHalfMapNormed_canonical : piHalfMapNormed = piOriginalHalfMapNormed := rfl
 @[instance_reducible] private def piHalfMapModule : NormedSpace ℝ (Half →L[ℝ] Half) := piOriginalHalfMapModule
 attribute [local instance] piHalfMapModule
-private theorem piHalfMapModule_canonical : piHalfMapModule = piOriginalHalfMapModule := rfl
 
 /-- Native Pi/Jacobi commutation at Half, discharged by the same current germs. -/
 private lemma pi_jacobi_half_comm (δ0 : ℝ) (W : CoeffRoom δ0) (i j n : Fin 3)

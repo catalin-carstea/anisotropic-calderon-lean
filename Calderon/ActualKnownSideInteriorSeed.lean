@@ -52,10 +52,5 @@ theorem known_side_seed_nonempty_in_open_neighborhood
   rw [hMin.fderiv_eq_zero] at hOne
   norm_num at hOne
 
-theorem known_side_seed_nonempty_in_interior_cylinder
-    (S : KnownSideSourceData) (lam : ℝ) (hlam : 0 < lam) :
-    (interior cylinder ∩ (fun y : R3 => lam • y) ⁻¹' S.W).Nonempty :=
-  known_side_seed_nonempty_in_open_neighborhood S lam hlam (interior cylinder)
-    isOpen_interior zero_mem_interior_cylinder
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

@@ -63,16 +63,6 @@ theorem roomParams_spec_aux {a c κ R l ε : ℝ} (ha : 0 < a) (hc : 0 < c) (hκ
     linarith
   exact ⟨hRpos, hRa, hR1, hlpos, hl1, hl2, hκl, hl4, hεpos, hεl, h4l, h4k, h2l, hl8, ha8, hκh⟩
 
-/-- R1 for the literal definitions. -/
-theorem roomParams_spec {a c κ : ℝ} (ha : 0 < a) (hc : 0 < c) (hκ : 0 < κ) :
-    0 < roomR a ∧ roomR a ≤ a / 4 ∧ roomR a ≤ 1 ∧ 0 < roomL a c κ ∧
-    roomL a c κ ≤ roomR a / 16 ∧ roomL a c κ ≤ c * roomR a ^ 2 / 72 ∧
-    κ * roomL a c κ ≤ 1 / 16 ∧ roomL a c κ ≤ 1 ∧ 0 < roomE a c κ ∧
-    roomE a c κ ≤ roomL a c κ / 1024 ∧ 4 * roomE a c κ < roomL a c κ ∧
-    4 * roomE a c κ < κ * roomL a c κ ^ 2 ∧ 2 * roomL a c κ ≤ c * roomR a ^ 2 / 18 ∧
-    roomL a c κ + 4 * roomE a c κ < roomR a / 8 ∧ roomR a / 8 < a ∧
-    κ * (roomL a c κ + 4 * roomE a c κ) < 1 / 4 :=
-  roomParams_spec_aux ha hc hκ rfl rfl rfl
 
 /-- R2: the height cutoff `alphaMinus * alphaPlus`. -/
 def heightCut (l ε s : ℝ) : ℝ :=

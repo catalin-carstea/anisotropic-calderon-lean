@@ -5,8 +5,8 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import Calderon.PrivateNewtonianHarmonicIsometry
-public import Calderon.PrivateNewtonianEuclideanSpace
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Calderon.PrivateNewtonianNormPow
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
@@ -85,18 +85,7 @@ theorem newtonianKernel_map_linearIsometryEquiv (n : ℕ)
     newtonianKernel n (e x) = newtonianKernel n x := by
   simp [newtonianKernel]
 
-/-- The Newtonian kernel is symmetric under exchanging a point and its pole. -/
-theorem newtonianKernel_sub_comm (n : ℕ) (x a : EuclideanSpace ℝ (Fin n)) :
-    newtonianKernel n (x - a) = newtonianKernel n (a - x) := by
-  simp [newtonianKernel, norm_sub_rev]
 
-/-- Real dilation scales the Newtonian kernel with radial homogeneity `2 - n`. -/
-theorem newtonianKernel_smul (n : ℕ) (r : ℝ)
-    (x : EuclideanSpace ℝ (Fin n)) :
-    newtonianKernel n (r • x) = ‖r‖ ^ (2 - (n : ℝ)) * newtonianKernel n x := by
-  rw [newtonianKernel_def, newtonianKernel_def, norm_smul,
-    Real.mul_rpow (norm_nonneg r) (norm_nonneg x)]
-  ring
 
 /-- The Euclidean unit ball has positive real volume in every dimension. -/
 theorem volume_real_unitBall_pos (n : ℕ) :
@@ -105,58 +94,8 @@ theorem volume_real_unitBall_pos (n : ℕ) :
     (measure_ball_pos volume (0 : EuclideanSpace ℝ (Fin n)) zero_lt_one).ne'
     measure_ball_ne_top
 
-/-- Away from the pole, the normalized Newtonian kernel is strictly positive. -/
-theorem newtonianKernel_pos (n : ℕ) (hn : 3 ≤ n)
-    {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) :
-    0 < newtonianKernel n x := by
-  have hnℝ : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hnpos : (0 : ℝ) < n := by positivity
-  have hnsub : (0 : ℝ) < (n : ℝ) - 2 := by linarith
-  rw [newtonianKernel_def]
-  exact mul_pos (inv_pos.mpr (mul_pos (mul_pos hnpos hnsub)
-      (volume_real_unitBall_pos n)))
-    (Real.rpow_pos_of_pos (norm_pos_iff.mpr hx) _)
 
-/-- The radial expression for the Newtonian kernel strictly decreases as the squared radius
-increases, in every nondegenerate positive dimension. -/
-theorem newtonianKernel_rpow_sq_lt (n : ℕ) (hn : n ≠ 2) (hn0 : 0 < n)
-    {a b : ℝ} (ha : 0 < a) (hab : a < b) :
-    ((n : ℝ) * ((n : ℝ) - 2) *
-      volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
-        b ^ ((2 - (n : ℝ)) / 2) <
-    ((n : ℝ) * ((n : ℝ) - 2) *
-      volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
-        a ^ ((2 - (n : ℝ)) / 2) := by
-  obtain hn1 | hn3 : n = 1 ∨ 3 ≤ n := by omega
-  · have hn1ℝ : (n : ℝ) = 1 := by exact_mod_cast hn1
-    have hc : (n : ℝ) * ((n : ℝ) - 2) *
-        volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1) < 0 := by
-      rw [hn1ℝ]
-      linarith [volume_real_unitBall_pos n]
-    have hexp : (0 : ℝ) < (2 - (n : ℝ)) / 2 := by
-      rw [hn1ℝ]
-      norm_num
-    exact mul_lt_mul_of_neg_left
-      (Real.rpow_lt_rpow ha.le hab hexp) (inv_lt_zero.mpr hc)
-  · have hnℝ : (3 : ℝ) ≤ n := by exact_mod_cast hn3
-    have hc : 0 < ((n : ℝ) * ((n : ℝ) - 2) *
-        volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ := by
-      have hnpos : (0 : ℝ) < n := by linarith
-      have hnsub : (0 : ℝ) < (n : ℝ) - 2 := by linarith
-      exact inv_pos.mpr (mul_pos (mul_pos hnpos hnsub)
-        (volume_real_unitBall_pos n))
-    have hexp : (2 - (n : ℝ)) / 2 < 0 := by linarith
-    exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow_of_neg ha hab hexp) hc
 
-/-- In a positive dimension other than two, the Newtonian kernel strictly decreases with
-distance from the origin. -/
-theorem newtonianKernel_lt_newtonianKernel_of_norm_lt (n : ℕ) (hn : n ≠ 2)
-    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) (h : ‖x‖ < ‖y‖) :
-    newtonianKernel n y < newtonianKernel n x := by
-  rw [newtonianKernel_def, newtonianKernel_def,
-    norm_rpow_eq_norm_sq_rpow, norm_rpow_eq_norm_sq_rpow]
-  exact newtonianKernel_rpow_sq_lt n hn (pos_of_ne_zero_euclideanSpace hx)
-    (by positivity) (by nlinarith [norm_nonneg x, norm_nonneg y])
 
 /-- The Fréchet derivative of the Newtonian kernel away from its pole. -/
 theorem hasFDerivAt_newtonianKernel (n : ℕ) (hn : n ≠ 2)
@@ -268,25 +207,7 @@ theorem harmonicAt_newtonianKernel (n : ℕ)
   filter_upwards [eventually_ne_nhds hx] with y hy
   exact laplacian_newtonianKernel n hy
 
-/-- The Newtonian kernel is harmonic on the punctured Euclidean space. -/
-theorem harmonicOnNhd_newtonianKernel (n : ℕ) :
-    HarmonicOnNhd (newtonianKernel n) ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) := by
-  intro x hx
-  exact harmonicAt_newtonianKernel n (Set.mem_compl_singleton_iff.mp hx)
 
-/-- A Newtonian kernel with pole at `a` is harmonic away from that pole. -/
-theorem harmonicAt_newtonianKernel_sub (n : ℕ)
-    {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
-    HarmonicAt (fun y ↦ newtonianKernel n (y - a)) x := by
-  simpa [sub_eq_add_neg] using
-    (harmonicAt_comp_add_right_iff (f := newtonianKernel n) (x := x) (a := -a)).2
-      (harmonicAt_newtonianKernel n (sub_ne_zero.mpr hxa))
-
-/-- A Newtonian kernel with pole at `a` is twice continuously differentiable away from `a`. -/
-theorem contDiffAt_newtonianKernel_sub (n : ℕ)
-    {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
-    ContDiffAt ℝ 2 (fun y ↦ newtonianKernel n (y - a)) x :=
-  (harmonicAt_newtonianKernel_sub n hxa).1
 
 /-- A Newtonian kernel with pole at `a` has the translated Fréchet derivative. -/
 theorem hasFDerivAt_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
@@ -305,15 +226,6 @@ theorem fderiv_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
         ‖x - a‖ ^ (-(n : ℝ))) • innerSL ℝ (x - a) :=
   (hasFDerivAt_newtonianKernel_sub n hn hxa).fderiv
 
-/-- The derivative of the Newtonian kernel with a translated pole. -/
-theorem fderiv_newtonianKernel_sub_apply (n : ℕ) (hn : n ≠ 2)
-    {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) (v : EuclideanSpace ℝ (Fin n)) :
-    fderiv ℝ (fun y ↦ newtonianKernel n (y - a)) x v =
-      -(((n : ℝ) * volume.real (ball (0 : EuclideanSpace ℝ (Fin n)) 1))⁻¹ *
-        ‖x - a‖ ^ (-(n : ℝ)) * ⟪x - a, v⟫_ℝ) := by
-  rw [fderiv_newtonianKernel_sub n hn hxa]
-  simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
-  ring
 
 /-- The operator norm of the derivative of a Newtonian kernel with pole at `a`. -/
 @[simp]
@@ -325,19 +237,6 @@ theorem norm_fderiv_newtonianKernel_sub (n : ℕ) (hn : n ≠ 2)
   rw [fderiv_comp_sub]
   exact norm_fderiv_newtonianKernel n hn (sub_ne_zero.mpr hxa)
 
-/-- A translated Newtonian kernel solves the homogeneous Laplace equation away from its pole. -/
-@[simp]
-theorem laplacian_newtonianKernel_sub (n : ℕ)
-    {x a : EuclideanSpace ℝ (Fin n)} (hxa : x ≠ a) :
-    Δ (fun y ↦ newtonianKernel n (y - a)) x = 0 :=
-  (harmonicAt_newtonianKernel_sub n hxa).2.self_of_nhds
-
-/-- A Newtonian kernel with pole at `a` is harmonic on the complement of the pole. -/
-theorem harmonicOnNhd_newtonianKernel_sub (n : ℕ)
-    (a : EuclideanSpace ℝ (Fin n)) :
-    HarmonicOnNhd (fun x ↦ newtonianKernel n (x - a)) ({a}ᶜ : Set _) := by
-  intro x hx
-  exact harmonicAt_newtonianKernel_sub n (Set.mem_compl_singleton_iff.mp hx)
 
 /-- In dimension three the Newtonian kernel is the classical function `1 / (4π‖x‖)`. -/
 theorem newtonianKernel_three (x : EuclideanSpace ℝ (Fin 3)) :

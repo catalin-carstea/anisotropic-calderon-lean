@@ -167,17 +167,5 @@ lemma coordinateFieldWordPartial_referenceZeroDefect_inner_threehalf_half
     real_inner_comm (coordinateFieldWordPartial w HB x uh) vh] at he
   exact he
 
-lemma nativeReferenceZeroDefect_inner_threehalf_half
-    (hF : SphereFischerInner) (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (F G : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    ⟪(2 * (nativeReferenceAdjointZeroCoefficient hO hD hF g hg L lam δ R p hδ hR -
-      nativeReferenceZeroCoefficient hO hD hF g hg L lam δ R p hδ hR)) F x, G x⟫_ℝ =
-      ⟪nativeReferenceZeroDefectBalancedAngularCoefficient hO hD hF g hg L lam δ R p x
-        (coreWeightOperator hO hD (besselWeight (3/2 : ℝ)) F x),
-        coreWeightOperator hO hD (besselWeight (1/2 : ℝ)) G x⟫_ℝ := by
-  rw [nativeReferenceZeroDefect_secondAngularCoefficient_apply hO hD hF g hg L lam δ R p hδ hR F x]
-  exact coordinateFieldWordPartial_referenceZeroDefect_inner_threehalf_half hO hD hF g hg
-    L lam δ R p hδ hR [] F G x
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

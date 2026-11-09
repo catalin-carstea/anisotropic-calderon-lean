@@ -15,10 +15,9 @@ namespace OAI.AnisotropicCalderon.ActualCofinalReferenceCoercivity
 open SphereHarmonic SpectralCoreRegularity SmoothSphereFields
   AmbientReferenceRaising HarmonicRaisingModel ReferenceDensityBounds
   CovariantHarmonicEnergy FischerConnectionTransport FiniteProfileNormComparison
-  ActualReferenceProjectedEnergies ActualReferenceCoercivityBetaThreshold
+  ActualReferenceProjectedEnergies
   ActualHorizontalNormBridge ReferenceWeightedApproximation
   ActualNormalizedSecondDriftNativeAdjunction SmoothMetricFrame RadiusProfile ConformalDepth
-  ActualReferenceProjectedCoercivityBetaThreshold
 
 /-- Fixed conformal parameter: one coercivity constant, then for every floor one degree threshold,
 and projected-mode coercivity for every larger degree and every positive amplitude. -/
@@ -110,10 +109,10 @@ namespace OAI.AnisotropicCalderon.ActualCofinalReferenceCoercivity
 open SphereHarmonic SpectralCoreRegularity SmoothSphereFields
   AmbientReferenceRaising HarmonicRaisingModel ReferenceDensityBounds
   CovariantHarmonicEnergy ActualReferenceProjectedEnergies
-  ActualReferenceProjectedCoercivityBetaThreshold AmbientReferenceCoercivity
+   AmbientReferenceCoercivity
   AmbientReferenceProfileEnergy ActualHorizontalNormBridge
   ReferenceWeightedApproximation ActualNormalizedSecondDriftNativeAdjunction
-  SmoothMetricFrame RadiusProfile ConformalDepth ActualReferenceAllModeCoercivityBetaThreshold
+  SmoothMetricFrame RadiusProfile ConformalDepth
 
 /-- Fixed conformal parameter: all-mode raising gain for every degree above the threshold and
 every positive amplitude, by summing the projected modes and passing to the cut limit. -/
@@ -180,7 +179,7 @@ open scoped InnerProductSpace ContDiff Topology
 namespace OAI.AnisotropicCalderon.ActualFiniteHarmonicModel
 open SphereHarmonic ActualFiniteHarmonicCore ActualFiniteHarmonicAmbient SpectralWeightedGraph
   SmoothSphereFields AmbientReferenceCoercivity AmbientReferenceProfileEnergy ReferenceDensityBounds
-  ReferenceWeightedApproximation ConformalDepth ActualReferenceAllModeCoercivityBetaThreshold
+  ReferenceWeightedApproximation ConformalDepth
   ActualCofinalReferenceCoercivity
 variable (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
 private abbrev cofinalEnergyFunction :

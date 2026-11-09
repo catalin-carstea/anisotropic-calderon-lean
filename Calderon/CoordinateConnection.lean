@@ -1,4 +1,5 @@
-import Calderon.ConnectionErrorSuffix
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -61,36 +62,7 @@ theorem inverse_metric_derivative_symmetric
     _ = inner ℝ X (DM U Z) := hs
     _ = inner ℝ (DM U Z) X := real_inner_comm _ _
 
-theorem norm_coordinateConnection_le
-    (Q M : E →L[ℝ] E) (DQ DM : E →L[ℝ] E →L[ℝ] E)
-    (κ d : ℝ) (hκ : κ ≤ 1/4) (hd : 0 ≤ d)
-    (hQ : ∀ z, ‖Q z-z‖ ≤ κ*‖z‖)
-    (hQM : ∀ z, Q (M z)=z) (hMQ : ∀ z, M (Q z)=z)
-    (hDQ : ∀ X Z, ‖DQ X Z‖ ≤ d*‖X‖*‖Z‖)
-    (hDM : ∀ X Z, DM X Z = -M (DQ X (M Z))) (X Y : E) :
-    ‖coordinateConnection Q DM X Y‖ ≤ (10/3)*d*‖X‖*‖Y‖ :=
-  norm_connection_le Q M DQ DM (coordinateConnection Q DM) κ d hκ hd hQ hQM
-    hDQ hDM (coordinateConnection_koszul Q M DM hMQ) X Y
-
-theorem norm_coordinateConnection_at_le
-    (Q M : E → E →L[ℝ] E) (DQ DM : E →L[ℝ] E →L[ℝ] E)
-    (x : E) (κ d : ℝ) (hκ : κ ≤ 1/4) (hd : 0 ≤ d)
-    (hQd : HasFDerivAt Q DQ x) (hMd : HasFDerivAt M DM x)
-    (hQ : ∀ z, ‖Q x z-z‖ ≤ κ*‖z‖)
-    (hQM : (fun y => (Q y).comp (M y)) =ᶠ[𝓝 x]
-      fun _ => ContinuousLinearMap.id ℝ E)
-    (hMQ : ∀ z, M x (Q x z)=z)
-    (hDQ : ∀ X Z, ‖DQ X Z‖ ≤ d*‖X‖*‖Z‖) (X Y : E) :
-    ‖coordinateConnection (Q x) DM X Y‖ ≤ (10/3)*d*‖X‖*‖Y‖ := by
-  have hQMx : ∀ z, Q x (M x z)=z := by
-    intro z
-    have h := hQM.self_of_nhds
-    simpa using congrArg (fun L => L z) h
-  exact norm_coordinateConnection_le (Q x) (M x) DQ DM κ d hκ hd hQ hQMx hMQ
-    hDQ (inverse_derivative_apply Q M DQ DM x hQd hMd hQM hMQ) X Y
 
 #print axioms coordinateConnection_koszul
 #print axioms inverse_metric_derivative_symmetric
-#print axioms norm_coordinateConnection_le
-#print axioms norm_coordinateConnection_at_le
 end OAI.AnisotropicCalderon.ConnectionError

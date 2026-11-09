@@ -1,4 +1,4 @@
-import Calderon.ExteriorAffineMetricNormalization
+import Calderon.NormalizedPrincipalMetricSmooth
 import Calderon.CompactZeroSliceNormTube
 import Calderon.CoordinateBootstrapJets
 import Calderon.ActualScalarPrincipalAdjoint
@@ -13,7 +13,7 @@ open scoped ContDiff Topology
 namespace OAI.AnisotropicCalderon.ActualNormalizedPrincipalH8InitialSmallness
 open ReferenceDensityBounds CoordinateBootstrapJets PrincipalCommutator
   NormalizedPrincipalMetric NormalizedPrincipalMetricSmooth ConformalDepth EnergyBridge
-  ActualScalarPrincipalAdjoint ExteriorAffineMetricNormalization
+  ActualScalarPrincipalAdjoint
 
 def parameterCanonicalCoordinatePartial (alpha : Fin 3 → Fin 9)
     (F : ℝ × R3 → ℝ) : ℝ × R3 → ℝ :=
@@ -166,31 +166,5 @@ theorem exists_referenceNormalizedPrincipalDifference_coordinateH8_small
   exact (le_abs_self (F (lam,x))).trans (by
     simpa only [Real.norm_eq_abs] using hBound.le)
 
-/-- Genuine initial delta=1 smallness for the explicitly normalized frozen exterior pair.
-The fixed profile p,R precedes lam0. All-delta propagation and energy/chart transport are separate. -/
-theorem exists_exteriorAffineNormalized_coordinateH8_initial_profile
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (e : R3) (he : ‖e‖=1) (L R : ℝ) (p : ℕ) (hR : 0 < R)
-    (K : Set R3) (hK : IsCompact K) (eps : ℝ) (heps : 0 < eps) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ lam0 ≤ 1 ∧ ∀ lam ∈ Set.Icc (0 : ℝ) lam0,
-      ∀ x ∈ K, coordinateH8 (referenceNormalizedPrincipalDifference
-        (exteriorAffineNormalizedMetric g1 e) (exteriorAffineNormalizedMetric g2 e) L lam) x ≤
-        eps*referenceRadius 1 R p L x := by
-  let g1n : MatrixField := exteriorAffineNormalizedMetric g1 e
-  let g2n : MatrixField := exteriorAffineNormalizedMetric g2 e
-  have h1n : IsAdmissibleMetric g1n := isAdmissibleMetric_exteriorAffineNormalizedMetric g1 hg1 e he
-  have h2n : IsAdmissibleMetric g2n := isAdmissibleMetric_exteriorAffineNormalizedMetric g2 hg2 e he
-  have h10 : g1n 0=1 := exteriorAffineNormalizedMetric_zero_eq_one g1 hg1 e he
-  have h20 : g2n 0=1 := exteriorAffineNormalizedMetric_zero_eq_one g2 hg2 e he
-  have hr : Continuous (referenceRadius 1 R p L) :=
-    (contDiff_referenceRadius_actual 1 R p L (by norm_num) hR).continuous
-  obtain ⟨m,hm,hLower⟩ := hK.exists_forall_le' hr.continuousOn
-    (a := (0 : ℝ)) (fun x _ => referenceRadius_pos 1 R p L x (by norm_num) hR)
-  obtain ⟨lam0,hlam0,hlam01,hSmall⟩ :=
-    exists_referenceNormalizedPrincipalDifference_coordinateH8_small g1n g2n h1n h2n h10 h20 L K hK
-      (eps*m) (mul_pos heps hm)
-  refine ⟨lam0,hlam0,hlam01,?_⟩
-  intro lam hlam x hx
-  exact (hSmall lam hlam x hx).trans (mul_le_mul_of_nonneg_left (hLower x hx) heps.le)
 
 end OAI.AnisotropicCalderon.ActualNormalizedPrincipalH8InitialSmallness

@@ -148,14 +148,6 @@ theorem sphereHarmonicCoordinate_sphereRotationDerivative (hO : OrthogonalSphere
   rw [smoothSphereLift_polynomialEvaluation p,smoothSphereLift_rotation_polynomial i j p] at h
   exact h
 
-lemma harmonicSphereRotation_self (k : ℕ) (i : Fin 3) : harmonicSphereRotation k i i = 0 := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rcases harmonicPolynomialSphereMap_surjective k v with ⟨p,rfl⟩
-  rw [harmonicSphereRotation_apply_image]
-  apply Subtype.ext
-  change polynomialSphereL2 (polynomialRotation i i p) = 0
-  simp [polynomialRotation]
 
 lemma harmonicSphereRotation_degree_zero (i j : Fin 3) : harmonicSphereRotation 0 i j = 0 := by
   apply ContinuousLinearMap.ext

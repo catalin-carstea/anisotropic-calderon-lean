@@ -1,5 +1,4 @@
 import Calderon.SphereSobolevCompletion
-import Calderon.RealNormedGroupProjectionData
 
 /-! Inverse and norm of the canonical zero decoding: isometry identities only. -/
 set_option autoImplicit false

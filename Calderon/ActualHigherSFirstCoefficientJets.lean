@@ -509,20 +509,6 @@ theorem actual_higherS_canonical_coordinate_field
     g2 δr Ar p hδr hAr q hq F hTF x
   exact h.trans (congrArg (fun z : Neg => z+CZ g2 δr Ar p q x (UF F x)) (congrFun hsum x))
 
-/-- Differentiation is justified by the preceding global function equality. -/
-theorem iteratedFDeriv_actual_higherS_canonical_coordinate_field
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (δr Ar : ℝ) (p : ℕ) (hδr : 0 < δr) (hAr : 0 < Ar)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) (n : ℕ) :
-    iteratedFDeriv ℝ n (fun x => SN g2 q (referenceRadius δr Ar p L) (UF F) x) =
-      iteratedFDeriv ℝ n (fun x => (∑ l : Fin 3, BCC g2 δr Ar p q x l
-        (IH (fderiv ℝ (UF F) x (coordinateDirection l))))+CZ g2 δr Ar p q x (UF F x)) := by
-  exact congrArg (iteratedFDeriv ℝ n) (actual_higherS_canonical_coordinate_field
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hJac
-    g2 δr Ar p hδr hAr q hq F hTF)
 
 
 theorem contDiffAt_canonicalFirstCoordinateCoefficient

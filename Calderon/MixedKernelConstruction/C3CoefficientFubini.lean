@@ -92,32 +92,6 @@ theorem integralCoefficient_memLp_and_norm_le
   apply (sq_le_sq₀ (norm_nonneg _) hpos).mp
   simpa only [mul_pow, sq_abs, mul_assoc] using hbnd
 
-/-- The SAME Gram system gives the manuscript bound `M / μ_i` for the actual
-scalar product-arm kernel, without assuming an L2-valued measurable currying. -/
-theorem singularIntegralCoefficient_memLp_and_norm_le
-    {X Y E : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (m : Measure X) (ν : Measure Y) [SFinite m] [SFinite ν]
-    (R : E →L[ℝ] Lp ℝ 2 m) {ι : Type*} (w : ι → E) (μ : ι → ℝ)
-    (hμ : ∀ i, 0 < μ i)
-    (hgram : ∀ i j, inner ℝ (R (w i)) (R (w j)) = if i = j then μ i ^ 2 else 0)
-    (F : X × Y → ℝ) (hF : MemLp F 2 (m.prod ν)) (i : ι) :
-    ∃ hb : MemLp (integralCoefficient m F (R (w i)) (μ i ^ 2)⁻¹) 2 ν,
-      ‖hb.toLp (integralCoefficient m F (R (w i)) (μ i ^ 2)⁻¹)‖ ≤
-        (μ i)⁻¹ * ‖hF.toLp F‖ := by
-  have hnorm : ‖R (w i)‖ = μ i := by
-    apply (sq_eq_sq₀ (norm_nonneg _) (hμ i).le).mp
-    calc
-      ‖R (w i)‖ ^ 2 = inner ℝ (R (w i)) (R (w i)) :=
-        (real_inner_self_eq_norm_sq _).symm
-      _ = μ i ^ 2 := by rw [hgram, if_pos rfl]
-  obtain ⟨hb, hbound⟩ := integralCoefficient_memLp_and_norm_le m ν F hF (R (w i))
-    (μ i ^ 2)⁻¹
-  refine ⟨hb, ?_⟩
-  have hc : |(μ i ^ 2)⁻¹| * ‖R (w i)‖ = (μ i)⁻¹ := by
-    rw [abs_of_nonneg (inv_nonneg.mpr (sq_nonneg _)), hnorm]
-    field_simp
-  simpa only [hc] using hbound
 
 /-- The original coefficients on the first cross arm have the source's μ-independent L2 bound. -/
 theorem harmonicIntegralCoefficient_memLp_and_norm_le

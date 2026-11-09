@@ -17,21 +17,6 @@ def constantOnePrincipalDifferenceHalf (hF : SphereFischerInner)
       (if i=j then (1:ℝ) else 0)) / referenceRadius delta Rstar p L y) •
       constantOneDoubleRaisingHalf hF i j
 
-theorem sphereSobolevInclusionL_constantOnePrincipalDifferenceHalf
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g g2 : MatrixField) (L q delta Rstar : ℝ) (p : ℕ) (y : R3) :
-    sphereSobolevInclusionL (1/2:ℝ) (-(1/2:ℝ)) (by norm_num)
-      (constantOnePrincipalDifferenceHalf hF g g2 L q delta Rstar p y) =
-    (referenceRadius delta Rstar p L y)⁻¹ •
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        (referenceDensityPrincipalFrameCoefficient g g2 L q y i j -
-          (if i=j then (1:ℝ) else 0)) •
-          sphereSobolevAngularCoordinateTransposeL hF hO hD (1/2:ℝ) i
-            (sphereSobolevAngularCoordinateTransposeL hF hO hD (3/2:ℝ) j
-              (sphereSobolevConstantOne (3/2:ℝ)))) := by
-  rw [constantOnePrincipalDifferenceHalf,
-    sphereSobolevInclusionL_sum_constantOneDoubleRaisingHalf hF hO hD]
-  simp only [Finset.smul_sum,div_eq_mul_inv,smul_smul,mul_comm]
 
 theorem exists_uniform_constantOnePrincipalDifferenceHalf_bound
     (hF : SphereFischerInner) (g g2 : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ)

@@ -122,17 +122,4 @@ theorem exists_actual_scalar_zero_physical_reference_form
         (halfInput hO hD F x) (NC g2 δr Ar p q h F x)| := (congrArg abs hi).symm
     _ ≤ _ := hn.2.2
 
-/-- The same common room/Jacobian guard before g2 and every actual profile/input. -/
-theorem exists_retained_actual_scalar_zero_physical_reference_form
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → PhysicalForm hreg δ0 W δ g2 := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_scalar_zero_physical_reference_form g L y0 Φ B ε C ρ H a w hData hg hcalc
-    hF hO hD τ0 hreg δ0 W δ Cm hJac hL g2 hg2
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSZeroPhysicalForm

@@ -159,21 +159,6 @@ def nativeZeroOut (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom �
   sphereSobolevHalfToSphereL2L hO hD (ZH hreg δ0 W g2 δr Ar p hδr hAr q F x)
 local notation "ZO" => nativeZeroOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
 
-/-- Exact graph of the full physical output, with no finite-output requirement. -/
-theorem nativeZeroOut_negative_graph
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) (x : R3) :
-    sphereSobolevInclusionL 0 (-(1/2 : ℝ)) (by norm_num)
-      (sphereSobolevZeroEquiv hO hD (ZO hreg δ0 W g2 δr Ar p hδr hAr q F x)) =
-      CZc g2 δr Ar p q x (UF F x) :=
-  (sphereSobolevHalfToSphereL2L_negative_compatibility hO hD _).trans
-    (nativeZeroHalf_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      hreg δ0 W δ Cm hJac g2 hg2 δr Ar p hδr hAr q hq F hTF x)
 
 /-- Smooth compact full physical zero field supported inside the original finite input support. -/
 theorem nativeZeroOut_regular

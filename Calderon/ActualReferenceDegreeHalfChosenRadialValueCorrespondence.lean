@@ -1,9 +1,6 @@
 import Calderon.ActualReferenceDegreeCommutatorHighJetBlock
 import Calderon.ActualReferenceDegreeHalfChosenSmoothness
 import Calderon.DenseOperatorCanonicalRadialTaylorGraph
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 set_option autoImplicit false
 noncomputable section
 open Set
@@ -38,24 +35,9 @@ lemma referenceRadialDegreeCommutatorHalfFirstFamily_eq_chosen_deriv
   have hGeneric := deriv_operator_radial_high_graph
     (Q := ℝ) (P := R3) (E := SphereSobolev (3/2:ℝ))
     (G := SphereSobolev (1/2:ℝ)) (V := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   have hOperator : (deriv (fun r : ℝ => referenceRadialDegreeCommutatorHalfFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,r))) 0).comp I =
       deriv (fun r : ℝ => referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,r))) 0 := by
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+    try simp only []
     exact hGeneric (referenceRadialEndpointInvertibleLocus g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0)
       (isOpen_referenceRadialEndpointInvertibleLocus g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) I
       (referenceRadialDegreeCommutatorHalfFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) (referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) hIdentity q y 0 hp
@@ -63,14 +45,6 @@ lemma referenceRadialDegreeCommutatorHalfFirstFamily_eq_chosen_deriv
       (contDiffAt_referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,0)) hp)
   have hCanonical := extendOfNorm_eq_of_dense_operator_graph
     (E := SphereSobolev (3/2:ℝ)) (G := SphereSobolev (1/2:ℝ)) (V := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hCanonical
   have hResult := hCanonical I
     (denseRange_sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num))
     (deriv (fun r : ℝ => referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,r))) 0)
@@ -94,24 +68,9 @@ lemma referenceRadialDegreeCommutatorHalfSecondRemainder_eq_chosen_remainder
   have hGeneric := secondTaylorRemainder_operator_radial_high_graph
     (Q := ℝ) (P := R3) (E := SphereSobolev (3/2:ℝ))
     (G := SphereSobolev (1/2:ℝ)) (V := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   have hOperator : (secondTaylorRemainder (fun t : ℝ => referenceRadialDegreeCommutatorHalfFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,t))) r).comp I =
       secondTaylorRemainder (fun t : ℝ => referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,t))) r := by
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+    try simp only []
     exact hGeneric (referenceRadialEndpointInvertibleLocus g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0)
       (isOpen_referenceRadialEndpointInvertibleLocus g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) I
       (referenceRadialDegreeCommutatorHalfFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) (referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) hIdentity
@@ -119,14 +78,6 @@ lemma referenceRadialDegreeCommutatorHalfSecondRemainder_eq_chosen_remainder
       (fun p hp => contDiffAt_referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p hp) q y r hSegment
   have hCanonical := extendOfNorm_eq_of_dense_operator_graph
     (E := SphereSobolev (3/2:ℝ)) (G := SphereSobolev (1/2:ℝ)) (V := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hCanonical
   have hResult := hCanonical I
     (denseRange_sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num))
     (secondTaylorRemainder (fun t : ℝ => referenceRadialDegreeCommutatorHighL g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(y,t))) r)

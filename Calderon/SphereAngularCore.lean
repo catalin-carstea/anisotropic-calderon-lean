@@ -53,26 +53,7 @@ lemma sphereRaising_inner_adjoint (hF : SphereFischerInner) (k : ℕ)
   simp_rw [hF (k + 1) _ _ (hq _) (pderiv_harmonicHomogeneous k _ h hh)]
   exact normalizedFischer_raising_adjoint k q h hh.2
 
-lemma polynomialDivergence_sphere_norm_bound (hF : SphereFischerInner) (k : ℕ)
-    (q : Fin 3 → MvPolynomial (Fin 3) ℝ)
-    (hq : ∀ i, q i ∈ harmonicHomogeneous (k + 1)) :
-    ‖polynomialSphereL2 (polynomialDivergence q)‖ ^ 2 ≤
-      (((k : ℝ) + 3) * (3 + 2 * k)) *
-        ∑ i : Fin 3, ‖polynomialSphereL2 (q i)‖ ^ 2 := by
-  rw [polynomialSphereL2_norm_sq hF k _ (polynomialDivergence_harmonicHomogeneous k q hq)]
-  simp_rw [polynomialSphereL2_norm_sq hF (k + 1) _ (hq _)]
-  simpa using normalizedFischer_divergence_bound k q (fun i => (hq i).1)
 
-lemma sphereRaising_norm_bound (hF : SphereFischerInner) (k : ℕ)
-    (q : Fin 3 → MvPolynomial (Fin 3) ℝ)
-    (hq : ∀ i, q i ∈ harmonicHomogeneous (k + 1)) :
-    ‖polynomialSphereL2 (sphereRaising k q)‖ ^ 2 ≤
-      ((3 + 2 * ((k : ℝ) + 1)) * ((k : ℝ) + 2)) *
-        ∑ i : Fin 3, ‖polynomialSphereL2 (q i)‖ ^ 2 := by
-  rw [polynomialSphereL2_norm_sq hF (k + 2) _ (sphereRaising_harmonicHomogeneous k q hq)]
-  simp_rw [polynomialSphereL2_norm_sq hF (k + 1) _ (hq _)]
-  simpa [sphereRaising] using normalizedFischer_harmonicRaising_bound k q
-    (fun i => (hq i).1) (fun i => (hq i).2)
 
 lemma sphere_fock_difference (hF : SphereFischerInner) (k : ℕ)
     (qp qm : Fin 3 → MvPolynomial (Fin 3) ℝ)

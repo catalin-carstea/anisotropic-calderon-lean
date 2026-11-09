@@ -79,18 +79,6 @@ lemma contDiff_referenceNormalFiveHalfMultiplierFamily_inverse
       (contDiff_referenceNormalFiveHalfMultiplierFamily g L y0 Φ B ε C ρ H a w hData
         hcalc hF hO hD τ0).contDiffAt
 
-lemma sphereSobolevInclusionL_referenceNormalFiveHalfMultiplierFamily
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (p : ℝ × (R3 × ℝ)) (u : SphereSobolev (5/2:ℝ)) :
-    sphereSobolevInclusionL (5/2:ℝ) (3/2:ℝ) (by norm_num)
-      (referenceNormalFiveHalfMultiplierFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p u) =
-      referenceNormalThreeHalfMultiplierFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p
-        (sphereSobolevInclusionL (5/2:ℝ) (3/2:ℝ) (by norm_num) u) :=
-  sphereSobolevInclusionL_nativeFiveHalfCoefficientMulL hcalc hF hO hD τ0
-    (referenceNormalCoefficientJetsFamily4 g L y0 Φ B ε C ρ H a w hData p)
-    (referenceNormalCoefficientJetsFamily3 g L y0 Φ B ε C ρ H a w hData p)
-    (coefficientValue_referenceNormalCoefficientJetsFamily4_eq g L y0 Φ B ε C ρ H a w hData p) u
 
 lemma sphereSobolevInclusionL_referenceNormalFiveHalfMultiplierFamily_inverse
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)

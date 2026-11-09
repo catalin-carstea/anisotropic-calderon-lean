@@ -1,0 +1,125 @@
+{
+  "previous_branch": "trial/full-cuts",
+  "previous_commit": "8872dd50042a10c06d2ea4d3b66ed8c7cde5fd1d",
+  "new_branch": "trial/942-lemma-cuts",
+  "tested_source_commit": "3274f144603dd3c665d455442113696064b4c968",
+  "removed_inventory": "removed-declarations.tsv",
+  "inventory_sha256": "ebc5722c00d8d2e695208c6fc58c3f0d4f4770bc7f64f074f2f1481572e41f62",
+  "declarations_selected": 942,
+  "inventory_names_present_before": 942,
+  "inventory_names_present_after": 0,
+  "named_source_declarations_before": 24042,
+  "named_source_declarations_after": 23100,
+  "inventory_is_exact_compiled_named_source_difference": true,
+  "compiled_environment_checks": [
+    "942 of 942 inventory names present in the compiled environment",
+    "0 of 942 inventory names present in the compiled environment"
+  ],
+  "surviving_previous_paper_map_declarations": 144,
+  "inventory_short_names_mentioned_in_expanded_writeup": 189,
+  "source_modules_edited_in_batch": 481,
+  "source_lines_in_batch": 15679,
+  "project_modules": 3110,
+  "project_modules_recompiled_across_trial": 2993,
+  "unaffected_modules_copied": 117,
+  "project_modules_recompiled_in_passing_build_invocation": 2993,
+  "project_modules_recompiled_during_comparator": [],
+  "modules_with_sorry_warning": [],
+  "theorem": "OAI.AnisotropicCalderon.main",
+  "statement_and_shared_definition_expressions_identical_to_challenge": true,
+  "expression_dump_sha256": "c8c8f43d12162e3160b5bc87f9750660d40c37a4cb4f2e16c65437e0cb28b508",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_graph": {
+    "old_project_constants": 29748,
+    "new_project_constants": 29748,
+    "old_project_modules": 3110,
+    "new_project_modules": 3110,
+    "old_only_names": [
+      "OAI.AnisotropicCalderon.ActualModelCommutatorWords.modelFirstOrder_firstDefect._abel_1_1",
+      "OAI.AnisotropicCalderon.ActualModelCommutatorWords.modelFirstOrder_referenceAdjoint_decomposition._abel_1_1",
+      "OAI.AnisotropicCalderon.ActualNormalizedSecondModelErrorAssembly.normalizedSecondModelErrorDefect_decomposition._abel_1_4",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedFirst.physicalMixedFirstDefect_coefficient_form._abel_1_3",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedNative.physicalMixedNativeDefect_decomposition._abel_1_4",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedNative.physicalMixedNativeRaising_decomposition._abel_1_4",
+      "OAI.AnisotropicCalderon.ActualReferenceDecomposition.referenceAllModeAdjointExpression_coordinate_positive._simp_1_3",
+      "OAI.AnisotropicCalderon.ActualReferenceDecomposition.referenceAllModeAdjointExpression_coordinate_zero._simp_1_3"
+    ],
+    "new_only_names": [
+      "OAI.AnisotropicCalderon.ActualModelCommutatorWords.modelFirstOrder_firstDefect._abel_1_2",
+      "OAI.AnisotropicCalderon.ActualModelCommutatorWords.modelFirstOrder_referenceAdjoint_decomposition._abel_1_2",
+      "OAI.AnisotropicCalderon.ActualNormalizedSecondModelErrorAssembly.normalizedSecondModelErrorDefect_decomposition._abel_1_6",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedFirst.physicalMixedFirstDefect_coefficient_form._abel_1_5",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedNative.physicalMixedNativeDefect_decomposition._abel_1_5",
+      "OAI.AnisotropicCalderon.ActualPhysicalMixedNative.physicalMixedNativeRaising_decomposition._abel_1_5",
+      "OAI.AnisotropicCalderon.ActualReferenceDecomposition.referenceAllModeAdjointExpression_coordinate_positive._simp_1_4",
+      "OAI.AnisotropicCalderon.ActualReferenceDecomposition.referenceAllModeAdjointExpression_coordinate_zero._simp_1_4"
+    ],
+    "names_recorded_in_different_modules": [
+      {
+        "name": "OAI.AnisotropicCalderon.ConformalDepth.referenceMetric.eq_1",
+        "before": "Calderon.ReferenceConformalDepth",
+        "after": "Calderon.DilatedDepthUniform"
+      }
+    ],
+    "same_module_and_name_pairs": false,
+    "old_only_pairs": 9,
+    "new_only_pairs": 9
+  },
+  "stages": {
+    "build": {
+      "command": [
+        "lake",
+        "--no-cache",
+        "--no-ansi",
+        "build"
+      ],
+      "start_utc": "2026-11-08T13:44:38.390338+00:00",
+      "exit_code": 0,
+      "finish_utc": "2026-11-08T15:57:24.022844+00:00"
+    },
+    "theorem": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Check.lean"
+      ],
+      "start_utc": "2026-11-08T15:57:24.038281+00:00",
+      "exit_code": 0,
+      "finish_utc": "2026-11-08T15:57:27.527514+00:00"
+    },
+    "comparator": {
+      "command": [
+        "lake",
+        "comparator",
+        "--config",
+        "ComparatorChallenges/AnisotropicCalderon.json"
+      ],
+      "start_utc": "2026-11-08T15:57:27.532115+00:00",
+      "exit_code": 0,
+      "finish_utc": "2026-11-08T16:54:41.225142+00:00"
+    }
+  },
+  "official_comparator_verdict": "accepted by Lean default kernel",
+  "logs_sha256": {
+    "build": "c58c91dab0f70c3d1b3b4bf351c3c810ea85c058bf56cd15e484fb062f41307d",
+    "theorem": "7789b7ba3191eaf225823b4b22b30e7d5efc387280b5070599f6c36bea6f92b6",
+    "comparator": "94345c09456bcd1a4b3707060e2faa32374c98f1bdd1261eb8f62cd865bae6b8"
+  },
+  "generated_build_setup_files_removed": {
+    "previous": {
+      "files": 2927,
+      "allocated_bytes": 20550238208,
+      "cache_check_exit": 0
+    },
+    "current": {
+      "files": 2994,
+      "allocated_bytes": 23168274432,
+      "cache_check_exit": 0
+    }
+  }
+}

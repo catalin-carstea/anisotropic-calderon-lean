@@ -8,9 +8,7 @@ import Calderon.MixedKernelConstruction.MixedKernelCurrentCommonPair
 import Calderon.MixedKernelConstruction.MixedKernelProductOpenUCP
 import Calderon.MixedKernelConstruction.MixedKernelCenteredRooms
 import Calderon.MixedKernelConstruction.MixedKernelFiniteInterpolation
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideNearOne
 import Calderon.MixedKernelConstruction.MixedKernelAnnulusGeometry
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideCompactBuffer
 import Calderon.MixedKernelConstruction.MixedKernelActualSeparatorAnchors
 import Calderon.MixedKernelConstruction.MixedKernelKnownSideNeighborhood
 import Calderon.MixedKernelConstruction.MixedKernelCompatibleGluing
@@ -386,88 +384,6 @@ theorem stHess_continuous {E : Type*} [TopologicalSpace E] (S : KnownSideSourceD
     ((hX.sub hY).inner (𝕜 := ℝ) (hG1.sub hG2)).sub (hr.mul (hk.mul (hd.clm_apply hG2)))
   exact hH0.sub hE
 
-/-- N60: under N23's exact hypotheses, with N53's `σ, T0, e0` and compact sweep `Q`, ONE `λ0 > 0`
-gives the actual `ProductHessianStrictAt` for the dilated original metrics `S.g_i(λ ·)` and the
-UNSCALED tube phase at every `λ ∈ (0, λ0]` and every sweep point. -/
-theorem tube_scaled_strict_uniform (S : KnownSideSourceData) {c0 η d B M : ℝ} (hc0 : 0 < c0)
-    (hη : 0 < η) (hη10 : η ≤ 1 / 10) (hc0η : 13 * η ≤ c0) (hd : 0 < d) (hB : 0 ≤ B)
-    (hM : B + 3 < M) :
-    ∃ σ T0 e0 : ℝ, 0 < σ ∧ 0 < e0 ∧
-      IsCompact {p : ℝ × R3 × R3 | ‖p.2.2‖ = 1 ∧ -B - 1 ≤ p.2.1 2 ∧ tubeHeight M e0 p.2.1 ≤ T0 ∧
-        min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) ≤ p.1 ∧ p.1 ≤ 2 / c0 + 1 ∧
-        c0 * ‖(p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) - p.2.1‖ ≤
-          min ((p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) 2) (p.2.1 2)} ∧
-      ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 →
-        ∀ p ∈ {p : ℝ × R3 × R3 | ‖p.2.2‖ = 1 ∧ -B - 1 ≤ p.2.1 2 ∧ tubeHeight M e0 p.2.1 ≤ T0 ∧
-          min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) ≤ p.1 ∧ p.1 ≤ 2 / c0 + 1 ∧
-          c0 * ‖(p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) - p.2.1‖ ≤
-            min ((p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) 2) (p.2.1 2)},
-          ProductHessianStrictAt (fun x => S.g1 (lam • x)) (fun x => S.g2 (lam • x))
-            (p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) p.2.1 (tubePhase M e0 p.1 σ) := by
-  obtain ⟨σ, T0, e0, hσ, he0, hQc, hQs⟩ := tube_native_strict_sweep_set hc0 hη hη10 hc0η hd hB hM
-  refine ⟨σ, T0, e0, hσ, he0, hQc, ?_⟩
-  refine exists_uniform_lambda0 hQc (good := fun lam p =>
-    ProductHessianStrictAt (fun x => S.g1 (lam • x)) (fun x => S.g2 (lam • x))
-      (p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) p.2.1 (tubePhase M e0 p.1 σ)) ?_
-  intro q hq
-  have hq' := hq
-  obtain ⟨-, hY2, hT, -⟩ := hq'
-  have hlc : Continuous fun z : ℝ × ℝ × R3 × R3 => z.1 := continuous_fst
-  have hac : Continuous fun z : ℝ × ℝ × R3 × R3 => z.2.1 := continuous_snd.fst
-  have hYc : Continuous fun z : ℝ × ℝ × R3 × R3 => z.2.2.1 := continuous_snd.snd.fst
-  have hXc : Continuous fun z : ℝ × ℝ × R3 × R3 =>
-      z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2 :=
-    (tubeEndpoint_continuous M e0 σ hσ.le).comp continuous_snd
-  have htq : 0 < tubeHeight M e0 q.2.1 := by
-    have := (tube_base_height he0.le hM hY2 hT).1
-    linarith
-  have e1 : (fun x : R3 => S.g1 ((0 : ℝ) • x)) = fun _ => (1 : Matrix (Fin 3) (Fin 3) ℝ) :=
-    funext fun x => by rw [zero_smul]; exact S.g1_origin
-  have e2 : (fun x : R3 => S.g2 ((0 : ℝ) • x)) = fun _ => (1 : Matrix (Fin 3) (Fin 3) ℝ) :=
-    funext fun x => by rw [zero_smul]; exact S.g2_origin
-  have hbase : ProductHessianStrictAt (fun x => S.g1 ((0 : ℝ) • x)) (fun x => S.g2 ((0 : ℝ) • x))
-      (q.2.1 + tubeRadius M e0 q.1 σ q.2.1 • q.2.2) q.2.1 (tubePhase M e0 q.1 σ) := by
-    rw [e1, e2]
-    exact hQs q hq
-  obtain ⟨hG10, hG20, hS0⟩ := (tube_scaled_strict_iff S M e0 q.1 σ 0 _ _ htq).1 hbase
-  obtain ⟨hb1c, hb10⟩ := scaled_inverse_covector_base S.g1 S.g1_admissible S.g1_origin
-    (hlc.smul hXc) (hXc.sub hYc) (p0 := ((0 : ℝ), q)) (zero_smul ℝ _)
-  obtain ⟨hb2c, hb20⟩ := scaled_inverse_covector_base S.g2 S.g2_admissible S.g2_origin
-    (hlc.smul hYc) (stGrad2_continuous M e0 σ hσ.le hac hXc hYc) (p0 := ((0 : ℝ), q))
-    (zero_smul ℝ _)
-  have hloc := eventually_stFieldStrict (p0 := ((0 : ℝ), q))
-    (fun z : ℝ × ℝ × R3 × R3 => MetricOperator.metricOperatorField S.g1
-      (z.1 • (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2)))
-    (fun z : ℝ × ℝ × R3 × R3 => MetricOperator.metricOperatorField S.g2 (z.1 • z.2.2.1))
-    (fun z : ℝ × ℝ × R3 × R3 => ConnectionError.inverseMetricField
-      (MetricOperator.metricOperatorField S.g1)
-      (z.1 • (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2))
-      ((z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2) - z.2.2.1))
-    (fun z : ℝ × ℝ × R3 × R3 => ConnectionError.inverseMetricField
-      (MetricOperator.metricOperatorField S.g2) (z.1 • z.2.2.1)
-      (stGrad2 M e0 z.2.1 σ (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2) z.2.2.1))
-    (fun z : ℝ × ℝ × R3 × R3 => stHess S M e0 z.2.1 σ z.1
-      (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2) z.2.2.1)
-    ((MetricOperator.contDiff_metricOperatorField S.g1 S.g1_admissible).continuous.comp
-      (hlc.smul hXc))
-    ((MetricOperator.contDiff_metricOperatorField S.g2 S.g2_admissible).continuous.comp
-      (hlc.smul hYc))
-    (scaled_metricOperatorField_zero S.g1 S.g1_origin _)
-    (scaled_metricOperatorField_zero S.g2 S.g2_origin _)
-    hb1c hb2c (fun h => hG10 (hb10.symm.trans h)) (fun h => hG20 (hb20.symm.trans h))
-    (stHess_continuous S M e0 σ hσ.le (hlc.comp continuous_fst) (hac.comp continuous_fst)
-      (hXc.comp continuous_fst) (hYc.comp continuous_fst) continuous_snd.fst continuous_snd.snd)
-    hS0
-  have hpos : ∀ᶠ z : ℝ × ℝ × R3 × R3 in 𝓝 ((0 : ℝ), q), 0 < tubeHeight M e0 z.2.2.1 :=
-    ((st_height_continuous M e0).comp hYc).continuousAt.eventually (lt_mem_nhds htq)
-  have hG1e : ∀ᶠ z : ℝ × ℝ × R3 × R3 in 𝓝 ((0 : ℝ), q),
-      (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2) - z.2.2.1 ≠ 0 :=
-    (hXc.sub hYc).continuousAt.eventually_ne hG10
-  have hG2e : ∀ᶠ z : ℝ × ℝ × R3 × R3 in 𝓝 ((0 : ℝ), q),
-      stGrad2 M e0 z.2.1 σ (z.2.2.1 + tubeRadius M e0 z.2.1 σ z.2.2.1 • z.2.2.2) z.2.2.1 ≠ 0 :=
-    (stGrad2_continuous M e0 σ hσ.le hac hXc hYc).continuousAt.eventually_ne hG20
-  filter_upwards [hpos, hG1e, hG2e, hloc] with z hz1 hz2 hz3 hz4
-  exact (tube_scaled_strict_iff S M e0 z.2.1 σ z.1 _ _ hz1).2 ⟨hz2, hz3, hz4⟩
 
 /-- N61: the actual tube height is `C^∞`. -/
 theorem st_height_contDiff (M e0 : ℝ) : ContDiff ℝ ∞ (tubeHeight M e0) := by
@@ -636,38 +552,6 @@ theorem exists_uniform_dilation_of_compact_tube_strictness
   filter_upwards [hpos, hG1e, hG2e, hloc] with z hz1 hz2 hz3 hz4
   exact (tube_scaled_strict_iff S M e0 z.2.1 σ z.1 _ _ hz1).2 ⟨hz2, hz3, hz4⟩
 
-/-- N66: ONE witness triple `σ, T0, e0` simultaneously gives all N23 seed/target inequalities, `0 < T0`,
-compactness of the literal sweep `Q` and ONE `λ0 > 0` with actual dilated strictness on `Q`. -/
-theorem tube_scaled_strict_coherent (S : KnownSideSourceData) {c0 η d B M : ℝ} (hc0 : 0 < c0)
-    (hη : 0 < η) (hη10 : η ≤ 1 / 10) (hc0η : 13 * η ≤ c0) (hd : 0 < d) (hB : 0 ≤ B)
-    (hM : B + 3 < M) :
-    ∃ σ T0 e0 : ℝ, 0 < σ ∧ σ ≤ η ∧ σ ≤ 1 ∧ 0 < T0 ∧
-      1 < c0 * min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) * T0 ^ σ ∧ 0 < e0 ∧ e0 ≤ 1 ∧
-      (∀ (D : ℝ) (Y : R3), d ≤ D → -B - 1 ≤ Y 2 → Y 2 ≤ B → Y 0 ^ 2 + Y 1 ^ 2 ≤ B ^ 2 →
-        min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) < D / tubeHeight M e0 Y ^ (1 + σ)) ∧
-      IsCompact {p : ℝ × R3 × R3 | ‖p.2.2‖ = 1 ∧ -B - 1 ≤ p.2.1 2 ∧ tubeHeight M e0 p.2.1 ≤ T0 ∧
-        min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) ≤ p.1 ∧ p.1 ≤ 2 / c0 + 1 ∧
-        c0 * ‖(p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) - p.2.1‖ ≤
-          min ((p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) 2) (p.2.1 2)} ∧
-      ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 →
-        ∀ p ∈ {p : ℝ × R3 × R3 | ‖p.2.2‖ = 1 ∧ -B - 1 ≤ p.2.1 2 ∧ tubeHeight M e0 p.2.1 ≤ T0 ∧
-          min 1 (d / (2 * (M + B + B ^ 2) ^ 2)) ≤ p.1 ∧ p.1 ≤ 2 / c0 + 1 ∧
-          c0 * ‖(p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) - p.2.1‖ ≤
-            min ((p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) 2) (p.2.1 2)},
-          ProductHessianStrictAt (fun x => S.g1 (lam • x)) (fun x => S.g2 (lam • x))
-            (p.2.1 + tubeRadius M e0 p.1 σ p.2.1 • p.2.2) p.2.1 (tubePhase M e0 p.1 σ) := by
-  obtain ⟨σ, T0, e0, hσ, hση, hσ1, hT0pos, hT0, he0, he01, htgt, hS⟩ :=
-    tube_native_strict_sweep_base_pos hc0 hη hη10 hc0η hd hB hM
-  have hQc := tubeSweep_isCompact M e0 σ c0 B T0 (min 1 (d / (2 * (M + B + B ^ 2) ^ 2)))
-    (2 / c0 + 1) hσ.le he0
-  refine ⟨σ, T0, e0, hσ, hση, hσ1, hT0pos, hT0, he0, he01, htgt, hQc, ?_⟩
-  refine exists_uniform_dilation_of_compact_tube_strictness S M e0 σ hσ.le hQc ?_ ?_
-  · rintro ⟨a, Y, w⟩ ⟨-, hY2, hT, -⟩
-    have h1 := (tube_base_height he0.le hM hY2 hT).1
-    show 0 < tubeHeight M e0 Y
-    linarith
-  · rintro ⟨a, Y, w⟩ ⟨hw, hY2, hT, ha1, ha2, hsep⟩
-    exact hS a Y w hw hY2 hT ha1 ha2 (not_lt.2 hsep)
 
 /-- N67: exact target coverage: in actual tube coordinates `a = ‖X-Y‖/t^(1+σ)`, `w = (X-Y)/‖X-Y‖`, a target
 pair with the strict level gap is either in the literal coarse cone or strictly inside the unseeded region. -/
@@ -937,42 +821,6 @@ theorem tube_ray_reaches_seed {M e0 c σ c0 s : ℝ} {Y w : R3} (hc0 : 0 < c0) (
     tube_ray_far_in_seed hc0 hM he0 ht1 hσ hw (le_max_right _ _), fun s' hss' => ?_⟩
   exact (tube_phase_pos_ray_iff hc ht (by linarith) hw).2 (by linarith)
 
-/-- N81: every strict-outside pair has an actual continuous radial path (center fixed) inside
-`strictOutside(c)`, with radius at most its endpoint radius, ending in the literal coarse cone. -/
-theorem tube_ray_path_to_seed {M e0 c σ c0 : ℝ} {X Y : R3} (hc0 : 0 < c0) (hM : 0 ≤ M)
-    (he0 : 0 ≤ e0) (ht1 : 1 ≤ tubeHeight M e0 Y) (hσ : 0 ≤ σ) (hc : 0 ≤ c)
-    (hz : 0 < tubePhase M e0 c σ (X, Y)) :
-    ∃ (a b : ℝ) (f : ℝ → R3 × R3), a ≤ b ∧ ContinuousOn f (uIcc a b) ∧ f a = (X, Y) ∧
-      (∀ s ∈ uIcc a b, (f s).2 = Y ∧ 0 < tubePhase M e0 c σ (f s) ∧ ‖(f s).1 - (f s).2‖ ≤ b) ∧
-      min ((f b).1 2) ((f b).2 2) < c0 * ‖(f b).1 - (f b).2‖ := by
-  have ht : 0 < tubeHeight M e0 Y := by linarith
-  have htp : 0 < tubeHeight M e0 Y ^ (1 + σ) := Real.rpow_pos_of_pos ht _
-  have hlev := (tube_phase_pos_iff hc ht).1 hz
-  have hrD : tubeRadius M e0 c σ Y < ‖X - Y‖ := by
-    rw [lt_div_iff₀ htp] at hlev
-    exact hlev
-  have hr0 : 0 ≤ tubeRadius M e0 c σ Y := mul_nonneg hc htp.le
-  have hD : 0 < ‖X - Y‖ := hr0.trans_lt hrD
-  obtain ⟨w, hwdef⟩ : ∃ w : R3, w = ‖X - Y‖⁻¹ • (X - Y) := ⟨_, rfl⟩
-  have hw : ‖w‖ = 1 := by
-    rw [hwdef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hD.ne']
-  have hX : Y + ‖X - Y‖ • w = X := by
-    rw [hwdef, smul_smul, mul_inv_cancel₀ hD.ne', one_smul, add_sub_cancel]
-  obtain ⟨s1, hs1, hseed, hpos⟩ :=
-    tube_ray_reaches_seed (s := ‖X - Y‖) hc0 hM he0 ht1 hσ hw hc hrD
-  refine ⟨‖X - Y‖, s1, fun s => (Y + s • w, Y), hs1, ?_, ?_, ?_, ?_⟩
-  · exact ((continuous_const.add (continuous_id.smul continuous_const)).prodMk
-      continuous_const).continuousOn
-  · show (Y + ‖X - Y‖ • w, Y) = (X, Y)
-    rw [hX]
-  · intro s hs
-    rw [uIcc_of_le hs1] at hs
-    have hs0 : 0 ≤ s := hD.le.trans hs.1
-    refine ⟨rfl, hpos s hs.1, ?_⟩
-    show ‖(Y + s • w) - Y‖ ≤ s1
-    rw [add_sub_cancel_left, norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_nonneg hs0]
-    exact hs.2
-  · exact hseed
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

@@ -1,4 +1,4 @@
-import Calderon.ActualFiberPhysicalCoefficientNormalization
+import Calderon.ActualPhysicalMetricNormalization
 import Calderon.SmoothPositiveCoefficientNativeCoercivity
 
 /-! Actual exp(depth)-weighted principal coefficient; compact derived native coercivity. -/
@@ -71,16 +71,6 @@ theorem isCoercive_referencePhysicalNormalizedEnergy (p : ℝ × (R3 × ℝ)) :
     (referencePhysicalNormalizedPrincipalCoefficient_posDef g L y0 Φ B ε C ρ H a w hData p)
     (memLp_referencePhysicalNormalizedEnergyIntegrand g hg L y0 Φ B ε C ρ H a w hData p)
 
-include hg hData in
-theorem principalCoefficient_referencePhysicalPullback_eq_radius_smul_normalized
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) (hr0 : r ≠ 0)
-    (z : R3) (hz : z ∈ closedBall (0 : R3) 2) :
-    principalCoefficient (pullbackMetric (fun x => g (q • x))
-      (fun x => referenceFramedPhysicalEndpoint g L Φ (q,((y,r),x)))) z =
-      |r| • referencePhysicalNormalizedPrincipalCoefficient g L Φ H (q,(y,r)) z :=
-  principalCoefficient_referencePhysicalPullback_eq
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr hr0 z hz
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referencePhysicalNormalizedPrincipalCoefficient
@@ -88,4 +78,3 @@ end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referencePhysicalNormalizedPrincipalCoefficient_posDef
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.memLp_referencePhysicalNormalizedEnergyIntegrand
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.isCoercive_referencePhysicalNormalizedEnergy
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.principalCoefficient_referencePhysicalPullback_eq_radius_smul_normalized

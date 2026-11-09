@@ -9,25 +9,6 @@ open scoped BigOperators ContDiff Distributions
 namespace OAI.AnisotropicCalderon.ExteriorSource.FixedSourceJetFrame
 open EnergyBridge DirichletFamily MetricVolume
 
-theorem fderiv_radiusTwoSmoothSourceResponse_sum_smul
-    {ι : Type*} [Fintype ι]
-    (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (s : ι → 𝓓(fixedExteriorSourceOpens, ℝ)) (a : ι → ℝ)
-    (x : R3) (hx : x ∈ (radiusTwoOpens : Set R3)) :
-    fderiv ℝ (radiusTwoSmoothSourceResponse fixedDirichletRegularity fixedSobolevCalculus g hg
-      (∑ j, a j • s j)) x =
-      ∑ j, a j • fderiv ℝ
-        (radiusTwoSmoothSourceResponse fixedDirichletRegularity fixedSobolevCalculus g hg (s j)) x := by
-  classical
-  let L : 𝓓(fixedExteriorSourceOpens, ℝ) →ₗ[ℝ] (R3 →L[ℝ] ℝ) :=
-    { toFun := fun f => fderiv ℝ
-        (radiusTwoSmoothSourceResponse fixedDirichletRegularity fixedSobolevCalculus g hg f) x
-      map_add' := fun f h => radiusTwoSmoothSourceResponse_fderiv_add
-        fixedDirichletRegularity fixedSobolevCalculus g hg f h x hx
-      map_smul' := fun c f => radiusTwoSmoothSourceResponse_fderiv_smul
-        fixedDirichletRegularity fixedSobolevCalculus g hg c f x hx }
-  change L (∑ j, a j • s j) = ∑ j, a j • L (s j)
-  simp only [map_sum, map_smul]
 
 theorem radiusTwoSourceEuclideanCoordinates_eq_sum_smul
     (g : MatrixField) (hg : IsAdmissibleMetric g)

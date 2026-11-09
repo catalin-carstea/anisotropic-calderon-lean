@@ -1,4 +1,5 @@
-import Calderon.ActualMixedKernelOneDensityTwoUniformBounds
+import Calderon.ActualKnownSidePoissonDensity
+import Calderon.ActualUpperAnnularSeedDensity
 import Calderon.MixedKernelConstruction.MixedKernelCylinderBoundary
 
 set_option autoImplicit false

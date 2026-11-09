@@ -33,29 +33,7 @@ theorem unitBall_dirichletForcing_add
         (TauCeti.PDE.dirichletForcing_apply (mu := (volume : Measure R3))
           (Omega := ballOpens) d v).symm
 
-theorem ordinaryPrincipalL_energy_of_field_eq
-    (hcalc : FixedSobolevCalculus) (s : ℕ) (F : SmoothCoefficientMatrix (s + 2))
-    (A : R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (hField : coefficientMatrixField (s + 2) F = A)
-    (E : BallSobolev (s + 2)) (v : BallH1Zero) :
-    TauCeti.PDE.dirichletForcing (mu := (volume : Measure R3)) (Omega := ballOpens)
-      (TauCeti.Wkp.value (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2) s
-        (ordinaryPrincipalL hcalc s F E)) v =
-      TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens)
-        A (0 : R3 → R3) (0 : R3 → ℝ)
-        (TauCeti.Wkp.firstOrder (mu := (volume : Measure R3)) (Omega := ballOpens)
-          (p := 2) (s + 1) E) (v : BallH1) := by
-  have hNative := ordinaryPrincipalL_energy hcalc s F E v
-  have hEnergy := congrArg (fun B : R3 → Matrix (Fin 3) (Fin 3) ℝ =>
-    TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens)
-      B (0 : R3 → R3) (0 : R3 → ℝ)
-      (TauCeti.Wkp.firstOrder (mu := (volume : Measure R3)) (Omega := ballOpens)
-        (p := 2) (s + 1) E) (v : BallH1)) hField
-  exact hNative.trans hEnergy
 
-theorem eq_add_of_eq_of_eq_add {x y z w d : ℝ}
-    (hxy : x = y) (hxz : x = z + d) (hzw : z = w) : y = w + d :=
-  hxy.symm.trans (hxz.trans (congrArg (fun t : ℝ => t + d) hzw))
 
 theorem unitBall_dirichletForcing_value_add (s : ℕ)
     (P D : BallSobolev s) (v : BallH1Zero) :

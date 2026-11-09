@@ -2,7 +2,6 @@ import Calderon.ActualHigherSFormation
 import Calderon.ActualFullECanonicalEndpoints
 import Calderon.SphereSobolevPairing
 import Calderon.ActualWeightedHorizontalGreen
-import Calderon.ActualHigherSErrorSplit
 
 /-! Actual pointwise transfer identities on finite INPUTS tested against `IH (u y)`: every literal
 higher-S term in which the original low quotient `LQ_i` acts on an INCLUDED vector (`E_j`,
@@ -48,9 +47,6 @@ lemma pp_add_right (x : Half) (u v : Neg) : PP x (u + v) = PP x u + PP x v :=
 lemma pp_sub_right (x : Half) (u v : Neg) : PP x (u - v) = PP x u - PP x v := by
   unfold sphereSobolevDualPairing; exact inner_sub_right x u v
 
-lemma pp_sum_right (x : Half) (f : Fin 3 → Neg) :
-    PP x (∑ i : Fin 3, f i) = ∑ i : Fin 3, PP x (f i) :=
-  halfPairing_sum_right Finset.univ x f
 
 lemma pp_zero_left (v : Neg) : PP (0 : Half) v = 0 := halfPairing_zero_left v
 
@@ -120,14 +116,6 @@ theorem exists_actual_reverse_family (hreg : FixedDirichletRegularity) :
       g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg
   exact ⟨δE, hδE, _, fun i t ht => (hSm i t ht).2.2.1, hPairE⟩
 
-/-- The reverse pairing alone (from the same family theorem). -/
-theorem exists_actual_reverse_pairing (hreg : FixedDirichletRegularity) :
-    ∃ δE : ℝ, 0 < δE ∧ ∃ e : Fin 3 → Tpar → Hi →L[ℝ] Half,
-      ∀ i : Fin 3, ∀ t ∈ ParamRoom δE, ∀ u v : Hi,
-        PP (EH i t u) (JL (IH v)) = PP (IH u) (JL (e i t v)) := by
-  obtain ⟨δE, hδE, e, _hS, hP⟩ := exists_actual_reverse_family hF hO hD g L y0 Φ B ε C ρ H a w
-    hData hg hcalc τ0 hreg
-  exact ⟨δE, hδE, e, hP⟩
 
 /-! ### Profile section (same variable order as the formation profile section) -/
 section Profile
@@ -266,76 +254,6 @@ attribute [local irreducible] HigherSOutputConclusions HigherSSignedTransferAt
 
 /-! ## 3. FINAL actual theorem: room and reverse family BEFORE every profile parameter -/
 
-/-- Room witnesses `δ0, W, δ` and the genuine reverse family `e` (germs AND pairing from one
-witness) are chosen from the original geometry only. Then for EVERY radius profile, every
-`q ∈ [0,1]` and every finite input whose profile map lands in `ParamRoom δ` on its support:
-the formation output conclusions and the three signed transfer identities hold. -/
-theorem higherS_signed_transfer_actual (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    ∃ δ0 : ℝ, 0 < δ0 ∧ ∃ W : CoeffRoom δ0, ∃ δ : ℝ, 0 < δ ∧ δ ≤ ρ ∧
-    ∃ e : Fin 3 → Tpar → Hi →L[ℝ] Half,
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ContDiffAt ℝ ∞ (e i) t) ∧
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u v : Hi,
-        PP (EH i t u) (JL (IH v)) = PP (IH u) (JL (e i t v))) ∧
-      ∀ (δr Ar : ℝ) (hδr : 0 < δr) (hAr : 0 < Ar) (p : ℕ) (q : ℝ), q ∈ Icc (0 : ℝ) 1 →
-        ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-          (∀ x ∈ tsupport (F0 : R3 → SphereL2), higherSParam L δr Ar p q x ∈ ParamRoom δ) →
-          HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p hδr hAr q hreg δ0 W g2 F0 ∧
-          HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-            δr Ar p q g2 e F0 := by
-  let hC := higherSUniformFormationContract_proof hF hO hD g L y0 Φ B ε C ρ H a w hData hg
-    hcalc τ0 hreg hKernel g2 hg2
-  have hCF : HigherSUniformFormationContract hF hO hD g L y0 Φ B ε C ρ H a w hData hg
-      hcalc τ0 hreg g2 := hC
-  unfold HigherSUniformFormationContract at hCF
-  let δ0 := Classical.choose hCF
-  have hC0 := Classical.choose_spec hCF
-  have hδ0 : 0 < δ0 := hC0.1
-  let W := Classical.choose hC0.2
-  have hCW := Classical.choose_spec hC0.2
-  let δF := Classical.choose hCW
-  have hCF0 := Classical.choose_spec hCW
-  have hδF : 0 < δF := hCF0.1
-  have hδFρ : δF ≤ ρ := hCF0.2.2.1
-  have hΩF := hCF0.2.2.2.1
-  have hAll := hCF0.2.2.2.2
-  obtain ⟨δE, hδE, e, hSmE, hPairE⟩ := exists_actual_reverse_family hF hO hD g L y0 Φ B ε C ρ H a w
-    hData hg hcalc τ0 hreg
-  let hRG := exists_finiteRoomGuard hcalc hF hO hD τ0 g L y0 Φ B ε C ρ H a w hData hreg
-  let lam := Classical.choose hRG
-  have hRG1 := Classical.choose_spec hRG
-  let Lam := Classical.choose hRG1
-  have hRG2 := Classical.choose_spec hRG1
-  let dG := Classical.choose hRG2
-  have hFin := Classical.choose_spec hRG2
-  have hdG : 0 < dG := hFin.2.1
-  have hJac : ∀ z ∈ commonRoom y0 ρ dG, ∀ ξ : UnitSphere,
-      (referenceFramedNormalizedJacobian g L Φ (z.1,(z.2,ξ.val))).IsInvertible :=
-    fun z hz => (hFin.2.2.2 z hz).2.2.2.2
-  let δ := min δF (min dG δE)
-  have hδ : 0 < δ := lt_min hδF (lt_min hdG hδE)
-  have hδF' : δ ≤ δF := min_le_left _ _
-  have hδG : δ ≤ dG := (min_le_right _ _).trans (min_le_left _ _)
-  have hδE' : δ ≤ δE := (min_le_right _ _).trans (min_le_right _ _)
-  have hSm : ∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ContDiffAt ℝ ∞ (e i) t :=
-    fun i t ht => hSmE i t (paramRoom_mono y0 ρ hδE' ht)
-  have hPair : ∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u v : Hi,
-      PP (EH i t u) (JL (IH v)) = PP (IH u) (JL (e i t v)) :=
-    fun i t ht u v => hPairE i t (paramRoom_mono y0 ρ hδE' ht) u v
-  refine ⟨δ0, hδ0, W, δ, hδ, hδF'.trans hδFρ, e, hSm, hPair, ?_⟩
-  intro δr Ar hδr hAr p q hq F0 hT
-  have hTF : ∀ x ∈ tsupport (F0 : R3 → SphereL2), higherSParam L δr Ar p q x ∈ ParamRoom δF :=
-    fun x hx => paramRoom_mono y0 ρ hδF' (hT x hx)
-  have hOut := hAll δr Ar hδr hAr p q hq F0 hTF
-  refine ⟨hOut, ?_⟩
-  have hRoom : ∀ x ∈ tsupport (F0 : R3 → SphereL2),
-      HigherSRoomAt hF hO hD g L y0 Φ B ε C ρ H a w hData hcalc τ0 δr Ar p q δ x :=
-    fun x hx => higherSRoomAt_of_mem_paramRoom hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p hδr hAr q δF δ dG hδF' hδG hΩF hJac x (hT x hx)
-  exact higherSSignedTransferAt_of_output hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q hreg hq δ0 W δ F0 hRoom e
-    (fun i x hx u v => hPair i _ (hT x hx) u v) g2 hOut
 
 end Actual
 

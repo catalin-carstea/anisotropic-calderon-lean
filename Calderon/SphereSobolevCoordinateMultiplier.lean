@@ -159,21 +159,6 @@ theorem radialDriftTraceL_adjoint_eq_neg_add (hF : SphereFischerInner)
     _ = (ContinuousLinearMap.adjoint T u + T u + M u) - T u - M u := by abel
     _ = _ := by rw [h]; simp
 
-theorem radialDriftTraceL_adjoint_constant_one (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (d : R3) :
-    ContinuousLinearMap.adjoint (radialDriftTraceL hF hO hD d)
-      (polynomialSphereL2 (C 1)) =
-        -∑ i : Fin 3, (d i) • polynomialSphereL2 (X i) := by
-  have hp : C (1 : ℝ) ∈ harmonicHomogeneous 0 :=
-    ⟨isHomogeneous_C (Fin 3) 1, by simp [laplacian]⟩
-  have hT := radialDriftTraceL_constant hF hO hD d
-    ⟨polynomialSphereL2 (C 1), polynomialSphereL2_mem 0 _ hp⟩
-  change radialDriftTraceL hF hO hD d (polynomialSphereL2 (C 1)) = 0 at hT
-  rw [radialDriftTraceL_adjoint_eq_neg_add, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.neg_apply, hT]
-  simp only [neg_zero, zero_sub, sphereLinearCoordinateMulL, ContinuousLinearMap.sum_apply,
-    ContinuousLinearMap.smul_apply, sphereCoordinateMulL_polynomial, map_one, mul_one]
 
 def sphereSobolevLinearCoordinateMulL (hF : SphereFischerInner)
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -244,60 +229,7 @@ def sphereSobolevAdjointCoordinateL (hF : SphereFischerInner)
   (sphereSobolevRadialDriftAdjointL hF hO hD s d).comp
     (sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single i 1))
 
-theorem norm_sphereSobolevAdjointCoordinateL_le (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (d : R3) (i : Fin 3) :
-    ‖sphereSobolevAdjointCoordinateL hF hO hD s d i‖ ≤
-      ((2 * ∑ j : Fin 3, |d j|) * radialDriftSobolevBound (-s)) *
-        (2 * (radialDriftSobolevBound s + radialDriftSobolevBound (-s))) := by
-  have hweight : (∑ j : Fin 3, |(EuclideanSpace.single i (1 : ℝ)) j|) = 1 := by
-    calc
-      _ = ∑ j : Fin 3, if j = i then (1 : ℝ) else 0 := by
-        apply Finset.sum_congr rfl
-        intro j hj
-        rw [EuclideanSpace.single_apply]
-        split_ifs <;> norm_num
-      _ = 1 := by simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  have hM : ‖sphereSobolevLinearCoordinateMulL hF hO hD s (EuclideanSpace.single i 1)‖ ≤
-      2 * (radialDriftSobolevBound s + radialDriftSobolevBound (-s)) := by
-    simpa only [hweight, mul_one] using
-      norm_sphereSobolevLinearCoordinateMulL_le hF hO hD s (EuclideanSpace.single i 1)
-  have hC : 0 ≤ (2 * ∑ j : Fin 3, |d j|) * radialDriftSobolevBound (-s) := by
-    apply mul_nonneg
-    · exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun j hj => abs_nonneg (d j))
-    · exact le_trans (show (0 : ℝ) ≤ 1 by norm_num) (le_max_left _ _)
-  exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-    (mul_le_mul (norm_sphereSobolevRadialDriftAdjointL_le hF hO hD s d) hM
-      (norm_nonneg _) hC)
 
-theorem sphereSobolevAdjointCoordinateL_zeroEquiv (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (d : R3) (i : Fin 3) (u : SphereL2) :
-    sphereSobolevAdjointCoordinateL hF hO hD 0 d i (sphereSobolevZeroEquiv hO hD u) =
-      sphereSobolevZeroEquiv hO hD
-        (ContinuousLinearMap.adjoint (radialDriftTraceL hF hO hD d)
-          (sphereCoordinateMulL i u)) := by
-  have hM : sphereLinearCoordinateMulL (EuclideanSpace.single i 1) = sphereCoordinateMulL i := by
-    have hterm (j : Fin 3) :
-        (EuclideanSpace.single i (1 : ℝ)) j • sphereCoordinateMulL j =
-          if j = i then sphereCoordinateMulL i else 0 := by
-      rw [EuclideanSpace.single_apply]
-      by_cases hji : j = i
-      · subst j
-        simp only [ite_true, one_smul]
-      · simp only [hji, ite_false]
-        change (0 : ℝ) • sphereCoordinateMulL j = 0
-        exact _root_.zero_smul ℝ (sphereCoordinateMulL j)
-    change (∑ j : Fin 3, (EuclideanSpace.single i (1 : ℝ)) j • sphereCoordinateMulL j) = _
-    calc
-      _ = ∑ j : Fin 3, if j = i then sphereCoordinateMulL i else 0 :=
-        Finset.sum_congr rfl (fun j hj => hterm j)
-      _ = _ := by simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  change sphereSobolevRadialDriftAdjointL hF hO hD 0 d
-    (sphereSobolevLinearCoordinateMulL hF hO hD 0 (EuclideanSpace.single i 1)
-      (sphereSobolevZeroEquiv hO hD u)) = _
-  rw [sphereSobolevLinearCoordinateMulL_zeroEquiv, hM,
-    sphereSobolevRadialDriftAdjointL_zeroEquiv]
 
 theorem contDiff_sphereSobolevRadialDriftAdjointL (hF : SphereFischerInner)
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -334,10 +266,5 @@ theorem contDiff_sphereSobolevRadialDriftAdjointL (hF : SphereFischerInner)
     hfinite.contDiffOn.congr (fun d hd => hA d)
   exact contDiffOn_univ.mp hactualOn
 
-theorem contDiff_sphereSobolevAdjointCoordinateL (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (i : Fin 3) :
-    ContDiff ℝ ⊤ (fun d : R3 => sphereSobolevAdjointCoordinateL hF hO hD s d i) := by
-  exact (contDiff_sphereSobolevRadialDriftAdjointL hF hO hD s).clm_comp contDiff_const
 
 end OAI.AnisotropicCalderon.SphereHarmonic

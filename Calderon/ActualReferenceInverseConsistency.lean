@@ -90,44 +90,5 @@ theorem referenceStrongDriftFamily_inverse_firstOrder_eq
   exact (TauCeti.PDE.eq_weakSolutionDirichlet (mu := (volume : Measure R3)) (Omega := ballOpens) hcoeff hc hs).trans
     (TauCeti.PDE.eq_weakSolutionDirichlet (mu := (volume : Measure R3)) (Omega := ballOpens) hcoeff hc ht').symm
 
-theorem exists_reference_commonRadius_allOrder_inverse_consistent
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) :
-    ∃ lam Lam delta : ℝ, 0 < lam ∧ 0 < delta ∧ delta ≤ ρ ∧
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ y : R3, ‖y-y0‖ ≤ ρ → ∀ r : ℝ, |r| ≤ delta →
-        UnitBallSmallDriftData (fun z => a ((q,(y,r)),z))
-          (fun z => conformalReferenceWeightedFramedDrift g L Φ H w ((q,(y,r)),z)) lam ∧
-        (∀ s : ℕ,
-          (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r)).IsInvertible) ∧
-        ∀ (s t : ℕ) (f : BallSobolev s) (F : BallSobolev t),
-          TauCeti.Wkp.value (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2) s f = TauCeti.Wkp.value (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2) t F →
-          strongDirichletProjectionL s
-            ((referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q (y,r)).inverse f) =
-          strongDirichletProjectionL t
-            ((referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc t q (y,r)).inverse F) := by
-  have hWeakRoom := exists_reference_commonRadius_weakDriftData
-    g L y0 Φ B ε C ρ H a w hData
-  rcases hWeakRoom with ⟨lam,Lam,delta,hlam,hd,hdρ,hUE,hWeak⟩
-  refine ⟨lam,Lam,delta,hlam,hd,hdρ,?_⟩
-  intro q hq y hy r hr
-  have hrρ : |r| ≤ ρ := hr.trans hdρ
-  have hyBall : y ∈ closedBall y0 ρ := by
-    simpa only [mem_closedBall,dist_eq_norm] using hy
-  have hp : (q,(y,r)) ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ) :=
-    ⟨hq,hyBall,abs_le.mp hrρ⟩
-  have hPointUE : TauCeti.PDE.UniformlyEllipticOn (ballOpens : Set R3)
-      (fun z => a ((q,(y,r)),z)) lam Lam := hUE _ hp
-  have hPointWeak : UnitBallSmallDriftData (fun z => a ((q,(y,r)),z))
-      (fun z => conformalReferenceWeightedFramedDrift g L Φ H w ((q,(y,r)),z)) lam :=
-    hWeak q hq y hy r hr
-  have hPointSmall : ∀ z ∈ (ballOpens : Set R3),
-      ‖conformalReferenceWeightedFramedDrift g L Φ H w ((q,(y,r)),z)‖ ≤ lam/4 :=
-    hPointWeak.1
-  refine ⟨hPointWeak,?_,?_⟩
-  · intro s
-    exact referenceStrongDriftFamily_isInvertible_of_smallDrift
-      g L y0 Φ B ε C ρ H a w hData hcalc hreg s q (y,r) lam Lam hPointUE hPointSmall
-  · intro s t f F hValue
-    exact referenceStrongDriftFamily_inverse_firstOrder_eq
-      g L y0 Φ B ε C ρ H a w hData hcalc hreg s t q (y,r) lam Lam hPointUE hPointSmall f F hValue
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

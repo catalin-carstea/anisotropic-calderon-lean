@@ -112,20 +112,7 @@ def commonSupportWeightedDriftOperator (hcalc : FixedSobolevCalculus) (s : ℕ)
     (L : ℝ) (p : R3 × ℝ) : StrongDirichletSpace s →L[ℝ] BallSobolev s :=
   (-L*p.2) • commonSupportWeightedDriftBaseOperator hcalc s w hw b hb K hK hz p
 
-theorem contDiff_commonSupportWeightedDriftOperator (hcalc : FixedSobolevCalculus) (s : ℕ)
-    (w : (R3 × ℝ) × R3 → ℝ) (hw : ContDiff ℝ ∞ w)
-    (b : (R3 × ℝ) × R3 → R3) (hb : ContDiff ℝ ∞ b)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ p z, z ∉ K → w (p,z)=0) (L : ℝ) :
-    ContDiff ℝ ∞ (commonSupportWeightedDriftOperator hcalc s w hw b hb K hK hz L) :=
-  (contDiff_const.mul contDiff_snd).smul
-    (contDiff_commonSupportWeightedDriftBaseOperator hcalc s w hw b hb K hK hz)
 
-theorem commonSupportWeightedDriftOperator_zero (hcalc : FixedSobolevCalculus) (s : ℕ)
-    (w : (R3 × ℝ) × R3 → ℝ) (hw : ContDiff ℝ ∞ w)
-    (b : (R3 × ℝ) × R3 → R3) (hb : ContDiff ℝ ∞ b)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ p z, z ∉ K → w (p,z)=0) (L : ℝ) (y : R3) :
-    commonSupportWeightedDriftOperator hcalc s w hw b hb K hK hz L (y,0) = 0 := by
-  simp [commonSupportWeightedDriftOperator]
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
@@ -147,21 +134,4 @@ theorem commonSupportWeightedDriftOperator_value_ae (hcalc : FixedSobolevCalculu
       (commonSupportWeightedDriftBaseOperator hcalc s w hw b hb K hK hz p u))).trans
         (hv.const_smul (-L*p.2))
 
-theorem exists_compact_commonSupportWeightedDriftOperator_bound (hcalc : FixedSobolevCalculus) (s : ℕ)
-    (w : (R3 × ℝ) × R3 → ℝ) (hw : ContDiff ℝ ∞ w)
-    (b : (R3 × ℝ) × R3 → R3) (hb : ContDiff ℝ ∞ b)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ p z, z ∉ K → w (p,z)=0)
-    (L : ℝ) (q : Set (R3 × ℝ)) (hq : IsCompact q) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ p ∈ q,
-      ‖commonSupportWeightedDriftOperator hcalc s w hw b hb K hK hz L p‖ ≤ |L| * C * |p.2| := by
-  obtain ⟨C,hC⟩ := hq.exists_bound_of_continuousOn
-    (contDiff_commonSupportWeightedDriftBaseOperator hcalc s w hw b hb K hK hz).continuous.continuousOn
-  refine ⟨max C 0,le_max_right _ _,?_⟩
-  intro p hp
-  calc
-    _ = |L| * |p.2| * ‖commonSupportWeightedDriftBaseOperator hcalc s w hw b hb K hK hz p‖ := by
-      simp only [commonSupportWeightedDriftOperator,norm_smul,Real.norm_eq_abs,abs_mul,abs_neg]
-    _ ≤ |L| * |p.2| * max C 0 := mul_le_mul_of_nonneg_left
-      ((hC p hp).trans (le_max_left _ _)) (mul_nonneg (abs_nonneg _) (abs_nonneg _))
-    _ = _ := by ring
 end OAI.AnisotropicCalderon.DirichletFamily

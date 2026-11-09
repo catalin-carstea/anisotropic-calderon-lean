@@ -1,5 +1,4 @@
 import Calderon.UnitBallFullCoefficientEnergyIdentity
-import Calderon.NativeAffineBilinearContinuity
 import Calderon.CoefficientFormJointContinuity
 import Calderon.CoefficientFormScalarEvaluation
 import Calderon.NativeCoefficientWeakEnergy

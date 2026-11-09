@@ -63,16 +63,7 @@ lemma spherePositiveProjection_eq_self (hO : OrthogonalSphereHarmonics)
     spherePositiveProjection hO hD u = u := by
   simp [spherePositiveProjection_apply, hu]
 
-lemma spherePositiveProjection_idempotent (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (u : SphereL2) :
-    spherePositiveProjection hO hD (spherePositiveProjection hO hD u) =
-      spherePositiveProjection hO hD u :=
-  spherePositiveProjection_eq_self hO hD _ (spherePositiveProjection_mem_meanZero hO hD u)
 
-lemma spherePositiveProjection_constant_one (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) :
-    spherePositiveProjection hO hD (polynomialSphereL2 (C 1)) = 0 := by
-  rw [spherePositiveProjection_apply, sphereMean_constant_one, one_smul, sub_self]
 
 def spherePositivePartialSum (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (n : ℕ) : SphereL2 →L[ℝ] SphereL2 :=
@@ -93,14 +84,6 @@ lemma spherePositivePartialSum_eq_sub (hO : OrthogonalSphereHarmonics)
   simp only [sphereHarmonicCoordinate_apply]
   abel
 
-lemma spherePositivePartialSum_mem_meanZero (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (u : SphereL2) :
-    spherePositivePartialSum hO hD n u ∈ meanZeroSphere := by
-  rw [spherePositivePartialSum_apply]
-  apply meanZeroSphere.sum_mem
-  intro k hk
-  exact harmonicSphereSubspace_le_meanZero hO (k+1) (by omega)
-    (sphereHarmonicDecomposition hO hD u (k+1)).property
 
 theorem tendsto_spherePositivePartialSum (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (u : SphereL2) :
@@ -117,22 +100,8 @@ theorem tendsto_spherePositivePartialSum_of_meanZero (hO : OrthogonalSphereHarmo
   simpa only [spherePositiveProjection_eq_self hO hD u hu] using
     tendsto_spherePositivePartialSum hO hD u
 
-lemma contDiff_spherePositivePartialSum (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2)
-    (hU : ContDiff ℝ ∞ U) :
-    ContDiff ℝ ∞ (fun x => spherePositivePartialSum hO hD n (U x)) :=
-  (spherePositivePartialSum hO hD n).contDiff.comp hU
 
-lemma hasCompactSupport_spherePositivePartialSum (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2)
-    (hU : HasCompactSupport U) :
-    HasCompactSupport (fun x => spherePositivePartialSum hO hD n (U x)) :=
-  hU.comp_left (map_zero (spherePositivePartialSum hO hD n))
 
-lemma spherePositivePartialSum_eq_zero_of_eq_zero (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2) (x : R3) (hU : U x = 0) :
-    spherePositivePartialSum hO hD n (U x) = 0 := by
-  rw [hU, map_zero]
 
 lemma fderiv_spherePositivePartialSum (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2) (x : R3)
@@ -153,15 +122,5 @@ lemma sphereMean_fderiv_eq_zero (U : R3 → SphereL2) (x X : R3)
   have hv := congrArg (fun T : R3 →L[ℝ] ℝ => T X) hf
   simpa using hv.symm
 
-theorem tendsto_fderiv_spherePositivePartialSum_apply (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (U : R3 → SphereL2) (x X : R3)
-    (hU : DifferentiableAt ℝ U x) (hmean : ∀ y, sphereMean (U y) = 0) :
-    Tendsto (fun n : ℕ => fderiv ℝ
-      (fun y => spherePositivePartialSum hO hD n (U y)) x X)
-      atTop (𝓝 (fderiv ℝ U x X)) := by
-  simp_rw [fderiv_spherePositivePartialSum hO hD _ U x hU,
-    ContinuousLinearMap.comp_apply]
-  exact tendsto_spherePositivePartialSum_of_meanZero hO hD _
-    (sphereMean_fderiv_eq_zero U x X hU hmean)
 
 end OAI.AnisotropicCalderon.PositiveSpectralCore

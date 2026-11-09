@@ -65,7 +65,6 @@ lemma v016_pairing_inclusion_symm (x y : Half) : PP x (JL y) = PP y (JL x) := by
 the definition `sphereSobolevDualPairing s u v := ⟪u, v⟫_ℝ`. -/
 def v016HalfPairingL : Half →L[ℝ] NegH →L[ℝ] ℝ := innerSL ℝ
 
-lemma v016HalfPairingL_apply (x : Half) (v : NegH) : v016HalfPairingL x v = PP x v := rfl
 
 /-- `D ↦ Dᵗ`, `⟨u, Dᵗ v⟩_{3/2} = ⟨D u, v⟩_{1/2}`; continuous linear in `D`. -/
 def v016TransposeL : (Hi →L[ℝ] Half) →L[ℝ] (NegH →L[ℝ] Neg3) :=
@@ -123,10 +122,6 @@ lemma v016_compatible_of_adjunction (Ch Dh : Hi →L[ℝ] Half)
   simp only [ContinuousLinearMap.comp_apply]
   exact ext_inner_left ℝ key
 
-lemma v016_adjunction_swap (Ch Dh : Hi →L[ℝ] Half)
-    (hAdj : ∀ u w : Hi, PP (IH w) (JL (Ch u)) = PP (IH u) (JL (Dh w))) :
-    ∀ u w : Hi, PP (IH w) (JL (Dh u)) = PP (IH u) (JL (Ch w)) :=
-  fun u w => (hAdj w u).symm
 
 /-! ### §3 Generic smooth low-endpoint family on a closed UniqueDiffOn set -/
 
@@ -228,46 +223,6 @@ lemma v016_exists_uniform_cap_two {X F₁ F₂ : Type*} [NormedAddCommGroup X] [
 /-! ### §5a Generic algebraic mixed adjunction `[a,TΠ]^† = [ΠS,A]`.
 A general lemma about arbitrary operators. -/
 
-theorem v016_mixed_adjunction_of_primitives
-    (aL AL Tl Sl : Half →L[ℝ] NegH) (aH AH Th Sh Ch Dh : Hi →L[ℝ] Half)
-    (PiH : Hi →L[ℝ] Hi) (PiL : Half →L[ℝ] Half) (PiN : NegH →L[ℝ] NegH)
-    (hC : ∀ u, JL (Ch u) = aL (Th (PiH u)) - Tl (PiL (aH u)))
-    (hD : ∀ w, JL (Dh w) = PiN (Sl (AH w)) - AL (PiL (Sh w)))
-    (haA1 : ∀ (x : Hi) (y : Half), PP (IH x) (aL y) = PP y (JL (AH x)))
-    (haA2 : ∀ (x : Hi) (y : Half), PP (aH x) (JL y) = PP (IH x) (AL y))
-    (hsym : ∀ x y : Half, PP x (JL y) = PP y (JL x))
-    (hTc : ∀ z : Hi, JL (Th z) = Tl (IH z))
-    (hSc : ∀ z : Hi, Sl (IH z) = JL (Sh z))
-    (hTt : ∀ u v : Half, PP v (Sl u) = PP u (Tl v))
-    (hPic : ∀ z : Hi, IH (PiH z) = PiL (IH z))
-    (hPiN : ∀ y : Half, JL (PiL y) = PiN (JL y))
-    (hPis : ∀ (x : Half) (y : NegH), PP (PiL x) y = PP x (PiN y)) (u w : Hi) :
-    PP (IH w) (JL (Ch u)) = PP (IH u) (JL (Dh w)) := by
-  have hT1 : PP (IH w) (aL (Th (PiH u))) = PP (IH u) (PiN (Sl (AH w))) :=
-    calc PP (IH w) (aL (Th (PiH u)))
-        = PP (Th (PiH u)) (JL (AH w)) := haA1 w (Th (PiH u))
-      _ = PP (AH w) (JL (Th (PiH u))) := hsym (Th (PiH u)) (AH w)
-      _ = PP (AH w) (Tl (IH (PiH u))) := congrArg (PP (AH w)) (hTc (PiH u))
-      _ = PP (IH (PiH u)) (Sl (AH w)) := (hTt (AH w) (IH (PiH u))).symm
-      _ = PP (PiL (IH u)) (Sl (AH w)) :=
-          congrArg (fun x : Half => PP x (Sl (AH w))) (hPic u)
-      _ = PP (IH u) (PiN (Sl (AH w))) := hPis (IH u) (Sl (AH w))
-  have hT2 : PP (IH w) (Tl (PiL (aH u))) = PP (IH u) (AL (PiL (Sh w))) :=
-    calc PP (IH w) (Tl (PiL (aH u)))
-        = PP (PiL (aH u)) (Sl (IH w)) := (hTt (IH w) (PiL (aH u))).symm
-      _ = PP (PiL (aH u)) (JL (Sh w)) := congrArg (PP (PiL (aH u))) (hSc w)
-      _ = PP (aH u) (PiN (JL (Sh w))) := hPis (aH u) (JL (Sh w))
-      _ = PP (aH u) (JL (PiL (Sh w))) := congrArg (PP (aH u)) (hPiN (Sh w)).symm
-      _ = PP (IH u) (AL (PiL (Sh w))) := haA2 u (PiL (Sh w))
-  calc PP (IH w) (JL (Ch u))
-      = PP (IH w) (aL (Th (PiH u)) - Tl (PiL (aH u))) := congrArg (PP (IH w)) (hC u)
-    _ = PP (IH w) (aL (Th (PiH u))) - PP (IH w) (Tl (PiL (aH u))) :=
-        v016_pairing_sub_right (IH w) (aL (Th (PiH u))) (Tl (PiL (aH u)))
-    _ = PP (IH u) (PiN (Sl (AH w))) - PP (IH u) (AL (PiL (Sh w))) :=
-        congrArg₂ (fun a b : ℝ => a - b) hT1 hT2
-    _ = PP (IH u) (PiN (Sl (AH w)) - AL (PiL (Sh w))) :=
-        (v016_pairing_sub_right (IH u) (PiN (Sl (AH w))) (AL (PiL (Sh w)))).symm
-    _ = PP (IH u) (JL (Dh w)) := congrArg (PP (IH u)) (hD w).symm
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualAngularPiDraft

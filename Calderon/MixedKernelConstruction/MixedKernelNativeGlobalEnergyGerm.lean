@@ -51,17 +51,6 @@ theorem nativeGlobalEnergy_eventuallyEq_nativeEnergyPhase
   rw [hfa]
   ring
 
-/-- Exact first and second derivative transfer uses actual physical eventual equality. -/
-theorem nativeGlobalEnergy_jets_eq_of_eventuallyEq
-    (S : KnownSideSourceData) (L : ℝ) (C : NativeNormalCover S L)
-    (lam R delta Rstar : ℝ) (p : ℕ) (r0 : ℝ) (rho : R3 × R3 → ℝ) (q : R3 × R3)
-    (hEq : nativeGlobalEnergy S L C lam R delta Rstar p =ᶠ[𝓝 q]
-      nativeEnergyPhase r0 rho (referenceRadius delta Rstar p L)) :
-    fderiv ℝ (nativeGlobalEnergy S L C lam R delta Rstar p) q=
-      fderiv ℝ (nativeEnergyPhase r0 rho (referenceRadius delta Rstar p L)) q ∧
-    fderiv ℝ (fderiv ℝ (nativeGlobalEnergy S L C lam R delta Rstar p)) q=
-      fderiv ℝ (fderiv ℝ (nativeEnergyPhase r0 rho (referenceRadius delta Rstar p L))) q :=
-  ⟨hEq.fderiv_eq,hEq.fderiv.fderiv_eq⟩
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

@@ -5,13 +5,9 @@ import Calderon.ParametricWeightedForcing
 import Calderon.ActualReferenceWeakEnergyConstruction
 import Calderon.FiniteForcingEnergy
 import Calderon.NativeFiniteForcingEnergyTopology
-import Calderon.ActualReferenceWeakEnergyDecomposition
 import Calderon.ActualReferenceFiniteForcingFamily
 import Calderon.ActualReferencePrincipalMultiplierTopology
 import Calderon.ActualReferenceDriftMultiplierTopology
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
-import Calderon.ClmInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10

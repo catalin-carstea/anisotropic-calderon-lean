@@ -136,17 +136,6 @@ lemma energyFormIntegral_coefficientSymmetricPart_zero_drift_apply
   rw [hpoint]
   rw [integral_div, integral_add hUV hVU]
 
-/-- For symmetric principal coefficients, replacing by the symmetric part leaves the integrated
-form unchanged. -/
-lemma energyFormIntegral_coefficientSymmetricPart_eq_of_isSymm_ae {b : X → EuclideanSpace ℝ n}
-    (ha : ∀ᵐ x ∂μ, (a x).IsSymm) :
-    energyFormIntegral μ (fun x => coefficientSymmetricPart (a x)) b c U V =
-      energyFormIntegral μ a b c U V := by
-  classical
-  rw [energyFormIntegral_def, energyFormIntegral_def]
-  refine integral_congr_ae ?_
-  filter_upwards [ha] with x hx
-  simp [coefficientSymmetricPart_eq_self_of_isSymm hx]
 
 end PDE
 

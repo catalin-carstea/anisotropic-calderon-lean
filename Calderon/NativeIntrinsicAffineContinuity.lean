@@ -7,7 +7,6 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal InnerProductSpace
 namespace OAI.AnisotropicCalderon.EnergyBridge
-open OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 attribute [local instance] TauCeti.W1p0.instNormedAddCommGroup TauCeti.W1p0.instInnerProductSpace
 
 section GenericDomain

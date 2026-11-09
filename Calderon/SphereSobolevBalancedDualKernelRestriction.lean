@@ -1,6 +1,5 @@
-import Calderon.SphereSobolevBalancedDualEndpointStructure
+import Calderon.SphereSobolevBalancedDualEndpointNormedSpace
 import Calderon.SphereSobolevBesselOrderCompatibility
-import Calderon.SmoothKernelCodomainStructureTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +7,6 @@ open Set
 open scoped ContDiff
 namespace OAI.AnisotropicCalderon.SphereHarmonic
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
-open OAI.AnisotropicCalderon.SmoothKernelCodomainStructureTransport
 
 attribute [local irreducible] sphereSobolevInclusionL sphereSobolevBesselOrderL
 
@@ -41,17 +39,6 @@ lemma contDiffOn_sphereSobolevBalancedDualCompatibleRestriction
   have hg := contDiffOn_kernelCodomainRestriction (E := X)
     (F := SphereSobolevBalancedDualEndpointPair)
     (G := SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (-(3/2 : ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    sphereSobolevBalancedDualCompatibleNormedSpace_module_eq] at hg
   exact hg sphereSobolevBalancedDualEndpointDefectL E S hUnique hSmooth
     (fun z hz => hE z hz)
 

@@ -121,17 +121,6 @@ def physicalMixedNativeRaising
       (referenceWeightedBesselField hO hD g hg L lam 1 b
         (fun y => Real.log (referenceRadius δ R p L y)) G hG x)
 
-lemma physicalMixedNative_term_raising_graph
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (a b : Fin 3) (x : R3) :
-    (referenceWeightedInputField hO hD g hg L lam 1 b
-      (fun y => Real.log (referenceRadius δ R p L y)) G hG x,
-      normalizedRaising hF hO hD a
-        (referenceWeightedBesselField hO hD g hg L lam 1 b
-          (fun y => Real.log (referenceRadius δ R p L y)) G hG x)) ∈ sphereRaisingGraph hF hO hD a := normalizedRaising_graph hF hO hD a _ _
-    (referenceWeightedBesselField_graph hO hD g hg L lam 1 b
-      (fun y => Real.log (referenceRadius δ R p L y)) G hG x)
 
 lemma physicalMixedNative_term_expansion
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -273,27 +262,6 @@ lemma contDiff_physicalMixedNativeFields
     (hFirst.2.1.add hProfile.2.1).add hConnection.2.1
   exact ⟨hU,hAdj,hAdj.sub hU⟩
 
-lemma hasCompactSupport_physicalMixedNativeFields
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (physicalMixedNativeRaising hF hO hD g hg L lam δ R p h G hG) ∧
-    HasCompactSupport (physicalMixedNativeAdjoint hF hO hD g hg L lam δ R p h G hG) ∧
-    HasCompactSupport (physicalMixedNativeDefect hF hO hD g hg L lam δ R p h G hG) := by
-  have hU : HasCompactSupport (physicalMixedNativeRaising hF hO hD g hg L lam δ R p h G hG) :=
-    HasCompactSupport.intro hK (by
-      intro x hx
-      simp only [physicalMixedNativeRaising,
-        referenceWeightedBesselField_eq_zero hO hD g hg L lam 1 _
-          (fun y => Real.log (referenceRadius δ R p L y)) G hG K hK hz x hx,
-        map_zero,smul_zero,Finset.sum_const_zero])
-  have hFirst := hasCompactSupport_physicalMixedFirstFields hF hO hD g L lam h G hG K hK hz
-  have hProfile := hasCompactSupport_physicalMixedProfileFields hF hO hD g L lam δ R p h G hG K hK hz
-  have hConnection := hasCompactSupport_physicalMixedConnectionFields hF hO hD g L lam h G hG K hK hz
-  have hAdj : HasCompactSupport (physicalMixedNativeAdjoint hF hO hD g hg L lam δ R p h G hG) :=
-    (hFirst.2.1.add hProfile.2.1).add hConnection.2.1
-  exact ⟨hU,hAdj,hAdj.sub hU⟩
 
 lemma integrable_physicalMixedNative_density_pairs
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -358,24 +326,5 @@ theorem compact_physicalMixedNative_adjoint
     compact_physicalMixedProfile_adjoint hF hO hD g L lam δ R p h hg hδ hR hh G H hG hH K J hK hJ hzG hzH,
     compact_physicalMixedConnection_adjoint hF hO hD g L lam h hg hh G H hG hH K J hK hJ hzG hzH]
 
-theorem integral_physicalMixedNativeDefect_quadratic_zero
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (hδ : 0 < δ) (hR : 0 < R) (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    (∫ x, referenceDensityFamily g L (lam,x) *
-      ⟪physicalMixedNativeDefect hF hO hD g hg L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ) = 0 := by
-  have hi := integrable_physicalMixedNative_density_pairs hF hO hD g hg L lam δ R p h hδ hR hh
-    G G hG hG K hK hz
-  have hAdj := compact_physicalMixedNative_adjoint hF hO hD g hg L lam δ R p h hδ hR hh
-    G G hG hG K K hK hK hz hz
-  have hEq : (∫ x, referenceDensityFamily g L (lam,x) *
-      ⟪physicalMixedNativeRaising hF hO hD g hg L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ) =
-      ∫ x, referenceDensityFamily g L (lam,x) *
-        ⟪physicalMixedNativeAdjoint hF hO hD g hg L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ := by
-    simpa only [real_inner_comm] using hAdj
-  simp only [physicalMixedNativeDefect,inner_sub_left,mul_sub]
-  rw [integral_sub hi.2.1 hi.1,hEq,sub_self]
 
 end OAI.AnisotropicCalderon.ActualPhysicalMixedNative

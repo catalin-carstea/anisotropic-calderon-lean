@@ -336,11 +336,7 @@ def HigherSRoomAt (δ : ℝ) (x : R3) : Prop :=
 local notation "Room" => HigherSRoomAt hF hO hD g L y0 Φ B ε C ρ H a w hData hcalc τ0 δr Ar p q
 local notation "TS" F0:max => tsupport (F0 : R3 → SphereL2)
 
-lemma referenceRadius_ne_zero' (x : R3) : RR x ≠ 0 :=
-  ne_of_gt (referenceRadius_pos δr Ar p L x hδr hAr)
 
-lemma contDiff_referenceRadius' : ContDiff ℝ ∞ RR :=
-  ActualScalarPrincipalAdjoint.contDiff_referenceRadius_actual δr Ar p L hδr hAr
 
 lemma contDiff_higherSParam : ContDiff ℝ ∞ T := by
   have hR := ActualScalarPrincipalAdjoint.contDiff_referenceRadius_actual δr Ar p L hδr hAr

@@ -32,18 +32,7 @@ theorem contDiff_referenceFullWeakEnergyFamily (hcalc : FixedSobolevCalculus) :
   change ContDiff ℝ ∞ (fun p : ℝ × (R3 × ℝ) =>
     referenceFullWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p)
   unfold referenceFullWeakEnergyFamily
-  simpa only [referenceFullWeakEnergyFamily, referencePrincipalMultiplierFamily,
-    referenceDriftMultiplierFamily, J, V,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using ht
+  simpa only [referenceFullWeakEnergyFamily, referencePrincipalMultiplierFamily, referenceDriftMultiplierFamily, J, V] using ht
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 

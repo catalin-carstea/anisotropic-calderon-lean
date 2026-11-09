@@ -95,19 +95,6 @@ theorem hasCompactSupport_referenceHarmonicRaising (hF : SphereFischerInner)
   simp only [referenceHarmonicWeightedExpression_eq_zero_of_notMem_tsupport
       g L lam (m+1) U f ((m+1 : ℕ) : ℝ) 1 x _ hnot,map_zero,Finset.sum_const_zero]
 
-theorem hasCompactSupport_referenceHarmonicRaisingAdjoint (hF : SphereFischerInner)
-    (g : MatrixField) (L lam : ℝ) (m : ℕ)
-    (V : R3 → harmonicSphereSubspace ((m+1)+1)) (f : R3 → ℝ)
-    (hcompact : HasCompactSupport V) :
-    HasCompactSupport (referenceHarmonicRaisingAdjoint hF g L lam m V f) := by
-  apply hcompact.mono'
-  intro x hx
-  by_contra hnot
-  simp only [Function.mem_support] at hx
-  apply hx
-  unfold referenceHarmonicRaisingAdjoint referenceAdjointHarmonicInput
-  simp only [referenceHarmonicWeightedExpression_eq_zero_of_notMem_tsupport
-      g L lam ((m+1)+1) V f ((m+1 : ℕ) : ℝ) (-1) x _ hnot,map_zero,Finset.sum_const_zero]
 
 lemma hasCompactSupport_real_inner_left {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (U V : R3 → E) (hcompact : HasCompactSupport U) :
@@ -118,28 +105,6 @@ lemma hasCompactSupport_real_inner_left {E : Type*} [NormedAddCommGroup E]
   contrapose! hx
   simp [hx]
 
-/-- The two full pairing integrands are ordinary integrable functions. -/
-theorem integrable_referenceHarmonicRaising_pairings (hF : SphereFischerInner)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (m : ℕ)
-    (U : R3 → harmonicSphereSubspace (m+1))
-    (V : R3 → harmonicSphereSubspace ((m+1)+1)) (f : R3 → ℝ)
-    (hU : ContDiff ℝ ∞ U) (hV : ContDiff ℝ ∞ V) (hf : ContDiff ℝ ∞ f)
-    (hcompact : HasCompactSupport U) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪referenceHarmonicRaising hF g L lam m U f x,V x⟫_ℝ) ∧
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪U x,referenceHarmonicRaisingAdjoint hF g L lam m V f x⟫_ℝ) := by
-  have hr : Continuous (fun x : R3 => referenceDensityFamily g L (lam,x)) :=
-    ((contDiff_referenceDensityFamily g hg L).comp
-      ((contDiff_const : ContDiff ℝ ∞ (fun _ : R3 => lam)).prodMk
-        (contDiff_id : ContDiff ℝ ∞ (fun x : R3 => x)))).continuous
-  have hT := contDiff_referenceHarmonicRaising hF g hg L lam m U f hU hf
-  have hA := contDiff_referenceHarmonicRaisingAdjoint hF g hg L lam m V f hV hf
-  exact ⟨(hr.mul (hT.continuous.inner hV.continuous)).integrable_of_hasCompactSupport
-      (hasCompactSupport_real_inner_left _ _
-        (hasCompactSupport_referenceHarmonicRaising hF g L lam m U f hcompact)).mul_left,
-    (hr.mul (hU.continuous.inner hA.continuous)).integrable_of_hasCompactSupport
-      (hasCompactSupport_real_inner_left _ _ hcompact).mul_left⟩
 
 /-- Genuine full reference-volume/probability-sphere formal adjunction on all
 smooth compact actual harmonic fields in two adjacent positive degrees.

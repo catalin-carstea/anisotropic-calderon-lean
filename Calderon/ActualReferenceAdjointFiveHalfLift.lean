@@ -29,21 +29,6 @@ def referenceAdjointFiveHalfLiftFamily
       g L y0 Φ B ε C ρ H a w hData hcalc p)).comp
     (harmonicLiftCompletion hF)
 
-lemma referenceAdjointFiveHalfLiftFamily_strong_kernel
-    (τ0 : UnitBallValueTrace) (hcalc : FixedSobolevCalculus)
-    (hreg : FixedDirichletRegularity) (hF : SphereFischerInner)
-    (p : ℝ × (R3 × ℝ))
-    (hOriginal : (referenceWeakDirichletEnergyFamily
-      g L y0 Φ B ε C ρ H a w hData hcalc p).IsInvertible)
-    (f : SphereSobolev (5/2:ℝ)) :
-    referenceAdjointOrdinaryStrongFamilyOne
-      g L y0 Φ B ε C ρ H a w hData hcalc p
-        (referenceAdjointFiveHalfLiftFamily
-          g L y0 Φ B ε C ρ H a w hData hcalc hF p f) = 0 := by
-  exact strongHarmonicProjectionL_equation 1 _
-    (referenceAdjointStrongDirichletFamilyOne_isInvertible
-      g L y0 Φ B ε C ρ H a w hData τ0 hcalc hreg p hOriginal)
-    (harmonicLiftCompletion hF f)
 
 lemma contDiffOn_referenceAdjointFiveHalfLiftFamily_invertibleLocus
     (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity)

@@ -1,4 +1,3 @@
-import Calderon.ActualFiniteHarmonicModelVLinearExpansion
 import Calderon.ActualFiniteHarmonicModelReferenceFirstExpansions
 
 set_option autoImplicit false

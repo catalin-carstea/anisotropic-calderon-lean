@@ -145,8 +145,5 @@ theorem ordinarySAngularSharpHigh_low_compatibility (v : OrdinarySAngularIndex) 
 theorem ordinarySAngularLow_pairing (v : OrdinarySAngularIndex) (u z : Half) :
     PP u (ordinarySAngularLow hF hO hD v z) = PP z (ordinarySAngularSharpLow hF hO hD v u) :=
   firstAngularSharpLow_pairing hF hO hD (ordinarySToFirstIndex v) u z
-theorem ordinarySAngularSharpLow_pairing (v : OrdinarySAngularIndex) (u z : Half) :
-    PP u (ordinarySAngularSharpLow hF hO hD v z) = PP z (ordinarySAngularLow hF hO hD v u) :=
-  firstAngularLow_pairing hF hO hD (ordinarySToFirstIndex v) u z
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSSecondRow

@@ -1,4 +1,5 @@
-import Calderon.ActualJacobiHighPhysicalRoomCoercivity
+import Calderon.ActualJacobiHighPhysicalRoomTransferJointRegularity
+import Calderon.ActualAdjointHighMultiplierPointTaylorGraph
 import Calderon.ActualJacobiCommonSupportMultiplierGerms
 
 /-! Direct compact extension construction of the X5 Pi scalar. -/

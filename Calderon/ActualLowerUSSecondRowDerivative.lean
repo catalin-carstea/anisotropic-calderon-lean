@@ -61,11 +61,6 @@ private theorem norm_low_smulRight_le (c : R3 →L[ℝ] ℝ) (A : LowMap) :
       mul_le_mul_of_nonneg_right (by simpa only [Real.norm_eq_abs] using c.le_opNorm v) (norm_nonneg A)
     _ = _ := by ring
 
-private theorem norm_fderiv_low_smul_le (b : R3 → ℝ) (A : R3 → LowMap) (x : R3)
-    (hb : DifferentiableAt ℝ b x) (hA : DifferentiableAt ℝ A x) :
-    ‖fderiv ℝ (fun y => b y • A y) x‖ ≤
-      |b x| *‖fderiv ℝ A x‖ + ‖fderiv ℝ b x‖*‖A x‖ :=
-  norm_fderiv_smul_le_generic (E := LowMap) b A x hb hA
 
 private theorem fderiv_finite_sum_at {ι : Type*} [Fintype ι]
     (A : ι → R3 → LowMap) (x : R3) (hA : ∀ i, DifferentiableAt ℝ (A i) x) :

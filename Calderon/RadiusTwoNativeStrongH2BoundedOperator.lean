@@ -18,16 +18,6 @@ theorem exists_radiusTwoNativeStrongH2_operator_of_bounded_solve
   trace "PROOFENTER source-free radius-two L2 strong operator"
   have hGeneric := exists_nativeStrongH2_operator_of_bounded_solve (Z := RadiusTwoL2)
   trace "ACTUAL L2 SOURCE SPECIALIZED strong operator"
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   trace "ACTUAL L2 SOURCE NORMALIZED strong operator"
   exact hGeneric T C hC hSolve
 

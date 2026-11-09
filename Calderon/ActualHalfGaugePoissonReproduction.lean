@@ -1,7 +1,6 @@
 import Calderon.ActualHalfGaugeHarmonicEvaluation
 import Calderon.ActualHalfGaugeNativeHarmonicPairing
 import Calderon.ActualReferenceSmoothHarmonicity
-import Calderon.FlatHarmonicMeasureUniqueness
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter MeasureTheory
@@ -86,27 +85,5 @@ theorem referencePhysicalHalfGaugeConormalDensity_reproduces_nativeTrace
   exact referencePhysicalHalfGaugeConormalDensity_reproduces_native_harmonic_smooth g hg L y0 Φ B ε C ρ H a w hData hcalc θ ζ hθ hζ hCompact b hb hZero η hη
     hreg hθOne hζOne hηZero hηSphere hF hO hD τ0 q hq y hy r hr u hP
 
-include hg hData hcalc in
-theorem referencePhysicalHalfGaugeConormalDensity_radius_zero_eq_one
-    (hreg : FixedDirichletRegularity)
-    (hθOne : ∀ z ∈ ball (0 : R3) 1, θ z = 1)
-    (hζOne : ∀ z ∉ closedBall (0 : R3) (1/2), ζ z = 1)
-    (hηZero : ∀ z ∈ closedBall (0 : R3) (1/2), η z = 0)
-    (hηSphere : ∀ x : UnitSphere, η x.val = 1)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
- :
-    referencePhysicalHalfGaugeConormalDensity g hg L y0 Φ B ε C ρ H a w hData hcalc θ ζ hθ hζ hCompact b hb hZero η hη hF hO hD τ0 (q,(y,0)) =
-      sphereSobolevSingleL (3/2 : ℝ) 0
-        ⟨polynomialSphereL2 (MvPolynomial.C 1),polynomialSphereL2_mem 0 _ (C_harmonicHomogeneous 1)⟩ := by
-  apply sphereSobolev_eq_one_of_euclideanHarmonic_reproduces hO hD τ0
-  intro u hu
-  have hr0 : |(0 : ℝ)| ≤ 4*ρ := by
-    rw [abs_zero]
-    exact mul_nonneg (by norm_num) hData.1.2.1.le
-  exact referencePhysicalHalfGaugeConormalDensity_reproduces_smooth g hg L y0 Φ B ε C ρ H a w hData hcalc θ ζ hθ hζ hCompact b hb hZero η hη
-    hreg hθOne hζOne hηZero hηSphere hF hO hD τ0 q hq y hy 0 hr0 u
-    (referencePhysicalGauge_radius_zero_harmonic_of_euclideanHarmonic g hg L y0 Φ B ε C ρ H a w hData q hq y hy u hu)
 
 end OAI.AnisotropicCalderon.ConnectionError

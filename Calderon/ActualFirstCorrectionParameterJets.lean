@@ -1,4 +1,5 @@
-import Calderon.ActualBoundedCoordinateFirstCorrection
+import Calderon.ActualBoundedNativeRadialCorrection
+import Calderon.NativeCoordinateTraceVariation
 import Calderon.ActualFramedJacobiVelocityRemainder
 
 /-! Operator-norm jets in q and the center of the completed first radial and
@@ -34,43 +35,6 @@ theorem contDiff_radialDriftTraceL {P : Type*}
   intro i hi
   exact ((EuclideanSpace.proj i : R3 →L[ℝ] ℝ).contDiff.comp hd).smul contDiff_const
 
-theorem contDiff_referenceRadialDriftTraceL
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) :
-    ContDiff ℝ ∞ (fun p : ℝ × R3 => radialDriftTraceL hF hO hD (referenceCenterDrift g L p.1 p.2)) :=
-  contDiff_radialDriftTraceL hF hO hD _ (contDiff_referenceCenterDrift_joint g hg L)
 
-theorem contDiff_referenceCoordinateRadialDriftTraceL
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (i : Fin 3) :
-    ContDiff ℝ ∞ (fun p : ℝ × R3 =>
-      coordinateRadialDriftTraceL hF hO hD (referenceCenterDrift g L p.1 p.2) i) := by
-  change ContDiff ℝ ∞ (fun p : ℝ × R3 =>
-    (sphereCoordinateMulL i).comp (radialDriftTraceL hF hO hD (referenceCenterDrift g L p.1 p.2)))
-  exact contDiff_const.clm_comp (contDiff_referenceRadialDriftTraceL g hg L hF hO hD)
-
-theorem exists_joint_referenceFirstRadialCorrection_operator_jet_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (K : Set (ℝ × R3)) (hK : IsCompact K) (N : ℕ) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ j : ℕ, j ≤ N → ∀ p ∈ K,
-      ‖iteratedFDeriv ℝ j (fun x : ℝ × R3 =>
-        radialDriftTraceL hF hO hD (referenceCenterDrift g L x.1 x.2)) p‖ ≤ D ∧
-      ∀ i : Fin 3, ‖iteratedFDeriv ℝ j (fun x : ℝ × R3 =>
-        coordinateRadialDriftTraceL hF hO hD (referenceCenterDrift g L x.1 x.2) i) p‖ ≤ D := by
-  let T : Option (Fin 3) → (ℝ × R3) → SphereL2 →L[ℝ] SphereL2 := fun i p =>
-    match i with
-    | none => radialDriftTraceL hF hO hD (referenceCenterDrift g L p.1 p.2)
-    | some i => coordinateRadialDriftTraceL hF hO hD (referenceCenterDrift g L p.1 p.2) i
-  have hT (i : Option (Fin 3)) : ContDiff ℝ ∞ (T i) := by
-    cases i with
-    | none => exact contDiff_referenceRadialDriftTraceL g hg L hF hO hD
-    | some i => exact contDiff_referenceCoordinateRadialDriftTraceL g hg L hF hO hD i
-  obtain ⟨D,hDnonneg,hBound⟩ :=
-    exists_compact_uniform_iteratedFDeriv_bound_finite_of_contDiffAt T K hK
-      (fun i p hp => (hT i).contDiffAt) N
-  exact ⟨D,hDnonneg,fun j hj p hp =>
-    ⟨hBound j hj p hp none,fun i => hBound j hj p hp (some i)⟩⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

@@ -22,7 +22,6 @@ theorem aff_apply (c : R3) (ρ : ℝ) (x : R3) : aff c ρ x = c + ρ • x := rf
 def affH (c : R3) {ρ : ℝ} (hρ : ρ ≠ 0) : R3 ≃ₜ R3 :=
   (Homeomorph.smulOfNeZero ρ hρ).trans (Homeomorph.addLeft c)
 
-theorem coe_affH (c : R3) {ρ : ℝ} (hρ : ρ ≠ 0) : ⇑(affH c hρ) = aff c ρ := rfl
 
 theorem measurable_aff (c : R3) (ρ : ℝ) : Measurable (aff c ρ) :=
   (measurable_const_add c).comp (measurable_const_smul ρ)
@@ -426,10 +425,6 @@ def pullSucc (hρ : 0 < ρ) (h : IsAff Ω V c ρ) (k : ℕ)
       map_smul' := pullSuccFun_smul hρ h k L hL }
     (succC hρ h k L) (norm_pullSuccFun_le hρ h k L hL)
 
-theorem pullSucc_apply (hρ : 0 < ρ) (h : IsAff Ω V c ρ) (k : ℕ)
-    (L : Wkp (volume : Measure R3) Ω 2 k →L[ℝ] Wkp (volume : Measure R3) V 2 k)
-    (hL : ValueCompat hρ h k L) (u : Wkp (volume : Measure R3) Ω 2 (k + 1)) :
-    pullSucc hρ h k L hL u = pullSuccFun hρ h k L hL u := rfl
 
 /-- The pullback at every order, bundled with its value compatibility. -/
 def pullPack (hρ : 0 < ρ) (h : IsAff Ω V c ρ) : (k : ℕ) →

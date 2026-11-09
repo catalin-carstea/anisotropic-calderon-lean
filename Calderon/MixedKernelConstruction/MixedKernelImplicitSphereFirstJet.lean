@@ -19,30 +19,7 @@ def implicitNormalSpherePhase (psi : ReferenceNormalParameters × R3 → R3)
   let Z := psi (normalizedPhaseArgument lam r v)
   (⟪Z,Z⟫_ℝ-1)/2
 
-/-- Pulling the genuine local inverse equivalence back to the original endpoint. -/
-theorem normal_inverse_eq_near (f : ReferenceNormalParameters × R3 → R3)
-    (p : ReferenceNormalParameters) (z : R3) (psi : ReferenceNormalParameters × R3 → R3)
-    (hf : ContinuousAt f (p,z))
-    (hleft : ∀ᶠ b : (ReferenceNormalParameters × R3) × R3 in 𝓝 ((p,f (p,z)),z),
-      f (b.1.1,b.2) = b.1.2 ↔ psi b.1 = b.2) :
-    ∀ᶠ w in 𝓝 z, psi (p,f (p,w)) = w := by
-  have hc : ContinuousAt (fun w : R3 => ((p,f (p,w)),w)) z := by
-    exact (continuousAt_const.prodMk (hf.comp (continuousAt_const.prodMk continuousAt_id))).prodMk
-      continuousAt_id
-  filter_upwards [hc.eventually hleft] with w hw
-  exact hw.mp rfl
 
-/-- The phase is smooth at every positive-radius inverse point with actual smooth radius. -/
-theorem contDiffAt_implicitNormalSpherePhase
-    (psi : ReferenceNormalParameters × R3 → R3) (lam : ℝ) (r : R3 → ℝ) (x y : R3)
-    (hr : ContDiffAt ℝ ∞ r y) (hr0 : r y ≠ 0)
-    (hp : ContDiffAt ℝ ∞ psi (normalizedPhaseArgument lam r (x,y))) :
-    ContDiffAt ℝ ∞ (implicitNormalSpherePhase psi lam r) (x,y) := by
-  have hArg : ContDiffAt ℝ ∞ (normalizedPhaseArgument lam r) (x,y) := by
-    unfold normalizedPhaseArgument
-    fun_prop
-  have hZ := hp.comp (x,y) hArg
-  exact ((hZ.inner ℝ hZ).sub contDiffAt_const).div_const 2
 
 /-- The exact radial sphere identity forces the first partial covector to be nonzero. -/
 theorem first_partial_ne_zero_of_radial_sphere_identity
@@ -84,72 +61,6 @@ theorem first_partial_ne_zero_of_radial_sphere_identity
   have hh : (0 : ℝ) = 1 := hder0.unique hder1
   norm_num at hh
 
-/-- The ACTUAL reference-radius native sphere has a smooth local phase with nonzero first partial. -/
-theorem exists_packet_referenceRadius_first_phase
-    (S : KnownSideSourceData) (L : ℝ) (P : NativeNormalPacket S L)
-    (lam : ℝ) (hlam : lam ∈ Icc (0 : ℝ) 1)
-    (delta Rstar : ℝ) (p : ℕ) (hd : 0 < delta) (hR : 0 < Rstar)
-    (y : R3) (hy : y ∈ P.centers)
-    (hr : referenceRadius delta Rstar p L y ≤ 4*P.rho)
-    (z : R3) (hz : ‖z‖ = 1) :
-    let x := packetEndpoint S L P lam y (referenceRadius delta Rstar p L y) z
-    ∃ rho : R3 × R3 → ℝ,
-      ContDiffAt ℝ ∞ rho (x,y) ∧ rho (x,y) = 0 ∧
-      (fderiv ℝ rho (x,y)).comp (ContinuousLinearMap.inl ℝ R3 R3) ≠ 0 ∧
-      ∀ᶠ w in 𝓝 z,
-        rho (packetEndpoint S L P lam y (referenceRadius delta Rstar p L y) w,y) =
-          (⟪w,w⟫_ℝ-1)/2 := by
-  intro x
-  let r : R3 → ℝ := referenceRadius delta Rstar p L
-  let r0 := r y
-  let q : ReferenceNormalParameters := (lam,(y,r0))
-  let f := referenceFramedNormalizedEndpointIntegralJoint S.g1 L P.Phi
-  let E : R3 → R3 := fun w => referenceFramedNormalizedEndpointIntegral S.g1 L P.Phi (lam,((y,r0),w))
-  have hrpos : 0 < r0 := referenceRadius_pos delta Rstar p L y hd hR
-  have hrabs : |r0| ≤ 4*P.rho := by rw [abs_of_pos hrpos];exact hr
-  have hz2 : z ∈ closedBall (0 : R3) 2 := by simp only [mem_closedBall,dist_zero_right,hz];norm_num
-  obtain ⟨psi,hpsi,hval,hright,hleft⟩ := exists_packet_joint_local_normalizedEndpoint_inverse
-    S L P lam hlam y hy r0 hrabs z hz2
-  let rho := implicitNormalSpherePhase psi lam r
-  have hEnd : ConformalReferenceGeodesicEndpointData S.g1 L P.y0 P.Phi P.B := P.native_data.1.1.1
-  have hTheta : ContDiff ℝ ∞ (fun a : ℝ × (R3 × R3) => (P.Phi a.1 a.2 1).1) :=
-    hEnd.2.2.2.2.2.2.2.1
-  have hi := contDiff_referenceFramedNormalizedEndpointIntegral S.g1 S.g1_admissible L P.Phi hTheta
-  have hE : ContDiff ℝ ∞ E := hi.comp (contDiff_const.prodMk (contDiff_const.prodMk contDiff_id))
-  have hf : ContinuousAt f (q,z) :=
-    (contDiff_referenceFramedNormalizedEndpointIntegralJoint S.g1 S.g1_admissible L P.Phi hTheta).continuous.continuousAt
-  have hnear : ∀ᶠ w in 𝓝 z, psi (q,E w) = w := normal_inverse_eq_near f q z psi hf hleft
-  have hphys (w : R3) : packetEndpoint S L P lam y r0 w = y+r0 • E w :=
-    referenceFramedPhysicalEndpoint_eq_center_add_radius_integral_on_domain S.g1
-      S.g1_admissible L P.y0 P.Phi P.B hEnd (lam,((y,r0),w))
-      ⟨hlam,(P.centers_room y hy).2⟩
-  have hArg (w : R3) : normalizedPhaseArgument lam r (y+r0 • E w,y) = (q,E w) := by
-    simp only [normalizedPhaseArgument,Prod.fst,Prod.snd,add_sub_cancel_left]
-    change ((lam,(y,r0)),r0⁻¹ • (r0 • E w)) = (q,E w)
-    rw [smul_smul,inv_mul_cancel₀ hrpos.ne',one_smul]
-  have hx : x = y+r0 • E z := hphys z
-  have hArgx : normalizedPhaseArgument lam r (x,y) = (q,E z) := by rw [hx];exact hArg z
-  have hpc : ContDiffAt ℝ ∞ psi (normalizedPhaseArgument lam r (x,y)) := by
-    rw [hArgx]
-    exact hpsi
-  have hRho : ContDiffAt ℝ ∞ rho (x,y) :=
-    contDiffAt_implicitNormalSpherePhase psi lam r x y
-      (contDiff_referenceRadius_actual delta Rstar p L hd hR).contDiffAt hrpos.ne' hpc
-  have hzero : rho (x,y) = 0 := by
-    change (⟪psi (normalizedPhaseArgument lam r (x,y)),psi (normalizedPhaseArgument lam r (x,y))⟫_ℝ-1)/2 = 0
-    rw [hArgx,hval,real_inner_self_eq_norm_sq,hz]
-    norm_num
-  have hlocal : ∀ᶠ w in 𝓝 z, rho (y+r0 • E w,y) = (⟪w,w⟫_ℝ-1)/2 := by
-    filter_upwards [hnear] with w hw
-    change (⟪psi (normalizedPhaseArgument lam r (y+r0 • E w,y)),
-      psi (normalizedPhaseArgument lam r (y+r0 • E w,y))⟫_ℝ-1)/2 = _
-    rw [hArg,hw]
-  refine ⟨rho,hRho,hzero,
-    first_partial_ne_zero_of_radial_sphere_identity rho E r0 x y z hRho
-      (hE.differentiable (by simp) z) hx hz hlocal,?_⟩
-  filter_upwards [hlocal] with w hw
-  rw [hphys]
-  exact hw
 
 /-- A single OPEN C-infinity room for the ACTUAL native reference-radius sphere and its first covector. -/
 theorem exists_packet_referenceRadius_open_first_phase

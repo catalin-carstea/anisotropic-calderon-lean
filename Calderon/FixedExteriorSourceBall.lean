@@ -1,5 +1,4 @@
 import Calderon.ActualTwoMetricCommonExteriorResponse
-import Calderon.MetricVolumeTestEquiv
 
 set_option autoImplicit false
 noncomputable section
@@ -44,12 +43,6 @@ theorem tsupport_fixedExteriorSourceTest_subset_annulus
     tsupport φ ⊆ (exteriorAnnulusOpens : Set R3) :=
   φ.tsupport_subset.trans fixedExteriorSourceOpens_le_annulus
 
-theorem metricVolumeTestMap_fixedExteriorSource
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (φ : 𝓓(fixedExteriorSourceOpens, ℝ)) :
-    metricVolumeTestMap g hg fixedExteriorSourceOpens φ = φ := by
-  apply metricVolumeTestMap_eq_self_of_tsupport_exterior
-  intro x hx
-  exact (tsupport_fixedExteriorSourceTest_subset_annulus φ hx).1.le
 
 end OAI.AnisotropicCalderon.ExteriorSource
 #print axioms OAI.AnisotropicCalderon.ExteriorSource.fixedExteriorSourceCenter
@@ -60,4 +53,3 @@ end OAI.AnisotropicCalderon.ExteriorSource
 #print axioms OAI.AnisotropicCalderon.ExteriorSource.fixedExteriorSourceOpens_le_radiusTwo
 #print axioms OAI.AnisotropicCalderon.ExteriorSource.fixedExteriorSourceOpens_nonempty
 #print axioms OAI.AnisotropicCalderon.ExteriorSource.tsupport_fixedExteriorSourceTest_subset_annulus
-#print axioms OAI.AnisotropicCalderon.ExteriorSource.metricVolumeTestMap_fixedExteriorSource

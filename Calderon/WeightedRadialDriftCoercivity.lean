@@ -19,18 +19,7 @@ theorem contDiff_weightedLinearRadialDrift
     ContDiff ℝ ∞ (weightedLinearRadialDrift w b L) :=
   (contDiff_const.mul (contDiff_snd.comp contDiff_fst)).smul (hw.smul hb)
 
-theorem weightedLinearRadialDrift_zero
-    (w : (R3 × ℝ) × R3 → ℝ) (b : (R3 × ℝ) × R3 → R3)
-    (L : ℝ) (y z : R3) : weightedLinearRadialDrift w b L ((y,0),z)=0 := by
-  simp [weightedLinearRadialDrift]
 
-theorem weightedLinearRadialDrift_eq_normalizedConformalDrift
-    (H : (R3 × ℝ) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (Theta : R3 × R3 → R3) (F : R3 → R3 →L[ℝ] R3)
-    (w : (R3 × ℝ) × R3 → ℝ) (L : ℝ) (p : (R3 × ℝ) × R3) :
-    weightedLinearRadialDrift w (normalizedConformalDriftBase H Theta F) L p =
-      w p • normalizedConformalDrift H Theta F L p := by
-  simp only [weightedLinearRadialDrift,normalizedConformalDrift,smul_smul,mul_comm]
 
 theorem exists_compact_weightedLinearRadialDrift_bound
     (w : (R3 × ℝ) × R3 → ℝ) (hw : ContDiff ℝ ∞ w)

@@ -1,5 +1,4 @@
 import Calderon.HarmonicRaisingModel
-import Calderon.CovariantProjectedEnergy
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +6,7 @@ open MeasureTheory MvPolynomial
 open scoped ContDiff InnerProductSpace Topology
 namespace OAI.AnisotropicCalderon.HarmonicProjectedCoercivity
 open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity
-  CovariantHarmonicEnergy CovariantProjectedEnergy HarmonicRaisingModel
+  CovariantHarmonicEnergy HarmonicRaisingModel
   FiniteProfileNormComparison RadiusProfile ReferenceDensityBounds ConformalDepth
 
 /-- The common geometric gain for actual harmonic projections of smooth sphere fields. -/

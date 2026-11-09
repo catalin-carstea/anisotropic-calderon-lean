@@ -88,18 +88,5 @@ theorem contDiff_referencePhysicalGaugeCutoffCommutatorL
     hG (fun _ => coefficientValue_nativeUnitBallCutoffJets 3 η hη)
   exact hN.neg
 
-theorem exists_compact_uniform_referencePhysicalGaugeCutoffCommutatorL_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (hcalc : FixedSobolevCalculus) (η : R3 → ℝ) (hη : ContDiff ℝ ∞ η)
-    (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) :
-    ∃ M : ℝ, 1 ≤ M ∧ ∀ p ∈ K,
-      ‖referencePhysicalGaugeCutoffCommutatorL g hg L y0 Φ B ε C ρ H a w hData hcalc η hη p‖ ≤ M := by
-  obtain ⟨M,hM⟩ := hK.exists_bound_of_continuousOn
-    (contDiff_referencePhysicalGaugeCutoffCommutatorL g hg L y0 Φ B ε C ρ H a w hData hcalc η hη).continuous.continuousOn
-  exact ⟨max M 1,le_max_right _ _,fun p hp => (hM p hp).trans (le_max_left _ _)⟩
 
 end OAI.AnisotropicCalderon.ConnectionError

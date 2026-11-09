@@ -224,13 +224,5 @@ theorem physicalPureQAngularAdjoint_eq_perturbation
     smul_zero,zero_add]
   rfl
 
-theorem physicalPureQAngular_inner_adjoint
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H) (x : R3) :
-    ⟪physicalPureQAngularRaising hF hO hD g hg L lam δ R p h G hG x,ambientSphereL2 H hH x⟫_ℝ =
-      ⟪ambientSphereL2 G hG x,physicalPureQAngularAdjoint hF hO hD g hg L lam δ R p h H hH x⟫_ℝ := by
-  rw [physicalPureQAngularRaising_eq_perturbation,physicalPureQAngularAdjoint_eq_perturbation]
-  exact physicalPureAngular_inner_adjoint hF hO hD g L lam δ R p h G H hG hH x
 
 end OAI.AnisotropicCalderon.ActualPhysicalPureReferenceCancellation

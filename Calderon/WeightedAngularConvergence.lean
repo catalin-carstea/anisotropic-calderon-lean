@@ -133,23 +133,6 @@ theorem tendsto_referenceBaseLift_casimirBesselMultiplier
     ((casimirBesselMultiplier hO hD s hs).continuous.comp hV)
     (hasCompactSupport_casimirBesselMultiplier hO hD s hs V hcomp)
 
-theorem tendsto_referenceBaseLift_casimirBesselMultiplier_partialSum
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (hs : s ≤ 2) (V : R3 → SphereL2)
-    (hV : Continuous V) (hcomp : HasCompactSupport V) :
-    Tendsto (fun n : ℕ => referenceBaseLift g hg L lam
-      (fun x => casimirBesselMultiplier hO hD s hs (sphereHarmonicPartialSum hO hD n (V x)))
-      ((casimirBesselMultiplier hO hD s hs).continuous.comp
-        ((sphereHarmonicPartialSum hO hD n).continuous.comp hV))
-      (hasCompactSupport_casimirBesselMultiplier hO hD s hs _
-        (hasCompactSupport_sphereHarmonicPartialSum hO hD n V hcomp)))
-      atTop (𝓝 (referenceBaseLift g hg L lam
-        (fun x => casimirBesselMultiplier hO hD s hs (V x))
-        ((casimirBesselMultiplier hO hD s hs).continuous.comp hV)
-        (hasCompactSupport_casimirBesselMultiplier hO hD s hs V hcomp))) := by
-  simpa only [casimirBesselMultiplier_partialSum] using
-    tendsto_referenceBaseLift_casimirBesselMultiplier g hg L lam hO hD s hs V hV hcomp
 
 lemma contDiff_pureDerivative (U : R3 → SphereL2) (hU : ContDiff ℝ ∞ U) (X : R3) :
     ContDiff ℝ ∞ (fun x => fderiv ℝ U x X) :=
@@ -194,21 +177,7 @@ lemma pureDerivative_harmonicPartialSum_eq (hO : OrthogonalSphereHarmonics)
   rw [fderiv_sphereHarmonicPartialSum hO hD n U x (hU.differentiable (by simp) x)]
   rfl
 
-lemma secondPureDerivative_harmonicPartialSum_eq (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (U : R3 → SphereL2) (hU : ContDiff ℝ ∞ U)
-    (n : ℕ) (x X Y : R3) :
-    fderiv ℝ (fun y => fderiv ℝ (fun z => sphereHarmonicPartialSum hO hD n (U z)) y X) x Y =
-      sphereHarmonicPartialSum hO hD n (fderiv ℝ (fun y => fderiv ℝ U y X) x Y) := by
-  have he : (fun y => fderiv ℝ (fun z => sphereHarmonicPartialSum hO hD n (U z)) y X) =
-      (fun y => sphereHarmonicPartialSum hO hD n (fderiv ℝ U y X)) :=
-    funext (fun y => pureDerivative_harmonicPartialSum_eq hO hD U hU n y X)
-  rw [he]
-  exact pureDerivative_harmonicPartialSum_eq hO hD _ (contDiff_pureDerivative U hU X) n x Y
 
-lemma sphereHarmonicPartialSum_base_smul (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (a : R3 → ℝ) (U : R3 → SphereL2) (x : R3) :
-    sphereHarmonicPartialSum hO hD n (a x • U x) =
-      a x • sphereHarmonicPartialSum hO hD n (U x) := map_smul _ _ _
 
 theorem tendsto_referenceBaseLift_base_smul
     (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)

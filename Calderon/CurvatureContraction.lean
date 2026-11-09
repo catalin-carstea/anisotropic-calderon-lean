@@ -18,9 +18,6 @@ lemma pderiv_eq_zero_of_isHomogeneous_zero (p : MvPolynomial (Fin 3) ℝ)
     exact le_antisymm hle (fischerInner_self_nonneg _)
   exact (fischerInner_self_eq_zero_iff _).mp hz
 
-lemma polynomialRotation_eq_zero_of_isHomogeneous_zero (p : MvPolynomial (Fin 3) ℝ)
-    (hp : p.IsHomogeneous 0) (i j : Fin 3) : polynomialRotation i j p = 0 := by
-  simp only [polynomialRotation, pderiv_eq_zero_of_isHomogeneous_zero p hp, mul_zero, sub_self]
 
 lemma referenceHorizontalCurvaturePolynomial_eq_zero_of_isHomogeneous_zero
     (g : MatrixField) (L lam : ℝ) (x : R3) (e : Fin 3 → R3) (a b : Fin 3)
@@ -147,23 +144,5 @@ theorem exists_referenceCurvatureContraction_uniform_fischer_bound
         sum_fischerInner_pderiv_self hp.1]
       ring
 
-theorem exists_referenceCurvatureContraction_uniform_normalized_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ hF : SphereFischerInner,
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ e : Fin 3 → R3,
-      IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e →
-      ∀ k : ℕ, 1 ≤ k → ∀ p : MvPolynomial (Fin 3) ℝ,
-      p ∈ harmonicHomogeneous k →
-      |referenceCurvatureContraction g L lam x e p| / sphereNormalization 3 k ≤
-        C * (k : ℝ)^2 * ‖polynomialSphereL2 p‖^2 := by
-  obtain ⟨C,hC,hbound⟩ := exists_referenceCurvatureContraction_uniform_fischer_bound g hg L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro hF lam hlam x hx e he k hk p hp
-  have h := div_le_div_of_nonneg_right (hbound hF lam hlam x hx e he k hk p hp)
-    (sphereNormalization_pos (n := 3) (by norm_num : 0 < 3) k).le
-  rw [polynomialSphereL2_norm_sq hF k p hp]
-  unfold normalizedFischerSquare normalizedFischerInner
-  simpa only [Fintype.card_fin, mul_div_assoc] using h
 
 end OAI.AnisotropicCalderon.CurvatureContraction

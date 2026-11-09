@@ -48,19 +48,7 @@ def singularCoefficientLp {Y : Type*} [MeasurableSpace Y] (ν : Measure Y)
     (Q : Lp F 2 ν) (i : ι) : Lp ℝ 2 ν :=
   (singularCoefficient R w μ i).compLp Q
 
-theorem singularCoefficientLp_ae {Y : Type*} [MeasurableSpace Y] (ν : Measure Y)
-    (Q : Lp F 2 ν) (i : ι) :
-    (singularCoefficientLp R w μ ν Q i : Y → ℝ) =ᵐ[ν]
-      fun y => (μ i ^ 2)⁻¹ * inner ℝ (R (w i)) (Q y) :=
-  (singularCoefficient R w μ i).coeFn_compLp Q
 
-theorem singularCoefficientLp_norm_le {Y : Type*} [MeasurableSpace Y] (ν : Measure Y)
-    (Q : Lp F 2 ν) (hμ : ∀ i, 0 < μ i)
-    (hgram : ∀ i j, inner ℝ (R (w i)) (R (w j)) = if i = j then μ i ^ 2 else 0)
-    (i : ι) : ‖singularCoefficientLp R w μ ν Q i‖ ≤ (μ i)⁻¹ * ‖Q‖ := by
-  exact ((singularCoefficient R w μ i).norm_compLp_le Q).trans
-    (mul_le_mul_of_nonneg_right (singularCoefficient_norm_le R w μ hμ hgram i)
-      (norm_nonneg Q))
 
 variable [CompleteSpace E] [CompleteSpace F]
 
@@ -146,25 +134,6 @@ theorem harmonicSlice_coefficient_agreement (D : Set R3) (hD : IsOpen D)
   rw [← singularCoefficient_harmonicSlice_integral D hD A hA S hSD w μ f hf hfs hfP i,
     singularCoefficient_restrict _ _ _ hμ heigen, w.repr_apply_apply]
 
-/-- L2 reconstruction of the SAME native restricted slice by the integral coefficients. -/
-theorem harmonicSlice_hasSum_integral_coefficients (D : Set R3) (hD : IsOpen D)
-    (A : R3 → Matrix (Fin 3) (Fin 3) ℝ) (hA : ContDiffOn ℝ ∞ A D)
-    (S : Set R3) (hSD : S ⊆ D) {ι : Type*}
-    (w : HilbertBasis ι ℝ (harmonicSub D hD A hA)) (μ : ι → ℝ)
-    (hμ : ∀ i, 0 < μ i)
-    (heigen : ∀ i,
-      (ContinuousLinearMap.adjoint (harmonicRestrict D hD A hA S hSD) ∘L
-        harmonicRestrict D hD A hA S hSD) (w i) = μ i ^ 2 • w i)
-    (f : R3 → ℝ) (hf : MemLp f 2 ((volume : Measure R3).restrict D))
-    (hfs : ContDiffOn ℝ ∞ f D) (hfP : ∀ x ∈ D, divCoeffGrad A f x = 0) :
-    HasSum (fun i => ((μ i ^ 2)⁻¹ *
-        ∫ x in S, f x * (harmonicRestrict D hD A hA S hSD (w i)) x) •
-      harmonicRestrict D hD A hA S hSD (w i))
-      (harmonicRestrict D hD A hA S hSD (harmonicSlice D hD A hA f hf hfs hfP)) := by
-  have hs := hasSum_singularCoefficient_restrict
-    (harmonicRestrict D hD A hA S hSD) w μ w (fun _ => rfl) hμ heigen
-    (harmonicSlice D hD A hA f hf hfs hfP)
-  simpa only [singularCoefficient_harmonicSlice_integral] using hs
 
 end NativeSlice
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

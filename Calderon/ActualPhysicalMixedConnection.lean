@@ -302,51 +302,6 @@ theorem physicalMixedConnectionDefect_quadratic_zero
       _ = _ := (physicalMixedConnection_inner_adjoint hF hO hD g L lam h G G hG hG x).symm
   rw [physicalMixedConnectionDefect,inner_sub_left,hAdj,sub_self]
 
-theorem integral_physicalMixedConnectionDefect_quadratic_zero
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam : ℝ) (h : MatrixField)
-    (hg : IsAdmissibleMetric g) (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    (∫ x, referenceDensityFamily g L (lam,x) *
-      ⟪physicalMixedConnectionDefect hF hO hD g L lam h G hG x,ambientSphereL2 G hG x⟫_ℝ) = 0 := by
-  have hi := (integrable_physicalMixedConnection_density_pairs hF hO hD g L lam h hg hh
-    G G hG hG K hK hz).2.2
-  simp only [physicalMixedConnectionDefect_quadratic_zero hF hO hD g L lam h G hG,
-    mul_zero,integral_zero]
 
-theorem abs_inner_physicalMixedConnection_le
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam : ℝ) (h : MatrixField)
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H)
-    (x : R3) (eps radius M Kappa : ℝ)
-    (heps : 0 ≤ eps) (hradius : 0 ≤ radius) (hM : 0 ≤ M) (hKappa : 0 ≤ Kappa)
-    (hh : ∀ i j, |h x i j| ≤ eps*radius)
-    (hframe : ∀ i a, |referenceCoFrameEntry g L i a (lam,x)| ≤ M)
-    (hconnection : ∀ j b c, |referenceFrameConnectionCoefficient g L lam x (coordinateDirection j) b c| ≤ Kappa) :
-    |⟪physicalMixedConnectionRaising hF hO hD g L lam h G hG x,ambientSphereL2 H hH x⟫_ℝ| ≤
-      972*M*Kappa*eps*radius *
-        ‖ambientBesselField hO hD (3/2 : ℝ) (by norm_num) G hG x‖ *
-          ‖ambientBesselField hO hD (1/2 : ℝ) (by norm_num) H hH x‖ := by
-  have ht (a b c : Fin 3) : |physicalMixedConnectionCoefficient g L lam h a b c x * ⟪ambientMixedRaisingRotationField hF hO hD a b c G hG x,ambientSphereL2 H hH x⟫_ℝ| ≤
-      (9*M*Kappa*eps*radius)*(4*‖ambientBesselField hO hD (3/2 : ℝ) (by norm_num) G hG x‖*‖ambientBesselField hO hD (1/2 : ℝ) (by norm_num) H hH x‖) := by
-    rw [abs_mul]
-    exact mul_le_mul
-      (physicalMixedConnectionCoefficient_bound g L lam h x eps radius M Kappa
-        heps hradius hM hKappa hh hframe hconnection a b c)
-      (abs_inner_ambientMixedRaisingRotationField_le hF hO hD a b c G H hG hH x)
-      (abs_nonneg _) (by positivity)
-  simp only [physicalMixedConnectionRaising,sum_inner,real_inner_smul_left]
-  calc
-    _ ≤ ∑ a : Fin 3, |∑ b : Fin 3, ∑ c : Fin 3, physicalMixedConnectionCoefficient g L lam h a b c x * ⟪ambientMixedRaisingRotationField hF hO hD a b c G hG x,ambientSphereL2 H hH x⟫_ℝ| :=
-      Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ a : Fin 3, ∑ b : Fin 3, |∑ c : Fin 3, physicalMixedConnectionCoefficient g L lam h a b c x * ⟪ambientMixedRaisingRotationField hF hO hD a b c G hG x,ambientSphereL2 H hH x⟫_ℝ| :=
-      Finset.sum_le_sum (fun _ _ => Finset.abs_sum_le_sum_abs _ _)
-    _ ≤ ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3, |physicalMixedConnectionCoefficient g L lam h a b c x * ⟪ambientMixedRaisingRotationField hF hO hD a b c G hG x,ambientSphereL2 H hH x⟫_ℝ| :=
-      Finset.sum_le_sum (fun _ _ => Finset.sum_le_sum (fun _ _ => Finset.abs_sum_le_sum_abs _ _))
-    _ ≤ ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3,
-        (9*M*Kappa*eps*radius)*(4*‖ambientBesselField hO hD (3/2 : ℝ) (by norm_num) G hG x‖*‖ambientBesselField hO hD (1/2 : ℝ) (by norm_num) H hH x‖) :=
-      Finset.sum_le_sum (fun a _ => Finset.sum_le_sum (fun b _ => Finset.sum_le_sum (fun c _ => ht a b c)))
-    _ = _ := by simp only [Fin.sum_univ_three]; ring
 
 end OAI.AnisotropicCalderon.ActualPhysicalMixedConnection

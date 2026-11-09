@@ -14,11 +14,6 @@ open CoordinateBootstrapJets ActualHigherRadiusProfile ConformalDepth ReferenceW
 
 open Geometry
 
-theorem cross_source_original_kernel_joint_regular : OriginalKernelJointRegularityGoal :=
-  v021_original_kernel_joint_regular
-theorem cross_source_normal_packet_cover_exists : NativeNormalPacketCoverGoal :=
-  v021_normal_packet_cover_exists
-theorem cross_source_initial_cross_product : InitialCrossProductGoal := v021_initial_cross_product
 
 section NativeBasisArm
 open MeasureTheory
@@ -89,118 +84,7 @@ theorem first_basis_arm_on_of_room (S : KnownSideSourceData) (lam : ℝ) (D O Sv
         uO uS hO hS)
       w μ hμ hgram i
 
-/-- NBA1: the actual native FIRST basis arm `‖R_O wᵢ‖ ≤ Kint μᵢ^γ₁` on the SAME known-side rooms,
-for every Hilbert basis / Gram system of the SAME harmonic space of the literal first operator. -/
-theorem native_first_basis_arm (S : KnownSideSourceData) :
-    ∃ a1 : ℝ, 0 < a1 ∧ ∀ lam : ℝ, 0 < lam → ∀ p : R3,
-    lam • p ∈ Metric.ball (0 : R3) a1 → S.separating_function (lam • p) = 0 →
-    ∃ θ : R3 → ℝ, ContDiff ℝ ∞ θ ∧ θ p = 0 ∧
-      (∀ k, pd k θ p = pd k (fun x => -S.separating_function (lam • x)) p) ∧
-    ∃ c : ℝ, 0 < c ∧
-    ∃ e : OpenPartialHomeomorph R3 (ℝ × (fderiv ℝ θ p).ker),
-      (∀ x, e x = (θ x, (fderiv ℝ θ p).ker.orthogonalProjectionOnto (x - p))) ∧
-    ∃ κ0 : ℝ, 0 < κ0 ∧ ∀ κ : ℝ, 0 < κ → κ ≤ κ0 →
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ l ε R : ℝ, 0 < ε → 4 * ε < l → 0 < R →
-      l + 4 * ε ≤ ρ → R ≤ ρ → κ * (l + 4 * ε) < 1 / 4 → 4 * ε < κ * l ^ 2 →
-      l < c * R ^ 2 / 9 →
-      IsOpen (e.symm '' PhaseCoordinates.roomD l ε R) ∧
-      e.symm '' PhaseCoordinates.roomO l ε R ⊆ e.symm '' PhaseCoordinates.roomD l ε R ∧
-      e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R) ⊆
-        e.symm '' PhaseCoordinates.roomD l ε R ∧
-      (∀ x ∈ e.symm '' PhaseCoordinates.closedD l ε R, lam • x ∈ S.coordinateRoom) ∧
-      (∀ x ∈ e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R),
-        lam • x ∈ S.W) ∧
-      1 / 2 < (strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-        (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) ∧
-      (strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-        (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) < 1 ∧
-      ∃ Kint : ℝ, 0 < Kint ∧
-      FirstBasisArmOn S lam (e.symm '' PhaseCoordinates.roomD l ε R)
-        (e.symm '' PhaseCoordinates.roomO l ε R)
-        (e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R)) Kint
-        ((strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-          (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε))) := by
-  obtain ⟨a1, ha1, H⟩ := native_first_known_side_rooms_near S
-  refine ⟨a1, ha1, fun lam hlam p hp hp0 => ?_⟩
-  obtain ⟨θ, hθ, h0, hd, c, hc, e, he, κ0, hκ0, H1⟩ := H lam hlam p hp hp0
-  refine ⟨θ, hθ, h0, hd, c, hc, e, he, κ0, hκ0, fun κ hκ hκ0' => ?_⟩
-  obtain ⟨ρ, hρ, H2⟩ := H1 κ hκ hκ0'
-  refine ⟨ρ, hρ, fun l ε R hε hl hR hlρ hRρ hκh hε4 hlR => ?_⟩
-  obtain ⟨hDt, hroom, hW, Kint, hKint, HI⟩ := H2 l ε R hε hl hR hlρ hRρ hκh hε4 hlR
-  obtain ⟨hDo, hOD, hSD⟩ := native_room_open_subsets e hε hl hR hDt
-  have hκl : κ * l ≤ 1 / 4 := by nlinarith [mul_pos hκ hε]
-  obtain ⟨-, -, hg1, hg2⟩ := strictExponent_bounds hκ (by linarith) hκl hε.le hε4
-  exact ⟨hDo, hOD, hSD, hroom, hW, hg1, hg2, Kint, hKint,
-    first_basis_arm_on_of_room S lam _ _ _ HI⟩
 
-/-- NBA2: the actual native SECOND coefficient arm. A literal second-operator solution on the
-SAME known-side room with observed norm `≤ M` and room norm `≤ M/μ` has
-`‖b‖_O ≤ Kint M μ^(γ₂-1)` (unnormalized `b`) and `μ ‖b‖_O ≤ Kint M μ^γ₂` (normalized `μ b`). -/
-theorem native_second_coefficient_arm (S : KnownSideSourceData) (L : ℝ) :
-    ∃ a1 : ℝ, 0 < a1 ∧ ∀ lam : ℝ, 0 < lam → ∀ p : R3,
-    lam • p ∈ Metric.ball (0 : R3) a1 → S.separating_function (lam • p) = 0 →
-    ∃ θ : R3 → ℝ, ContDiff ℝ ∞ θ ∧ θ p = 0 ∧
-      (∀ k, pd k θ p = pd k (fun x => -S.separating_function (lam • x)) p) ∧
-    ∃ c : ℝ, 0 < c ∧
-    ∃ e : OpenPartialHomeomorph R3 (ℝ × (fderiv ℝ θ p).ker),
-      (∀ x, e x = (θ x, (fderiv ℝ θ p).ker.orthogonalProjectionOnto (x - p))) ∧
-    ∃ κ0 : ℝ, 0 < κ0 ∧ ∀ κ : ℝ, 0 < κ → κ ≤ κ0 →
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ l ε R : ℝ, 0 < ε → 4 * ε < l → 0 < R →
-      l + 4 * ε ≤ ρ → R ≤ ρ → κ * (l + 4 * ε) < 1 / 4 → 4 * ε < κ * l ^ 2 →
-      l < c * R ^ 2 / 9 →
-      IsOpen (e.symm '' PhaseCoordinates.roomD l ε R) ∧
-      e.symm '' PhaseCoordinates.roomO l ε R ⊆ e.symm '' PhaseCoordinates.roomD l ε R ∧
-      e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R) ⊆
-        e.symm '' PhaseCoordinates.roomD l ε R ∧
-      (∀ x ∈ e.symm '' PhaseCoordinates.closedD l ε R, lam • x ∈ S.coordinateRoom) ∧
-      (∀ x ∈ e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R),
-        lam • x ∈ S.W) ∧
-      1 / 2 < (strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-        (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) ∧
-      (strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-        (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) < 1 ∧
-      ∃ Kint : ℝ, 0 < Kint ∧
-      ∀ (b : R3 → ℝ), ContDiffOn ℝ ∞ b (e.symm '' PhaseCoordinates.roomD l ε R) →
-        (∀ x ∈ e.symm '' PhaseCoordinates.roomD l ε R,
-          normalizedSecondLaplacian S.g1 S.g2 L lam b x = 0) →
-      ∀ (bD : Lp ℝ 2 ((volume : Measure R3).restrict (e.symm '' PhaseCoordinates.roomD l ε R)))
-        (bO : Lp ℝ 2 ((volume : Measure R3).restrict (e.symm '' PhaseCoordinates.roomO l ε R)))
-        (bS : Lp ℝ 2 ((volume : Measure R3).restrict
-          (e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R)))),
-      b =ᵐ[(volume : Measure R3).restrict (e.symm '' PhaseCoordinates.roomD l ε R)]
-        (bD : R3 → ℝ) →
-      b =ᵐ[(volume : Measure R3).restrict (e.symm '' PhaseCoordinates.roomO l ε R)]
-        (bO : R3 → ℝ) →
-      b =ᵐ[(volume : Measure R3).restrict
-        (e.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R))]
-        (bS : R3 → ℝ) →
-      ∀ M μ : ℝ, 0 < μ → 0 ≤ M → ‖bS‖ ≤ M → ‖bD‖ ≤ M / μ →
-        ‖bO‖ ≤ Kint * M * μ ^ ((strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-            (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) - 1) ∧
-        μ * ‖bO‖ ≤ Kint * M * μ ^ ((strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-            (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε))) := by
-  obtain ⟨a1, ha1, H⟩ := native_second_known_side_rooms_near S L
-  refine ⟨a1, ha1, fun lam hlam p hp hp0 => ?_⟩
-  obtain ⟨θ, hθ, h0, hd, c, hc, e, he, κ0, hκ0, H1⟩ := H lam hlam p hp hp0
-  refine ⟨θ, hθ, h0, hd, c, hc, e, he, κ0, hκ0, fun κ hκ hκ0' => ?_⟩
-  obtain ⟨ρ, hρ, H2⟩ := H1 κ hκ hκ0'
-  refine ⟨ρ, hρ, fun l ε R hε hl hR hlρ hRρ hκh hε4 hlR => ?_⟩
-  obtain ⟨hDt, hroom, hW, Kint, hKint, HI⟩ := H2 l ε R hε hl hR hlρ hRρ hκh hε4 hlR
-  obtain ⟨hDo, hOD, hSD⟩ := native_room_open_subsets e hε hl hR hDt
-  have hκl : κ * l ≤ 1 / 4 := by nlinarith [mul_pos hκ hε]
-  obtain ⟨-, -, hg1, hg2⟩ := strictExponent_bounds hκ (by linarith) hκl hε.le hε4
-  refine ⟨hDo, hOD, hSD, hroom, hW, hg1, hg2, Kint, hKint,
-    fun b hb hP bD bO bS hbD hbO hbS M μ hμ hM hSb hDb => ?_⟩
-  have h := HI bD b hbD hb hP bO bS hbO hbS
-  have h1 := interp_coeff_bound hμ hM hKint.le (norm_nonneg _) hSb (norm_nonneg _) hDb
-    (by linarith) hg2.le h
-  refine ⟨h1, ?_⟩
-  calc μ * ‖bO‖ ≤ μ * (Kint * M * μ ^ ((strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-          (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) - 1)) :=
-        mul_le_mul_of_nonneg_left h1 hμ.le
-    _ = Kint * M * (μ * μ ^ ((strictHeight κ (-ε) - strictHeight κ (-l + 3 * ε)) /
-          (strictHeight κ (l + 3 * ε) - strictHeight κ (-l + 3 * ε)) - 1)) := by ring
-    _ = _ := by rw [mul_rpow_sub_one hμ]
 
 end NativeBasisArm
 
@@ -341,28 +225,6 @@ theorem initialCoefficient_room_bound (S : KnownSideSourceData) (lam : ℝ) (hla
           ((volume : Measure R3) V).toReal) / μ) ^ 2) := Real.sqrt_le_sqrt (by rw [hR]; exact h)
     _ = _ := Real.sqrt_sq (div_nonneg (mul_nonneg hC1 (Real.sqrt_nonneg _)) hμ.le)
 
-/-- CB5: CB4 on the SAME restricted singular vectors `R wᵢ` and SAME singular values of the
-actual first harmonic space: `‖bᵢ‖_{L²(V)} ≤ M/μᵢ`, ONE `M` before the spectral system. -/
-theorem actualCoefficient_room_bound (S : KnownSideSourceData) (lam : ℝ) (hlam : 0 < lam)
-    (D : Set R3) (hD : IsOpen D) (U V K J : Set R3) (hU : IsOpen U) (hV : IsOpen V)
-    (hK : IsCompact K) (hJ : IsCompact J) (hUK : U ⊆ K) (hVJ : V ⊆ J) (hUD : U ⊆ D)
-    (hcross : K ×ˢ J ⊆ initialCross S lam) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ (ι : Type)
-      (w : ι → harmonicSub D hD (dilatedFirstPrincipal S lam)
-        (contDiff_dilatedFirstPrincipal S lam).contDiffOn) (μ : ι → ℝ), (∀ i, 0 < μ i) →
-      (∀ i j, inner ℝ (harmonicRestrict D hD (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn U hUD (w i))
-        (harmonicRestrict D hD (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn U hUD (w j)) =
-          if i = j then μ i ^ 2 else 0) →
-      ∀ (i : ι) (bD : Lp ℝ 2 ((volume : Measure R3).restrict V)),
-      initialCoefficient S lam U (μ i) (harmonicRestrict D hD (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn U hUD (w i))
-        =ᵐ[(volume : Measure R3).restrict V] (bD : R3 → ℝ) →
-      ‖bD‖ ≤ M / μ i := by
-  obtain ⟨M, hM, H⟩ := initialCoefficient_room_bound S lam hlam U V K J hU hV hK hJ hUK hVJ hcross
-  refine ⟨M, hM, fun ι w μ hμ hgram i bD hb => H (μ i) (hμ i) _ (Lp.memLp _) ?_ bD hb⟩
-  rw [integral_sq_eq_norm_sq, ← real_inner_self_eq_norm_sq, hgram, if_pos rfl]
 
 /-- CS1: the two strict exponents (each `> 1/2`, from `strictExponent_bounds` as exported by
 NBA1/NBA2) give `γ₁+γ₂-1 > 0`; with all-power summability of the SAME singular values, the
@@ -378,16 +240,6 @@ theorem cross_tensor_summable_of_strict {α β : Type*} [MeasurableSpace α] [Me
   ⟨by linarith, tensor_summable_of_rpow_bounds f g μ hμ C C' γ₁ γ₂ hC hf hg
     (hsum _ (by linarith))⟩
 
-/-- AD1: the eigen relation `R*R w = μ² w` of the SAME singular system turns restricted inner
-products into full ones: `⟪R u, R w⟫ = μ² ⟪u, w⟫`. -/
-theorem inner_restrict_eq_of_eigen {E F : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-    (R : E →L[ℝ] F) (u w : E) (μ : ℝ)
-    (h : (ContinuousLinearMap.adjoint R ∘L R) w = μ ^ 2 • w) :
-    inner ℝ (R u) (R w) = μ ^ 2 * inner ℝ u w := by
-  rw [← ContinuousLinearMap.adjoint_inner_right, ← ContinuousLinearMap.comp_apply, h,
-    real_inner_smul_right]
 
 end CoefficientBound
 
@@ -1125,73 +977,6 @@ def CommonPairFacts (S : KnownSideSourceData) (lam r0 : ℝ) (p1 p2 : R3)
   (∀ x ∈ T, lam • x ∈ S.W) ∧ (∀ y ∈ S2, lam • y ∈ S.W) ∧
   0 < K1i ∧ 0 < K2i ∧ 1 / 2 < γ1 ∧ γ1 < 1 ∧ 1 / 2 < γ2 ∧ γ2 < 1
 
-/-- NCP-c: ONE ACTUAL common native pair. At two scaled boundary points with `2 r0 ≤ dist p1 p2`,
-the localized FIRST rooms at `p1` and SECOND rooms at `p2`, with the SAME `κ` and the SAME slack
-`(l, ε, R)`, carry the actual cross tensor series (`cross_series_of_rooms` on these witnesses). -/
-theorem native_common_pair (S : KnownSideSourceData) (L : ℝ) :
-    ∃ a1 : ℝ, 0 < a1 ∧ ∀ lam : ℝ, 0 < lam → ∀ r0 : ℝ, 0 < r0 → ∀ p1 p2 : R3,
-    lam • p1 ∈ Metric.ball (0 : R3) a1 → S.separating_function (lam • p1) = 0 →
-    lam • p2 ∈ Metric.ball (0 : R3) a1 → S.separating_function (lam • p2) = 0 →
-    r0 + r0 ≤ dist p1 p2 →
-    ∃ (D1 : Set R3) (hD1 : IsOpen D1) (O1 : Set R3) (hO1D1 : O1 ⊆ D1) (T : Set R3)
-      (hTD1 : T ⊆ D1) (D2 O2 S2 : Set R3) (K1i K2i γ1 γ2 : ℝ),
-      CommonPairFacts S lam r0 p1 p2 D1 O1 T D2 O2 S2 K1i K2i γ1 γ2 ∧
-      SecondCoefficientInterpolationOn S L lam D2 O2 S2 K2i γ2 ∧
-      FirstBasisArmOn S lam D1 O1 T K1i γ1 ∧
-      ∃ (ι : Type) (w : HilbertBasis ι ℝ (harmonicSub D1 hD1 (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn)) (μ : ι → ℝ),
-        CrossSeriesOn S L lam D1 hD1 O1 hO1D1 T hTD1 D2 O2 S2 K1i K2i γ1 γ2 ι w μ := by
-  obtain ⟨a1, ha1, H1⟩ := native_first_basis_arm_loc S
-  obtain ⟨a2, ha2, H2⟩ := native_second_coefficient_arm_loc S L
-  refine ⟨min a1 a2, lt_min ha1 ha2,
-    fun lam hlam r0 hr0 p1 p2 hp1 hp10 hp2 hp20 hsep => ?_⟩
-  obtain ⟨θ1, -, -, -, c1, hc1, e1, -, κ1, hκ1, F1⟩ := H1 lam hlam r0 hr0 p1
-    (Metric.ball_subset_ball (min_le_left _ _) hp1) hp10
-  obtain ⟨θ2, -, -, -, c2, hc2, e2, -, κ2, hκ2, F2⟩ := H2 lam hlam r0 hr0 p2
-    (Metric.ball_subset_ball (min_le_right _ _) hp2) hp20
-  have hκ : 0 < min κ1 κ2 := lt_min hκ1 hκ2
-  obtain ⟨ρ1, hρ1, G1⟩ := F1 (min κ1 κ2) hκ (min_le_left _ _)
-  obtain ⟨ρ2, hρ2, G2⟩ := F2 (min κ1 κ2) hκ (min_le_right _ _)
-  obtain ⟨l, ε, R, hε, hl5, hR, hlρ, hRρ, hκl, hεκ, hlR⟩ :=
-    exists_slack_params hκ (lt_min hρ1 hρ2) (lt_min hc1 hc2)
-  obtain ⟨⟨hl, hlρ1, hRρ1, hκ1', hε1, hlR1⟩, hs1, hs1', hs1''⟩ := slack_params_mono hκ
-    (min_le_left ρ1 ρ2) (min_le_left c1 c2) hε hl5 hR hlρ hRρ hκl hεκ hlR
-  obtain ⟨⟨-, hlρ2, hRρ2, hκ2', hε2, hlR2⟩, hs2, hs2', hs2''⟩ := slack_params_mono hκ
-    (min_le_right ρ1 ρ2) (min_le_right c1 c2) hε hl5 hR hlρ hRρ hκl hεκ hlR
-  obtain ⟨hloc1, hDt1, hDo1, hOD1, hSD1, hroom1, -, hg11, hg12, K1i, hK1i, HA⟩ :=
-    G1 l ε R hε hl hR hlρ1 hRρ1 hκ1' hε1 hlR1
-  obtain ⟨hloc2, hDt2, hDo2, hOD2, hSD2, hroom2, -, hg21, hg22, K2i, hK2i, HB2⟩ :=
-    G2 l ε R hε hl hR hlρ2 hRρ2 hκ2' hε2 hlR2
-  have hKTW := closedCollar_mem_of_open_collars (⇑e1.symm) (fun x => lam • x ∈ S.W) hκ
-    (fun l' ε' R' a b c d e f g h => (G1 l' ε' R' a b c d e f g h).2.2.2.2.2.2.1)
-    hε hl5 hR hs1 hs1' (by linarith) (by linarith) hs1''
-  have hJSW := closedCollar_mem_of_open_collars (⇑e2.symm) (fun x => lam • x ∈ S.W) hκ
-    (fun l' ε' R' a b c d e f g h => (G2 l' ε' R' a b c d e f g h).2.2.2.2.2.2.1)
-    hε hl5 hR hs2 hs2' (by linarith) (by linarith) hs2''
-  obtain ⟨hK1, hKT, hKTK1, hTKT, hD1K1⟩ := closedRooms_isCompact e1 hε hl hR hDt1
-  obtain ⟨hJ2, hJS, hJSJ2, hS2JS, hD2J2⟩ := closedRooms_isCompact e2 hε hl hR hDt2
-  obtain ⟨hconn, hO1o, hTo, hTne, hKTD1⟩ := chart_room_facts e1 hε hl hR hDt1
-  obtain ⟨-, hO2o, hS2o, -, -⟩ := chart_room_facts e2 hε hl hR hDt2
-  have hdisj : Disjoint (e1.symm '' PhaseCoordinates.closedD l ε R)
-      (e2.symm '' PhaseCoordinates.closedD l ε R) :=
-    Disjoint.mono hloc1 hloc2 (Metric.ball_disjoint_ball hsep)
-  obtain ⟨hrow, hobs⟩ := pair_cross_subset S lam hroom1 hroom2 hKTK1 hJSJ2 hKTW hJSW hdisj
-  have HB : SecondCoefficientInterpolationOn S L lam (e2.symm '' PhaseCoordinates.roomD l ε R)
-      (e2.symm '' PhaseCoordinates.roomO l ε R)
-      (e2.symm '' (PhaseCoordinates.roomStop l ε R ∪ PhaseCoordinates.roomSlat l ε R)) K2i
-      ((strictHeight (min κ1 κ2) (-ε) - strictHeight (min κ1 κ2) (-l + 3 * ε)) /
-        (strictHeight (min κ1 κ2) (l + 3 * ε) - strictHeight (min κ1 κ2) (-l + 3 * ε))) :=
-    fun b hb hP bD bO bS h1 h2 h3 M μ hμ hM hS hD =>
-      (HB2 b hb hP bD bO bS h1 h2 h3 M μ hμ hM hS hD).1
-  obtain ⟨ι, w, μ, hser⟩ := cross_series_of_rooms S L lam hlam _ _ _ _ _ _ _ _ _ _ hDo1 hconn
-    hOD1 hTo hTne hKT hTKT hKTD1 hSD1 hK1 hD1K1 hDo2 hOD2 hS2o hJ2 hD2J2 hJS hS2JS hrow hobs
-    hK1i hg11 hg21 HA HB
-  refine ⟨_, hDo1, _, hOD1, _, hSD1, _, _, _, K1i, K2i, _, _,
-    ⟨fun x hx => hloc1 (hD1K1 hx), fun y hy => hloc2 (hD2J2 hy),
-      hdisj.mono hD1K1 hD2J2, hDo1, hconn, hO1o, hOD1, hTo, hTne, hSD1, hDo2, hO2o, hOD2, hS2o,
-      hSD2, fun x hx => hroom1 x (hD1K1 hx), fun y hy => hroom2 y (hD2J2 hy),
-      fun x hx => hKTW x (hTKT hx), fun y hy => hJSW y (hS2JS hy),
-      hK1i, hK2i, hg11, hg12, hg21, hg22⟩, HB, HA, ι, w, μ, hser⟩
 
 /-- CL-a: a summable tensor series has its `tsum` as HasSum limit, reached along ONE monotone
 cofinal finset sequence of the SAME indices; each partial sum is a.e. the pointwise cross sum. -/

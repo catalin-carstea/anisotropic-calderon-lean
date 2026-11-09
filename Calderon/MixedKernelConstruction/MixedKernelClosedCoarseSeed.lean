@@ -5,9 +5,7 @@ import Calderon.MixedKernelConstruction.MixedKernelCurrentCommonPair
 import Calderon.MixedKernelConstruction.MixedKernelProductOpenUCP
 import Calderon.MixedKernelConstruction.MixedKernelCenteredRooms
 import Calderon.MixedKernelConstruction.MixedKernelFiniteInterpolation
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideNearOne
 import Calderon.MixedKernelConstruction.MixedKernelAnnulusGeometry
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideCompactBuffer
 import Calderon.MixedKernelConstruction.MixedKernelActualSeparatorAnchors
 import Calderon.MixedKernelConstruction.MixedKernelKnownSideNeighborhood
 import Calderon.MixedKernelConstruction.MixedKernelCompatibleGluing
@@ -539,4 +537,3 @@ theorem uniform_common_coarse_seed_RF (S : KnownSideSourceData) :
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end
-

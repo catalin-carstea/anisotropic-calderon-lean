@@ -29,20 +29,6 @@ lemma norm_finiteCore_eval_le_norm_threeHalf_lift
     _ ≤ ‖finiteCoreSobolevLift hO hD (3/2 : ℝ) F x‖ :=
       mul_le_of_le_one_left (norm_nonneg _) hI
 
-/-- The original profile energy bounds beta times the original input norm,
-with the coefficient derived from the actual input-space maps. -/
-lemma beta_mul_norm_finiteCore_eval_sq_le_referenceProfileEnergy
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L q beta : ℝ)
-    (hb : 0 ≤ beta) (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    beta * ‖F.val x‖^2 ≤ finiteCoreReferenceProfileEnergy hO hD g hg L q beta F x := by
-  have hNorm := norm_finiteCore_eval_le_norm_threeHalf_lift hO hD F x
-  have hSquare : ‖F.val x‖^2 ≤ ‖finiteCoreSobolevLift hO hD (3/2 : ℝ) F x‖^2 := by
-    nlinarith [norm_nonneg (F.val x), norm_nonneg (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x)]
-  have hEnergy := ActualLowerSSelfFormation.beta_mul_norm_higherSInput_sq_le_referenceProfileEnergy
-    g L hg hO hD q beta hb F x
-  change beta * ‖finiteCoreSobolevLift hO hD (3/2 : ℝ) F x‖^2 ≤ _ at hEnergy
-  exact (mul_le_mul_of_nonneg_left hSquare hb).trans hEnergy
 
 /-- A beta floor of one makes the original profile energy dominate the original
 finite input norm, without an assumed norm-comparison constant. -/

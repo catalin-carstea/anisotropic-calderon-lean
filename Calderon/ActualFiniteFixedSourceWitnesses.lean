@@ -35,18 +35,5 @@ theorem exists_radiusTwoSmoothSource_coordinate_firstJets
   exists_radiusTwoSmoothSource_coordinate_firstJets_of_proved_uniqueContinuation
     fixedDirichletRegularity fixedSobolevCalculus g hg p hp hSource
 
-theorem exists_radiusTwoSourceCoordinates_centered_localChart_of_twoJetRange
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (p : R3)
-    (hp : p ∈ (radiusTwoOpens : Set R3))
-    (hSource : p ∉ closedBall fixedExteriorSourceCenter (1/8 : ℝ)) :
-    ∃ (f : Fin 3 → 𝓓(fixedExteriorSourceOpens, ℝ))
-      (e : OpenPartialHomeomorph R3 (Fin 3 → ℝ)),
-      (e : R3 → (Fin 3 → ℝ)) = radiusTwoSourceCoordinates fixedDirichletRegularity fixedSobolevCalculus g hg f ∧
-      e p = 0 ∧ p ∈ e.source ∧
-      HasFDerivAt (radiusTwoSourceCoordinates fixedDirichletRegularity fixedSobolevCalculus g hg f)
-        (EuclideanSpace.equiv (Fin 3) ℝ : R3 →L[ℝ] (Fin 3 → ℝ)) p ∧
-      ContDiffAt ℝ ∞ e.symm 0 :=
-  exists_radiusTwoSourceCoordinates_centered_localChart_of_twoJetRange_of_proved_uniqueContinuation
-    fixedDirichletRegularity fixedSobolevCalculus g hg p hp hSource
 
 end OAI.AnisotropicCalderon.ExteriorSource.FixedSourceWitnesses

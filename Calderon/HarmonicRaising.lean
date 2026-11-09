@@ -142,19 +142,7 @@ lemma harmonicRaising_denominator_eq {k : ℕ} (hk : 1 ≤ k) :
   push_cast
   ring
 
-lemma harmonicRaising_norm_coefficient_eq {k : ℕ} (hk : 1 ≤ k) :
-    4 / (4 * ((k - 1 : ℕ) : ℝ) + 2 * (Fintype.card σ : ℝ)) =
-      ((k : ℝ) + (Fintype.card σ : ℝ) / 2 - 1)⁻¹ := by
-  rw [harmonicRaising_denominator_eq hk]
-  norm_num [div_eq_mul_inv, mul_inv_rev]
-  ring
 
-lemma harmonicRaising_correction_coefficient_eq {k : ℕ} (hk : 1 ≤ k) :
-    2 / (4 * ((k - 1 : ℕ) : ℝ) + 2 * (Fintype.card σ : ℝ)) =
-      (2 * ((k : ℝ) + (Fintype.card σ : ℝ) / 2 - 1))⁻¹ := by
-  rw [harmonicRaising_denominator_eq hk]
-  norm_num [div_eq_mul_inv, mul_inv_rev]
-  ring
 
 theorem laplacian_harmonicRaising {k : ℕ} (q : σ → MvPolynomial σ ℝ)
     (hq : ∀ i, (q i).IsHomogeneous k) (hΔ : ∀ i, laplacian (q i) = 0)
@@ -167,9 +155,6 @@ theorem laplacian_harmonicRaising {k : ℕ} (q : σ → MvPolynomial σ ℝ)
   rw [div_mul_cancel₀ _ hc]
   simp only [map_ofNat, sub_self]
 
-theorem fischerInner_harmonic_radiusSq_mul (h p : MvPolynomial σ ℝ)
-    (hΔ : laplacian h = 0) : fischerInner h (radiusSq * p) = 0 := by
-  rw [fischerInner_radiusSq_mul_right, hΔ, fischerInner_zero_left]
 
 theorem fischerInner_radiusSq_self {m : ℕ} {s : MvPolynomial σ ℝ}
     (hs : s.IsHomogeneous m) (hΔ : laplacian s = 0) :

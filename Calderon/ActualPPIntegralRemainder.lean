@@ -2,8 +2,6 @@ import Calderon.ActualPPBalancedIdentity
 import Calderon.ActualPPBalancedBound
 import Calderon.ActualPPProductDerivative
 import Calderon.ActualHigherSAdjointFormation
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 noncomputable section
 set_option autoImplicit false
 open Set Filter Metric MeasureTheory
@@ -43,10 +41,6 @@ private lemma expand_two_composed_rows_at
       dmL*P v (Lmap x (Amap x dvK))-dmK*P v (Kmap x (Bmap x dvL)) := by
   have hProduct := ActualPPProductDerivative.directional_composition_apply_at
     (E := V) (H := M) (N := N)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hProduct
   have hLeft := hProduct Lmap Amap x X hLmap hAmap dvK
   have hRight := hProduct Kmap Bmap x Y hKmap hBmap dvL
   rw [hLeft,hRight]
@@ -161,10 +155,6 @@ private lemma composedPPRow_eq_balanced_at (hL : 0 < L) (hg2 : IsAdmissibleMetri
     (hdB : DifferentiableAt ℝ (fun y => DH dr Ar p q y l) x) :
     CR dr Ar p q F x l k=BR dr Ar p q F x l k := by
   have hExpand0 := expand_two_composed_rows_at (V := Hi) (M := Half) (N := Neg)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hExpand0
   have hExpand := hExpand0 ((QPP).comp IH)
     (fun y => DL dr Ar p q y l) (fun y => PL dr Ar p q y k)
     (fun y => PH dr Ar p q y k) (fun y => DH dr Ar p q y l)
@@ -191,10 +181,6 @@ private lemma actual_pp_DL_wrapper (dr Ar : ℝ) (p : ℕ) (q : ℝ) (x : R3) (l
         hF hO hD τ0 g2 l ((Tq dr Ar p q) x) := by
   have hNative := ActualHigherSAdjointLeadingCoordinate.actualAdjointFirstCoordinateCoefficient_eq_contracted
     g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 g2 dr Ar p q x l
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hNative
   exact hNative
 
 private lemma actual_pp_PH_wrapper (dr Ar : ℝ) (p : ℕ) (q : ℝ) (x : R3) (k : Fin 3) :
@@ -262,10 +248,6 @@ private lemma actual_pp_second_input (F : smoothCompactFiniteSphereCore hO hD)
   have hU : ContDiff ℝ ∞ (UF F) := contDiff_finiteCoreSobolevLift hO hD (3/2 : ℝ) F
   have hDerivative := ActualHigherSFirstPhysicalCommutatorGraph.directional_second_linear_input
     (E := Hi) (M := Half)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hDerivative
   exact hDerivative IH (UF F) hU (coordinateDirection l) (coordinateDirection k) x
 
 private lemma actual_pp_leading_row_at
@@ -293,10 +275,6 @@ private lemma actual_pp_leading_row_at
   have hMap := actual_pp_physical_leading_graph
     g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data g2 dr Ar p q l k x ht
   have hRow0 := leading_row_of_clm_graph (V := Hi) (M := Half) (N := Neg)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hRow0
   have hRow := hRow0 IH QPP
     ((DL dr Ar p q x l).comp (PH dr Ar p q x k))
     ((PL dr Ar p q x k).comp (DH dr Ar p q x l))
@@ -507,9 +485,6 @@ theorem exists_actual_pp_lower_remainder (hL : 0 < L)
       (fun x => ∑ l : Fin 3, ∑ k : Fin 3, Lrow l k x) := by
     funext x
     have hSum0 := weighted_pair_fin3_sum2 (M := Half) (N := Neg)
-    try simp only [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hSum0
     have hSum := hSum0 QPP (u x) (fun l k => PCL l k x
       (directionalFDeriv (coordinateDirection l) (directionalFDeriv (coordinateDirection k) u) x)) (mu x)
     simpa only [actualLeadingSignedSecondNeg,Lrow,PCL,u,

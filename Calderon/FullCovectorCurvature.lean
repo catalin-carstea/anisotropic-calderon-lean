@@ -135,32 +135,6 @@ theorem exists_referenceFullCovectorCurvatureContraction_uniform_fischer_bound
       exact fischerInner_self_nonneg _
     _ = _ := by ring
 
-theorem exists_referenceFullCovectorCurvatureContraction_uniform_normalized_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ hF : SphereFischerInner,
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ e : Fin 3 → R3,
-      IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e →
-      ∀ k : ℕ, 1 ≤ k → ∀ p : MvPolynomial (Fin 3) ℝ,
-      p ∈ harmonicHomogeneous k →
-      |referenceFullCovectorCurvatureContraction g L lam x e p| / sphereNormalization 3 k ≤
-        C*(k : ℝ)^2*‖polynomialSphereL2 p‖^2 := by
-  obtain ⟨C,hC,hbound⟩ := exists_referenceFullCovectorCurvatureContraction_uniform_fischer_bound g hg L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro hF lam hlam x hx e he k hk p hp
-  have h := div_le_div_of_nonneg_right (hbound hF lam hlam x hx e he k hk p hp)
-    (sphereNormalization_pos (n := 3) (by norm_num : 0 < 3) k).le
-  rw [polynomialSphereL2_norm_sq hF k p hp]
-  unfold normalizedFischerSquare normalizedFischerInner
-  simpa only [Fintype.card_fin, mul_div_assoc] using h
 
-lemma referenceCurvatureContraction_eq_zero_of_isHomogeneous_one
-    (g : MatrixField) (L lam : ℝ) (x : R3) (e : Fin 3 → R3)
-    (p : MvPolynomial (Fin 3) ℝ) (hp : p.IsHomogeneous 1) :
-    referenceCurvatureContraction g L lam x e p = 0 := by
-  have hd (i : Fin 3) : (pderiv i p).IsHomogeneous 0 := by simpa using hp.pderiv (i := i)
-  simp only [referenceCurvatureContraction,
-    referenceHorizontalCurvaturePolynomial_eq_zero_of_isHomogeneous_zero g L lam x e _ _ _ (hd _),
-    fischerInner_zero_right, Finset.sum_const_zero]
 
 end OAI.AnisotropicCalderon.FullCovectorCurvature

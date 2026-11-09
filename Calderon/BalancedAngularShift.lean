@@ -74,10 +74,6 @@ lemma halfDegreeMultiplier_of_positive_half_graph (hO : OrthogonalSphereHarmonic
   rw [halfDegreeMultiplier_coordinate,hU k,smul_smul,
     halfDegreeWeight_mul_positive_half,one_smul]
 
-lemma norm_halfDegreeMultiplier_le (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) : ‖halfDegreeMultiplier hO hD‖ ≤ 1 :=
-  norm_boundedSpectralMultiplier_le hO hD halfDegreeWeight 1 (by norm_num)
-    abs_halfDegreeWeight_le_one
 
 /-- q_D(0)=0; q_D(k+1)=(k+2)w_k w_{k+1}. -/
 def derivativeBalanceWeight : ℕ → ℝ
@@ -278,15 +274,6 @@ lemma balancedRaising_of_graph (hF : SphereFischerInner)
   rw [halfDegreeMultiplier_of_positive_half_graph hO hD u U hU]
   exact hv
 
-lemma balancedDerivative_ambient_realization (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    balancedDerivative hF hO hD i
-        (ambientBesselField hO hD (1/2 : ℝ) (by norm_num) G hG x) =
-      halfDegreeMultiplier hO hD (ambientDerivativeField hF hO hD i G hG x) :=
-  balancedDerivative_of_graph hF hO hD i _ _ _
-    (ambientBesselField_graph hO hD (1/2 : ℝ) (by norm_num) G hG x)
-    (ambientDerivativeField_graph hF hO hD i G hG x)
 
 lemma balancedRaising_ambient_realization (hF : SphereFischerInner)
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)

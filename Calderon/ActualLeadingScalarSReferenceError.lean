@@ -144,19 +144,5 @@ theorem actual_leading_scalar_S_reference_bound (hL : 0 < L)
       add_le_add hLeadBound (mul_le_mul_of_nonneg_left hCrossEstimate (by norm_num))
     _ = _ := by ring
 
-/-- Main supplies one actual endpoint record before either signed estimate is chosen. -/
-theorem exists_actual_leading_scalar_S_reference_bound (hL : 0 < L)
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ selectedRoom : ReferenceGaugeNormalReciprocalRoom g L Φ a
-      (Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ)),
-    ∃ data : FullEPhysicalEndpointRoom g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg,
-    ∀ g2 : MatrixField, IsAdmissibleMetric g2 →
-      ActualLeadingScalarSReferenceBound g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 := by
-  obtain ⟨selectedRoom,⟨data⟩⟩ := exists_actual_fullE_physical_endpoint_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hL hreg hKernel
-  refine ⟨selectedRoom,data,?_⟩
-  intro g2 hg2
-  exact actual_leading_scalar_S_reference_bound
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hL hreg hKernel data g2 hg2
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualFullEGainedAssembly

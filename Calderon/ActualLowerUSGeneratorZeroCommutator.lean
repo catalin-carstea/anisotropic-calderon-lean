@@ -1737,11 +1737,6 @@ private theorem actual_nativeGeneratorZeroCommutator_of_scalar_graph
   exact (congrArg₂ (fun a b : ℝ => a-b) hP1 hP2).trans hScalar
 
 
-private lemma lowerGenerator_support (i : LowerCoreAngularGeneratorIndex) :
-    FiniteCoreSupportPreserving hO hD (lowerCoreAngularGenerator hO hD hF i) :=
-  finiteCoreSupportPreserving_of_pointwise_adjoint hO hD _
-    (lowerCoreAngularGeneratorAdjoint hO hD hF i)
-    (fun U V x => (hasCoreAngularFirstOrderBounds_lowerCoreAngularGenerator hO hD hF i x).2.1 U V)
 
 /-- Exact identification with the original native physical scalar commutator.
 The only transformed inputs are genuine finite angular G(V) and Gstar(U). -/

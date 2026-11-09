@@ -163,14 +163,5 @@ theorem parameterHadamardDivision_eq_inv_smul (F : P × ℝ → V)
     simpa only [hzero,sub_zero] using radius_smul_parameterHadamardDivision F hF p r
   rw [← hf,smul_smul,inv_mul_cancel₀ hr,one_smul]
 
-theorem exists_smooth_parameter_radial_division (F : P × ℝ → V)
-    (hF : ContDiff ℝ ∞ F) (hzero : ∀ p, F (p,0) = 0) :
-    ∃ G : P × ℝ → V, ContDiff ℝ ∞ G ∧
-      (∀ p r, F (p,r) = r • G (p,r)) ∧
-      ∀ p, G (p,0) = deriv (fun r => F (p,r)) 0 := by
-  refine ⟨parameterHadamardDivision F,contDiff_parameterHadamardDivision F hF,?_,
-    parameterHadamardDivision_zero_eq_deriv F hF⟩
-  intro p r
-  simpa only [hzero p,sub_zero] using (radius_smul_parameterHadamardDivision F hF p r).symm
 
 end OAI.AnisotropicCalderon.ConnectionError

@@ -54,22 +54,7 @@ theorem smoothRadialSphere_referencePhysicalPullback_apply
         (r • referenceFramedNormalizedJacobian g L Φ (q,((y,r),x.val)) x.val) :=
   fderiv_referencePhysicalPullbackData g hg L y0 Φ B hEnd q y x.val x.val r u
 
-theorem strongValueTraceL_referencePhysicalPullback
-    (τ0 : UnitBallValueTrace) (s : ℕ) (q : ℝ) (y : R3) (r : ℝ) (u : SmoothData) :
-    strongValueTraceL τ0 s
-      (smoothBallSobolev (s+2) (referencePhysicalPullbackData g hg L y0 Φ B hEnd q y r u)) =
-      (ContinuousMap.toLp 2 sphereProbability ℝ)
-        (smoothSphereValue (referencePhysicalPullbackData g hg L y0 Φ B hEnd q y r u)) :=
-  strongValueTraceL_smooth τ0 s _
 
-theorem outwardRadialTraceL_referencePhysicalPullback
-    (hcalc : FixedSobolevCalculus) (τ0 : UnitBallValueTrace)
-    (q : ℝ) (y : R3) (r : ℝ) (u : SmoothData) :
-    outwardRadialTraceL hcalc τ0
-      (smoothBallSobolev 2 (referencePhysicalPullbackData g hg L y0 Φ B hEnd q y r u)) =
-      (ContinuousMap.toLp 2 sphereProbability ℝ)
-        (smoothRadialSphere (referencePhysicalPullbackData g hg L y0 Φ B hEnd q y r u)) :=
-  outwardRadialTraceL_smoothBallSobolev hcalc τ0 _
 
 theorem fderiv_referencePhysicalSphereValue_center_horizontal
     (q : ℝ) (y z : R3) (r : ℝ) (i : Fin 3) (u : SmoothData) :

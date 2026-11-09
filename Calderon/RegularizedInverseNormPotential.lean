@@ -77,13 +77,5 @@ theorem hasFDerivAt_gradient_regularizedInverseNormPotential
   rw [hEq]
   exact hActual
 
-theorem fderiv_gradient_regularizedInverseNormPotential_apply
-    (c0 t : ℝ) (ht : 0 < t) (z h : R3) :
-    fderiv ℝ (gradient (regularizedInverseNormPotential c0 t)) z h =
-      (3*c0 * (‖z‖^2+t)^(-5/2 : ℝ) * inner ℝ z h) • z -
-        (c0 * (‖z‖^2+t)^(-3/2 : ℝ)) • h := by
-  rw [(hasFDerivAt_gradient_regularizedInverseNormPotential c0 t ht z).fderiv]
-  simp only [sub_apply,smul_apply,ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.id_apply,innerSL_apply_apply,smul_smul]
 
 end OAI.AnisotropicCalderon.ConnectionError

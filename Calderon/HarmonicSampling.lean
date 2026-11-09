@@ -74,16 +74,6 @@ theorem contDiff_harmonicLinearForm_of_evaluations (hF : SphereFischerInner) (k 
   rw [hh]
   exact ContDiff.sum (fun theta _ => contDiff_const.mul (hsmooth theta))
 
-theorem hasCompactSupport_harmonicLinearForm_of_sphere_support (hF : SphereFischerInner) (k : ℕ)
-    (U : R3 → harmonicHomogeneous k) (K : Set R3) (hK : IsCompact K)
-    (hzero : ∀ x ∉ K, ∀ theta : UnitSphere, (U x).val.eval (theta.val : Fin 3 → ℝ) = 0)
-    (ell : (harmonicHomogeneous k) →ₗ[ℝ] ℝ) : HasCompactSupport (fun x => ell (U x)) := by
-  apply hK.of_isClosed_subset (isClosed_tsupport _) ?_
-  apply closure_minimal ?_ hK.isClosed
-  intro x hx
-  by_contra hnot
-  have hu0 : U x = 0 := Subtype.ext (harmonicPolynomial_eq_zero_of_sphere hF k (U x).val (U x).property (hzero x hnot))
-  exact hx (by change ell (U x) = 0; rw [hu0,map_zero])
 
 theorem contDiff_harmonicBasis_coordinates {τ : Type*} [Fintype τ]
     (hF : SphereFischerInner) (k : ℕ) (B : Module.Basis τ ℝ (harmonicHomogeneous k))
@@ -116,21 +106,5 @@ lemma harmonicBasis_finitePolynomialField {τ : Type*} [Fintype τ]
   have hh := congrArg (fun p : harmonicHomogeneous k => p.val) (B.sum_repr (U x))
   simpa only [finitePolynomialField,Submodule.coe_sum,Submodule.coe_smul,smul_eq_C_mul] using hh
 
-theorem exists_smooth_compact_harmonic_coordinates (hF : SphereFischerInner) (k : ℕ)
-    (U : R3 → harmonicHomogeneous k)
-    (hsmooth : ∀ theta : UnitSphere, ContDiff ℝ ∞ (fun x => (U x).val.eval (theta.val : Fin 3 → ℝ)))
-    (K : Set R3) (hK : IsCompact K)
-    (hzero : ∀ x ∉ K, ∀ theta : UnitSphere, (U x).val.eval (theta.val : Fin 3 → ℝ) = 0) :
-    ∃ n : ℕ, ∃ b : Fin n → MvPolynomial (Fin 3) ℝ, ∃ c : R3 → Fin n → ℝ,
-      (∀ j, b j ∈ harmonicHomogeneous k) ∧ ContDiff ℝ ∞ c ∧ HasCompactSupport c ∧
-      ∀ x, finitePolynomialField b c x = (U x).val := by
-  letI := finiteDimensional_harmonicHomogeneous k
-  let B := Module.finBasis ℝ (harmonicHomogeneous k)
-  refine ⟨Module.finrank ℝ (harmonicHomogeneous k),fun j => (B j).val,
-    (fun x j => B.repr (U x) j), (fun j => (B j).property),
-    contDiff_harmonicBasis_coordinates hF k B U hsmooth,
-    hasCompactSupport_harmonicBasis_coordinates hF k B U K hK hzero, ?_⟩
-  intro x
-  exact harmonicBasis_finitePolynomialField k B U x
 
 end OAI.AnisotropicCalderon.HarmonicSampling

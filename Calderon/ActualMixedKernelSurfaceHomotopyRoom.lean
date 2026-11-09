@@ -50,31 +50,6 @@ private theorem exists_open_native_surface_homotopy_room
   intro y' hy' t ht z hz
   exact hYsub hy' (t,z) ⟨ht,hz⟩
 
-theorem exists_open_mixed_kernel_native_surface_homotopy_room
-    (S : KnownSideSourceData) (L lam delta Rstar bound separation : ℝ) (p : ℕ)
-    (cover : NativeNormalCover S L)
-    (K : ConstructedMixedKernel S L lam delta Rstar bound separation p cover)
-    (hdelta : 0 < delta) (hRstar : 0 < Rstar)
-    (i : Fin cover.count) (y : R3) (hy : y ∈ cylinder ∩ (cover.packet i).centers) :
-    ∃ Y : Set R3, IsOpen Y ∧ y ∈ Y ∧
-      ∀ y' ∈ Y, ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ sphere (0 : R3) 1,
-        (packetEndpoint S L (cover.packet i) lam
-          ((1-t) • y+t • y')
-          ((1-t)*referenceRadius delta Rstar p L y+t*referenceRadius delta Rstar p L y') z,
-          y') ∈ K.domain := by
-  let P := cover.packet i
-  let X : (R3 × ℝ) × R3 → R3 := fun pz =>
-    referenceFramedPhysicalEndpoint S.g1 L P.Phi (lam,pz)
-  have hTheta : ContDiff ℝ ∞
-      (fun v : ℝ × (R3 × R3) => (P.Phi v.1 v.2 1).1) :=
-    P.native_data.1.1.1.2.2.2.2.2.2.2.1
-  have hX : Continuous X :=
-    ((contDiff_referenceFramedPhysicalEndpoint S.g1 S.g1_admissible L P.Phi hTheta).comp
-      (contDiff_const.prodMk contDiff_id)).continuous
-  exact exists_open_native_surface_homotopy_room X hX
-    (referenceRadius delta Rstar p L)
-    (contDiff_referenceRadius_actual delta Rstar p L hdelta hRstar).continuous
-    K.domain K.domain_open y (K.sphere_cover i y hy)
 
 
 private theorem exists_smooth_product_extension_eq_near_compact

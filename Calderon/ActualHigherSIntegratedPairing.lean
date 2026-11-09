@@ -1,6 +1,5 @@
 import Calderon.ActualHigherSFormation
 import Calderon.ActualWeightedHorizontalGreen
-import Calderon.ActualAngularCoordinateTransposePairing
 import Calderon.ActualHigherSSigned
 
 /-! The integrated higher-S pairing.
@@ -96,28 +95,6 @@ private lemma scalar_eight_congr
     a1+a2+a3-a4+a5+a6+a7+a8 = b1+b2+b3-b4+b5+b6+b7+b8 := by
   rw [h1,h2,h3,h4,h5,h6,h7,h8]
 
-private lemma integral_eight_sums
-    (A B C F G H : Fin 3 → Fin 3 → R3 → ℝ)
-    (D : Fin 3 → Fin 3 → Fin 3 → R3 → ℝ) (E : Fin 3 → R3 → ℝ)
-    (hA : ∀ i j, Integrable (A i j)) (hB : ∀ i j, Integrable (B i j))
-    (hC : ∀ i j, Integrable (C i j)) (hD : ∀ i j k, Integrable (D i j k))
-    (hE : ∀ i, Integrable (E i)) (hF : ∀ i j, Integrable (F i j))
-    (hG : ∀ i j, Integrable (G i j)) (hH : ∀ i j, Integrable (H i j)) :
-    (∫ y, ((∑ i, ∑ j, A i j y) + (∑ i, ∑ j, B i j y) +
-      (∑ i, ∑ j, C i j y) - (∑ i, ∑ j, ∑ k, D i j k y) +
-      (∑ i, E i y) + (∑ i, ∑ j, F i j y) + (∑ i, ∑ j, G i j y) +
-      (∑ i, ∑ j, H i j y))) =
-    (∑ i, ∑ j, ∫ y, A i j y) + (∑ i, ∑ j, ∫ y, B i j y) +
-      (∑ i, ∑ j, ∫ y, C i j y) - (∑ i, ∑ j, ∑ k, ∫ y, D i j k y) +
-      (∑ i, ∫ y, E i y) + (∑ i, ∑ j, ∫ y, F i j y) +
-      (∑ i, ∑ j, ∫ y, G i j y) + (∑ i, ∑ j, ∫ y, H i j y) := by
-  exact (integral_eight _ _ _ _ _ _ _ _
-    (integrable_sum2 A hA) (integrable_sum2 B hB) (integrable_sum2 C hC)
-    (integrable_sum3 D hD) (integrable_finset_sum _ (fun i _ => hE i))
-    (integrable_sum2 F hF) (integrable_sum2 G hG) (integrable_sum2 H hH)).trans
-    (scalar_eight_congr (integral_sum2 A hA) (integral_sum2 B hB)
-      (integral_sum2 C hC) (integral_sum3 D hD) (integral_sum1 E hE)
-      (integral_sum2 F hF) (integral_sum2 G hG) (integral_sum2 H hH))
 
 /-! ## 2. Lower weighted action: expansion, continuity, support, product rule -/
 private def weightedActionValue (J A B : Half →L[ℝ] Neg) (f : ℝ) (dv v : Half) : Neg :=
@@ -417,238 +394,12 @@ def HigherSIntegratedIdentity (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W :
 
 include hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0 δr Ar p hδr hAr q
 
-private lemma higherSSecondNegative_eq_literal (g2 : MatrixField)
-    (F0 : smoothCompactFiniteSphereCore hO hD) (y : R3) : nativeHigherSSecondNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    g2 q RR (U F0) y =
-    RR y ^ 2 • (∑ i : Fin 3, ∑ j : Fin 3, Qc g2 y i j •
-      (referenceLowerWeightedHorizontalAction g L q RR (fun x => MQ q RR x j (U F0 x)) y i +
-        LQ q RR y i (DW (U F0) y j) + FL y i • JL (MQ q RR y j (U F0 y)) -
-          ∑ k : Fin 3, GM y i j k • JL (MQ q RR y k (U F0 y)))) +
-    RR y ^ 2 • (∑ i : Fin 3, BB g2 y i • JL (MQ q RR y i (U F0 y))) := by
-  unfold nativeHigherSSecondNegative
-  rfl
 
-private lemma higherSAngularNegative_eq_literal (g2 : MatrixField)
-    (F0 : smoothCompactFiniteSphereCore hO hD) (y : R3) : nativeHigherSAngularNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    g2 q RR (U F0) y = RR y • ∑ i : Fin 3, ∑ j : Fin 3,
-      Qc g2 y i j • (Alo i (MQ q RR y j (U F0 y)) + LQ q RR y i (Ahi j (U F0 y))) := by
-  unfold nativeHigherSAngularNegative
-  dsimp only
 
-private lemma higherSDoubleNegative_eq_literal (g2 : MatrixField)
-    (F0 : smoothCompactFiniteSphereCore hO hD) (y : R3) : nativeHigherSDoubleNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    g2 q RR (U F0) y = RR y ^ 3 • ∑ i : Fin 3, ∑ j : Fin 3,
-      Qc g2 y i j • LQ q RR y i (MQ q RR y j (U F0 y)) := by
-  unfold nativeHigherSDoubleNegative
-  rfl
 
 attribute [local irreducible] nativeHigherSSecondNegative nativeHigherSAngularNegative
   nativeHigherSDoubleNegative
 
-/-- Exact pointwise expansion of `μ P(Iu, NEG)` at EVERY `y` (transfers + native transpose). -/
-theorem higherS_pointwise_expansion (hreg : FixedDirichletRegularity) (δ0 : ℝ)
-    (W : CoeffRoom δ0) (g2 : MatrixField) (e : Fin 3 → Tpar → Hi →L[ℝ] Half)
-    (F0 : smoothCompactFiniteSphereCore hO hD)
-    (hVal : ∀ j : Fin 3, ∀ x : R3, IH (V hreg δ0 W F0 j x) = MQ q RR x j (U F0 x))
-    (hTr : HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q g2 e F0) (y : R3) :
-    MUy y * PP (IH (U F0 y)) (NEG g2 q RR (U F0) y) =
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (IH (U F0 y)) (referenceLowerWeightedHorizontalAction g L q RR
-            (fun x => IH (V hreg δ0 W F0 j x)) y i)) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (DW (U F0) y j) (JL (e i (T y) (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j * FL y i) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 j y)))) -
-      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j * GM y i j k) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 k y)))) +
-      (∑ i : Fin 3, MUy y * (RR y ^ 2 * BB g2 y i) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 i y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (loweringHigh hF hO hD i (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y * Qc g2 y i j) *
-          PP (Ahi j (U F0 y)) (JL (e i (T y) (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 3 * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (e i (T y) (U F0 y)))) := by
-  obtain ⟨t1, t2, t3⟩ := hTr
-  have hSec := higherSSecondNegative_eq_literal hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q g2 F0 y
-  have hAng := higherSAngularNegative_eq_literal hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q g2 F0 y
-  have hDbl := higherSDoubleNegative_eq_literal hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q g2 F0 y
-  have hNeg : NEG g2 q RR (U F0) y =
-      nativeHigherSSecondNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-        g2 q RR (U F0) y +
-      nativeHigherSAngularNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-        g2 q RR (U F0) y +
-      nativeHigherSDoubleNegative hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-        g2 q RR (U F0) y := by
-    unfold nativeHigherSNegative
-    rfl
-  have hLit := hNeg.trans (congrArg₂ (fun x y : Neg => x+y)
-    (congrArg₂ (fun x y : Neg => x+y) hSec hAng) hDbl)
-  refine (congrArg (fun z : Neg => MUy y * PP (IH (U F0 y)) z) hLit).trans ?_
-  simp only [pp_add_right, pp_sub_right, pp_smul_right, pp_sum_right, t1 y, t2 y, t3 y,
-    actual_angular_coordinate_transpose_pairing hF hO hD]
-  simp only [← hVal]
-  simp only [mul_add, mul_sub, Finset.mul_sum, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib, mul_assoc, add_assoc]
-
-/-- Integrated identity from the actual formation/reverse facts (all discharged in §4). -/
-theorem higherSIntegratedIdentity_of_facts (hreg : FixedDirichletRegularity) (δ0 : ℝ)
-    (W : CoeffRoom δ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2)
-    (e : Fin 3 → Tpar → Hi →L[ℝ] Half) (F0 : smoothCompactFiniteSphereCore hO hD)
-    (hVal : ∀ j : Fin 3, ∀ x : R3, IH (V hreg δ0 W F0 j x) = MQ q RR x j (U F0 x))
-    (hVcd : ∀ j : Fin 3, ContDiff ℝ ∞ (V hreg δ0 W F0 j) ∧ ∀ z ∉ TS F0, V hreg δ0 W F0 j z = 0)
-    (hSm : ∀ i : Fin 3, ∀ x ∈ TS F0, ContDiffAt ℝ ∞ (e i) (T x))
-    (hTr : HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q g2 e F0) :
-    HigherSIntegratedIdentity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0 δr Ar p q
-      hreg δ0 W g2 e F0 := by
-  have hRR : ContDiff ℝ ∞ RR := ActualScalarPrincipalAdjoint.contDiff_referenceRadius_actual δr Ar p L hδr hAr
-  have hr : ∀ y, RR y ≠ 0 := fun y => ne_of_gt (referenceRadius_pos δr Ar p L y hδr hAr)
-  have hRc : Continuous RR := hRR.continuous
-  have hK : IsCompact (TS F0) := F0.property.2.1
-  have hU : ContDiff ℝ ∞ (U F0) := by
-    simpa only [higherSInput] using contDiff_finiteCoreSobolevLift hO hD (3/2 : ℝ) F0
-  have hU0 := higherSInput_eq_zero hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q F0
-  have hμ := continuous_density_slice g L q hg
-  have hqy : ContDiff ℝ ∞ (fun y : R3 => (q,y)) := contDiff_const.prodMk contDiff_id
-  have hQ (i j : Fin 3) : ContDiff ℝ ∞ (fun y => Qc g2 y i j) :=
-    (contDiff_referenceDensityPrincipalFrameCoefficient_joint g g2 hg hg2 L i j).comp
-      (f := fun y : R3 => (q,y)) hqy
-  have hb (i : Fin 3) : ContDiff ℝ ∞ (fun y => BB g2 y i) :=
-    (contDiff_normalizedSecondDriftFrameJoint g g2 hg hg2 L i).comp
-      (f := fun y : R3 => (q,y)) hqy
-  have hΓ (i j k : Fin 3) : ContDiff ℝ ∞ (fun y => GM y i j k) :=
-    contDiff_referenceGramConnectionSlice g hg L q i j k
-  have hf (i : Fin 3) : ContDiff ℝ ∞ (fun y => FL y i) :=
-    contDiff_logDerivative_slice g L q RR hg hRR hr i
-  have hIu : Continuous (fun y => IH (U F0 y)) := (IH).continuous.comp hU.continuous
-  have hIVd (j : Fin 3) : ContDiff ℝ ∞ (fun x => IH (V hreg δ0 W F0 j x)) :=
-    (IH).contDiff.comp (hVcd j).1
-  have hIV0 (j : Fin 3) (z : R3) (hz : z ∉ TS F0) : IH (V hreg δ0 W F0 j z) = 0 := by
-    rw [(hVcd j).2 z hz, map_zero]
-  have hIVc (j : Fin 3) : HasCompactSupport (fun x => IH (V hreg δ0 W F0 j x)) :=
-    HasCompactSupport.intro hK (hIV0 j)
-  have hDW (j : Fin 3) : Continuous (fun y => DW (U F0) y j) :=
-    (contDiff_iff_contDiffAt.2 (fun y =>
-      contDiffAt_referenceHighWeightedHorizontalAction g hg L q RR (U F0) y j
-        hRR.contDiffAt (hr y) hU.contDiffAt)).continuous
-  have hDW0 (j : Fin 3) (z : R3) (hz : z ∉ TS F0) : DW (U F0) z j = 0 :=
-    referenceHighWeightedHorizontalAction_eq_zero_of_eventually g L q RR (U F0) z j
-      (higherSInput_eventually_zero hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-        δr Ar p hδr hAr q F0 z hz)
-  have hev (i : Fin 3) : Continuous (fun y => JL (e i (T y) (U F0 y))) :=
-    (JL).continuous.comp (contDiff_family_apply hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc
-      τ0 δr Ar p hδr hAr q (e i) F0 (hSm i) (U F0) hU hU0).continuous
-  have hlow (i : Fin 3) : Continuous (fun y => JL (loweringHigh hF hO hD i (U F0 y))) :=
-    (JL).continuous.comp ((loweringHigh hF hO hD i).continuous.comp hU.continuous)
-  have hAh (j : Fin 3) : Continuous (fun y => Ahi j (U F0 y)) :=
-    (Ahi j).continuous.comp hU.continuous
-  have hJIV (j : Fin 3) : Continuous (fun y => JL (IH (V hreg δ0 W F0 j y))) :=
-    (JL).continuous.comp (hIVd j).continuous
-  have hIUz (z : R3) (hz : z ∉ TS F0) : IH (U F0 z) = 0 := by rw [hU0 z hz, map_zero]
-  have hAhz (j : Fin 3) (z : R3) (hz : z ∉ TS F0) : Ahi j (U F0 z) = 0 := by
-    rw [hU0 z hz, map_zero]
-  -- per-term integrability
-  have i1 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 2 * Qc g2 y i j) *
-      PP (IH (U F0 y)) (referenceLowerWeightedHorizontalAction g L q RR
-        (fun x => IH (V hreg δ0 W F0 j x)) y i)) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul ((hRc.pow 2).mul (hQ i j).continuous)) hIu
-      (continuous_lowerWeighted g L q RR hg hRR hr _ (hIVd j) i)
-      (fun z hz => Or.inl (hIUz z hz))
-  have i2 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 2 * Qc g2 y i j) *
-      PP (DW (U F0) y j) (JL (e i (T y) (U F0 y)))) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul ((hRc.pow 2).mul (hQ i j).continuous)) (hDW j) (hev i)
-      (fun z hz => Or.inl (hDW0 j z hz))
-  have i3 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 2 * Qc g2 y i j * FL y i) *
-      PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 j y)))) :=
-    integrable_pp (TS F0) hK _ _ _
-      (hμ.mul (((hRc.pow 2).mul (hQ i j).continuous).mul (hf i).continuous)) hIu (hJIV j)
-      (fun z hz => Or.inl (hIUz z hz))
-  have i4 (i j k : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 2 * Qc g2 y i j * GM y i j k) *
-      PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 k y)))) :=
-    integrable_pp (TS F0) hK _ _ _
-      (hμ.mul (((hRc.pow 2).mul (hQ i j).continuous).mul (hΓ i j k).continuous)) hIu (hJIV k)
-      (fun z hz => Or.inl (hIUz z hz))
-  have i5 (i : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 2 * BB g2 y i) *
-      PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 i y)))) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul ((hRc.pow 2).mul (hb i).continuous)) hIu (hJIV i)
-      (fun z hz => Or.inl (hIUz z hz))
-  have i6 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y * Qc g2 y i j) *
-      PP (IH (V hreg δ0 W F0 j y)) (JL (loweringHigh hF hO hD i (U F0 y)))) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul (hRc.mul (hQ i j).continuous)) (hIVd j).continuous
-      (hlow i) (fun z hz => Or.inl (hIV0 j z hz))
-  have i7 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y * Qc g2 y i j) *
-      PP (Ahi j (U F0 y)) (JL (e i (T y) (U F0 y)))) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul (hRc.mul (hQ i j).continuous)) (hAh j) (hev i)
-      (fun z hz => Or.inl (hAhz j z hz))
-  have i8 (i j : Fin 3) : Integrable (fun y => MUy y * (RR y ^ 3 * Qc g2 y i j) *
-      PP (IH (V hreg δ0 W F0 j y)) (JL (e i (T y) (U F0 y)))) :=
-    integrable_pp (TS F0) hK _ _ _ (hμ.mul ((hRc.pow 3).mul (hQ i j).continuous))
-      (hIVd j).continuous (hev i) (fun z hz => Or.inl (hIV0 j z hz))
-  -- scalar Green for every (i,j), a = r^2 Q_ij, v = I V_j
-  have hGr (i j : Fin 3) :
-      (∫ y, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-        PP (IH (U F0 y)) (referenceLowerWeightedHorizontalAction g L q RR
-          (fun x => IH (V hreg δ0 W F0 j x)) y i)) =
-      -(∫ y, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (DW (U F0) y i))) -
-        (∫ y, referenceWeightedFrameDivergence g L q i y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 j y)))) +
-        2 * (∫ y, MUy y * FL y i * (RR y ^ 2 * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (sphereSobolevShiftedDegreeL (3/2 : ℝ) (U F0 y)))) -
-        (∫ y, MUy y * fderiv ℝ (fun z => RR z ^ 2 * Qc g2 z i j) y
-            (referenceMetricGramFrame g L (q,y) i) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 j y)))) :=
-    scalar_weighted_green g L q RR hg hRR hr (U F0) (fun x => IH (V hreg δ0 W F0 j x))
-      (fun z => RR z ^ 2 * Qc g2 z i j) hU (hIVd j) (hIVc j) ((hRR.pow 2).mul (hQ i j)) i
-  -- integrate the pointwise expansion
-  have hInt : (∫ y, MUy y * PP (IH (U F0 y)) (NEG g2 q RR (U F0) y)) =
-      ∫ y, ((∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (IH (U F0 y)) (referenceLowerWeightedHorizontalAction g L q RR
-            (fun x => IH (V hreg δ0 W F0 j x)) y i)) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j) *
-          PP (DW (U F0) y j) (JL (e i (T y) (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j * FL y i) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 j y)))) -
-      (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, MUy y * (RR y ^ 2 * Qc g2 y i j * GM y i j k) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 k y)))) +
-      (∑ i : Fin 3, MUy y * (RR y ^ 2 * BB g2 y i) *
-          PP (IH (U F0 y)) (JL (IH (V hreg δ0 W F0 i y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (loweringHigh hF hO hD i (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y * Qc g2 y i j) *
-          PP (Ahi j (U F0 y)) (JL (e i (T y) (U F0 y)))) +
-      (∑ i : Fin 3, ∑ j : Fin 3, MUy y * (RR y ^ 3 * Qc g2 y i j) *
-          PP (IH (V hreg δ0 W F0 j y)) (JL (e i (T y) (U F0 y))))) := by
-    exact integral_congr_ae (Filter.Eventually.of_forall (fun y =>
-      higherS_pointwise_expansion hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-        δr Ar p hδr hAr q hreg δ0 W g2 e F0 hVal hTr y))
-  unfold HigherSIntegratedIdentity
-  have hSum := integral_eight_sums _ _ _ _ _ _ _ _ i1 i2 i3 i4 i5 i6 i7 i8
-  have hGreenSum := Finset.sum_congr (show (Finset.univ : Finset (Fin 3)) = Finset.univ from rfl)
-    (fun i _ => Finset.sum_congr (show (Finset.univ : Finset (Fin 3)) = Finset.univ from rfl) (fun j _ => hGr i j))
-  exact hInt.trans (hSum.trans (scalar_eight_congr hGreenSum rfl rfl rfl rfl rfl rfl rfl))
-
-/-- Consume the exact existing formation packet without unfolding it in a
-context containing the globally chosen witnesses. -/
-private lemma higherSIntegratedIdentity_of_output (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (W : CoeffRoom δ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2)
-    (e : Fin 3 → Tpar → Hi →L[ℝ] Half) (F0 : smoothCompactFiniteSphereCore hO hD)
-    (hSm : ∀ i : Fin 3, ∀ x ∈ TS F0, ContDiffAt ℝ ∞ (e i) (T x))
-    (hOut : HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p hδr hAr q hreg δ0 W g2 F0)
-    (hTr : HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q g2 e F0) :
-    HigherSIntegratedIdentity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q hreg δ0 W g2 e F0 := by
-  unfold HigherSOutputConclusions at hOut
-  exact higherSIntegratedIdentity_of_facts hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q hreg δ0 W g2 hg2 e F0 hOut.1 hOut.2.1 hSm hTr
 
 end Profile
 
@@ -656,32 +407,6 @@ attribute [local irreducible] HigherSOutputConclusions HigherSSignedTransferAt H
 
 /-! ## 4. FINAL actual theorem: witnesses before profiles, membership-only input premise -/
 
-theorem higherS_integrated_pairing_actual (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    ∃ δ0 : ℝ, 0 < δ0 ∧ ∃ W : CoeffRoom δ0, ∃ δ : ℝ, 0 < δ ∧ δ ≤ ρ ∧
-    ∃ e : Fin 3 → Tpar → Hi →L[ℝ] Half,
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ContDiffAt ℝ ∞ (e i) t) ∧
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u v : Hi,
-        PP (EH i t u) (JL (IH v)) = PP (IH u) (JL (e i t v))) ∧
-      ∀ (δr Ar : ℝ) (hδr : 0 < δr) (hAr : 0 < Ar) (p : ℕ) (q : ℝ), q ∈ Icc (0 : ℝ) 1 →
-        ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-          (∀ x ∈ tsupport (F0 : R3 → SphereL2), higherSParam L δr Ar p q x ∈ ParamRoom δ) →
-          HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p hδr hAr q hreg δ0 W g2 F0 ∧
-          HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p q g2 e F0 ∧
-          HigherSIntegratedIdentity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p q hreg δ0 W g2 e F0 := by
-  obtain ⟨δ0, hδ0, W, δ, hδ, hδρ, e, hSm, hPair, hAll⟩ :=
-    higherS_signed_transfer_actual hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      hreg hKernel g2 hg2
-  refine ⟨δ0, hδ0, W, δ, hδ, hδρ, e, hSm, hPair, ?_⟩
-  intro δr Ar hδr hAr p q hq F0 hT
-  obtain ⟨hOut, hTr⟩ := hAll δr Ar hδr hAr p q hq F0 hT
-  refine ⟨hOut, hTr, ?_⟩
-  exact higherSIntegratedIdentity_of_output hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q hreg δ0 W g2 hg2 e F0
-    (fun i x hx => hSm i _ (hT x hx)) hOut hTr
 
 end Actual
 

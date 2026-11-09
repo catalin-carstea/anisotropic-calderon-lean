@@ -204,31 +204,7 @@ lemma finiteHarmonicPair_partialSum (hO : OrthogonalSphereHarmonics)
   simp only [sphereHarmonicCoordinate_partialSum,
     if_neg (show ¬ k < n by omega),if_neg (show ¬ k < n' by omega),and_self]
 
-lemma closure_finite_sphereDerivativeGraph (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3) :
-    closure ((sphereDerivativeGraph hF hO hD i : Set (SphereL2 × SphereL2)) ∩
-      finiteHarmonicPair hO hD) = (sphereDerivativeGraph hF hO hD i : Set (SphereL2 × SphereL2)) := by
-  apply Subset.antisymm
-  · exact closure_minimal (fun _ hz => hz.1) (isClosed_sphereDerivativeGraph hF hO hD i)
-  · intro z hz
-    have ht := ((tendsto_sphereHarmonicPartialSum hO hD z.1).comp
-      (tendsto_add_atTop_nat 1)).prodMk_nhds (tendsto_sphereHarmonicPartialSum hO hD z.2)
-    exact isClosed_closure.mem_of_tendsto ht (Eventually.of_forall (fun n => subset_closure
-      ⟨sphereDerivativeGraph_partialSum hF hO hD i z.1 z.2 hz n,
-        finiteHarmonicPair_partialSum hO hD z.1 z.2 (n+1) n⟩))
 
-lemma closure_finite_sphereRaisingGraph (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3) :
-    closure ((sphereRaisingGraph hF hO hD i : Set (SphereL2 × SphereL2)) ∩
-      finiteHarmonicPair hO hD) = (sphereRaisingGraph hF hO hD i : Set (SphereL2 × SphereL2)) := by
-  apply Subset.antisymm
-  · exact closure_minimal (fun _ hz => hz.1) (isClosed_sphereRaisingGraph hF hO hD i)
-  · intro z hz
-    have ht := (tendsto_sphereHarmonicPartialSum hO hD z.1).prodMk_nhds
-      ((tendsto_sphereHarmonicPartialSum hO hD z.2).comp (tendsto_add_atTop_nat 1))
-    exact isClosed_closure.mem_of_tendsto ht (Eventually.of_forall (fun n => subset_closure
-      ⟨sphereRaisingGraph_partialSum hF hO hD i z.1 z.2 hz n,
-        finiteHarmonicPair_partialSum hO hD z.1 z.2 n (n+1)⟩))
 
 /-- Adjunction on the maximal all-degree graphs, proved using genuine sphere Parseval. -/
 lemma sphereDerivativeGraph_inner_adjoint (hF : SphereFischerInner)
@@ -289,100 +265,9 @@ lemma sphereRaisingGraph_single (hF : SphereFischerInner)
     · have hm' : m+1 ≠ k+1 := by omega
       simp [lp.single_apply,hm,hm',map_zero]
 
-lemma sphereDerivativeGraph_polynomial (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (m : ℕ) (p : harmonicHomogeneous (m+1)) :
-    (polynomialSphereL2 p,polynomialSphereL2 (MvPolynomial.pderiv i p)) ∈
-      sphereDerivativeGraph hF hO hD i := by
-  have h := sphereDerivativeGraph_single hF hO hD i m
-    (SmoothSphereRotationProjection.harmonicPolynomialSphereMap (m+1) p)
-  rw [harmonicDerivative_apply_image] at h
-  exact h
 
-lemma sphereRaisingGraph_polynomial (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (m : ℕ) (p : harmonicHomogeneous m) :
-    (polynomialSphereL2 p,polynomialSphereL2
-      (SphereDerivativeAdjoint.sphereDerivativeAdjoint m i p)) ∈
-      sphereRaisingGraph hF hO hD i := by
-  have h := sphereRaisingGraph_single hF hO hD i m
-    (SmoothSphereRotationProjection.harmonicPolynomialSphereMap m p)
-  rw [harmonicDerivativeAdjoint_apply_image] at h
-  exact h
 
-/-- Any two genuine graph outputs can use the same finite harmonic input. -/
-lemma sphereDerivativeRaisingGraph_common_partialSum (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (u du ru : SphereL2) (hdu : (u,du) ∈ sphereDerivativeGraph hF hO hD i)
-    (hru : (u,ru) ∈ sphereRaisingGraph hF hO hD i) (n : ℕ) :
-    (sphereHarmonicPartialSum hO hD (n+1) u,sphereHarmonicPartialSum hO hD n du) ∈
-        sphereDerivativeGraph hF hO hD i ∧
-      (sphereHarmonicPartialSum hO hD (n+1) u,sphereHarmonicPartialSum hO hD ((n+1)+1) ru) ∈
-        sphereRaisingGraph hF hO hD i :=
-  ⟨sphereDerivativeGraph_partialSum hF hO hD i u du hdu n,
-    sphereRaisingGraph_partialSum hF hO hD i u ru hru (n+1)⟩
 
-/-- The maximal derivative graph is characterized by testing the actual raising graph. -/
-lemma mem_sphereDerivativeGraph_iff_inner (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (u du : SphereL2) :
-    (u,du) ∈ sphereDerivativeGraph hF hO hD i ↔
-      ∀ v rv : SphereL2, (v,rv) ∈ sphereRaisingGraph hF hO hD i →
-        ⟪du,v⟫_ℝ = ⟪u,rv⟫_ℝ := by
-  constructor
-  · intro hdu v rv hrv
-    exact sphereDerivativeGraph_inner_adjoint hF hO hD i u du v rv hdu hrv
-  · intro ht m
-    let q : harmonicSphereSubspace m := sphereHarmonicCoordinate hO hD m du -
-      harmonicDerivative hF m i (sphereHarmonicCoordinate hO hD (m+1) u)
-    have he := ht (q : SphereL2) (harmonicDerivativeAdjoint hF m i q : SphereL2)
-      (sphereRaisingGraph_single hF hO hD i m q)
-    rw [inner_sphereHarmonicCoordinate_right hO hD m du q,
-      inner_sphereHarmonicCoordinate_right hO hD (m+1) u
-        (harmonicDerivativeAdjoint hF m i q)] at he
-    have hi : ⟪sphereHarmonicCoordinate hO hD (m+1) u,
-        harmonicDerivativeAdjoint hF m i q⟫_ℝ =
-        ⟪harmonicDerivative hF m i (sphereHarmonicCoordinate hO hD (m+1) u),q⟫_ℝ := by
-      rw [real_inner_comm,inner_harmonicDerivativeAdjoint,real_inner_comm]
-    rw [hi] at he
-    have hq : ⟪q,q⟫_ℝ = 0 := by
-      dsimp only [q]
-      rw [inner_sub_left]
-      exact sub_eq_zero.mpr he
-    exact sub_eq_zero.mp ((inner_self_eq_zero).mp hq)
 
-/-- The maximal raising graph is the Hilbert-adjoint graph, including degree zero. -/
-lemma mem_sphereRaisingGraph_iff_inner (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (i : Fin 3)
-    (u ru : SphereL2) :
-    (u,ru) ∈ sphereRaisingGraph hF hO hD i ↔
-      ∀ v dv : SphereL2, (v,dv) ∈ sphereDerivativeGraph hF hO hD i →
-        ⟪ru,v⟫_ℝ = ⟪u,dv⟫_ℝ := by
-  constructor
-  · intro hru v dv hdv
-    calc
-      ⟪ru,v⟫_ℝ = ⟪v,ru⟫_ℝ := real_inner_comm _ _
-      _ = ⟪dv,u⟫_ℝ :=
-        (sphereDerivativeGraph_inner_adjoint hF hO hD i v dv u ru hdv hru).symm
-      _ = ⟪u,dv⟫_ℝ := real_inner_comm _ _
-  · intro ht
-    constructor
-    · let q : harmonicSphereSubspace 0 := sphereHarmonicCoordinate hO hD 0 ru
-      have he := ht (q : SphereL2) 0 (sphereDerivativeGraph_constant hF hO hD i q)
-      rw [inner_sphereHarmonicCoordinate_right hO hD 0 ru q,inner_zero_right] at he
-      exact (inner_self_eq_zero).mp he
-    · intro m
-      let q : harmonicSphereSubspace (m+1) := sphereHarmonicCoordinate hO hD (m+1) ru -
-        harmonicDerivativeAdjoint hF m i (sphereHarmonicCoordinate hO hD m u)
-      have he := ht (q : SphereL2) (harmonicDerivative hF m i q : SphereL2)
-        (sphereDerivativeGraph_single hF hO hD i m q)
-      rw [inner_sphereHarmonicCoordinate_right hO hD (m+1) ru q,
-        inner_sphereHarmonicCoordinate_right hO hD m u (harmonicDerivative hF m i q),
-        ← inner_harmonicDerivativeAdjoint] at he
-      have hq : ⟪q,q⟫_ℝ = 0 := by
-        dsimp only [q]
-        rw [inner_sub_left]
-        exact sub_eq_zero.mpr he
-      exact sub_eq_zero.mp ((inner_self_eq_zero).mp hq)
 
 end OAI.AnisotropicCalderon.AngularShiftGraph

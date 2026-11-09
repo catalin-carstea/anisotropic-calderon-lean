@@ -41,17 +41,6 @@ private theorem isInvertible_of_apply_eq_comp
   rw [hB]
   exact hM.comp hP
 
-private theorem isInvertible_of_test_precomposition
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (B E : V →L[ℝ] StrongDual ℝ V) (T S : V →L[ℝ] V)
-    (hST : ∀ v, S (T v) = v) (hTS : ∀ v, T (S v) = v)
-    (hE : E.IsInvertible) (h : ∀ u v, B u v = E u (T v)) : B.IsInvertible := by
-  have hB : B = ((ContinuousLinearMap.compL ℝ V V ℝ).flip T).comp E := by
-    apply ContinuousLinearMap.ext
-    intro u
-    exact ContinuousLinearMap.ext (h u)
-  rw [hB]
-  exact (dualPrecomposition_isInvertible_of_inverse T S hST hTS).comp hE
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 namespace OAI.AnisotropicCalderon.ConnectionError

@@ -63,77 +63,6 @@ lemma contDiffAt_referenceGaugeNormalHalfSecondRemainder_of_segment
   simpa only [referenceGaugeNormalHalfSecondRemainder,Function.comp_def] using
     hR.comp (f := fun p : ℝ × (R3 × ℝ) => ((p.1,p.2.1),p.2.2)) (q,(y,r)) hPerm
 
-set_option diagnostics true in
-lemma referenceGaugeNormalHalfCommutatorFamily_radial_taylor
-    (hKernel : UnitBallValueTraceKernel τ0) (hreg : FixedDirichletRegularity)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ ρ) (r : ℝ)
-    (hSegment : ∀ t ∈ uIcc (0 : ℝ) r, (q,(y,t)) ∈ referenceRadialEndpointInvertibleLocus
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) :
-    referenceGaugeNormalHalfCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,r)) =
-    r • (sphereSobolevRadialDriftAdjointL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y) -
-      sphereSobolevRadialDriftL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y)) +
-    r^2 • referenceGaugeNormalHalfSecondRemainder
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 q y r := by
-  run_tac do
-    let h ← IO.getStdout
-    h.putStrLn "normal half Taylor enter"
-    h.flush
-  let F : ℝ → SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) := fun t =>
-    referenceGaugeNormalHalfCommutatorFamily g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,t))
-  let V : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) :=
-    sphereSobolevRadialDriftAdjointL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y) -
-      sphereSobolevRadialDriftL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y)
-  have hSmooth (t : ℝ) (ht : t ∈ uIcc (0 : ℝ) r) : ContDiffAt ℝ ∞ F t :=
-    (contDiffAt_referenceGaugeNormalHalfCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,t)) (hSegment t ht)).comp
-        (f := fun z : ℝ => (q,(y,z))) t
-        (contDiffAt_const.prodMk (contDiffAt_const.prodMk contDiffAt_id))
-  run_tac do
-    let h ← IO.getStdout
-    h.putStrLn "normal half Taylor smooth-ready"
-    h.flush
-  have hTaylor : F r = F 0 + r • deriv F 0 + r^2 • secondTaylorRemainder F r :=
-    signed_taylor_integral_remainder F r hSmooth
-  run_tac do
-    let h ← IO.getStdout
-    h.putStrLn "normal half Taylor integral-ready"
-    h.flush
-  have hJets : F 0 = 0 ∧ HasDerivAt F V 0 :=
-    referenceGaugeNormalHalfCommutatorFamily_zero_radial_jet
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hKernel hreg q hq y hy
-  run_tac do
-    let h ← IO.getStdout
-    h.putStrLn "normal half Taylor jets-ready"
-    h.flush
-  have hF0 : F 0 = 0 := hJets.1
-  have hF1 : deriv F 0 = V := by
-    have hFrechet := hJets.2.hasFDerivAt.fderiv
-    have hEval := congrArg
-      (fun T : ℝ →L[ℝ] (SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ)) => T 1) hFrechet
-    simpa only [deriv,ContinuousLinearMap.toSpanSingleton_apply,one_smul] using hEval
-  run_tac do
-    let h ← IO.getStdout
-    h.putStrLn "normal half Taylor derivative-ready"
-    h.flush
-  have hPolynomial : F 0 + r • deriv F 0 + r^2 • secondTaylorRemainder F r =
-      r • V + r^2 • secondTaylorRemainder F r := by
-    have hValues := congrArg₂
-      (fun x v : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>
-        x + r • v + r^2 • secondTaylorRemainder F r) hF0 hF1
-    exact hValues.trans (congrArg
-      (fun z : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>
-        z + r^2 • secondTaylorRemainder F r) (zero_add (r • V)))
-  have hRemainder : secondTaylorRemainder F r = referenceGaugeNormalHalfSecondRemainder
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 q y r := by
-    unfold referenceGaugeNormalHalfSecondRemainder
-    rfl
-  have hResult : F r = r • V + r^2 • referenceGaugeNormalHalfSecondRemainder
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 q y r :=
-    hTaylor.trans (hPolynomial.trans (congrArg
-      (fun z : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) => r • V + r^2 • z) hRemainder))
-  exact hResult
-
 
 lemma exists_reference_commonRadius_gaugeNormalHalfSecondRemainder_jets
     (hreg : FixedDirichletRegularity) :
@@ -175,5 +104,4 @@ end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceGaugeNormalHalfSecondRemainder
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.contDiffAt_referenceGaugeNormalHalfSecondRemainder_of_segment
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceGaugeNormalHalfCommutatorFamily_radial_taylor
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.exists_reference_commonRadius_gaugeNormalHalfSecondRemainder_jets

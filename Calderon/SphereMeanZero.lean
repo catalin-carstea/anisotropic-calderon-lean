@@ -44,9 +44,5 @@ lemma positiveHarmonicSpan_le_meanZero (hO : OrthogonalSphereHarmonics) :
   refine iSup_le fun k => harmonicSphereSubspace_le_meanZero hO (k + 1) ?_
   omega
 
-lemma positiveHarmonicClosure_le_meanZero (hO : OrthogonalSphereHarmonics) :
-    (⨆ k : ℕ, harmonicSphereSubspace (k + 1)).topologicalClosure ≤ meanZeroSphere := by
-  exact Submodule.topologicalClosure_minimal _ (positiveHarmonicSpan_le_meanZero hO)
-    meanZeroSphere_isClosed
 
 end OAI.AnisotropicCalderon.SphereHarmonic

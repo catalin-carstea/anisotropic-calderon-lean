@@ -5,11 +5,7 @@ import Calderon.ParametricWeightedForcing
 import Calderon.ActualReferenceWeakEnergyConstruction
 import Calderon.FiniteForcingEnergy
 import Calderon.NativeFiniteForcingEnergyTopology
-import Calderon.ActualReferenceWeakEnergyDecomposition
 import Calderon.ActualReferenceFiniteForcingFamily
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
-import Calderon.ClmInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -57,16 +53,6 @@ theorem contDiff_referencePrincipalMultiplierFamily (hcalc : FixedSobolevCalculu
   have hM := contDiff_commonSupport_actual_coefficientMultiplier hcalc 0
     (fun t => a t i j) (contDiff_pi.mp (contDiff_pi.mp h.1 i) j) K hK
     (fun t z hz => by rw [h.2.2.2.1 t z hz]; rfl)
-  simpa only [referencePrincipalMultiplierFamily, commonSupportMatrixFamily,
-    commonSupportCoefficientMatrix, real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using hM
+  simpa only [referencePrincipalMultiplierFamily, commonSupportMatrixFamily, commonSupportCoefficientMatrix] using hM
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

@@ -49,40 +49,5 @@ lemma angular_zero_scalar_le_sourceEnergy
     _ = (4*C*eps)*(beta*‖coreWeightOperator hO hD (besselWeight (1/2 : ℝ)) F x‖^2) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left he (by positivity)
 
-theorem coreDerivative_zeroBase_scalar_integral_bound
-    (hF : SphereFischerInner) (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (a : Fin 3) (C eps : ℝ) (hC : 0 ≤ C) (heps : 0 ≤ eps)
-    (beta : R3 → ℝ) (hbeta : Continuous beta) (hpos : ∀ x, 0 < beta x)
-    (c : R3 → ℝ) (hc : ContDiff ℝ ∞ c) (K : Set R3)
-    (hc0 : ∀ x ∈ K, |c x| ≤ C*eps*beta x)
-    (F : smoothCompactFiniteSphereCore hO hD) (hsupp : tsupport (F : R3 → SphereL2) ⊆ K) :
-    |∫ x : R3, referenceDensityFamily g L (lam,x) * c x *
-      ⟪coreDerivative hO hD hF a F x,F x⟫_ℝ| ≤
-      (4*C*eps) * ∫ x : R3, referenceDensityFamily g L (lam,x) *
-        finiteCoreSourceEnergy hO hD (beta x) F x := by
-  let mu : R3 → ℝ := fun x => referenceDensityFamily g L (lam,x)
-  let U := coreDerivative hO hD hF a F
-  have hbound (x : R3) : |mu x*c x*⟪U x,F x⟫_ℝ| ≤
-      (4*C*eps)*(mu x*finiteCoreSourceEnergy hO hD (beta x) F x) := by
-    have hm0 : 0 ≤ mu x := (referenceDensityFamily_pos g hg L (lam,x)).le
-    by_cases hx : x ∈ K
-    · have hp := angular_zero_scalar_le_sourceEnergy hO hD hF a
-        (beta x) C eps (c x) (hpos x) hC heps (hc0 x hx) F x
-      calc
-        _ = mu x * |c x*⟪U x,F x⟫_ℝ| := by rw [mul_assoc,abs_mul,abs_of_nonneg hm0]
-        _ ≤ mu x * ((4*C*eps)*finiteCoreSourceEnergy hO hD (beta x) F x) :=
-          mul_le_mul_of_nonneg_left hp hm0
-        _ = _ := by ring
-    · have hzF : F x = 0 := image_eq_zero_of_notMem_tsupport (fun hy => hx (hsupp hy))
-      have hN := finiteCoreSourceEnergy_nonneg hO hD (beta x) (hpos x).le F x
-      simp only [hzF,inner_zero_right,mul_zero,abs_zero]
-      positivity
-  have hN : Integrable (fun x : R3 => mu x*finiteCoreSourceEnergy hO hD (beta x) F x) :=
-    integrable_native_core_source_norm hO hD g hg L lam beta hbeta hpos F
-  have hi := norm_integral_le_of_norm_le (f := fun x : R3 => mu x*c x*⟪U x,F x⟫_ℝ)
-    (hN.const_mul (4*C*eps))
-    (Filter.Eventually.of_forall (fun x => by simpa only [Real.norm_eq_abs] using hbound x))
-  rw [integral_const_mul] at hi
-  simpa only [Real.norm_eq_abs,mu,U] using hi
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

@@ -1,6 +1,6 @@
 import Calderon.SphereSobolevTangentialEndpointCompatibility
 import Calderon.ActualConformalGramAngularVelocity
-import Calderon.ActualHorizontalGraph
+import Calderon.ActualHorizontalGeometry
 
 /-! Actual reference connection on the compatible high/half/negative endpoints. -/
 set_option autoImplicit false

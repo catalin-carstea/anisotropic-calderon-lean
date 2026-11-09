@@ -1,4 +1,3 @@
-import Calderon.NativeWeakLiftUniquenessAlgebra
 import Calderon.ActualReferenceWeakDirichletEvaluation
 import Calderon.CompactParameterReferenceWeakDriftCoercivity
 import Calderon.CoerciveFunctionalInverseEquality
@@ -98,26 +97,5 @@ lemma sphereHarmonicCoordinate_valueTraceL_referenceWeakHalfLiftFamily
   rw [referenceWeakHalfLiftFamily_apply,map_sub,valueTraceL_zeroDirichlet,sub_zero]
   exact sphereHarmonicCoordinate_valueTraceL_harmonicFirstOrderLiftCompletion hF hO hD τ0 k f
 
-lemma eq_referenceWeakHalfLiftFamily_of_weak_energy
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (p : ℝ × (R3 × ℝ)) (lam : ℝ)
-    (hs : UnitBallSmallDriftData (fun z => a (p,z))
-      (fun z => conformalReferenceWeightedFramedDrift g L Φ H w (p,z)) lam)
-    (f : SphereSobolev (1/2:ℝ)) (U : BallH1)
-    (hzero : harmonicFirstOrderLiftCompletion hF f-U ∈
-      TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2)
-    (hweak : ∀ v : BallH1Zero,
-      TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens)
-        (fun z => a (p,z)) (fun z => conformalReferenceWeightedFramedDrift g L Φ H w (p,z)) 0 U (v : BallH1) = 0) :
-    U = referenceWeakHalfLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc hF p f := by
-  have he := eq_sub_functionalInverse_of_restriction
-    (referenceWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p)
-    (referenceWeakDirichletEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p)
-    (isCoercive_referenceWeakDirichletEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p lam hs)
-    (referenceWeakDirichletEnergyFamily_apply_reference g L y0 Φ B ε C ρ H a w hData hcalc p)
-    (harmonicFirstOrderLiftCompletion hF f) U hzero
-    (fun v => (referenceWeakEnergyFamily_apply g L y0 Φ B ε C ρ H a w hData hcalc p U v).trans (hweak v))
-  exact he.trans
-    (referenceWeakHalfLiftFamily_apply g L y0 Φ B ε C ρ H a w hData hcalc hF p f).symm
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

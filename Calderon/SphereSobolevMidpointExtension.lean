@@ -31,13 +31,6 @@ def sphereSobolevMidpointL : SphereSobolev 1 →L[ℝ] SphereSobolev 0 :=
     (T0.comp (sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num)))
     (sphereSobolev_midpoint_cutoff_bound T0 T1 hc)
 
-lemma sphereSobolevCoefficientL_midpoint (u : SphereSobolev 1) (k : ℕ) :
-    sphereSobolevCoefficientL 0 k (sphereSobolevMidpointL T0 T1 hc u) =
-      sphereSobolevCoefficientL (-1/2:ℝ) k
-        (T0 (sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num) u)) := by
-  exact sphereSobolevCoefficientL_upgrade 1 (-1/2:ℝ) 0 ((‖T0‖+‖T1‖)/2) (by positivity)
-    (T0.comp (sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num)))
-    (sphereSobolev_midpoint_cutoff_bound T0 T1 hc) u k
 
 lemma norm_sphereSobolevMidpointL_le : ‖sphereSobolevMidpointL T0 T1 hc‖ ≤ (‖T0‖+‖T1‖)/2 := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)

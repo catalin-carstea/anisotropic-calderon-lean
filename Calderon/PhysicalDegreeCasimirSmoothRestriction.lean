@@ -2,11 +2,6 @@ import Calderon.PhysicalDegreeCasimirSmoothRestrictionCore
 import Calderon.PhysicalDegreeCasimirScalarRestrictionSpecialization
 import Calderon.PhysicalDegreeCasimirCompatibilitySpace
 import Calderon.ClosedScalarCompatibilityQuotient
-import Calderon.ProdInheritedStructureData
-import Calderon.PiInheritedStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Calderon.PhysicalDegreeCasimirCompatibleNormedStructure
 import Calderon.PhysicalDegreeCasimirCanonicalStructureComparison
 import Calderon.PhysicalDegreeCasimirKernelStructureComparison
@@ -15,7 +10,7 @@ noncomputable section
 open Set
 open scoped ContDiff ENNReal
 namespace OAI.AnisotropicCalderon.PhysicalDegreeCasimirCompatibility
-open SphereHarmonic ClosedScalarCompatibility DirichletFamily.DriftBootstrap
+open SphereHarmonic ClosedScalarCompatibility
 /-! Literal actual-space specialization only. The original zero-annihilation condition
 and full restricted norm remain. -/
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

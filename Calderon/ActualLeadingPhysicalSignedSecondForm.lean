@@ -183,31 +183,6 @@ def physicalLeadingGainGraph (hreg : FixedDirichletRegularity)
         ((-(referenceRadius dr Ar p L x)^2) •
           orderedReverseFirstCoordinateFactorHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 g2 l ((Tq dr Ar p q) x))
 
-/-- Actual radius smallness supplies the leading graph room, uniformly before all profiles. -/
-theorem exists_actual_leading_gain_graph_threshold (hL : 0 < L)
-    (hreg : FixedDirichletRegularity)
-    (data : FullEPhysicalEndpointRoom g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg)
-    (g2 : MatrixField) :
-    ∃ etaG : ℝ, 0 < etaG ∧ etaG ≤ data.eta0 ∧
-      ∀ q ∈ Icc (0 : ℝ) 1,
-      ∀ dr : ℝ, ∀ hdr : 0 < dr, dr ≤ 1 → ∀ Ar : ℝ, ∀ hAr : 0 < Ar,
-      ∀ p : ℕ, 1 ≤ p → ∀ eta : ℝ, 0 ≤ eta → eta ≤ etaG →
-      ∀ x ∈ closedBall y0 ρ, x ∈ ball y0 ρ →
-      1 ≤ actualReferenceBeta g L q dr Ar p x →
-      referenceRadius dr Ar p L x*(actualReferenceBeta g L q dr Ar p x)^2 ≤ eta →
-      ∀ l k : Fin 3,
-      physicalLeadingGainGraph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data g2 dr Ar p q l k x := by
-  let gw := exists_uniform_strict_higherSParam_guard g hg L hL y0 ρ data.δ data.δ_pos
-    (closedBall y0 ρ) (isCompact_closedBall _ _)
-  let etaRoom : ℝ := Classical.choose gw
-  have gf := Classical.choose_spec gw
-  refine ⟨min data.eta0 etaRoom, lt_min data.eta0_pos gf.1, min_le_left _ _, ?_⟩
-  intro q hq dr hdr hdr1 Ar hAr p hp eta heta hetaG x hx hxBall hb hs l k
-  have hguard := gf.2.2 q hq dr hdr hdr1 Ar hAr p hp eta heta
-    (hetaG.trans (min_le_right _ _)) x hx hxBall hb hs
-  have hmem := higherSParam_eventually_mem y0 ρ data.δ L dr Ar q p hdr hAr x hguard
-  exact physicalLeadingCoefficient_gain_graph_on_room g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    Room hreg data g2 dr Ar p q l k x hmem.self_of_nhds
 
 attribute [local irreducible] physicalLeadingCoefficient
 

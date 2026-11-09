@@ -35,22 +35,11 @@ def coefficientMatrixMultiplierL (hcalc : FixedSobolevCalculus) (s : ℕ) :=
         (ContinuousLinearMap.proj i :
           SmoothCoefficientMatrix (s + 2) →L[ℝ] Fin 3 → SmoothCoefficientJets (s + 2)))
 
-theorem coefficientMatrixMultiplierL_apply (hcalc : FixedSobolevCalculus) (s : ℕ)
-    (F : SmoothCoefficientMatrix (s + 2)) (i j : Fin 3) :
-    coefficientMatrixMultiplierL hcalc s F i j = coefficientMultiplier hcalc (s + 1) (F i j) :=
-  rfl
 
 /-- A bounded linear map into the actual strong-domain operator space. -/
 def strongCoefficientOperatorL (hcalc : FixedSobolevCalculus) (s : ℕ) :=
   (unitBallDivergenceL hcalc s).comp (coefficientMatrixMultiplierL hcalc s)
 
-theorem strongCoefficientOperatorL_apply (hcalc : FixedSobolevCalculus) (s : ℕ)
-    (F : SmoothCoefficientMatrix (s + 2)) :
-    strongCoefficientOperatorL hcalc s F =
-      -∑ i, ∑ j, ((unitBallCoordinateDerivativeL hcalc s i).comp
-        (coefficientMultiplier hcalc (s + 1) (F i j))).comp
-          (strongCoordinateDerivativeL hcalc s j) := by
-  exact coefficientDivergenceL_apply _ _ _
 
 theorem strongCoefficientOperatorL_apply_apply (hcalc : FixedSobolevCalculus) (s : ℕ)
     (F : SmoothCoefficientMatrix (s + 2)) (u : StrongDirichletSpace s) :
@@ -66,11 +55,6 @@ def strongCoefficientOperatorBound (hcalc : FixedSobolevCalculus) (s : ℕ) : �
     ‖unitBallCoordinateDerivativeL hcalc s i‖ * sobolevMultiplierBound hcalc (s + 1) *
       ‖strongCoordinateDerivativeL hcalc s j‖
 
-theorem strongCoefficientOperatorBound_nonneg (hcalc : FixedSobolevCalculus) (s : ℕ) :
-    0 ≤ strongCoefficientOperatorBound hcalc s :=
-  Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
-    mul_nonneg (mul_nonneg (norm_nonneg _) (sobolevMultiplierBound_nonneg hcalc _))
-      (norm_nonneg _)
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

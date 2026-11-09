@@ -173,21 +173,7 @@ theorem raisingHigh_finiteCoreSobolevLift (i : Fin 3)
   exact sphereRaisingGraph_output_unique hF hO hD i (F.val x) _ _ hg
     (coreRaising_graph hO hD hF i F x)
 
-theorem loweringHigh_finiteCoreHi_inclusion (i : Fin 3)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    IH (finiteCoreSobolevLift hO hD (3/2 : ℝ) (coreDerivative hO hD hF i F) x) =
-      loweringHigh hF hO hD i (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x) :=
-  (sphereSobolevInclusionL_finiteCoreSobolevLift hO hD (3/2 : ℝ) (1/2 : ℝ)
-    (by norm_num) (coreDerivative hO hD hF i F) x).trans
-      (loweringHigh_finiteCoreSobolevLift hO hD hF i F x).symm
 
-theorem raisingHigh_finiteCoreHi_inclusion (i : Fin 3)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    IH (finiteCoreSobolevLift hO hD (3/2 : ℝ) (coreRaising hO hD hF i F) x) =
-      raisingHigh hF hO hD i (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x) :=
-  (sphereSobolevInclusionL_finiteCoreSobolevLift hO hD (3/2 : ℝ) (1/2 : ℝ)
-    (by norm_num) (coreRaising hO hD hF i F) x).trans
-      (raisingHigh_finiteCoreSobolevLift hO hD hF i F x).symm
 
 variable (g g2 : MatrixField) (hg : IsAdmissibleMetric g) (hg2 : IsAdmissibleMetric g2)
   (L q dr Ar : ℝ) (p : ℕ) (hdr : 0 < dr) (hAr : 0 < Ar)

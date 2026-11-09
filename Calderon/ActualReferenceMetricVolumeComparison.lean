@@ -74,26 +74,5 @@ theorem exists_uniform_Euclidean_restrict_le_referenceMetric_volume
         rfl
   simpa [hRhs] using hM
 
-/-- The same fixed base-volume comparison controls every L² seminorm on the
-selected cylinder; no sphere-fiber measure is identified here. -/
-theorem exists_uniform_Euclidean_eLpNorm_le_referenceMetric_volume
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) :
-    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
-      ∀ lam ∈ Icc (0 : ℝ) 1,
-        ∀ F : R3 → ℝ,
-          eLpNorm F 2 ((volume : Measure R3).restrict cylinder) ≤
-            C * eLpNorm F 2
-              ((radiusTwoMetricVolumeMeasure
-                (referenceMetric (dilatedMetric g lam) L)).restrict cylinder) := by
-  obtain ⟨c,hc,hMeasure⟩ :=
-    exists_uniform_Euclidean_restrict_le_referenceMetric_volume g hg L
-  let C : ℝ≥0∞ := c ^ ((1 / (2 : ℝ≥0∞)).toReal)
-  have hC : C ≠ ⊤ := by
-    dsimp [C]
-    exact ENNReal.rpow_ne_top_of_nonneg (by positivity) hc
-  refine ⟨C,hC,?_⟩
-  intro lam hLam F
-  simpa only [C, smul_eq_mul] using
-    (eLpNorm_le_of_measure_le_smul (hMeasure lam hLam) (f := F) (p := (2 : ℝ≥0∞)))
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

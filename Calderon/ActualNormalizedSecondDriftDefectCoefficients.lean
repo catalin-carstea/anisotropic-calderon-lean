@@ -48,32 +48,6 @@ lemma normalizedSecondDriftAngularConnectionNormalizedCoefficient_apply_two (hO 
   rw [inverseDegreeMultiplier_ambientBesselField_two hO hD G hG x]
 
 
-theorem normalizedSecondWeightedDriftAdjointDefect_normalized_representation (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (L lam δ R : ℝ) (p : ℕ) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-  normalizedSecondWeightedDriftAdjointDefect hO hD g1 g2 hg1 L lam δ R p G hG x =
-    (∑ j : Fin 3, normalizedSecondDriftDefectFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p j x
-      (directionalFDeriv (coordinateDirection j) (ambientBesselField hO hD 1 (by norm_num) G hG) x)) +
-    normalizedSecondDriftDefectZeroNormalizedCoefficient hO hD g1 g2 L lam δ R p x (ambientBesselField hO hD 2 (by norm_num) G hG x) := by
-  have hf : (∑ j : Fin 3, normalizedSecondDriftDefectFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p j x
-      (directionalFDeriv (coordinateDirection j) (ambientBesselField hO hD 1 (by norm_num) G hG) x)) =
-      (-2 : ℝ) • normalizedSecondDriftFirstBaseField hO hD g1 g2 hg1 L lam δ R p G hG x := by
-    unfold normalizedSecondDriftDefectFirstNormalizedCoefficient normalizedSecondDriftFirstNormalizedCoefficient
-      normalizedSecondDriftFirstBaseField
-    simp only [ContinuousLinearMap.smul_apply,Finset.smul_sum,smul_smul]
-    simp_rw [inverseDegreeMultiplier_directional_ambientBesselField_one hO hD G hG x]
-  have hz : normalizedSecondDriftDefectZeroNormalizedCoefficient hO hD g1 g2 L lam δ R p x
-      (ambientBesselField hO hD 2 (by norm_num) G hG x) =
-      (-2 : ℝ) • normalizedSecondDriftAngularConnectionField hO hD g1 g2 hg1 L lam δ R p G hG x -
-        normalizedSecondDriftDensityDivergence g1 g2 L lam δ R p x • ambientSphereL2 G hG x := by
-    unfold normalizedSecondDriftDefectZeroNormalizedCoefficient
-    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply]
-    rw [normalizedSecondDriftAngularConnectionNormalizedCoefficient_apply_two hO hD g1 g2 L lam δ R p hg1 G hG x,
-      inverseDegreeMultiplier_ambientBesselField_two hO hD G hG x,
-      inverseDegreeMultiplier_ambientBesselField_one hO hD G hG x]
-  rw [normalizedSecondWeightedDriftAdjointDefect_normal_form hO hD g1 g2 hg1 L lam δ R p G hG hg2 hδ hR x,hf,hz]
-  module
 
 
 lemma contDiff_normalizedSecondDriftAngularConnectionNormalizedCoefficient (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -146,24 +120,8 @@ lemma preservesSphereSpectralGraphs_normalizedSecondDriftDefectZeroNormalizedCoe
       (preservesSphereSpectralGraphs_inverseDegreeMultiplier hO hD)
 
 
-lemma preservesSphereSpectralGraphs_coordinateWord_normalizedSecondDriftDefectFirstNormalizedCoefficient (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (L lam δ R : ℝ) (p : ℕ) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (hδ : 0 < δ) (hR : 0 < R) (j : Fin 3) (w : List (Fin 3)) (x : R3) :
-  PreservesSphereSpectralGraphs hO hD
-    (coordinateFieldWordPartial w (normalizedSecondDriftDefectFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p j) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_normalizedSecondDriftDefectFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p hg1 hg2 hδ hR j)
-    (fun y => preservesSphereSpectralGraphs_normalizedSecondDriftDefectFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p j y) w x
 
 
-lemma preservesSphereSpectralGraphs_coordinateWord_normalizedSecondDriftDefectZeroNormalizedCoefficient (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (L lam δ R : ℝ) (p : ℕ) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (hδ : 0 < δ) (hR : 0 < R) (w : List (Fin 3)) (x : R3) :
-  PreservesSphereSpectralGraphs hO hD
-    (coordinateFieldWordPartial w (normalizedSecondDriftDefectZeroNormalizedCoefficient hO hD g1 g2 L lam δ R p) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_normalizedSecondDriftDefectZeroNormalizedCoefficient hO hD g1 g2 L lam δ R p hg1 hg2 hδ hR)
-    (fun y => preservesSphereSpectralGraphs_normalizedSecondDriftDefectZeroNormalizedCoefficient hO hD g1 g2 L lam δ R p y) w x
 
 
 theorem exists_normalizedSecondDriftAngularConnectionNormalized_uniform_coordinate_word_jet_bound (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)

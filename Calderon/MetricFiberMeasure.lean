@@ -76,16 +76,6 @@ instance metricFrameProbability_probability (M : R3 →L[ℝ] R3) (e : Fin 3 →
   rw [metricFrameProbability,Measure.map_apply (measurable_metricFrameSphereMap M e he)
     MeasurableSet.univ,Set.preimage_univ,measure_univ]
 
-theorem metricFrameProbability_metricUnitFiber_compl (M : R3 →L[ℝ] R3) (e : Fin 3 → R3)
-    (he : IsMetricOrthonormalFrame M e) : metricFrameProbability M e he (metricUnitFiber M)ᶜ = 0 := by
-  rw [metricFrameProbability,Measure.map_apply (measurable_metricFrameSphereMap M e he)
-    (measurableSet_metricUnitFiber M).compl]
-  have h : metricFrameSphereMap M e he ⁻¹' (metricUnitFiber M)ᶜ = ∅ := by
-    apply Set.eq_empty_iff_forall_notMem.mpr
-    intro u
-    simpa only [Set.mem_preimage,Set.mem_compl_iff,not_not] using
-      metricFrameSphereMap_mem_metricUnitFiber M e he u
-  rw [h,measure_empty]
 
 theorem metricFrameProbability_frame_independent (M : R3 →L[ℝ] R3) (e f : Fin 3 → R3)
     (he : IsMetricOrthonormalFrame M e) (hf : IsMetricOrthonormalFrame M f) :
@@ -98,12 +88,5 @@ theorem metricFrameProbability_frame_independent (M : R3 →L[ℝ] R3) (e f : Fi
     ← Measure.map_map (measurable_metricFrameSphereMap M e he) (orthogonalSphereHomeomorph T).measurable,
     (orthogonalSphereHomeomorph_sphereProbability_preserving T).map_eq]
 
-theorem reference_metricFrameProbability_frame_independent (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (x : R3) (e : Fin 3 → R3)
-    (he : IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e) :
-    metricFrameProbability (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e he =
-      metricFrameProbability (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x)
-        (referenceMetricGramFrame g L (lam,x)) (referenceMetricGramFrame_isMetricOrthonormalFrame g hg L (lam,x)) :=
-  metricFrameProbability_frame_independent _ _ _ he _
 
 end OAI.AnisotropicCalderon.MetricFiberMeasure

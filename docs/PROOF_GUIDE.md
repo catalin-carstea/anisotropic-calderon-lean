@@ -5,13 +5,15 @@ The entry point is
 It obtains two-direction physical coercivity and applies the existing
 density/continuation argument to produce the exterior-fixing isometry.
 
+The [pruning verification](pruning/README.md) records which modules were removed
+and how the reduced proof was checked against the original challenge.
+
 | Part | Source |
 |---|---|
 | Exact metric, energy, and isometry definitions | [`OAI/Analysis/AnisotropicCalderon/Defs.lean`](../OAI/Analysis/AnisotropicCalderon/Defs.lean) |
 | Final theorem | [`OAI/Analysis/AnisotropicCalderon/Main.lean`](../OAI/Analysis/AnisotropicCalderon/Main.lean) |
 | Two-direction physical coercivity | [`Calderon/ActualOriginalTwoDirectionPhysicalCoercivity.lean`](../Calderon/ActualOriginalTwoDirectionPhysicalCoercivity.lean) |
 | Forward physical operator | [`Calderon/ActualFullForwardPhysicalGraph.lean`](../Calderon/ActualFullForwardPhysicalGraph.lean) |
-| Density/continuation consumer | [`Calderon/ActualCurrentMainConditionalTransferIntegration.lean`](../Calderon/ActualCurrentMainConditionalTransferIntegration.lean) |
 | Passage from local coercivity to global uniqueness | [`Calderon/ActualChosenCoverFiniteCoercivityGlobalMain.lean`](../Calderon/ActualChosenCoverFiniteCoercivityGlobalMain.lean) |
 | Density on the native cover | [`Calderon/ActualFiniteGraphDensityOnNativeCover.lean`](../Calderon/ActualFiniteGraphDensityOnNativeCover.lean) |
 | Local continuation frontier | [`Calderon/ActualOriginalLocalFrontierOnNativeCover.lean`](../Calderon/ActualOriginalLocalFrontierOnNativeCover.lean) |

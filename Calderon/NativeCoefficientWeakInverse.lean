@@ -3,9 +3,6 @@ import Calderon.NativeOrthogonalZeroEnergyInvertibility
 import Calderon.NativeContinuousCoefficientOrthogonalEnergy
 import Calderon.InvertibleFunctionalInverseEquality
 import Calderon.WeakAffineLiftAssembly
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -21,16 +18,6 @@ attribute [local instance] TauCeti.W1p0.instNormedAddCommGroup TauCeti.W1p0.inst
 def nativeZeroFunctionalInverse
     (A : BallH1Zero →L[ℝ] BallH1Zero →L[ℝ] ℝ) : StrongDual ℝ BallH1Zero →L[ℝ] BallH1Zero := by
   have hg := functionalInverse (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg A
 
 lemma nativeZeroFunctionalInverse_apply
@@ -42,16 +29,6 @@ lemma nativeZeroFunctionalInverse_self
     (ell : StrongDual ℝ BallH1Zero) (v : BallH1Zero) :
     A (nativeZeroFunctionalInverse A ell) v = ell v := by
   have hg := apply_functionalInverse_of_isInvertible (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   have hRaw := hg A hi ell v
   have hEq := congrArg (fun z : BallH1Zero => A z v) (nativeZeroFunctionalInverse_apply A ell)
   exact hEq.trans hRaw

@@ -19,10 +19,6 @@ def standardPairingNorm (P : Half →L[ℝ] (Neg →L[ℝ] ℝ)) : ℝ :=
     (ContinuousLinearMap.hasOpNorm (E := Half) (F := Neg →L[ℝ] ℝ)
       (σ₁₂ := RingHom.id ℝ)) P
 
-/-- The complete infimum-of-bounds formula at the exact native pairing type. -/
-lemma standardPairingNorm_eq_sInf (P : Half →L[ℝ] (Neg →L[ℝ] ℝ)) :
-    standardPairingNorm P =
-      sInf { c : ℝ | 0 ≤ c ∧ ∀ x : Half, ‖P x‖ ≤ c * ‖x‖ } := rfl
 
 /-- This is the norm expression used by the existing generic quartic APIs. -/
 def genericBilinearNorm {H N : Type*}
@@ -49,9 +45,6 @@ lemma standardPairingNorm_nonneg (P : Half →L[ℝ] (Neg →L[ℝ] ℝ)) :
 lemma native_pairing_norm_nonneg : 0 ≤ standardPairingNorm PL :=
   standardPairingNorm_nonneg PL
 
-/-- A generic standard-norm cap transports without an altered inequality. -/
-lemma standardPairingNorm_le_of_generic (P : Half →L[ℝ] (Neg →L[ℝ] ℝ)) (M : ℝ)
-    (h : genericBilinearNorm P ≤ M) : standardPairingNorm P ≤ M := h
 
 /-- Exact native specialization of the existing four-pairing bound and norm.
 This retains all four rows, all five original operator caps and the same M. -/

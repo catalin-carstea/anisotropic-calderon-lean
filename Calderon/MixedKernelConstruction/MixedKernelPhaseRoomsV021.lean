@@ -310,42 +310,6 @@ theorem known_cross_gap_arith {c l ε R s1 s2 n1 n2 m2 : ℝ} (hc : 0 < c) (hε 
     have e2 : c * (R / 3 * (R / 3)) = 2 * (c * R ^ 2 / 18) := by ring
     exact (min_le_right _ _).trans (by linarith)
 
-/-- R7 (native): on lifted `closed D₁ × closed (S_top₂ ∪ S_lat₂)`, a source gap inequality
-`θ₁x + θ₂y + c(‖x−p₁‖² + ‖y−p₂‖²) ≤ ρ̃` gives `ρ̃ ≥ dSide = min(ε/2, cR²/18)`. -/
-theorem known_cross_gap {K : Type*} [NormedAddCommGroup K]
-    (e1 e2 : OpenPartialHomeomorph R3 (ℝ × K)) {θ1 θ2 : R3 → ℝ} {P1 P2 : R3 → K} {p1 p2 : R3}
-    (he1 : ∀ x, e1 x = (θ1 x, P1 (x - p1))) (he2 : ∀ x, e2 x = (θ2 x, P2 (x - p2)))
-    (hP2 : ∀ v, ‖P2 v‖ ≤ ‖v‖) {c l ε R : ℝ} (hc : 0 < c) (hε : 0 < ε) (hR : 0 < R)
-    (h2l : 2 * l ≤ c * R ^ 2 / 18) (hD1t : closedD l ε R ⊆ e1.target)
-    (hS2t : closedStop l ε R ∪ closedSlat l ε R ⊆ e2.target) {x y : R3}
-    (hx : x ∈ e1.symm '' closedD l ε R)
-    (hy : y ∈ e2.symm '' (closedStop l ε R ∪ closedSlat l ε R)) {ρT : ℝ}
-    (hgap : θ1 x + θ2 y + c * (‖x - p1‖ ^ 2 + ‖y - p2‖ ^ 2) ≤ ρT) :
-    min (ε / 2) (c * R ^ 2 / 18) ≤ ρT := by
-  obtain ⟨u, hu, rfl⟩ := hx
-  obtain ⟨w, hw, rfl⟩ := hy
-  have hu1 : e1 (e1.symm u) = u := e1.right_inv (hD1t hu)
-  have hw1 : e2 (e2.symm w) = w := e2.right_inv (hS2t hw)
-  rw [he1] at hu1
-  rw [he2] at hw1
-  have hθ1 : θ1 (e1.symm u) = u.1 := congrArg Prod.fst hu1
-  have hθ2 : θ2 (e2.symm w) = w.1 := congrArg Prod.fst hw1
-  have hP : P2 (e2.symm w - p2) = w.2 := congrArg Prod.snd hw1
-  have hn2 : ‖w.2‖ ≤ ‖e2.symm w - p2‖ := by
-    rw [← hP]
-    exact hP2 _
-  have hu' : u ∈ Icc (-l) (l + 4 * ε) ×ˢ closedBall (0 : K) R := hu
-  have hcase : l + ε / 2 ≤ w.1 ∨ (-l + ε ≤ w.1 ∧ R / 3 ≤ ‖w.2‖) := by
-    rcases hw with hw | hw
-    · have h' : w ∈ Icc (l + ε / 2) (l + 7 * ε / 2) ×ˢ closedBall (0 : K) (7 * R / 8) := hw
-      exact Or.inl h'.1.1
-    · have h' : w ∈ Icc (-l + ε) (l + 7 * ε / 2) ×ˢ
-          {z : K | R / 3 ≤ ‖z‖ ∧ ‖z‖ ≤ 7 * R / 8} := hw
-      exact Or.inr ⟨h'.1.1, h'.2.1⟩
-  have key := known_cross_gap_arith (n1 := ‖e1.symm u - p1‖) hc hε hR h2l hu'.1.1 hn2
-    (norm_nonneg _) hcase
-  rw [hθ1, hθ2] at hgap
-  linarith
 
 end OAI.AnisotropicCalderon.PhaseCoordinates
 

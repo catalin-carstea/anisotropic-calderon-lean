@@ -1,6 +1,7 @@
 import Calderon.ActualFiniteHarmonicModelPrincipalSecondZDerivative
-import Calderon.ActualFiniteHarmonicModelBZDerivativeAngular
-import Calderon.ActualFiniteHarmonicModelCZThirdAngularNormalization
+import Calderon.ActualFiniteHarmonicModelFirstCoefficientJets
+import Calderon.ActualFiniteHarmonicModelReferenceZeroAngular
+import Calderon.ActualFiniteHarmonicModelZeroAngularNormalization
 
 set_option autoImplicit false
 noncomputable section
@@ -27,16 +28,5 @@ def nativeUZZeroBaseOperator
     (nativeC hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)
     (nativeZ hO hD hF g1 hg1 L lam δ R p hδ hR)
 
-lemma nativeUZZeroBaseOperator_eq_source
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ) (hg2 : IsAdmissibleMetric g2)
-    (hδ : 0 < δ) (hR : 0 < R) :
-    nativeUZZeroBaseOperator hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR =
-      zeroBaseRightProduct
-        (fun i => coreDirectionalDerivative hO hD (coordinateDirection i))
-        (nativePrincipalCoefficient hO hD g1 g2 hg1 L lam δ R p hg2 hδ hR)
-        (fun i => nativeB hO hD hF g1 g2 hg1 L lam δ R p i hg2 hδ hR)
-        (nativeC hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)
-        (nativeZ hO hD hF g1 hg1 L lam δ R p hδ hR) := by rfl
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

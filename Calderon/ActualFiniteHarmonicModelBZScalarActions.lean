@@ -1,4 +1,6 @@
-import Calderon.ActualFiniteHarmonicModelBZSecondAngular
+import Calderon.ActualFiniteHarmonicModelFirstCoefficientJets
+import Calderon.ActualFiniteHarmonicModelReferenceZeroAngular
+import Calderon.ActualFiniteHarmonicModelShiftWeights
 import Calderon.ActualFiniteHarmonicModelPrincipalZWordScalarAction
 
 set_option autoImplicit false

@@ -71,17 +71,6 @@ theorem inverse_chart_image_subset_source {F : Type*} [TopologicalSpace F]
   rintro x ⟨y, hy, rfl⟩
   exact e.map_target (hBt hy)
 
-/-- Image description prevents an unjustified global properness inference. -/
-theorem inverse_chart_image_eq {F : Type*} [TopologicalSpace F]
-    (e : OpenPartialHomeomorph E F) {B : Set F} (hBt : B ⊆ e.target) :
-    e.symm '' B = {x ∈ e.source | e x ∈ B} := by
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    refine ⟨e.map_target (hBt hy), ?_⟩
-    simpa only [e.right_inv (hBt hy)] using hy
-  · rintro ⟨hxs, hxB⟩
-    exact ⟨e x, hxB, e.left_inv hxs⟩
 
 end OAI.AnisotropicCalderon.PhaseCoordinates
 

@@ -19,10 +19,6 @@ lemma coordinateCurvatureAction_apply (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3)
       Γ x v (Γ x w Z) - Γ x w (Γ x v Z) := by
   simp [coordinateCurvatureAction]
 
-lemma coordinateCurvatureAction_jacobi (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3)
-    (x v X : R3) : coordinateCurvatureAction Γ x X v v =
-      CoordinateCurvature.curvatureOperator Γ x v X := by
-  simp [coordinateCurvatureAction_apply, CoordinateCurvature.curvatureOperator_apply]
 
 lemma norm_coordinateCurvatureAction_le (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3)
     (x v w : R3) : ‖coordinateCurvatureAction Γ x v w‖ ≤
@@ -139,23 +135,5 @@ theorem exists_referenceCurvatureRotationPolynomial_uniform_sphere_norm_bound
     (mul_le_mul_of_nonneg_left hsum (by positivity : 0 ≤ 2*(k : ℝ))) (norm_nonneg (polynomialSphereL2 p))
   exact ht.trans (by convert hm using 1 <;> ring)
 
-theorem exists_referenceCurvatureRotationPolynomial_uniform_degree_sphere_norm_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ hF : SphereFischerInner,
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ e : Fin 3 → R3,
-      IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e →
-      ∀ a b : Fin 3, ∀ k : ℕ, 1 ≤ k → ∀ p : MvPolynomial (Fin 3) ℝ,
-      p ∈ harmonicHomogeneous k →
-      ‖polynomialSphereL2 ((k : ℝ) • referenceCurvatureRotationPolynomial g L lam x e a b p)‖ ≤
-        C * (k : ℝ)^2 * ‖polynomialSphereL2 p‖ := by
-  obtain ⟨C,hC,hbound⟩ := exists_referenceCurvatureRotationPolynomial_uniform_sphere_norm_bound g hg L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro hF lam hlam x hx e he a b k hk p hp
-  simp only [map_smul, norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
-  have h := mul_le_mul_of_nonneg_left (hbound hF lam hlam x hx e he a b k hk p hp)
-    (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
-  convert h using 1 <;> ring
 
 end OAI.AnisotropicCalderon.CurvatureRotation

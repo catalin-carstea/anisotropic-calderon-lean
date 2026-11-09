@@ -1,6 +1,7 @@
 import Calderon.NativeThreeHalfCoefficientMultiplier
 import Calderon.NativeCoefficientBoundaryMultiplier
-import Calderon.SphereSobolevSameOrderMidpoint
+import Calderon.SphereSobolevBesselOrderCompatibility
+import Calderon.SphereSobolevCompatibleEndpointInterpolation
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -60,40 +61,7 @@ lemma nativeCoefficientMulL_high_half_compatibility :
       ((sphereSobolevZeroEquiv hO hD).symm x))) hIn
   exact hOut.trans (hHigh.trans (hValue.symm.trans hLow.symm))
 
-def nativeOrderOneCoefficientMulL : SphereSobolev 1 →L[ℝ] SphereSobolev 1 :=
-  sphereSobolevSameOrderMidpointL
-    (nativeHalfCoefficientMulL hcalc hF hO hD τ0 F2)
-    (nativeThreeHalfCoefficientMulL hcalc hF hO hD τ0 F3)
-    (nativeCoefficientMulL_high_half_compatibility hcalc hF hO hD τ0 F3 F2 hCoeff)
-
-lemma sphereSobolevInclusionL_nativeOrderOneCoefficientMulL_zero (f : SphereSobolev 1) :
-    sphereSobolevInclusionL 1 0 (by norm_num)
-      (nativeOrderOneCoefficientMulL hcalc hF hO hD τ0 F3 F2 hCoeff f) =
-      sphereSobolevZeroEquiv hO hD
-        (sphereContinuousScalarMulL (smoothSphereValue (nativeH2CoefficientSmoothData F3))
-          ((sphereSobolevZeroEquiv hO hD).symm (sphereSobolevInclusionL 1 0 (by norm_num) f))) := by
-  let M := nativeOrderOneCoefficientMulL hcalc hF hO hD τ0 F3 F2 hCoeff
-  have hLower : sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num) (M f) =
-      nativeHalfCoefficientMulL hcalc hF hO hD τ0 F2
-        (sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num) f) :=
-    congrArg (fun A : SphereSobolev 1 →L[ℝ] SphereSobolev (1/2:ℝ) => A f)
-      (sphereSobolevSameOrderMidpointL_lower_inclusion
-        (nativeHalfCoefficientMulL hcalc hF hO hD τ0 F2)
-        (nativeThreeHalfCoefficientMulL hcalc hF hO hD τ0 F3)
-        (nativeCoefficientMulL_high_half_compatibility hcalc hF hO hD τ0 F3 F2 hCoeff))
-  have hTrans := sphereSobolevInclusionL_trans 1 (1/2:ℝ) 0 (by norm_num) (by norm_num)
-  have hOut := congrArg (fun I : SphereSobolev 1 →L[ℝ] SphereSobolev 0 => I (M f)) hTrans
-  have hIn := congrArg (fun I : SphereSobolev 1 →L[ℝ] SphereSobolev 0 => I f) hTrans
-  have hCoarse := congrArg (sphereSobolevInclusionL (1/2:ℝ) 0 (by norm_num)) hLower
-  have hLow := sphereSobolevInclusionL_nativeHalfCoefficientMulL_sameValue hcalc hF hO hD τ0
-    F3 F2 hCoeff (sphereSobolevInclusionL 1 (1/2:ℝ) (by norm_num) f)
-  have hValue := congrArg (fun x : SphereSobolev 0 => sphereSobolevZeroEquiv hO hD
-    (sphereContinuousScalarMulL (smoothSphereValue (nativeH2CoefficientSmoothData F3))
-      ((sphereSobolevZeroEquiv hO hD).symm x))) hIn
-  exact hOut.symm.trans (hCoarse.trans (hLow.trans hValue))
 
 end OAI.AnisotropicCalderon.NativeOrderOneCoefficientMultiplier
 #print axioms OAI.AnisotropicCalderon.NativeOrderOneCoefficientMultiplier.sphereSobolevInclusionL_nativeHalfCoefficientMulL_sameValue
 #print axioms OAI.AnisotropicCalderon.NativeOrderOneCoefficientMultiplier.nativeCoefficientMulL_high_half_compatibility
-#print axioms OAI.AnisotropicCalderon.NativeOrderOneCoefficientMultiplier.nativeOrderOneCoefficientMulL
-#print axioms OAI.AnisotropicCalderon.NativeOrderOneCoefficientMultiplier.sphereSobolevInclusionL_nativeOrderOneCoefficientMulL_zero

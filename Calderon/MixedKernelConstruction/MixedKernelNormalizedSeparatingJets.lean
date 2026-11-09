@@ -124,39 +124,6 @@ theorem exists_uniform_original_normalized_separating_words (S : KnownSideSource
     · exact Hw lam hlam (hsmall.trans (min_le_left _ _)) x hx
     · exact HW lam hlam (hsmall.trans (min_le_right _ _)) x hx v hv
 
-/-- The normalized ORIGINAL defining function converges with every prescribed finite ordered jet. -/
-theorem exists_uniform_original_normalized_separating_finite_jets
-    (S : KnownSideSourceData) (N : ℕ) (B eps : ℝ) (hB : 0 < B) (heps : 0 < eps) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 →
-      ∀ x : R3, ‖x‖ ≤ B → lam • x ∈ S.coordinateRoom ∧
-        |-lam⁻¹*S.separating_function (lam • x)+x 2| ≤ eps ∧
-        ∀ w : List (Fin 3), w ≠ [] → w.length ≤ N →
-          |coordinateFieldWordPartial w (fun y => -lam⁻¹*S.separating_function (lam • y)) x -
-            (if w.length = 1 then -coordinateFieldWordPartial w S.separating_function 0 else 0)| < eps := by
-  classical
-  let W0 : Finset (List (Fin 3)) := Finset.univ.image
-    (fun i : BoundedCoordinateWord N => List.ofFn i.2)
-  let W := W0.filter (fun w => w ≠ [])
-  have hW : ∀ w ∈ W, w ≠ [] := fun w hw => (Finset.mem_filter.mp hw).2
-  have hmem : ∀ w : List (Fin 3), w ≠ [] → w.length ≤ N → w ∈ W := by
-    intro w hw hn
-    apply Finset.mem_filter.mpr
-    refine ⟨?_,hw⟩
-    apply Finset.mem_image.mpr
-    exact ⟨⟨⟨w.length,Nat.lt_succ_iff.mpr hn⟩,w.get⟩,Finset.mem_univ _,List.ofFn_get w⟩
-  obtain ⟨lJ,hlJ,HJ⟩ := exists_uniform_original_normalized_separating_words S W hW B eps hB heps
-  obtain ⟨lV,hlV,HV⟩ := exists_uniform_scaled_separating_error S B (2*eps) hB (by positivity)
-  refine ⟨min lJ lV,lt_min hlJ hlV,fun lam hlam hsmall x hx => ?_⟩
-  have hv := HV lam hlam (hsmall.trans (min_le_right _ _)) x hx
-  refine ⟨hv.1,?_,fun w hw hn => HJ lam hlam (hsmall.trans (min_le_left _ _)) x hx w (hmem w hw hn)⟩
-  have hid : -lam⁻¹*S.separating_function (lam • x)+x 2 =
-      (-lam⁻¹)*(S.separating_function (lam • x)-lam*x 2) := by
-    field_simp [hlam.ne']
-    <;> ring
-  rw [hid,abs_mul,abs_neg,abs_inv,abs_of_pos hlam]
-  calc lam⁻¹*|S.separating_function (lam • x)-lam*x 2|
-      ≤ lam⁻¹*(lam*(2*eps)/2) := mul_le_mul_of_nonneg_left hv.2.1 (inv_pos.mpr hlam).le
-    _ = eps := by field_simp [hlam.ne'] <;> ring
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

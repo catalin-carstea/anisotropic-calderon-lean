@@ -112,16 +112,6 @@ lemma nativeSupportedAdjointZeroEnergyL_flip (τ0 : UnitBallValueTrace) (a : Mat
   have he := nativeZeroCoefficientEnergyL_adjoint_flip τ0 a G (coefficientValue 1 C) ho ha
   simp only [hb,hd,Pi.neg_apply] at he
   unfold nativeSupportedAdjointZeroEnergyL nativeSupportedOriginalZeroEnergyL
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at he ⊢
   exact he
 
 lemma nativeSupportedAdjointZeroEnergyL_isInvertible (τ0 : UnitBallValueTrace) (a : MatrixField)
@@ -180,16 +170,6 @@ lemma norm_native_two_lower_residual_le
     ‖u‖ + ‖f-M (u : BallH1)-B (u : BallH1)‖ ≤
       (1+‖M‖+‖B‖)*‖u‖+‖f‖ := by
   have hg := norm_two_lower_residual_le (X := BallH1) (Y := BallSobolev 0)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg M B (u : BallH1) f
 
 lemma mul_residual_bound_composition

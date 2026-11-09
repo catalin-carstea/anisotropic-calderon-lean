@@ -1,7 +1,6 @@
 import Calderon.ActualHigherSAdjointCoefficientExtraction
 import Calderon.ActualReverseZeroCollectedAlgebra
 import Calderon.ActualZeroCoefficientLinearity
-import Calderon.ClmInheritedStructureData
 
 /-! Complete native genuine reverse source-row/constructor identity.
 Opaque whole fields; no retained packet/germ/profile hypotheses or actual producer. -/
@@ -40,9 +39,6 @@ private lemma native_reverse_source_row_at
       ∑ k : Fin 3, referenceFrameConnectionCoefficient g L q x
         (referenceMetricGramFrame g L (q,x) i) k j • Eh k x) := by
   have hRow0 := ActualZeroCoefficientLinearity.reverse_zero_row (V := Hi) (H := Half) (N := Neg)
-  try simp only [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hRow0
   have hRow := hRow0 JL (El j) (referenceHighHorizontalAngularL g L q x i)
     (sphereSobolevShiftedDegreeL (3/2 : ℝ) : Hi →L[ℝ] Half) (Eh i x) (Eh j x)
     (fderiv ℝ (Eh i) x (referenceMetricGramFrame g L (q,x) j))

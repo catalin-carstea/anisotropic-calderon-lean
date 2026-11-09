@@ -147,44 +147,5 @@ def nativeZeroPhysicalCommutatorOut
 local notation "PO" => nativeZeroPhysicalCommutatorOut
   g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
 
-theorem nativeZeroPhysicalCommutatorOut_negative_graph
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (aa : Fin 3 → Fin 3 → R3 → ℝ) (ha : ∀ i j, ContDiff ℝ ∞ (aa i j))
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) (x : R3) :
-    sphereSobolevInclusionL 0 (-(1/2 : ℝ)) (by norm_num)
-      (sphereSobolevZeroEquiv hO hD (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F x)) =
-      scalarZeroCoordinateCommutatorSum aa (fun y => CZc g2 δr Ar p q y) (UF F) x :=
-  (sphereSobolevHalfToSphereL2L_negative_compatibility hO hD _).trans
-    (congrFun (nativeZeroPhysicalCommutator_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc
-      hF hO hD τ0 hreg δ0 W δ Cm hJac g2 hg2 δr Ar p hδr hAr q hq aa ha F hTF) x)
 
-theorem nativeZeroPhysicalCommutatorOut_regular
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) (δr Ar : ℝ) (p : ℕ)
-    (hδr : 0 < δr) (hAr : 0 < Ar) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (aa : Fin 3 → Fin 3 → R3 → ℝ) (ha : ∀ i j, ContDiff ℝ ∞ (aa i j))
-    (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) :
-    ContDiff ℝ ∞ (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F) ∧
-      tsupport (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F) ⊆ tsupport F.val ∧
-      HasCompactSupport (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F) := by
-  have hr := nativeZeroPhysicalCommutator_regular g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac g2 hg2 δr Ar p hδr hAr q hq aa ha F hTF
-  have hs : ContDiff ℝ ∞ (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F) :=
-    (sphereSobolevHalfToSphereL2L hO hD).contDiff.comp hr.1
-  have hSupp : Function.support (PO hreg δ0 W g2 δr Ar p hδr hAr q aa ha F) ⊆ tsupport F.val := by
-    intro x hx
-    by_contra hx'
-    apply hx
-    have hz : PC hreg δ0 W g2 δr Ar p hδr hAr q aa ha F x = 0 :=
-      image_eq_zero_of_notMem_tsupport (fun ht => hx' (hr.2.1 ht))
-    simp only [nativeZeroPhysicalCommutatorOut,hz,map_zero]
-  exact ⟨hs,closure_minimal hSupp (isClosed_tsupport F.val),F.property.2.1.mono' hSupp⟩
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSZeroPhysicalCommutatorGraph

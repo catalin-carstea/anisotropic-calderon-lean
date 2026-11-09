@@ -354,18 +354,5 @@ theorem exists_actual_scalar_first_coordinate_commutator_coefficient_bounds
   exact actualCoefficientBudget_of_data g L y0 Φ B ε C ρ H a w hData hg hcalc
     hF hO hD τ0 hreg δ0 W δ Cm g2 hg2 D Fj
 
-/-- Retain the same W; room and Jacobian witnesses precede g2 and every profile. -/
-theorem exists_retained_actual_scalar_first_coordinate_commutator_coefficient_bounds
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → ActualBudget δ g2 := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_scalar_first_coordinate_commutator_coefficient_bounds
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hL g2 hg2
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSScalarCommutatorCoefficients

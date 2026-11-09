@@ -35,11 +35,6 @@ lemma logisticComplement_lt_one (z : ℝ) : logisticComplement z < 1 := by
 
 lemma logExp_pos (z : ℝ) : 0 < logExp z := log_exp_add_one_pos z
 
-lemma logisticComplement_eq_exp_neg (z : ℝ) :
-    logisticComplement z = Real.exp (-logExp z) := by
-  unfold logisticComplement logExp
-  rw [Real.exp_neg, Real.exp_log (by positivity)]
-  simp only [one_div]
 
 lemma hasDerivAt_logistic (z : ℝ) :
     HasDerivAt logistic (logistic z * logisticComplement z) z := by
@@ -389,31 +384,6 @@ lemma profileJetBound_nonneg (n : ℕ) : 0 ≤ profileJetBound n := by
   unfold ProfileJetTerm.bound
   positivity
 
-theorem exists_uniform_log_softplus_jet_bound (j : ℕ) (hj : 1 ≤ j) :
-    ∃ C : ℝ, 0 < C ∧ ∀ δ t : ℝ, 0 < δ →
-      |iteratedDeriv j (fun s => Real.log (softplus δ s)) t| ≤
-        C * logSlope δ t ^ j := by
-  obtain ⟨n, rfl⟩ : ∃ n : ℕ, j = n + 1 := ⟨j - 1, by omega⟩
-  refine ⟨profileJetBound n + 1, by linarith [profileJetBound_nonneg n], ?_⟩
-  intro δ t hδ
-  have h := abs_iteratedDeriv_log_softplus_le n δ t hδ
-  have hs := pow_nonneg (logSlope_pos δ t hδ).le (n + 1)
-  nlinarith
 
-theorem abs_iteratedDeriv_scalar_logProfile_le (n : ℕ) (δ c t : ℝ)
-    (p : ℕ) (hδ : 0 < δ) (hp : 1 ≤ p) :
-    |iteratedDeriv (n + 1) (fun s => c + (p : ℝ) * Real.log (softplus δ s)) t| ≤
-      profileJetBound n * ((p : ℝ) * logSlope δ t) ^ (n + 1) := by
-  rw [iteratedDeriv_const_add (by omega), iteratedDeriv_const_mul_field]
-  rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg p)]
-  have h := mul_le_mul_of_nonneg_left (abs_iteratedDeriv_log_softplus_le n δ t hδ)
-    (Nat.cast_nonneg p)
-  have hpR : (1 : ℝ) ≤ p := by exact_mod_cast hp
-  have hpPow : (p : ℝ) ≤ (p : ℝ) ^ (n + 1) :=
-    le_self_pow₀ hpR (by omega)
-  have hr := mul_le_mul_of_nonneg_right hpPow
-    (mul_nonneg (profileJetBound_nonneg n) (pow_nonneg (logSlope_pos δ t hδ).le (n + 1)))
-  rw [mul_pow]
-  nlinarith
 
 end OAI.AnisotropicCalderon.RadiusProfile

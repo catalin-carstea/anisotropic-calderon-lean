@@ -107,28 +107,6 @@ theorem exists_referenceProfileBounds_of_depth_hessian
   · intro p hp ε hε
     exact exists_dilated_referenceRadius_uniform_small_amplitude_at g hg K hK L hL p hp ε hε
 
-/-- Cofinal metric bounds: one threshold, then every larger conformal parameter. -/
-theorem exists_dilated_referenceRadius_metric_bounds_forall_ge
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L0 : ℝ, 0 < L0 ∧ ∀ L : ℝ, L0 ≤ L →
-      ∃ c0 c1 C T : ℝ, 0 < c0 ∧ 0 < c1 ∧ 0 < C ∧
-        ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R →
-        ∀ p j : ℕ, j ≤ p → ∀ x ∈ K,
-          c0 * (p : ℝ) ≤ metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-            (fun y => Real.log (referenceRadius δ R p L y)) x ∧
-          (∀ X : R3, coordinateHessian (fun y => Real.log (referenceRadius δ R p L y))
-            (fun V W => coordinateConnectionField (inverseMetricOperator (referenceMetric (dilatedMetric g lam) L))
-              (metricOperatorField (referenceMetric (dilatedMetric g lam) L)) x V W) x X X ≤
-            -c1 * metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-              (fun y => Real.log (referenceRadius δ R p L y)) x *
-                ⟪metricOperatorField (referenceMetric (dilatedMetric g lam) L) x X, X⟫_ℝ) ∧
-          referenceRadius δ R p L x *
-            metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-              (fun y => Real.log (referenceRadius δ R p L y)) x ^ j ≤
-            R * (p : ℝ) ^ j * C ^ j * (Real.log (1 + Real.exp T)) ^ (p - j) := by
-  obtain ⟨L0, hL0, hdepth⟩ := exists_dilated_referenceDepth_strict_hessian_bound_forall_ge g hg K hK
-  exact ⟨L0, hL0, fun L hL => exists_dilated_referenceRadius_metric_bounds_of_depth_hessian
-    g hg K hK L (hL0.trans_le hL) (hdepth L hL)⟩
 
 /-- Cofinal `referenceProfileBounds`: one threshold, then the SAME Prop for every larger
 conformal parameter, with positive constants depending on that parameter. -/
@@ -182,32 +160,5 @@ theorem exists_referenceRadius_small_amplitude_forall_le
   unfold actualReferenceBeta
   exact ⟨h1.trans hR1, h2.trans hR2⟩
 
-/-- Cofinal profile allocation in the consumer order: `L0`, every `L ≥ L0`, every floor, `p0`,
-every `p ≥ p0`, every `ε`, `R0`, every positive amplitude `R ≤ R0`. Allocation only. -/
-theorem exists_referenceProfile_allocation_forall_ge
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L0 : ℝ, 0 < L0 ∧ ∀ L : ℝ, L0 ≤ L →
-      ∀ betaMin : ℝ, ∃ p0 : ℕ, 2 ≤ p0 ∧ ∀ p : ℕ, p0 ≤ p → ∀ ε : ℝ, 0 < ε →
-        ∃ R0 : ℝ, 0 < R0 ∧ ∀ R : ℝ, 0 < R → R ≤ R0 →
-          ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ x ∈ K,
-            max (1 : ℝ) betaMin ≤ actualReferenceBeta g L lam δ R p x ∧
-            ‖fderiv ℝ (referenceRadius δ R p L) x‖ ≤ ε ∧
-            referenceRadius δ R p L x * actualReferenceBeta g L lam δ R p x ^ 2 ≤ ε := by
-  obtain ⟨L0, hL0, hprofile⟩ := exists_referenceProfileBounds_forall_ge g hg K hK
-  refine ⟨L0, hL0, ?_⟩
-  intro L hLge betaMin
-  have hL : 0 < L := hL0.trans_le hLge
-  obtain ⟨c0, c1, J1, J2, D, hc0, -, -, -, -, hbounds⟩ := hprofile L hLge
-  obtain ⟨p0, hp0, hfloor⟩ :=
-    referenceProfileBounds_exists_degree_floor g K L c0 c1 J1 J2 D hc0 hbounds betaMin
-  refine ⟨p0, hp0, ?_⟩
-  intro p hp ε hε
-  obtain ⟨R0, hR0, hsmall⟩ :=
-    exists_referenceRadius_small_amplitude_forall_le g hg K hK L hL p (hp0.trans hp) ε hε
-  refine ⟨R0, hR0, ?_⟩
-  intro R hR hRR lam hlam δ hδ hδ1 x hx
-  have hb := hfloor p hp lam hlam δ hδ hδ1 R hR x hx
-  rw [referenceProfileNorm_eq_actualReferenceBeta] at hb
-  exact ⟨hb, hsmall R hR hRR lam hlam δ hδ hδ1 x hx⟩
 
 end OAI.AnisotropicCalderon.ConformalDepth

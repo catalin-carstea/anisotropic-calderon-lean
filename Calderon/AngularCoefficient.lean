@@ -108,16 +108,7 @@ lemma normalizedFischer_harmonicRaising_bound [Nonempty σ] (k : ℕ)
   · rw [← Finset.sum_div]
     ring
 
-lemma coefficientLowering_homogeneous (q : ℕ → σ → MvPolynomial σ ℝ)
-    (hq : ∀ k i, (q k i).IsHomogeneous (k + 1)) (k : ℕ) :
-    (coefficientLowering q k).IsHomogeneous k := by
-  simpa [coefficientLowering] using polynomialDivergence_isHomogeneous (q k) (hq k)
 
-lemma coefficientRaising_homogeneous (q : ℕ → σ → MvPolynomial σ ℝ)
-    (hq : ∀ k i, (q k i).IsHomogeneous (k + 1)) (k : ℕ) :
-    (coefficientRaising q k).IsHomogeneous (k + 2) := by
-  have h := harmonicRaising_isHomogeneous (k := k + 1) (by omega) (q k) (hq k)
-  simpa [coefficientRaising, Nat.add_assoc] using h.C_mul ((Fintype.card σ : ℝ) + 2 * (k + 1))
 
 lemma fischerInner_harmonicRaising_adjoint (k : ℕ) (q : σ → MvPolynomial σ ℝ)
     (h : MvPolynomial σ ℝ) (hΔ : laplacian h = 0) :
@@ -247,16 +238,7 @@ theorem normalizedFischer_fock_difference [Nonempty σ] (k : ℕ)
         fischerInner (polynomialDivergence qm) (polynomialDivergence qm)) /
       sphereNormalization (Fintype.card σ) (k + 1)) hh
 
-lemma sphereNormalization_three_initial :
-    sphereNormalization 3 0 = 1 ∧ sphereNormalization 3 1 = 3 ∧
-    sphereNormalization 3 2 = 15 ∧ sphereNormalization 3 3 = 105 := by
-  norm_num [sphereNormalization, Finset.prod_range_succ]
 
-lemma sphereNormalization_three_ratio (k : ℕ) :
-    sphereNormalization 3 (k + 1) / sphereNormalization 3 k = 2 * (k : ℝ) + 3 := by
-  rw [sphereNormalization_ratio (by omega)]
-  norm_num
-  ring
 
 lemma abs_fischerInner_le (p q : MvPolynomial σ ℝ) :
     |fischerInner p q| ≤ (fischerInner p p + fischerInner q q) / 2 := by
@@ -406,12 +388,6 @@ theorem normalizedFischer_firstTraceCorrection_uniform [Nonempty σ]
   have h := normalizedFischer_firstTraceCorrection_bound k b v hv
   nlinarith
 
-lemma directionalDerivative_degree_zero (b : σ → ℝ) (v : MvPolynomial σ ℝ)
-    (hv : v.IsHomogeneous 0) : directionalDerivative b v = 0 := by
-  have h := fischerInner_directionalDerivative_self_le b v hv
-  simp only [Nat.cast_zero, mul_zero, zero_mul] at h
-  apply (fischerInner_self_eq_zero_iff _).mp
-  exact le_antisymm h (fischerInner_self_nonneg _)
 
 theorem firstTraceCorrection_abs_summable [Nonempty σ] (hn : 2 ≤ Fintype.card σ)
     (weight : ℕ → ℝ) (hw : ∀ k, 0 ≤ weight k) (b : σ → ℝ)

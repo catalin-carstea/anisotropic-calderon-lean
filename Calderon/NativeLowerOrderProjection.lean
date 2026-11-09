@@ -1,5 +1,4 @@
 import Calderon.NativeSobolevCoordinateDerivativeCoherence
-import Calderon.InheritedNormedStructureData
 
 /-! The same Tau lowering in the native graph norm. -/
 set_option autoImplicit false
@@ -8,7 +7,7 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 namespace OAI.AnisotropicCalderon.DirichletFamily
-open EnergyBridge DriftBootstrap
+open EnergyBridge
 
 def nativeLowerOrderL (k : ℕ) : BallSobolev (k+1) →L[ℝ] BallSobolev k := by
   let L : BallSobolev (k+1) →ₗ[ℝ] BallSobolev k :=
@@ -20,9 +19,7 @@ def nativeLowerOrderL (k : ℕ) : BallSobolev (k+1) →L[ℝ] BallSobolev k := b
       map_smul' := fun c U => by
         have hm := (TauCeti.Wkp.lowerOrderL (mu := (volume : Measure R3))
           (Omega := ballOpens) (p := 2) k).map_smul c U
-        simpa only [RingHom.id_apply,TauCeti.Wkp.lowerOrder,
-          real_nontriviallyNormedField_normedField_eq,
-          submodule_normedSpace_module_eq] using hm }
+        simpa only [RingHom.id_apply, TauCeti.Wkp.lowerOrder] using hm }
   exact L.mkContinuous 1 (fun U => by
     have hLU : L U = TauCeti.Wkp.lowerOrder (mu := (volume : Measure R3))
         (Omega := ballOpens) (p := 2) k U := rfl

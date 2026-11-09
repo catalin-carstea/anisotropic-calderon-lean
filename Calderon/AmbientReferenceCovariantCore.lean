@@ -1,4 +1,6 @@
-import Calderon.AmbientSmoothWeightedCore
+import Calderon.AngularWeightedCore
+import Calderon.SmoothMovingFrameFields
+import Calderon.SpectralWeightComparison
 import Calderon.CovariantHarmonicEnergy
 
 set_option autoImplicit false
@@ -6,7 +8,7 @@ noncomputable section
 open scoped ContDiff Topology ENNReal
 namespace OAI.AnisotropicCalderon.AmbientReferenceCovariantCore
 open SphereHarmonic SpectralCoreRegularity SmoothSphereFields SmoothMovingFrameFields
-  AngularWeightedCore AmbientSmoothWeightedCore CovariantHarmonicEnergy
+  AngularWeightedCore CovariantHarmonicEnergy
   MovingFrameConnection SmoothMetricFrame MetricOperator ConformalDepth RadiusProfile
 
 attribute [local irreducible] referenceMetricGramFrame referenceConnectionFamily
@@ -30,19 +32,6 @@ lemma contDiff_referenceFrameConnectionCoefficient_field (g : MatrixField)
       (fun y => referenceMetricGramFrame g L (lam,y)) hM hΓ
       (fun a => contDiff_referenceMetricGramFrame_slice g hg L lam a) X hX i j
 
-lemma referenceFrameHorizontalLift_mem_sphereSmoothWeightedCore
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (X : R3 → R3) (hX : ContDiff ℝ ∞ X) (G : R3 × R3 → ℝ)
-    (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ambientSphereL2
-      (ambientFrameHorizontal (fun y => referenceFrameConnectionCoefficient g L lam y (X y)) X G)
-      (contDiff_ambientFrameHorizontal _
-        (fun i j => contDiff_referenceFrameConnectionCoefficient_field g hg L lam X hX i j)
-        X hX G hG) x ∈ sphereSmoothWeightedCore hO hD :=
-  frameHorizontalLift_mem_sphereSmoothWeightedCore hO hD _
-    (fun i j => contDiff_referenceFrameConnectionCoefficient_field g hg L lam X hX i j)
-    X hX G hG x
 
 /-- Exact reference covariant coordinates for an actual smooth field, in every degree. -/
 lemma sphereHarmonicCoordinate_referenceFrameHorizontal
@@ -64,22 +53,5 @@ lemma sphereHarmonicCoordinate_referenceFrameHorizontal
       (fun y i j => referenceFrameConnectionCoefficient_skew g hg L lam y (X y) i j)
       X hX G hG x
 
-/-- The actual source Gram-frame directions give smooth fields in the exact core. -/
-lemma referenceGramFrameHorizontalLift_mem_sphereSmoothWeightedCore
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (i : Fin 3)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ambientSphereL2
-      (ambientFrameHorizontal
-        (fun y => referenceFrameConnectionCoefficient g L lam y
-          (referenceMetricGramFrame g L (lam,y) i))
-        (fun y => referenceMetricGramFrame g L (lam,y) i) G)
-      (contDiff_ambientFrameHorizontal _
-        (fun a b => contDiff_referenceFrameConnectionCoefficient_field g hg L lam _
-          (contDiff_referenceMetricGramFrame_slice g hg L lam i) a b)
-        _ (contDiff_referenceMetricGramFrame_slice g hg L lam i) G hG) x ∈
-      sphereSmoothWeightedCore hO hD :=
-  referenceFrameHorizontalLift_mem_sphereSmoothWeightedCore hO hD g hg L lam _
-    (contDiff_referenceMetricGramFrame_slice g hg L lam i) G hG x
 
 end OAI.AnisotropicCalderon.AmbientReferenceCovariantCore

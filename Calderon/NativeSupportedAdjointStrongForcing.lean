@@ -1,7 +1,6 @@
 import Calderon.NativeSupportedAdjointH2Regularity
 import Calderon.OrdinaryWeightedDriftOperator
 import Calderon.NativeWeightedDriftFluxGreen
-import Calderon.LpInheritedStructureData
 import Calderon.NativeCoefficientWeakInverse
 
 set_option autoImplicit false
@@ -42,9 +41,7 @@ def nativeH2FirstOrderL : BallSobolev 2 →L[ℝ] BallH1 := by
       map_smul' := fun c U => by
         have hm := (TauCeti.Wkp.firstOrderL (mu := (volume : Measure R3))
           (Omega := ballOpens) (p := 2) 1).map_smul c U
-        simpa only [RingHom.id_apply, TauCeti.Wkp.firstOrder,
-          real_nontriviallyNormedField_normedField_eq,
-          submodule_normedSpace_module_eq] using hm }
+        simpa only [RingHom.id_apply, TauCeti.Wkp.firstOrder] using hm }
   exact L.mkContinuous 1 (fun U => by
     have hLU : L U = TauCeti.Wkp.firstOrder (mu := (volume : Measure R3))
         (Omega := ballOpens) (p := 2) 1 U := rfl
@@ -71,38 +68,8 @@ def nativeSupportedMassStrongL (hcalc : FixedSobolevCalculus) (F : SmoothCoeffic
     (hz : ∀ x, x ∉ K → beta x = 0) (M : SmoothCoefficientJets 1) :
     BallSobolev 2 →L[ℝ] BallSobolev 0 := by
   have hp := ordinaryPrincipalL hcalc 0 F
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hp
   have hd := supportedDriftL hcalc 0 beta hbeta K hK hz
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hd
   have hm := nativeCoefficientMassL hcalc M
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hm
   exact nativeH2ThreeTermForcingL hp hd hm nativeH2FirstOrderL
 
 lemma nativeSupportedMassStrongL_apply (hcalc : FixedSobolevCalculus) (F : SmoothCoefficientMatrix 2)

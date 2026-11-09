@@ -95,16 +95,6 @@ theorem supportedDriftL_value_eq_firstOrder (hcalc : FixedSobolevCalculus) (k : 
   simpa only [TauCeti.Wkp.value_zero, TauCeti.Wkp.firstOrder_zero] using
     (supportedDriftL_value_inner_ae hcalc k beta hbeta K hK hz U).trans h0.symm
 
-/-- Different chosen multiplier and derivative maps are forced to agree at adjacent orders. -/
-theorem supportedDriftL_lowerOrder (hcalc : FixedSobolevCalculus) (k : ℕ)
-    (beta : R3 → R3) (hbeta : ContDiff ℝ ∞ beta) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ z, z ∉ K → beta z = 0) (U : BallSobolev (k + 2)) :
-    supportedDriftL hcalc k beta hbeta K hK hz (TauCeti.Wkp.lowerOrder (k + 1) U) =
-      TauCeti.Wkp.lowerOrder k (supportedDriftL hcalc (k + 1) beta hbeta K hK hz U) := by
-  apply TauCeti.Wkp.ext k
-  rw [← TauCeti.Wkp.value_succ]
-  rw [supportedDriftL_value_eq_firstOrder, supportedDriftL_value_eq_firstOrder,
-    ← TauCeti.Wkp.firstOrder_succ]
 
 /-- The actual strong-domain drift is the preceding-order projection of this one-order map. -/
 def supportedStrongDriftL (hcalc : FixedSobolevCalculus) (s : ℕ) (beta : R3 → R3)

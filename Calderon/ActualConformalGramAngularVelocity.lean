@@ -224,13 +224,5 @@ theorem conformalReferenceParallelAngularVelocity_inner_self_eq_zero
         rw [Finset.sum_comm]
   linarith only [hExpansion,hNeg]
 
-theorem conformalReferenceParallelAngularVelocity_tangent_sphere
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L q : ℝ) (y X : R3)
-    (z : Metric.sphere (0 : R3) 1) :
-    conformalReferenceParallelAngularVelocity g L q y X (z : R3) ∈
-      (mvfderiv (𝓡 2) ((↑) : Metric.sphere (0 : R3) 1 → R3) z).range := by
-  rw [range_mvfderiv_subtypeVal (n := 2) z]
-  exact Submodule.mem_orthogonal_singleton_iff_inner_left.mpr
-    (conformalReferenceParallelAngularVelocity_inner_self_eq_zero g hg L q y X (z : R3))
 
 end OAI.AnisotropicCalderon.ConnectionError

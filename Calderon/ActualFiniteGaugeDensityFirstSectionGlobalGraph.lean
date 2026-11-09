@@ -1,4 +1,5 @@
-import Calderon.ActualFiniteGaugeDensityFirstSectionGlobal
+import Calderon.ActualFiniteGaugeDensityFirstSectionSupport
+import Calderon.ActualFinitePhysicalDomainCommonRoom
 import Calderon.ActualFiniteGaugeDensityFirstSectionGraph
 import Calderon.ActualPhysicalDensityOperatorLocality
 

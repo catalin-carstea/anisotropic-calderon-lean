@@ -1,5 +1,6 @@
 import Calderon.NativeFiniteHarmonicH3Extension
-import Calderon.ActualSmoothDatumHighRadialGraph
+import Calderon.ActualHarmonicLiftConsistency
+import Calderon.NativeH3ThreeHalfRadialTrace
 import Calderon.ActualReferenceSharpUpperTrace
 
 /-! Radial graph of the actual finite cutoff. -/

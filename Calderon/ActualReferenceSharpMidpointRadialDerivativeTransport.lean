@@ -55,16 +55,6 @@ theorem radialFirstDerivative_referenceSharpMidpointRadialTrace_on_high_data
   have ht := radialFirstDerivative_eq_of_linked_evaluation
     (P := R3) (E := SphereSobolev 1) (X := BallSobolev 2)
     (V := SphereL2) (W := SphereSobolev 0)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at ht
   exact ht (fun p : R3 × ℝ => referenceSharpMidpointRadialTraceFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,p)) (referenceNativeRadialTraceOperatorFamily g L y0 Φ B ε C ρ H a w hData hcalc τ0 q)
     (sphereSobolevZeroEquiv hO hD).toContinuousLinearEquiv.toContinuousLinearMap y
     (sphereSobolevInclusionL (3/2 : ℝ) 1 (by norm_num) f) (harmonicLiftCompletion hF f)

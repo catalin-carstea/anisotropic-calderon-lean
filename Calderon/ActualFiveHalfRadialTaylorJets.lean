@@ -75,31 +75,5 @@ theorem contDiffAt_referenceFiveHalfAdjointRadialSecondRemainder_of_segment
   exact hT.comp (f := fun z : Pphys => ((z.1,z.2.1),z.2.2)) (q,(y,r)) hReorder.contDiffAt
 
 
-theorem exists_uniform_referenceFiveHalfAdjointRadialSecondRemainder_joint_jets
-    (hreg : FixedDirichletRegularity) :
-    ∃ d : ℝ, 0 < d ∧ d ≤ ρ ∧ d ≤ 1 ∧ ∀ N : ℕ,
-      let K : Set Pphys := Icc (0:ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-d) d)
-      (∀ z ∈ K, ContDiffAt ℝ ∞ (referenceFiveHalfAdjointRadialSecondRemainder
-        g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) z) ∧
-      ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ n : ℕ, n ≤ N → ∀ z ∈ K,
-        ‖iteratedFDeriv ℝ n (referenceFiveHalfAdjointRadialSecondRemainder
-          g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) z‖ ≤ C0 := by
-  obtain ⟨d0,hd0,hd0ρ,hRoom⟩ := exists_reference_commonRadius_subset_radialEndpointInvertibleLocus
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 hreg
-  let d := min d0 1
-  refine ⟨d,lt_min hd0 one_pos,(min_le_left _ _).trans hd0ρ,min_le_right _ _,?_⟩
-  intro N K
-  have hSmooth (z : Pphys) (hz : z ∈ K) : ContDiffAt ℝ ∞
-      (referenceFiveHalfAdjointRadialSecondRemainder g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) z := by
-    apply contDiffAt_referenceFiveHalfAdjointRadialSecondRemainder_of_segment
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 hreg
-    intro theta htheta
-    have hr : |z.2.2| ≤ d0 := (abs_le.mpr hz.2.2).trans (min_le_left _ _)
-    have htr : |theta*z.2.2| ≤ d0 := by
-      rw [abs_mul,abs_of_nonneg htheta.1]
-      calc theta*|z.2.2| ≤ 1*|z.2.2| := mul_le_mul_of_nonneg_right htheta.2 (abs_nonneg _)
-           _ ≤ d0 := by simpa only [one_mul] using hr
-    exact hRoom ⟨hz.1,hz.2.1,abs_le.mp htr⟩
-  exact ⟨hSmooth,compact_jet_cap _ K (isCompact_Icc.prod ((isCompact_closedBall _ _).prod isCompact_Icc)) hSmooth N⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

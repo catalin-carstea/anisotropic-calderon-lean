@@ -86,21 +86,6 @@ theorem rotation_degree_commutator_zero (i j : Fin 3) :
   have h := degree_rotation_commutator_zero i j
   exact sub_eq_zero.mpr (sub_eq_zero.mp h).symm
 
-theorem degree_degree_commutator_zero : (BL).comp BH - (BL).comp BH = 0 := sub_self _
 
-/-- The Lie row is skew under the original Half dual pairing. -/
-theorem rotationLieLow_pairing (i j a b : Fin 3) (u z : Half) :
-    sphereSobolevDualPairing (1/2 : ℝ) u (rotationLieLow i j a b z) =
-      -sphereSobolevDualPairing (1/2 : ℝ) z (rotationLieLow i j a b u) := by
-  have hR (s t : Fin 3) : sphereSobolevDualPairing (1/2 : ℝ) u (RL s t z) =
-      -sphereSobolevDualPairing (1/2 : ℝ) z (RL s t u) :=
-    (real_inner_comm u (RL s t z)).symm.trans
-      (sphereSobolevDualPairing_half_rotation_skew s t z u)
-  change (∀ s t : Fin 3, ⟪u,RL s t z⟫_ℝ = -⟪z,RL s t u⟫_ℝ) at hR
-  change ⟪u,rotationLieLow i j a b z⟫_ℝ = -⟪z,rotationLieLow i j a b u⟫_ℝ
-  simp only [rotationLieLow,add_apply,sub_apply,smul_apply,inner_add_right,inner_sub_right,
-    real_inner_smul_right]
-  simp_rw [hR]
-  ring
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSSecondRow

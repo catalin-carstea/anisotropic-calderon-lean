@@ -18,17 +18,6 @@ private abbrev nativeBCFunction :
   ⟨fun F => F.val⟩
 attribute [local instance] nativeBCFunction
 
-lemma nativeB_eq_coreModelFirst (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R) (j : Fin 3) :
-    nativeB hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR =
-      coreModelFirstCoefficientAction hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR *
-        coreWeightOperator hO hD (besselWeight 1) := by
-  apply LinearMap.ext
-  intro F
-  apply Subtype.ext
-  change nativeBField hO hD hF g1 g2 hg1 L lam δ R p j F = _
-  exact nativeBField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR F
 
 lemma nativeC_eq_coreModelZero (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
     (L lam δ R : ℝ) (p : ℕ)
@@ -112,19 +101,6 @@ lemma nativeC_scalarCentral (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1
     · exact scalarCentral_coreWeightOperator hO hD _
 
 
-lemma nativeB_coefficientDerivative_scalarCentral (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R) (j : Fin 3) (v : R3) :
-    ScalarCentral hO hD (coefficientDerivative (coreDirectionalDerivative hO hD v)
-      (nativeB hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR)) := by
-  exact scalarCentral_coefficientDerivative hO hD v _
-    (nativeB_scalarCentral hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR j)
 
-lemma nativeC_coefficientDerivative_scalarCentral (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R) (v : R3) :
-    ScalarCentral hO hD (coefficientDerivative (coreDirectionalDerivative hO hD v)
-      (nativeC hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)) := by
-  exact scalarCentral_coefficientDerivative hO hD v _ (nativeC_scalarCentral hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

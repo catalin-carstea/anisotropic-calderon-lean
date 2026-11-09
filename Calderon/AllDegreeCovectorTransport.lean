@@ -71,26 +71,5 @@ theorem fderiv_referenceFiberCovectorPair_finite_all (hF : SphereFischerInner) (
   rw [Finset.sum_add_distrib]
   ring
 
-theorem compact_referenceFiberCovectorPair_contraction_all (hF : SphereFischerInner) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (k : ℕ)
-    (rho : R3 → ℝ) (hr : ContDiff ℝ ∞ rho) (V : R3 → R3) (hV : ContDiff ℝ ∞ V)
-    (b : ι → Fin 3 → MvPolynomial (Fin 3) ℝ) (d : κ → Fin 3 → MvPolynomial (Fin 3) ℝ)
-    (hb : ∀ j i, b j i ∈ harmonicHomogeneous k) (hd : ∀ j i, d j i ∈ harmonicHomogeneous k)
-    (c : R3 → ι → ℝ) (z : R3 → κ → ℝ) (hc : ContDiff ℝ ∞ c) (hz : ContDiff ℝ ∞ z)
-    (hcompact : HasCompactSupport c) :
-    (∫ x : R3, rho x *
-      (referenceFiberCovectorPair g hg L lam x
-        (referenceCovectorPolynomialDerivative g L lam b c x (V x))
-        (fun i => finitePolynomialField (fun j => d j i) z x) +
-      referenceFiberCovectorPair g hg L lam x
-        (fun i => finitePolynomialField (fun j => b j i) c x)
-        (referenceCovectorPolynomialDerivative g L lam d z x (V x)))) =
-      -(∫ x : R3, weightedCoordinateDivergence rho V x * referenceFiberCovectorPair g hg L lam x
-        (fun i => finitePolynomialField (fun j => b j i) c x)
-        (fun i => finitePolynomialField (fun j => d j i) z x)) := by
-  have h := compact_weighted_scalar_variable_adjoint rho _ V hr
-    (contDiff_referenceFiberCovectorPair_finite hF g hg L lam k b d hb hd c z hc hz) hV
-    (hasCompactSupport_referenceFiberCovectorPair_finite hF g hg L lam k b d hb hd c z hcompact)
-  simpa only [fderiv_referenceFiberCovectorPair_finite_all hF g hg L lam k b d hb hd c z hc hz] using h
 
 end OAI.AnisotropicCalderon.AllDegreeCovectorTransport

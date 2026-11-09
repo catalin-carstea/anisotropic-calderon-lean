@@ -1,5 +1,4 @@
 import Calderon.CollaboratorWholeSpaceH2Oct17
-import TauCeti.Analysis.PDE.Regularity.Basic
 import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Sobolev.TestFunctionLp

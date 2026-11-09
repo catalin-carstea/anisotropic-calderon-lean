@@ -33,10 +33,5 @@ lemma sphereSobolevZeroEquiv_symm_constantOne
       (C_harmonicHomogeneous 1)⟩ : harmonicSphereSubspace 0)]
   simp [sphereSobolevSingleL,besselWeight_zero_order]
 
-lemma sphereMean_sphereSobolevConstantOne
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) :
-    sphereMean ((sphereSobolevZeroEquiv hO hD).symm (sphereSobolevConstantOne 0)) = 1 := by
-  rw [sphereSobolevZeroEquiv_symm_constantOne]
-  exact sphereMean_constant_one
 
 end OAI.AnisotropicCalderon.SphereHarmonic

@@ -111,18 +111,6 @@ lemma sphereDerivativeAdjoint_zero (k : ℕ) (i : Fin 3) :
     sphereDerivativeAdjoint k i 0 = 0 := by
   simp [sphereDerivativeAdjoint,coordinateHarmonicRaising]
 
-lemma sphereDerivativeAdjoint_constant_one (i : Fin 3) :
-    sphereDerivativeAdjoint 0 i (C 1) = C 3*X i := by
-  simpa only [map_one,mul_one] using sphereDerivativeAdjoint_zero_C i 1
 
-lemma sphereDerivativeAdjoint_degree_commutator (k : ℕ) (i : Fin 3)
-    (p : MvPolynomial (Fin 3) ℝ) :
-    polynomialSphereL2 (C ((k+1:ℕ):ℝ)*sphereDerivativeAdjoint k i p) -
-      polynomialSphereL2 (sphereDerivativeAdjoint k i (C (k:ℝ)*p)) =
-        polynomialSphereL2 (sphereDerivativeAdjoint k i p) := by
-  rw [sphereDerivativeAdjoint_C_mul,← map_sub]
-  congr 1
-  simp only [Nat.cast_add,Nat.cast_one,map_add,map_one]
-  ring
 
 end OAI.AnisotropicCalderon.SphereDerivativeAdjoint

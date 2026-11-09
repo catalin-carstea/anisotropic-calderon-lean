@@ -61,11 +61,6 @@ lemma referenceAdjointRadialEndpointFamily_high_half_compatibility
   have hGeneric := OAI.AnisotropicCalderon.RadialEndpointCompatibility.compatible_sum_sub_right_composition
     (Xh := SphereSobolev (3/2:ℝ)) (Xl := SphereSobolev (1/2:ℝ))
     (Yh := SphereSobolev (1/2:ℝ)) (Yl := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   exact hGeneric Nh (Iin.comp Bh) Th Nl (Iout.comp Bl) Tl Ah.inverse Al.inverse Iin Iout hN hB hT hA
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

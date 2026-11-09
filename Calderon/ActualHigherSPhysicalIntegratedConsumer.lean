@@ -243,18 +243,6 @@ theorem higherSIntegratedIdentityCombined_of_identity (hreg : FixedDirichletRegu
   unfold HigherSIntegratedIdentityCombined
   exact hId.trans (eight_first_congr hS1)
 
-private lemma higherSIntegratedIdentityCombined_of_output (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (W : CoeffRoom δ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2)
-    (e : Fin 3 → Tpar → Hi →L[ℝ] Half) (F0 : smoothCompactFiniteSphereCore hO hD)
-    (hOut : HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p hδr hAr q hreg δ0 W g2 F0)
-    (hId : HigherSIntegratedIdentity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q hreg δ0 W g2 e F0) :
-    HigherSIntegratedIdentityCombined hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      δr Ar p q hreg δ0 W g2 e F0 := by
-  unfold HigherSOutputConclusions at hOut
-  exact higherSIntegratedIdentityCombined_of_identity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-    δr Ar p hδr hAr q hreg δ0 W g2 hg2 e F0 hOut.2.1 hId
 
 end Profile
 
@@ -263,41 +251,6 @@ attribute [local irreducible] HigherSOutputConclusions HigherSSignedTransferAt
 
 /-! ## 3. FINAL actual producer: one witness set, both output and identity, physical link -/
 
-/-- The witnesses `δ0, W, δ, e` of `higherS_integrated_pairing_actual` (chosen ONCE, before every profile) carry, for each profile and
-membership-only input: output conclusions, transfer, the full integrated identity, the combined
-identity and the physical SphereL2 pairing conclusions (physical = dual integral, integrability
-proved). Composing the physical equality with the identity gives the physical integrated formula. -/
-theorem higherS_physical_integrated_actual (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    ∃ δ0 : ℝ, 0 < δ0 ∧ ∃ W : CoeffRoom δ0, ∃ δ : ℝ, 0 < δ ∧ δ ≤ ρ ∧
-    ∃ e : Fin 3 → Tpar → Hi →L[ℝ] Half,
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ContDiffAt ℝ ∞ (e i) t) ∧
-      (∀ i : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u v : Hi,
-        PP (EH i t u) (JL (IH v)) = PP (IH u) (JL (e i t v))) ∧
-      ∀ (δr Ar : ℝ) (hδr : 0 < δr) (hAr : 0 < Ar) (p : ℕ) (q : ℝ), q ∈ Icc (0 : ℝ) 1 →
-        ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-          (∀ x ∈ tsupport (F0 : R3 → SphereL2), higherSParam L δr Ar p q x ∈ ParamRoom δ) →
-          HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p hδr hAr q hreg δ0 W g2 F0 ∧
-          HigherSSignedTransferAt hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p q g2 e F0 ∧
-          HigherSIntegratedIdentity hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p q hreg δ0 W g2 e F0 ∧
-          HigherSIntegratedIdentityCombined hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p q hreg δ0 W g2 e F0 ∧
-          HigherSPhysicalPairingConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p hδr hAr q hreg δ0 W g2 F0 := by
-  obtain ⟨δ0, hδ0, W, δ, hδ, hδρ, e, hSm, hPair, hAll⟩ :=
-    higherS_integrated_pairing_actual hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      hreg hKernel g2 hg2
-  refine ⟨δ0, hδ0, W, δ, hδ, hδρ, e, hSm, hPair, ?_⟩
-  intro δr Ar hδr hAr p q hq F0 hT
-  obtain ⟨hOut, hTr, hId⟩ := hAll δr Ar hδr hAr p q hq F0 hT
-  have hPhys := higherSPhysicalPairingConclusions_of_output hF hO hD g L y0 Φ B ε C ρ H a w hData
-    hg hcalc τ0 δr Ar p hδr hAr q hreg δ0 W g2 F0 hOut
-  have hComb := higherSIntegratedIdentityCombined_of_output hF hO hD g L y0 Φ B ε C ρ H a w
-    hData hg hcalc τ0 δr Ar p hδr hAr q hreg δ0 W g2 hg2 e F0 hOut hId
-  exact ⟨hOut, hTr, hId, hComb, hPhys⟩
 
 end Actual
 

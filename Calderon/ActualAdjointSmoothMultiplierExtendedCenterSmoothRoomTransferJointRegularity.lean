@@ -20,9 +20,7 @@ import Calderon.ActualAdjointHighCommonSupportSecondTaylorSmoothnessTransferJoin
 import Calderon.NativeOrderOneCoefficientMultiplier
 import Calderon.SphereSobolevBalancedDualInterpolationLinear
 import Calderon.SphereSobolevBalancedDualInterpolationValueBound
-import Calderon.SphereSobolevBalancedDualEndpointStructure
 import Calderon.SphereSobolevBesselOrderCompatibility
-import Calderon.SmoothKernelCodomainStructureTransport
 import Calderon.CoefficientFirstJetsCommonSupport
 import Calderon.CollaboratorUnitBallValueTraceKernelOct17
 import Mathlib.Analysis.Calculus.TangentCone.Real
@@ -35,7 +33,6 @@ namespace OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 open EnergyBridge ConnectionError SphereHarmonic MetricOperator
 open NativeThreeHalfCoefficientMultiplier NativeCoefficientBoundaryMultiplier
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
-open OAI.AnisotropicCalderon.SmoothKernelCodomainStructureTransport
 
 variable {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
   [FiniteDimensional ℝ T]
@@ -144,13 +141,6 @@ theorem exists_reference_adjointSmoothMultiplier_extended_center_smooth_room
     have hTemplate := ContinuousLinearMap.contDiff (𝕜 := ℝ)
       (E := SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
       (F := SphereSobolev (-(1/2 : ℝ)) →L[ℝ] SphereSobolev (-(1/2 : ℝ))) (n := ∞)
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq] at hTemplate
     exact hTemplate realHalfOperatorAdjointL
   have hAdjNeg : ContDiff ℝ ∞
       (fun A : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>

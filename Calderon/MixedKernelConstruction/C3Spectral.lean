@@ -430,29 +430,6 @@ theorem harmonicRestrict_spectral_data (D : Set R3) (hD : IsOpen D) (hconn : IsC
     (harmonicRestrict_isCompactOperator D hD A hA hpos S hS.measurableSet K0 hK0 hSK0 hK0D)
     (harmonicRestrict_injective D hD hconn A hA hpos S hS hSne (hSK0.trans hK0D))
 
-/-- C3-D6a′: for ANY orthonormal Gram system of the actual restriction, every threshold set
-`{i | ε ≤ μ i}` is finite, by counting against one actual finite-range Taylor operator. -/
-theorem harmonicRestrict_threshold_finite (D : Set R3) (hD : IsOpen D)
-    (A : R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (hA : ContDiffOn ℝ ∞ A D) (hpos : ∀ x ∈ D, (A x).PosDef)
-    (S : Set R3) (hS : MeasurableSet S) (K0 : Set R3) (hK0 : IsCompact K0)
-    (hSK0 : S ⊆ K0) (hK0D : K0 ⊆ D)
-    {ι : Type*} (w : ι → harmonicSub D hD A hA) (hw : Orthonormal ℝ w) (μ : ι → ℝ)
-    (hμ : ∀ i, 0 < μ i)
-    (hgram : ∀ i j, inner ℝ (harmonicRestrict D hD A hA S (hSK0.trans hK0D) (w i))
-        (harmonicRestrict D hD A hA S (hSK0.trans hK0D) (w j)) = if i = j then μ i ^ 2 else 0)
-    (ε : ℝ) (hε : 0 < ε) : {i | ε ≤ μ i}.Finite := by
-  obtain ⟨P, hPfin, hP⟩ :=
-    harmonicRestrict_finiteRank_approx D hD A hA hpos S hS K0 hK0 hSK0 hK0D (ε / 2)
-      (half_pos hε)
-  haveI := hPfin
-  have hlt : ‖harmonicRestrict D hD A hA S (hSK0.trans hK0D) - P‖ < ε := by linarith
-  have h := (finite_threshold_of_gram _ P w hw μ hgram ε hε hlt).1
-  have heq : {i | ε ≤ μ i} = {i | ε ≤ |μ i|} := by
-    ext i
-    simp only [mem_setOf_eq, abs_of_pos (hμ i)]
-  rw [heq]
-  exact h
 
 end C3ActualSpectral
 

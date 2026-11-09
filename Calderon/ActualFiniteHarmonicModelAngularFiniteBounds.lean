@@ -14,24 +14,6 @@ private abbrev angularFiniteBoundsFunction :
   ⟨fun F => F.val⟩
 attribute [local instance] angularFiniteBoundsFunction
 
-lemma hasCoreAngularFirstOrderBounds_sum
-    {ι : Type} (s : Finset ι)
-    (T Tstar : ι → Module.End ℝ (smoothCompactFiniteSphereCore hO hD))
-    (C : ι → ℝ) (x : R3)
-    (h : ∀ i ∈ s, HasCoreAngularFirstOrderBounds hO hD (T i) (Tstar i) (C i) x) :
-    HasCoreAngularFirstOrderBounds hO hD (∑ i ∈ s, T i) (∑ i ∈ s, Tstar i) (∑ i ∈ s, C i) x := by
-  classical
-  revert h
-  induction s using Finset.induction_on with
-  | empty =>
-    intro h
-    simpa only [Finset.sum_empty] using hasCoreAngularFirstOrderBounds_zero hO hD x
-  | @insert a s ha ih =>
-    intro h
-    simp only [Finset.sum_insert ha]
-    exact hasCoreAngularFirstOrderBounds_add hO hD _ _ _ _ _ _ x
-      (h a (Finset.mem_insert_self a s))
-      (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
 lemma hasCoreAngularFirstOrderBounds_one (x : R3) :
     HasCoreAngularFirstOrderBounds hO hD 1 1 ‖inverseDegreeMultiplier hO hD‖ x := by

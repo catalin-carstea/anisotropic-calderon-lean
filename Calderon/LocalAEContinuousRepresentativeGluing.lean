@@ -82,12 +82,5 @@ theorem exists_continuousOn_representative_of_locally_ae
   rw [hUnion] at hAE
   exact ⟨F,hCont,hAE⟩
 
-theorem eqOn_of_continuousOn_representatives_ae
-    (μ : Measure X) [Measure.IsOpenPosMeasure μ]
-    (U : Set X) (hU : IsOpen U) (k F G : X → ℝ)
-    (hF : ContinuousOn F U) (hG : ContinuousOn G U)
-    (hFA : F =ᵐ[μ.restrict U] k) (hGA : G =ᵐ[μ.restrict U] k) :
-    EqOn F G U :=
-  Measure.eqOn_open_of_ae_eq (μ := μ) (hFA.trans hGA.symm) hU hF hG
 
 end OAI.AnisotropicCalderon.ContinuousRepresentative

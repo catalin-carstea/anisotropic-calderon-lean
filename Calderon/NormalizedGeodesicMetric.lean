@@ -1,4 +1,4 @@
-import Calderon.GeodesicEndpoint
+import Calderon.SmoothFlowLinearization
 import Calderon.MetricOperator
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
@@ -95,33 +95,9 @@ theorem hasFDerivAt_scaledEndpoint_slice (Θ : E × E → E) (hΘ : ContDiff ℝ
     intro u
     simp [normalizedEndpointDerivative]
 
-theorem scaledEndpoint_pullback_inner (Θ : E × E → E) (M : E → E →L[ℝ] E)
-    (hΘ : ContDiff ℝ ∞ Θ) (y z u v : E) (r : ℝ) :
-    inner ℝ (M (Θ (y,r • z)) (fderiv ℝ (fun w => Θ (y,r • w)) z u))
-      (fderiv ℝ (fun w => Θ (y,r • w)) z v) =
-      r^2 * inner ℝ (normalizedEndpointMetric Θ M ((y,r),z) u) v := by
-  rw [(hasFDerivAt_scaledEndpoint_slice Θ hΘ y z r).fderiv,
-    normalizedEndpointMetric_inner]
-  simp [scaledEndpoint,real_inner_smul_left,real_inner_smul_right,pow_two,mul_assoc]
 
 end OAI.AnisotropicCalderon.ConnectionError
 
 namespace OAI.AnisotropicCalderon.MetricOperator
 open ConnectionError
-theorem exists_smooth_metric_geodesic_endpoint (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (y0 : R3) :
-    ∃ (Φ : (R3 × R3) → ℝ → R3 × R3) (A : Set (R3 × R3)),
-      IsOpen A ∧ (y0,0) ∈ A ∧
-      ContDiff ℝ ∞ (fun p : (R3 × R3) × ℝ => Φ p.1 p.2) ∧
-      (∀ z, Φ z 0 = z) ∧
-      (∀ y, (y,0) ∈ A → ∀ t, Φ (y,0) t = (y,0)) ∧
-      (∀ z ∈ A, ∀ t ∈ Icc (0 : ℝ) 1,
-        HasDerivAt (Φ z) (geodesicPhaseField
-          (inverseMetricField (metricOperatorField g)) (metricOperatorField g) (Φ z t)) t) ∧
-      ContDiff ℝ ∞ (fun z => (Φ z 1).1) ∧
-      ∀ y, (y,0) ∈ A → HasFDerivAt (fun z => (Φ z 1).1)
-        (ContinuousLinearMap.fst ℝ R3 R3 + ContinuousLinearMap.snd ℝ R3 R3) (y,0) :=
-  exists_smooth_coordinate_spray_endpoint _ _
-    (contDiff_inverseMetricField _ (contDiff_metricOperatorField g hg)
-      (isUnit_metricOperatorField g hg)) (contDiff_metricOperatorField g hg) y0
 end OAI.AnisotropicCalderon.MetricOperator

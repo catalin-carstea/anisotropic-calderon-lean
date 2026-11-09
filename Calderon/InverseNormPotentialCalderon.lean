@@ -51,9 +51,6 @@ theorem gradient_inverseNormPotential (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
   rw [inner_gradient_left, (hasFDerivAt_inverseNormPotential c0 z hz).fderiv]
   simp only [ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul, real_inner_smul_left]
 
-theorem energyGradient_inverseNormPotential (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
-    energyGradient (inverseNormPotential c0) z = -(c0 / ‖z‖^3) • z := by
-  rw [energyGradient_eq_gradient, gradient_inverseNormPotential c0 z hz]
 
 theorem hasFDerivAt_gradient_inverseNormPotential (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
     HasFDerivAt (𝕜 := ℝ) (gradient (inverseNormPotential c0))
@@ -122,32 +119,6 @@ theorem coordinateFluxDivergence_gradient_inverseNormPotential
   field_simp
   <;> ring
 
-theorem norm_gradient_inverseNormPotential
-    (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
-    ‖gradient (inverseNormPotential c0) z‖ = |c0| / ‖z‖^2 := by
-  have hn : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz
-  rw [gradient_inverseNormPotential c0 z hz, norm_smul, Real.norm_eq_abs]
-  simp only [abs_neg, abs_div, abs_pow, abs_of_nonneg (norm_nonneg z)]
-  field_simp
-  <;> ring
 
-theorem norm_fderiv_gradient_inverseNormPotential_le
-    (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
-    ‖fderiv ℝ (gradient (inverseNormPotential c0)) z‖ ≤ 4*|c0| / ‖z‖^3 := by
-  have hn : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-  intro h
-  rw [fderiv_gradient_inverseNormPotential_apply c0 z hz h]
-  calc
-    _ ≤ ‖(3*c0 / ‖z‖^5 * inner ℝ z h) • z‖ + ‖(c0 / ‖z‖^3) • h‖ := norm_sub_le _ _
-    _ = (3*|c0| / ‖z‖^5 * |inner ℝ z h|) * ‖z‖ + (|c0| / ‖z‖^3) * ‖h‖ := by
-      simp only [norm_smul, Real.norm_eq_abs, abs_mul, abs_div, abs_pow,
-        abs_of_nonneg (norm_nonneg z), abs_of_pos (by norm_num : (0 : ℝ) < 3)]
-    _ ≤ (3*|c0| / ‖z‖^5 * (‖z‖*‖h‖)) * ‖z‖ + (|c0| / ‖z‖^3) * ‖h‖ := by
-      gcongr
-      exact abs_real_inner_le_norm z h
-    _ = (4*|c0| / ‖z‖^3) * ‖h‖ := by
-      field_simp
-      <;> ring
 
 end OAI.AnisotropicCalderon.ConnectionError

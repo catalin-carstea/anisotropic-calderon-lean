@@ -3,8 +3,6 @@ import Calderon.ActualReferenceDegreeHalfChosenRadialValueCorrespondence
 import Calderon.SignedTaylorOperatorIntertwining
 import Calderon.LocalSmoothSignedTaylorRemainder
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 
 /-! The same named half remainder. -/
 set_option autoImplicit false
@@ -78,11 +76,7 @@ lemma referenceRadialDegreeCommutatorGainedHighSecondRemainder_lower_compatibili
       g L y0 Φ B ε C ρ H a w hData hcalc hreg hF hO hD τ0 (q,(y,z)) hz
   have hLaw := secondTaylorRemainder_operator_intertwining
     (X := SphereSobolev (3/2:ℝ)) (Y := SphereSobolev (1/2:ℝ)) (Z := SphereSobolev (-(1/2:ℝ)))
-  simp (config := { instances := true }) only [real_nontriviallyNormedField_normedField_eq,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,sequenceLp_normedSpace_module_eq_natural,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hLaw
+  simp (config := { instances := true }) only [sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural] at hLaw
   have hTransport : J.comp (secondTaylorRemainder U r) = (secondTaylorRemainder A r).comp I :=
     hLaw U A I J r hUS hAS hEq
   have hHigh : referenceRadialDegreeCommutatorGainedHighSecondRemainder

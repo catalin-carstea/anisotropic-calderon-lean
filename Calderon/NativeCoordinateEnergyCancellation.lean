@@ -49,35 +49,5 @@ theorem coordinate_product_jetField_ae
   simp only [coordinateSmoothDatum,gradient_coordinate_projection,Prod.smul_mk,
     Prod.mk_add_mk,smul_eq_mul,mul_zero,add_zero]
 
-theorem nativeEnergy_coordinate_product_difference_integral
-    (a : MatrixField) (b : R3 → R3) (c : R3 → ℝ)
-    (hcoeff : MemLp (fun x => TauCeti.PDE.energyIntegrand (a x) (b x) (c x)) ⊤
-      ((volume : Measure R3).restrict ballOpens))
-    (k : Fin 3) {M : ℝ} (hM : 0 ≤ M)
-    (hm : ∀ x ∈ (ballOpens : Set R3), |(coordinateSmoothDatum k).1 x| ≤ M)
-    (hg : ∀ x ∈ (ballOpens : Set R3), ‖gradient (coordinateSmoothDatum k).1 x‖ ≤ M)
-    (u v : BallH1) :
-    TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens) a b c
-      (TauCeti.W1p.contDiffSMulL (coordinateSmoothDatum k).1 (coordinateSmoothDatum k).2 hM hm hg u) v -
-    TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens) a b c u
-      (TauCeti.W1p.contDiffSMulL (coordinateSmoothDatum k).1 (coordinateSmoothDatum k).2 hM hm hg v) =
-    ∫ x in ballOpens,
-      TauCeti.W1p.value u x * TauCeti.PDE.energyIntegrand (a x) (b x) (c x)
-        ((0 : ℝ),EuclideanSpace.single k 1) (TauCeti.PDE.jetField v x) -
-      TauCeti.W1p.value v x * TauCeti.PDE.energyIntegrand (a x) (b x) (c x)
-        (TauCeti.PDE.jetField u x) ((0 : ℝ),EuclideanSpace.single k 1) := by
-  let S : BallH1 →L[ℝ] BallH1 := TauCeti.W1p.contDiffSMulL
-    (coordinateSmoothDatum k).1 (coordinateSmoothDatum k).2 hM hm hg
-  have hi1 := TauCeti.PDE.integrable_energyIntegrand_jetField hcoeff (S u) v
-  have hi2 := TauCeti.PDE.integrable_energyIntegrand_jetField hcoeff u (S v)
-  rw [TauCeti.PDE.energyFormH1_def,TauCeti.PDE.energyFormH1_def,← integral_sub hi1 hi2]
-  apply integral_congr_ae
-  filter_upwards [coordinate_product_jetField_ae k hM hm hg u,
-    coordinate_product_jetField_ae k hM hm hg v] with x hu hv
-  rw [hu,hv]
-  exact realBilinear_coordinate_product_cancel
-    (TauCeti.PDE.energyIntegrand (a x) (b x) (c x))
-    (TauCeti.PDE.jetField u x) (TauCeti.PDE.jetField v x)
-    ((0 : ℝ),EuclideanSpace.single k 1) (x k) (TauCeti.W1p.value u x) (TauCeti.W1p.value v x)
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

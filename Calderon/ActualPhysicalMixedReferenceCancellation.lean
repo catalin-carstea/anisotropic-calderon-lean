@@ -48,18 +48,6 @@ def physicalMixedQNativeRaising
       (referenceWeightedBesselField hO hD g hg L lam 1 b
         (fun y => Real.log (referenceRadius δ R p L y)) G hG x)
 
-lemma physicalMixedQNative_term_raising_graph
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (a b : Fin 3) (x : R3) :
-    (referenceWeightedInputField hO hD g hg L lam 1 b
-      (fun y => Real.log (referenceRadius δ R p L y)) G hG x,
-      normalizedRaising hF hO hD a
-        (referenceWeightedBesselField hO hD g hg L lam 1 b
-          (fun y => Real.log (referenceRadius δ R p L y)) G hG x)) ∈ sphereRaisingGraph hF hO hD a := by
-  exact normalizedRaising_graph hF hO hD a _ _
-    (referenceWeightedBesselField_graph hO hD g hg L lam 1 b
-      (fun y => Real.log (referenceRadius δ R p L y)) G hG x)
 
 theorem physicalMixedQNativeRaising_decomposition
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -80,43 +68,7 @@ theorem physicalMixedQNativeRaising_decomposition
   congr 1
   simp [referenceAllModeRaising,mul_ite,Finset.smul_sum]
 
-theorem physicalMixedQNativeRaising_component_decomposition
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    physicalMixedQNativeRaising hF hO hD g hg L lam δ R p h G hG x =
-      (2 : ℝ) • referenceAllModeRaising hF hO hD g hg L lam
-        (fun y => Real.log (referenceRadius δ R p L y)) G hG x +
-      (physicalMixedFirstRaising hF hO hD g L lam h G hG x +
-        physicalMixedProfileRaising hF hO hD g L lam δ R p h G hG x +
-        physicalMixedConnectionRaising hF hO hD g L lam h G hG x) := by
-  rw [physicalMixedQNativeRaising_decomposition hF hO hD g hg L lam δ R p h G hG x,
-    physicalMixedNativeRaising_decomposition hF hO hD g hg L lam δ R p h G hG x]
 
-lemma contDiff_physicalMixedQNativeRaising
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (hδ : 0 < δ) (hR : 0 < R) (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (physicalMixedQNativeRaising hF hO hD g hg L lam δ R p h G hG) := by
-  have hf := contDiff_log_referenceRadius_profile δ R L p hδ hR
-  exact ContDiff.sum fun a _ => ContDiff.sum fun b _ =>
-    (contDiff_const.mul (contDiff_physicalMixedQFrameCoefficient g hg L lam h hh a b)).smul
-      ((normalizedRaising hF hO hD a).contDiff.comp
-        (contDiff_referenceWeightedBesselField hO hD g hg L lam 1 b
-          (fun y => Real.log (referenceRadius δ R p L y)) hf G hG))
 
-lemma hasCompactSupport_physicalMixedQNativeRaising
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (physicalMixedQNativeRaising hF hO hD g hg L lam δ R p h G hG) := by
-  exact HasCompactSupport.intro hK (by
-    intro x hx
-    simp only [physicalMixedQNativeRaising,
-      referenceWeightedBesselField_eq_zero hO hD g hg L lam 1 _
-        (fun y => Real.log (referenceRadius δ R p L y)) G hG K hK hz x hx,
-      map_zero,smul_zero,Finset.sum_const_zero])
 
 end OAI.AnisotropicCalderon.ActualPhysicalMixedReferenceCancellation

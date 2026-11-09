@@ -1,6 +1,5 @@
 import Calderon.ActualReferenceRotationAdjointMassFamily
 import Calderon.ActualReferenceTwoAngleCoefficientJets
-import Calderon.NativeFormalAdjointOrthogonalCoefficients
 /-! Literal negative divergence retained. -/
 set_option autoImplicit false
 noncomputable section

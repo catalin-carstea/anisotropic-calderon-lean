@@ -28,23 +28,6 @@ section Algebra
 variable {E F N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup N] [NormedSpace ℝ N]
 
-/-- Exact three-term [P a,A Q] cancellation at the required two endpoint levels. -/
-private lemma coefficientAngularBracket_graph
-    (I : E →L[ℝ] F) (J : F →L[ℝ] N)
-    (PL : F →L[ℝ] F) (PN : N →L[ℝ] N) (QH : E →L[ℝ] E) (QL : F →L[ℝ] F)
-    (aH AH : E →L[ℝ] F) (aL AL : F →L[ℝ] N)
-    (C : E →L[ℝ] F) (U : E →L[ℝ] E) (V : F →L[ℝ] F)
-    (hP : ∀ v, J (PL v) = PN (J v))
-    (hC : ∀ u, J (C u) = aL (AH u)-AL (aH u))
-    (hU : ∀ u, I (U u) = aH (QH u)-QL (aH u))
-    (hA : ∀ u, J (AH u) = AL (I u))
-    (hV : ∀ v, J (V v) = PN (AL v)-AL (PL v))
-    (hComm : ∀ v, PL (QL v) = QL (PL v)) (u : E) :
-    J (((PL.comp (C.comp QH) + PL.comp (AH.comp U)) + V.comp (QL.comp aH)) u) =
-      PN (aL (AH (QH u))) - AL (QL (PL (aH u))) := by
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.comp_apply,map_add,
-    hP,hC,hA,hU,hV,map_sub,hComm]
-  abel
 
 /-- The finite index swap needed to turn all ordered pairs into the full bracket. -/
 private lemma finiteBracket_graph
@@ -133,10 +116,6 @@ attribute [local instance] hhValueModule
 attribute [local instance] hhMapNormed
 @[instance_reducible] private def hhMapModule : NormedSpace ℝ (Hi →L[ℝ] Half) := hhOriginalMapModule
 attribute [local instance] hhMapModule
-private theorem hhValueNormed_canonical : hhValueNormed = hhOriginalValueNormed := rfl
-private theorem hhValueModule_canonical : hhValueModule = hhOriginalValueModule := rfl
-private theorem hhMapNormed_canonical : hhMapNormed = hhOriginalMapNormed := rfl
-private theorem hhMapModule_canonical : hhMapModule = hhOriginalMapModule := rfl
 
 /-- Actual graph of one ordered H1/H1 summand, with the current coefficient frozen. -/
 private theorem jacobiAngularPairHigh_graph

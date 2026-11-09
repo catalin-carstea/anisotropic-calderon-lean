@@ -1,7 +1,6 @@
 import Calderon.NativePolynomialRadialJets
 import Calderon.GuardedHarmonicLift
 import Calderon.StrongInverseFamily
-import Calderon.CommonSupportHarmonicLiftFamily
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -59,28 +58,6 @@ def referenceHarmonicLiftFamily (hcalc : FixedSobolevCalculus) (s : ℕ) (q : �
     (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q)
     (referenceOrdinaryStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q)
 
-theorem referenceHarmonicLiftFamily_eq_commonSupport
-    (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) :
-    referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q =
-      let h := jointFixedParameterSlice_data g L y0 Φ B ε C ρ H a w hData q
-      commonSupportHarmonicLiftFamily hcalc s
-        (jointFixedParameterSlice a q) h.1
-        (jointFixedParameterSlice w q) h.2.1
-        (jointFixedParameterSlice (conformalReferenceFramedDriftBase g L Φ H) q) h.2.2.1
-        (closedBall (0 : R3) 3) (isCompact_closedBall _ _) h.2.2.2.1 h.2.2.2.2 L := by
-  let h := jointFixedParameterSlice_data g L y0 Φ B ε C ρ H a w hData q
-  have hA : referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q =
-      commonSupportStrongDriftFamily hcalc s
-        (jointFixedParameterSlice a q) h.1
-        (jointFixedParameterSlice w q) h.2.1
-        (jointFixedParameterSlice (conformalReferenceFramedDriftBase g L Φ H) q) h.2.2.1
-        (closedBall (0 : R3) 3) (isCompact_closedBall _ _) h.2.2.2.1 h.2.2.2.2 L := by
-    funext p
-    exact ordinaryStrongDriftFamily_restriction hcalc s _ h.1 _ h.2.1 _ h.2.2.1
-      _ (isCompact_closedBall _ _) h.2.2.2.1 h.2.2.2.2 L p
-  unfold referenceHarmonicLiftFamily
-  rw [hA]
-  rfl
 
 theorem contDiff_referenceOrdinaryStrongDriftFamily
     (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) :

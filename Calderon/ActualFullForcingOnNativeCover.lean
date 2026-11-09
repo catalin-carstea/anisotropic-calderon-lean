@@ -6,7 +6,6 @@ import Calderon.ActualEligibleKnownSideFirstJetUniform
 import Calderon.ActualCutoffCommutatorSourceRoom
 import Calderon.ActualSphereSobolevConstantOne
 import Calderon.ActualNativeCutoffHalfLift
-import Calderon.ActualFullCutoffCommutatorLateCutoff
 import Calderon.ActualNativeCoverConstantForcing
 import Calderon.ActualEligibleDensityCutoffPDE
 

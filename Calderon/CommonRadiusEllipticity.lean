@@ -1,5 +1,5 @@
 import Calderon.NormalizedGeodesicMetric
-import Calderon.ShrinkingMetricBridge
+import Mathlib.Analysis.InnerProductSpace.Symmetric
 
 set_option autoImplicit false
 noncomputable section
@@ -34,23 +34,6 @@ theorem exists_commonRadius_endpointDerivative (Θ : E × E → E)
   intro p hp z hz
   exact hAT (a := (p,z)) ⟨hp,hKT hz⟩
 
-theorem exists_commonRadius_endpointDerivative_bound (Θ : E × E → E)
-    (hΘ : ContDiff ℝ ∞ Θ) (y0 : E)
-    (hD : HasFDerivAt Θ
-      (ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E) (y0,0))
-    (K : Set E) (hK : IsCompact K) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ y, ‖y-y0‖ ≤ ε → ∀ r : ℝ, |r| ≤ ε → ∀ z ∈ K,
-      ‖normalizedEndpointDerivative Θ ((y,r),z) - ContinuousLinearMap.id ℝ E‖ < κ := by
-  obtain ⟨A,hA,ha,hAK⟩ := exists_commonRadius_endpointDerivative Θ hΘ y0 hD K hK κ hκ
-  obtain ⟨δ,hδ,hball⟩ := Metric.isOpen_iff.mp hA (y0,0) ha
-  refine ⟨δ/2,by positivity,?_⟩
-  intro y hy r hr z hz
-  apply hAK (y,r) (hball ?_) z hz
-  rw [Metric.mem_ball,dist_eq_norm]
-  change max ‖y-y0‖ ‖r-(0 : ℝ)‖ < δ
-  apply max_lt
-  · exact lt_of_le_of_lt hy (half_lt_self hδ)
-  · simpa only [sub_zero,Real.norm_eq_abs] using lt_of_le_of_lt hr (half_lt_self hδ)
 
 variable [FiniteDimensional ℝ E]
 
@@ -112,37 +95,6 @@ theorem normalizedEndpointMetric_pos (Θ : E × E → E) (M : E → E →L[ℝ] 
   apply hu
   exact hJ (hz.trans (map_zero _).symm)
 
-theorem exists_commonRadius_metric_ellipticity (Θ : E × E → E)
-    (M : E → E →L[ℝ] E) (hΘ : ContDiff ℝ ∞ Θ) (hM : ContDiff ℝ ∞ M)
-    (hpos : ∀ x u, u ≠ 0 → 0 < inner ℝ (M x u) u) (y0 : E)
-    (hD : HasFDerivAt Θ
-      (ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E) (y0,0))
-    (K : Set E) (hK : IsCompact K) :
-    ∃ ε lam Λ : ℝ, 0 < ε ∧ 0 < lam ∧ 0 ≤ Λ ∧
-      ∀ y, ‖y-y0‖ ≤ ε → ∀ r : ℝ, |r| ≤ ε → ∀ z ∈ K,
-        (∀ u : E, lam*‖u‖^2 ≤ inner ℝ (normalizedEndpointMetric Θ M ((y,r),z) u) u) ∧
-        ∀ u v : E, |inner ℝ (normalizedEndpointMetric Θ M ((y,r),z) u) v| ≤ Λ*‖u‖*‖v‖ := by
-  obtain ⟨ε,hε,hJ⟩ := exists_commonRadius_endpointDerivative_bound Θ hΘ y0 hD K hK
-    (1/2) (by norm_num)
-  let S : Set ((E × ℝ) × E) :=
-    (Metric.closedBall y0 ε ×ˢ Icc (-ε) ε) ×ˢ K
-  have hS : IsCompact S := ((isCompact_closedBall y0 ε).prod isCompact_Icc).prod hK
-  have hP : ∀ p ∈ S, ∀ u : E, u ≠ 0 →
-      0 < inner ℝ (normalizedEndpointMetric Θ M p u) u := by
-    intro p hp u hu
-    have hy : ‖p.1.1-y0‖ ≤ ε := by simpa only [Metric.mem_closedBall,dist_eq_norm] using hp.1.1
-    have hr : |p.1.2| ≤ ε := abs_le.mpr hp.1.2
-    have hb := le_of_lt (hJ p.1.1 hy p.1.2 hr p.2 hp.2)
-    have hi := ShrinkingMetricBridge.injective_of_norm_sub_id_le
-      (normalizedEndpointDerivative Θ p) (1/2) (by norm_num)
-      (ShrinkingMetricBridge.norm_map_sub_le_of_opNorm _ _ hb)
-    exact normalizedEndpointMetric_pos Θ M p hpos hi u hu
-  obtain ⟨lam,Λ,hlam,hΛ,hB⟩ := exists_compact_operator_ellipticity _
-    (contDiff_normalizedEndpointMetric Θ M hΘ hM).continuous S hS hP
-  refine ⟨ε,lam,Λ,hε,hlam,hΛ,?_⟩
-  intro y hy r hr z hz
-  apply hB ((y,r),z)
-  exact ⟨⟨by simpa only [Metric.mem_closedBall,dist_eq_norm] using hy,abs_le.mp hr⟩,hz⟩
 
 end OAI.AnisotropicCalderon.ConnectionError
 

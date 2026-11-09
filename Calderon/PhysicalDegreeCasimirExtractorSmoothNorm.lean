@@ -18,21 +18,7 @@ lemma contDiff_compatibleDegreeHalfExtractorL
     (E := physicalDegreeCasimirCompatibleData hO hD)
     (F := SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)))
   run_tac do let out ← IO.getStdout; out.putStrLn "EXTRACTOR_CONTDIFF_GENERIC_CACHED"; out.flush
-  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq,
-    physicalDegreeCasimirCompatibleData_addCommMonoid_eq_standard,
-    physicalDegreeCasimirCompatibleData_module_eq_standard,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,
-    lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,
-    clm_normedSpace_module_eq] at hSmooth
+  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq] at hSmooth
   run_tac do let out ← IO.getStdout; out.putStrLn "EXTRACTOR_CONTDIFF_GENERIC_NORMALIZED"; out.flush
   exact hSmooth (compatibleDegreeHalfExtractorL hO hD)
 
@@ -51,21 +37,7 @@ lemma norm_compatibleDegreeHalfExtractorL_apply_le
     ‖compatibleDegreeHalfExtractorL hO hD x‖ ≤ 12*Real.sqrt 2*‖x‖ := by
   have hBound := norm_compatibleDegreeHalfExtension_le hO hD
   run_tac do let out ← IO.getStdout; out.putStrLn "EXTENSION_NORM_UNIVERSAL_CACHED"; out.flush
-  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq,
-    physicalDegreeCasimirCompatibleData_addCommMonoid_eq_standard,
-    physicalDegreeCasimirCompatibleData_module_eq_standard,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,
-    lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,
-    clm_normedSpace_module_eq] at hBound
+  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq] at hBound
   run_tac do let out ← IO.getStdout; out.putStrLn "EXTENSION_NORM_UNIVERSAL_NORMALIZED"; out.flush
   have hValue := compatibleDegreeHalfExtractorL_apply hO hD x
   have hNorm := congrArg

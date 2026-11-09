@@ -114,25 +114,5 @@ theorem higherSOutputConclusions_of_common_room (hreg : FixedDirichletRegularity
   exact ActualHigherSFormation.higherSOutputConclusions_of_facts hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
     δr Ar p hδr hAr q hreg hq δ0 W δ hFacts g2 hg2 F0 hRoom
 
-/-- One room before all metrics, profiles and test/input fields; every conclusion is derived. -/
-theorem exists_retained_common_formation_and_quadratic_adjoint (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, CRoom hreg δ0 W δ ∧ (∀ z ∈ commonRoom y0 ρ δ, Jac z) ∧
-      ActualCommonFirstWordQuadraticAdjoint.CommonFirstWordLiftContract g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 →
-        ActualCommonFirstWordQuadraticAdjoint.CommonQuadraticAdjointContract g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ g2 ∧
-        ∀ δr Ar : ℝ, ∀ p : ℕ, ∀ hδr : 0 < δr, ∀ hAr : 0 < Ar, ∀ q : ℝ, q ∈ Icc (0 : ℝ) 1 →
-          ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-            (∀ x ∈ TS F0, (Tq δr Ar p q) x ∈ ParamRoom δ) →
-            ActualHigherSFormation.HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-              δr Ar p hδr hAr q hreg δ0 W g2 F0 := by
-  obtain ⟨δ,M,hJac⟩ := exists_retained_common_formation_room g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,M,hJac,?_,?_⟩
-  · exact ActualCommonFirstWordQuadraticAdjoint.commonFirstWordLiftContract_of_room g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ M
-  · intro g2 hg2
-    refine ⟨?_,?_⟩
-    · exact ActualCommonFirstWordQuadraticAdjoint.commonQuadraticAdjointContract_of_room g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ M g2 hg2
-    · intro δr Ar p hδr hAr q hq F0 hMem
-      exact higherSOutputConclusions_of_common_room g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ M hJac g2 hg2 δr Ar p hδr hAr q hq F0 hMem
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualCommonQuadraticFormationConsumer

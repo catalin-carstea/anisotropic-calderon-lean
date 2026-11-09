@@ -173,22 +173,5 @@ theorem exists_referenceProfileHessianContraction_uniform_bound (g : MatrixField
   intro lam hlam δ hδ hδ1 R hR p hp x hx e he k v hv
   exact referenceProfileHessianContraction_le g K L c0 c1 J1 J2 D hbounds lam hlam δ hδ hδ1 R hR p hp x hx e he k v hv
 
-theorem exists_referenceProfileHessianContraction_uniform_normalized_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L c : ℝ, 0 < L ∧ 0 < c ∧ ∀ hF : SphereHarmonic.SphereFischerInner,
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R →
-      ∀ p : ℕ, 1 ≤ p → ∀ x ∈ K, ∀ e : Fin 3 → R3,
-      IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e →
-      ∀ k : ℕ, ∀ v : MvPolynomial (Fin 3) ℝ, v ∈ SphereHarmonic.harmonicHomogeneous k →
-      referenceProfileHessianContraction g lam δ R p L x e k v / sphereNormalization 3 k ≤
-        -2*c*(k : ℝ)^2*referenceProfileNorm g lam δ R p L x*‖SphereHarmonic.polynomialSphereL2 v‖^2 := by
-  obtain ⟨L,c,hL,hc,hbound⟩ := exists_referenceProfileHessianContraction_uniform_bound g hg K hK
-  refine ⟨L,c,hL,hc,?_⟩
-  intro hF lam hlam δ hδ hδ1 R hR p hp x hx e he k v hv
-  have h := div_le_div_of_nonneg_right (hbound lam hlam δ hδ hδ1 R hR p hp x hx e he k v hv.1)
-    (sphereNormalization_pos (n := 3) (by norm_num : 0 < 3) k).le
-  rw [SphereHarmonic.polynomialSphereL2_norm_sq hF k v hv]
-  unfold normalizedFischerSquare normalizedFischerInner
-  simpa only [Fintype.card_fin, mul_div_assoc] using h
 
 end OAI.AnisotropicCalderon.HessianContraction

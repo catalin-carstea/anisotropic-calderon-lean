@@ -2,9 +2,6 @@ import Calderon.NativeHarmonicH1LiftCompletion
 import Calderon.NativeContinuousCoefficientOrthogonalEnergy
 import Calderon.InvertibleFunctionalInverseEquality
 import Calderon.WeakAffineLiftAssembly
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10

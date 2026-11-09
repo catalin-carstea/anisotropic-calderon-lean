@@ -2,8 +2,6 @@ import Calderon.SignedTaylorIncludedCommutatorTransport
 import Calderon.ActualHighAdjointSmoothMultiplierBoundaryGraph
 import Calderon.ActualReferenceAdjointRadialEndpointConstruction
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 import Calderon.ActualFinitePhysicalDomainCommonRoom
 import Calderon.SignedTaylorFixedLinearTransport
 

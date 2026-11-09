@@ -130,36 +130,5 @@ theorem fderiv_referenceMovingFramePolynomial_vertical_curvature
     referenceCurvatureRotationCoefficient, map_neg]
   rfl
 
-theorem reference_movingFrame_covariant_polynomial_commutator
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (a b : Fin 3) (p : MvPolynomial (Fin 3) ℝ) (x v : R3) :
-    vectorFieldDeriv
-      (varyingHorizontalVectorField (fun y => referenceConnectionFamily g L (lam,y))
-        (fun y => referenceMetricGramFrame g L (lam,y) a))
-      (vectorFieldDeriv
-        (varyingHorizontalVectorField (fun y => referenceConnectionFamily g L (lam,y))
-          (fun y => referenceMetricGramFrame g L (lam,y) b))
-        (referenceMovingFramePolynomial g L lam p)) (x,v) -
-    vectorFieldDeriv
-      (varyingHorizontalVectorField (fun y => referenceConnectionFamily g L (lam,y))
-        (fun y => referenceMetricGramFrame g L (lam,y) b))
-      (vectorFieldDeriv
-        (varyingHorizontalVectorField (fun y => referenceConnectionFamily g L (lam,y))
-          (fun y => referenceMetricGramFrame g L (lam,y) a))
-        (referenceMovingFramePolynomial g L lam p)) (x,v) -
-    vectorFieldDeriv
-      (varyingHorizontalVectorField (fun y => referenceConnectionFamily g L (lam,y))
-        (baseVectorFieldBracket (fun y => referenceMetricGramFrame g L (lam,y) a)
-          (fun y => referenceMetricGramFrame g L (lam,y) b)))
-      (referenceMovingFramePolynomial g L lam p) (x,v) =
-    MvPolynomial.eval (metricFrameCoordinates
-      (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x)
-      (referenceMetricGramFrame g L (lam,x)) v)
-      (referenceHorizontalCurvaturePolynomial g L lam x (referenceMetricGramFrame g L (lam,x)) a b p) := by
-  rw [reference_varyingHorizontalVectorField_covariant_commutator g hg L lam _ _
-    (contDiff_referenceMetricGramFrame_slice g hg L lam a)
-    (contDiff_referenceMetricGramFrame_slice g hg L lam b)
-    (referenceMovingFramePolynomial g L lam p) (contDiff_referenceMovingFramePolynomial g hg L lam p)]
-  exact fderiv_referenceMovingFramePolynomial_vertical_curvature g hg L lam x v a b p
 
 end OAI.AnisotropicCalderon.VaryingHorizontalCurvature

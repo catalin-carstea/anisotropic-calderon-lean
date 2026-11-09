@@ -19,16 +19,6 @@ lemma eq_of_radiusTwoCoerciveSourceFunctional_eq_min
     (v : RadiusTwoH1Zero)
     (hEqual : coerciveSourceFunctional A F v = coerciveSourceFunctional A F u) : v = u := by
   have hGen := eq_of_coerciveSourceFunctional_eq_min (V := RadiusTwoH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGen
   exact hGen A F hCo hSym u hSolve v hEqual
 
 end OAI.AnisotropicCalderon.ExteriorSource

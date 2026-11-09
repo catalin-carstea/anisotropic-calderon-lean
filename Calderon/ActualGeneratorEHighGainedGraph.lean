@@ -108,10 +108,6 @@ attribute [local instance] geValueModule
 attribute [local instance] geMapNormed
 @[instance_reducible] private def geMapModule : NormedSpace ℝ (Hi →L[ℝ] Half) := geOriginalMapModule
 attribute [local instance] geMapModule
-private theorem geValueNormed_canonical : geValueNormed = geOriginalValueNormed := rfl
-private theorem geValueModule_canonical : geValueModule = geOriginalValueModule := rfl
-private theorem geMapNormed_canonical : geMapNormed = geOriginalMapNormed := rfl
-private theorem geMapModule_canonical : geMapModule = geOriginalMapModule := rfl
 
 private theorem generatorEHigh_graph_at
     (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)

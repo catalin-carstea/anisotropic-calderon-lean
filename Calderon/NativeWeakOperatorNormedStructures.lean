@@ -1,9 +1,5 @@
 import Calderon.ActualReferenceTwoAngleFullWeakEnergyTopology
 import Calderon.ActualReferenceRotationWeakEnergy
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.ClmNaturalStructureData
-import Calderon.SubmoduleRealNaturalStructureData
 
 /-! Exact canonical native weak operator structures. -/
 set_option autoImplicit false
@@ -57,31 +53,11 @@ def weakHeaderSelfDualGroup : NormedAddCommGroup (BallH1Zero →L[ℝ] StrongDua
 
 attribute [local instance] weakHeaderSelfDualGroup
 
+set_option maxHeartbeats 800000 in
 @[instance_reducible]
-def weakHeaderSelfDualSpace : NormedSpace ℝ (BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero) := by
-  have hSpace := ContinuousLinearMap.toNormedSpace (𝕜' := ℝ)
+def weakHeaderSelfDualSpace : NormedSpace ℝ (BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ)
     (E := BallH1Zero) (F := StrongDual ℝ BallH1Zero) (σ₁₂ := RingHom.id ℝ)
-  simp (config := { instances := true }) only
-    [inferInstance,weakHeaderDualZeroGroup,weakHeaderDualZeroSpace,weakHeaderSelfDualGroup,
-     TauCeti.W1p0.instNormedAddCommGroup,TauCeti.W1p0.instInnerProductSpace,
-     TauCeti.instSeminormedAddCommGroupW1p0,TauCeti.instNormedSpaceW1p0,
-     submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-     submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-     submodule_seminormedAddCommGroup_addCommGroup_eq_normed,
-     submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-     real_semifield_semiring_eq_natural,
-     real_seminormedRing_addCommGroup_eq_natural,
-     real_seminormedRing_pseudoMetricSpace_eq_natural,
-     real_seminormedRing_addCommMonoid_eq_natural,
-     real_innerProductSpace_module_eq_natural,
-     real_nontriviallyNormedField_normedField_eq,
-     submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-     submodule_seminormedAddCommGroup_topologicalSpace_eq,
-     submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-     clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-     clm_seminormedAddCommGroup_topologicalSpace_eq_natural,
-     clm_seminormedAddCommGroup_addCommMonoid_eq_natural,clm_normedSpace_module_eq_natural] at hSpace ⊢
-  exact hSpace
 
 attribute [local instance] weakHeaderSelfDualSpace
 

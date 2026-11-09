@@ -59,28 +59,7 @@ by
   exact ContDiff.sum (fun a _ =>
     (contDiff_normalizedSecondDriftFrameJoint g1 g2 hg1 hg2 L a).smul contDiff_const)
 
-lemma normalizedSecondRaisingDriftNormalizedJoint_apply_one (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-  normalizedSecondRaisingDriftNormalizedJoint hF hO hD g1 g2 L (lam,x)
-    (ambientBesselField hO hD 1 (by norm_num) G hG x) =
-      normalizedSecondRaisingDriftField hF hO hD g1 g2 hg1 L lam δ R p G hG x :=
-by
-  unfold normalizedSecondRaisingDriftNormalizedJoint normalizedSecondRaisingDriftField ambientRaisingField
-  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
 
-lemma preservesSphereSpectralGraphs_coordinateWord_normalizedSecondDriftFirstNormalizedCoefficient (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R) (j : Fin 3) (w : List (Fin 3)) (x : R3) :
-  PreservesSphereSpectralGraphs hO hD
-    (coordinateFieldWordPartial w (normalizedSecondDriftFirstNormalizedCoefficient hO hD g1 g2 L lam δ R p j) x) :=
-by
-  apply preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_normalizedSecondDriftFirstNormalizedCoefficient hO hD g1 g2 hg1 hg2 L lam δ R p hδ hR j)
-  intro y
-  unfold normalizedSecondDriftFirstNormalizedCoefficient
-  exact preservesSphereSpectralGraphs_smul hO hD _ _
-    (preservesSphereSpectralGraphs_inverseDegreeMultiplier hO hD)
 
 lemma preservesSphereSpectralGraphs_coordinateWord_normalizedSecondDriftZeroNormalizedCoefficient (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
@@ -100,18 +79,6 @@ by
     (preservesSphereSpectralGraphs_referenceWeightedZeroBaseNormalizedCoefficient hO hD g1 hg1 L lam δ R p a y)
     (preservesSphereSpectralGraphs_inverseDegreeMultiplier hO hD)
 
-theorem exists_normalizedSecondRaisingDriftNormalized_uniform_coordinate_word_bounds (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L : ℝ) (K : Set R3) (hK : IsCompact K) (N : ℕ) :
-  ∃ C : ℝ, 1 ≤ C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K,
-    ∀ w : List (Fin 3), w.length ≤ N →
-      ‖coordinateFieldWordPartial w
-        (fun y => normalizedSecondRaisingDriftNormalizedJoint hF hO hD g1 g2 L (lam,y)) x‖ ≤ C :=
-by
-  obtain ⟨C,hC,hbound⟩ := exists_parameter_coordinate_word_uniform_bound
-    (fun _ : Unit => normalizedSecondRaisingDriftNormalizedJoint hF hO hD g1 g2 L)
-    (fun _ => contDiff_normalizedSecondRaisingDriftNormalizedJoint hF hO hD g1 g2 hg1 hg2 L) K hK N
-  exact ⟨C,hC,fun lam hlam x hx w hw => hbound lam hlam x hx () w hw⟩
 
 theorem exists_normalizedSecondDriftNormalized_uniform_coordinate_word_smallness (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)

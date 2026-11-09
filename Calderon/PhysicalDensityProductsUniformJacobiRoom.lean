@@ -73,32 +73,5 @@ theorem referenceFramedNormalizedJacobian_isInvertible_of_joint_framed_drift_dat
   exact ⟨ContinuousLinearEquiv.ofBijective J hKer hRange,
     ContinuousLinearEquiv.coe_ofBijective J hKer hRange⟩
 
-/-- A radius chosen before `q`, `R`, `y` and the unit direction supplies the
-third original Products room conjunct, without a regularity premise on `R`. -/
-theorem exists_referenceFramedNormalizedJacobian_uniform_room
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3)
-    (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w) :
-    ∃ dJ : ℝ, 0 < dJ ∧ dJ ≤ ρ ∧ dJ ≤ 1 ∧
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ R : R3 → ℝ,
-        ∀ y ∈ closedBall y0 ρ, 0 < R y → R y ≤ dJ →
-          ∀ ξ : UnitSphere,
-            (referenceFramedNormalizedJacobian g L Φ (q,((y,R y),ξ.val))).IsInvertible := by
-  have hρ : 0 < ρ := hData.1.2.1
-  refine ⟨min ρ 1, lt_min hρ zero_lt_one, min_le_left _ _, min_le_right _ _, ?_⟩
-  intro q hq R y hy hRpos hRd ξ
-  have hr : |R y| ≤ ρ := by
-    rw [abs_of_pos hRpos]
-    exact le_trans hRd (min_le_left ρ 1)
-  have hξ : ‖ξ.val‖ = (1 : ℝ) := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using ξ.property
-  have hz : ξ.val ∈ closedBall (0 : R3) 2 := by
-    simpa only [Metric.mem_closedBall, dist_zero_right, hξ] using
-      (by norm_num : (1 : ℝ) ≤ 2)
-  exact referenceFramedNormalizedJacobian_isInvertible_of_joint_framed_drift_data
-    g L y0 Φ B ε C ρ H a w hData q hq y hy (R y) hr ξ.val hz
 
 end OAI.AnisotropicCalderon.ConnectionError

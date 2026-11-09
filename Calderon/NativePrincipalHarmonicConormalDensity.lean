@@ -94,31 +94,5 @@ theorem nativePrincipalHarmonicConormalDensity_represents_Wronskian
   exact algebra _ _ _ _ _ hPair
 
 
-theorem contDiffOn_nativePrincipalHarmonicConormalDensity
-    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : WithTop ℕ∞}
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (r : V → ℝ) (F : V → SmoothCoefficientMatrix 3)
-    (E : V → BallSobolev 3) (s : Set V) (hr : ContDiffOn ℝ n r s)
-    (hCoeff : ContDiffOn ℝ n F s) (hE : ContDiffOn ℝ n E s)
-    (hi : ∀ p ∈ s, ((ordinaryPrincipalL hcalc 1 (F p)).comp
-      (strongDirichletSubmodule 1).toSubmodule.subtypeL).IsInvertible) :
-    ContDiffOn ℝ n (fun p => nativePrincipalHarmonicConormalDensity hcalc hF hO hD τ0 (r p) (F p) (E p)) s := by
-  have hA : ContDiffOn ℝ n (fun p => ordinaryPrincipalL hcalc 1 (F p)) s := by
-    have heq : (fun p => ordinaryCoefficientOperatorL hcalc 1 (F p)) =
-        (fun p => ordinaryPrincipalL hcalc 1 (F p)) := funext fun p => by
-      unfold ordinaryPrincipalL
-      rfl
-    rw [← heq]
-    exact (ordinaryCoefficientOperatorL hcalc 1).contDiff.comp_contDiffOn hCoeff
-  have hP := contDiffOn_strongHarmonicProjectionL 1 (fun p => ordinaryPrincipalL hcalc 1 (F p)) s hA hi
-  have hEntry (i j : Fin 3) : ContDiffOn ℝ n (fun p => F p i j) s := by
-    let ev1 : SmoothCoefficientMatrix 3 →L[ℝ] (Fin 3 → SmoothCoefficientJets 3) :=
-      ContinuousLinearMap.proj i
-    let ev2 : (Fin 3 → SmoothCoefficientJets 3) →L[ℝ] SmoothCoefficientJets 3 :=
-      ContinuousLinearMap.proj j
-    exact (ev2.comp ev1).contDiff.comp_contDiffOn hCoeff
-  have hC := contDiffOn_nativeThreeHalfCoefficientConormalTraceL hcalc hF hO hD τ0 F s hEntry
-  exact (hr.mul contDiffOn_const).smul (hC.clm_apply ((hP.clm_apply hE).sub hE))
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

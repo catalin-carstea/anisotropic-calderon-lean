@@ -38,19 +38,6 @@ theorem coefficientDivergenceL_apply_apply (D : I → W →L[ℝ] H)
     coefficientDivergenceL D R A u = -∑ i, ∑ j, D i (A i j (R j u)) := by
   simp [coefficientDivergenceL_apply]
 
-theorem norm_coefficientDivergenceL_apply_le (D : I → W →L[ℝ] H)
-    (R : I → X →L[ℝ] W) (A : I → I → W →L[ℝ] W) :
-    ‖coefficientDivergenceL D R A‖ ≤ ∑ i, ∑ j, ‖D i‖ * ‖A i j‖ * ‖R j‖ := by
-  rw [coefficientDivergenceL_apply, norm_neg]
-  calc
-    ‖∑ i, ∑ j, ((D i).comp (A i j)).comp (R j)‖
-        ≤ ∑ i, ‖∑ j, ((D i).comp (A i j)).comp (R j)‖ := norm_sum_le _ _
-    _ ≤ ∑ i, ∑ j, ‖((D i).comp (A i j)).comp (R j)‖ :=
-      Finset.sum_le_sum fun i _ => norm_sum_le _ _
-    _ ≤ ∑ i, ∑ j, ‖D i‖ * ‖A i j‖ * ‖R j‖ :=
-      Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
-        (ContinuousLinearMap.opNorm_comp_le _ _).trans
-          (mul_le_mul_of_nonneg_right (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
 end GeneralAssembly
 
 

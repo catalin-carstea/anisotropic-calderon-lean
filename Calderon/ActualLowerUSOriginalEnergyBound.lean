@@ -241,13 +241,5 @@ theorem exists_actual_lower_US_original_energy_bound
   intro q hq dr hdr hdr1 Ar hAr p hp eta heta hetaUS K hK hBall F hSupp hb hs hH8
   exact (hBound q hq dr hdr hdr1 Ar hAr p hp eta heta hetaUS K hK hBall F hSupp hb hs hH8).1
 
-/-- Proof of `FixedMetricLowerUSOriginalEnergyProducer`. -/
-theorem fixedMetricLowerUSOriginalEnergyProducer
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    FixedMetricLowerUSOriginalEnergyProducer
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data g2 hg2 := by
-  intro hL hKernel
-  exact exists_actual_lower_US_original_energy_bound
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data g2 hg2 hL hKernel
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSEnergyBound

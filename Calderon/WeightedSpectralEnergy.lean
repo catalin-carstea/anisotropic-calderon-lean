@@ -20,17 +20,6 @@ lemma norm_harmonicCoordinate_sum_sq (hO : OrthogonalSphereHarmonics)
   exact (orthogonalFamily_harmonicSphereSubspaces hO).norm_sum
     (fun k : ℕ => (sphereHarmonicDecomposition hO hD u) k) s
 
-lemma norm_spherePositivePartialSum_sq (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (u : SphereL2) :
-    ‖spherePositivePartialSum hO hD n u‖^2 =
-      ∑ k ∈ Finset.range n, ‖sphereHarmonicCoordinate hO hD (k+1) u‖^2 := by
-  classical
-  have hi : Set.InjOn (fun k : ℕ => k+1) (Finset.range n) :=
-    fun a _ b _ h => Nat.add_right_cancel h
-  have hs := norm_harmonicCoordinate_sum_sq hO hD
-    ((Finset.range n).image (fun k : ℕ => k+1)) u
-  rw [Finset.sum_image hi,Finset.sum_image hi] at hs
-  simpa only [spherePositivePartialSum_apply,sphereHarmonicCoordinate_apply] using hs
 
 /-- A finite sum over consecutive genuine output degrees, including j=0. -/
 def sphereShiftPartialSum (hO : OrthogonalSphereHarmonics)
@@ -101,16 +90,6 @@ lemma continuous_sphereShiftPartialSum (hO : OrthogonalSphereHarmonics)
   exact ((sphereHarmonicPartialSum hO hD (j+n)).continuous.comp hU).sub
     ((sphereHarmonicPartialSum hO hD j).continuous.comp hU)
 
-lemma integrable_referenceBase_weighted_norm_sq (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (a : R3 → ℝ) (ha : Continuous a)
-    (U : R3 → SphereL2) (hU : Continuous U) (hc : HasCompactSupport U) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) * a x * ‖U x‖^2) := by
-  have hnorm : HasCompactSupport (fun x => ‖U x‖^2) :=
-    hc.comp_left (g := fun u : SphereL2 => ‖u‖^2) (by simp)
-  have hprod : HasCompactSupport
-      (fun x => referenceDensityFamily g L (lam,x) * a x * ‖U x‖^2) := hnorm.mul_left
-  exact (((continuous_referenceBaseDensity g hg L lam).mul ha).mul
-    (hU.norm.pow 2)).integrable_of_hasCompactSupport hprod
 
 /-- Proved weighted-square convergence on actual compact fields and exact output degrees. -/
 theorem tendsto_integral_sphereShiftPartialSum_sq

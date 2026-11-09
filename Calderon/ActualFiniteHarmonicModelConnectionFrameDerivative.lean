@@ -66,15 +66,5 @@ lemma nativeReferenceConnectionFrameDerivative_normalized_apply
     coreRotation_apply_eq_normalizedRotation hO hD] using he
 
 
-lemma nativeReferenceConnectionFrameDerivative_inner_skew
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (a b : Fin 3)
-    (F G : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    ⟪nativeReferenceConnectionFrameDerivative hO hD g hg L lam a b F x,G x⟫_ℝ =
-      -⟪F x,nativeReferenceConnectionFrameDerivative hO hD g hg L lam a b G x⟫_ℝ := by
-  simp only [nativeReferenceConnectionFrameDerivative,LinearMap.smul_apply,LinearMap.sum_apply,
-    Module.End.mul_apply,coreScalar,LinearMap.coe_mk,AddHom.coe_mk,Submodule.coe_mk,
-    Submodule.coe_sum,Submodule.coe_smul,Pi.smul_apply,Finset.sum_apply,
-    real_inner_smul_left,real_inner_smul_right,sum_inner,inner_sum]
-  simp only [coreRotation_inner_skew hO hD,mul_neg,Finset.sum_neg_distrib]
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

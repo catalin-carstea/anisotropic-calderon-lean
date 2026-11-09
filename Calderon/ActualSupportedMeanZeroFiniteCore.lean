@@ -1,5 +1,4 @@
-import Calderon.ActualNativeFiniteCompressionFamily
-import Calderon.ActualNativePhysicalOutputMeanZero
+import Calderon.ActualUniformDensityFromFinitePhysicalCoercivity
 set_option autoImplicit false
 noncomputable section
 open Set Metric Filter MeasureTheory
@@ -59,29 +58,5 @@ def supportedMeanZeroFiniteSphereCore
       change sphereMean (a • (A:R3→SphereL2) y)=0
       rw [map_smul,hA.2.2 y,smul_zero]
 
-theorem nativeFiniteCompression_mem_supportedMeanZeroFiniteSphereCore
-    (hcalc:FixedSobolevCalculus) (hreg:FixedDirichletRegularity)
-    (hF:SphereFischerInner) (hO:OrthogonalSphereHarmonics) (hD:DenseSphereHarmonics)
-    (tau0:UnitBallValueTrace) (hKernel:UnitBallValueTraceKernel tau0)
-    (S:KnownSideSourceData) (L q delta Rstar:ℝ) (p:ℕ) (cover:NativeNormalCover S L)
-    (hd:0 < delta) (hRs:0 < Rstar) (hLam:q∈Icc (0:ℝ) cover.dilationCeiling)
-    (hRadius:∀ y∈interior cylinder,referenceRadius delta Rstar p L y < cover.radiusCeiling)
-    (K:Set R3) (hK:IsClosed K) (hInside:K⊆interior cylinder)
-    (n:ℕ) (hn:1 ≤ n)
-    (T:smoothCompactFiniteSphereCore hO hD→smoothCompactFiniteSphereCore hO hD)
-    (hT:∀ A:smoothCompactFiniteSphereCore hO hD,tsupport (A:R3→SphereL2)⊆K →
-      finiteHarmonicBand hO hD n (T A:R3→SphereL2) ∧ tsupport (T A:R3→SphereL2)⊆tsupport (A:R3→SphereL2) ∧
-      ∀ i:Fin cover.count,∀ y∈interior cylinder∩(cover.packet i).centers,
-        sphereSobolevInclusionL 0 (-(1/2:ℝ)) (by norm_num) (sphereSobolevZeroEquiv hO hD ((T A:R3→SphereL2) y))=
-        sphereSobolevPartialSumL (-(1/2:ℝ)) n
-          (nativePacketPhysicalDensityOperator hcalc hF hO hD tau0 S L cover q delta Rstar p
-            (finiteCoreSobolevLift hO hD (3/2:ℝ) A) i y))
-    (A:supportedMeanZeroFiniteSphereCore hO hD K hK n):
-    T A.val∈supportedMeanZeroFiniteSphereCore hO hD K hK n := by
-  have hOut:=hT A.val A.property.1
-  refine ⟨hOut.2.1.trans A.property.1,hOut.1,?_⟩
-  exact sphereMean_native_finite_compressed_physical_output_eq_zero hcalc hreg hF hO hD tau0 hKernel
-    S L q delta Rstar p cover hd hRs hLam hRadius K hInside A.val A.property.2.2
-    n hn (T A.val:R3→SphereL2) (hOut.2.1.trans A.property.1) hOut.2.2
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

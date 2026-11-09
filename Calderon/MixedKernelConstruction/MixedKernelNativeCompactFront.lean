@@ -69,29 +69,6 @@ theorem isCompact_cylinder : IsCompact cylinder :=
   (isCompact_closedBall (0 : R3) 2).of_isClosed_subset isClosed_cylinder
     (fun y hy => by simpa only [mem_closedBall,dist_zero_right] using norm_le_two_of_mem_cylinder y hy)
 
-/-- The entire actual native sphere front is compact. -/
-theorem isCompact_nativeSphereFront (S : KnownSideSourceData) (L : ℝ) (C : NativeNormalCover S L)
-    (lam : ℝ) (hlam : lam ∈ Icc (0 : ℝ) C.dilationCeiling)
-    (delta Rstar : ℝ) (p : ℕ) (hd : 0 < delta) (hR : 0 < Rstar)
-    (hroom : ∀ y ∈ cylinder, referenceRadius delta Rstar p L y < C.radiusCeiling) :
-    IsCompact (nativeSphereFront S L C lam delta Rstar p) := by
-  apply (isCompact_cylinder.prod (isCompact_sphere (0 : R3) 1)).image_of_continuousOn
-  intro a ha
-  obtain ⟨i,hi⟩ := C.covers_cylinder a.1 ha.1
-  have hz : ‖a.2‖ = 1 := by simpa only [mem_sphere,dist_zero_right] using ha.2
-  have hmap : ContinuousAt (fun b : R3 × R3 => ((b.1,referenceRadius delta Rstar p L b.1),b.2)) a :=
-    (continuousAt_fst.prodMk ((contDiff_referenceRadius_actual delta Rstar p L hd hR).continuous.continuousAt.comp
-      continuousAt_fst)).prodMk continuousAt_snd
-  have hNative : ContinuousAt (nativeCoverEndpoint S L C lam)
-      ((a.1,referenceRadius delta Rstar p L a.1),a.2) :=
-    (contDiffAt_nativeCoverEndpoint S L C lam hlam i a.1 hi
-      (referenceRadius delta Rstar p L a.1) (referenceRadius_pos delta Rstar p L a.1 hd hR)
-      (hroom a.1 ha.1) a.2 (by rw [hz];norm_num)).continuousAt
-  have hEnd : ContinuousAt (fun b : R3 × R3 =>
-      nativeCoverEndpoint S L C lam ((b.1,referenceRadius delta Rstar p L b.1),b.2)) a :=
-    hNative.comp (f := fun b : R3 × R3 =>
-      ((b.1,referenceRadius delta Rstar p L b.1),b.2)) hmap
-  exact (hEnd.prodMk continuousAt_fst).continuousWithinAt
 
 /-- Every original packet's actual pair lies in the same compact front. -/
 theorem packet_referenceRadius_pair_mem_nativeSphereFront

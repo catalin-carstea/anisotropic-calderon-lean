@@ -1,4 +1,4 @@
-import Calderon.ActualReferenceUpperRotationCommutatorCasimirBlock
+import Calderon.HarmonicSphereRotationCasimirVector
 import Calderon.ActualReferenceRadialRotationCommutatorMidpointHarmonicBlock
 
 set_option autoImplicit false

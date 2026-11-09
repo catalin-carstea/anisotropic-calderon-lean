@@ -113,15 +113,5 @@ theorem referenceNativePrincipalCoefficient_isSymm
   rw [ha, cutoffPrincipalCoefficient]
   exact ((matrixPrincipalCoefficient_posDef H hPos x).isHermitian.isSymm).smul _
 
-theorem contDiff_referencePhysicalHalfGaugePotential
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w) :
-    ContDiff ℝ ∞ (scalarCoefficientPotential a (referencePhysicalHalfGauge g L Φ)) := by
-  exact contDiff_scalarCoefficientPotential a (referencePhysicalHalfGauge g L Φ)
-    hData.1.2.2.2.2.2.2.2.2.1
-    (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
 
 end OAI.AnisotropicCalderon.ConnectionError

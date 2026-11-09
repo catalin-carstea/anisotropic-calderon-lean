@@ -60,13 +60,6 @@ theorem metricFramePolynomial_fiber_inner (hF : SphereFischerInner)
       ∂metricFrameProbability M e he) = normalizedFischerInner k p q := by
   rw [metricFramePolynomial_fiber_integral_pair,hF k p q hp hq]
 
-theorem metricFramePolynomial_fiber_square (hF : SphereFischerInner)
-    (M : R3 →L[ℝ] R3) (e : Fin 3 → R3) (he : IsMetricOrthonormalFrame M e) (k : ℕ)
-    (p : MvPolynomial (Fin 3) ℝ) (hp : p ∈ harmonicHomogeneous k) :
-    (∫ v : R3, (metricFramePolynomial M e p v)^2 ∂metricFrameProbability M e he) =
-      normalizedFischerSquare k p := by
-  simpa only [pow_two,normalizedFischerSquare] using
-    metricFramePolynomial_fiber_inner hF M e he k p p hp hp
 
 theorem reference_metricFramePolynomial_fiber_inner (hF : SphereFischerInner)
     (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (x : R3) (k : ℕ)

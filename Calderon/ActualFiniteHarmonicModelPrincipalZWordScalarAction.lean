@@ -45,18 +45,6 @@ def nativePrincipalDefectWordScalarCoefficient
     coordinateFieldWordPartial w
       (referenceFrameDerivative g1 L lam a (fun y => Real.log (referenceRadius δ R p L y))) x
 
-lemma contDiff_nativePrincipalDefectWordScalarCoefficient
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (i j a : Fin 3) (w : List (Fin 3)) :
-    ContDiff ℝ ∞ (nativePrincipalDefectWordScalarCoefficient g1 g2 L lam δ R p i j a w) := by
-  exact (ActualPerturbedDefect.contDiff_actualPrincipalMatrix_entry g1 hg1
-    L lam δ R p (referenceNormalizedPrincipalDifference g1 g2 L lam) hδ hR
-    (fun b c => contDiff_referenceNormalizedPrincipalDifference_entry
-      g1 g2 hg1 hg2 L lam b c) i j).mul
-    (contDiff_coordinateFieldWordPartial w _
-      (contDiff_referenceFrameDerivative g1 hg1 L lam a _
-        (contDiff_log_referenceRadius_profile δ R L p hδ hR)))
 
 lemma nativeReferenceDefectFirstNormalizedCoefficient_word_sum
     (hF : SphereFischerInner) (g : MatrixField) (hg : IsAdmissibleMetric g)

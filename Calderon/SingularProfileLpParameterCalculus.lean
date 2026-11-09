@@ -73,14 +73,6 @@ theorem contDiff_boundedContinuousMulLpL_comp
     ContDiff ℝ ∞ (fun p => boundedContinuousMulLpL μ f (A p)) := by
   exact (boundedContinuousMulLpL μ f).contDiff.comp hA
 
-theorem hasFDerivAt_boundedContinuousMulLpL_comp
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (μ : Measure R3) (f : Lp ℝ 2 μ)
-    (A : P → (R3 →ᵇ ℝ)) (dA : P →L[ℝ] (R3 →ᵇ ℝ)) (p : P)
-    (hA : HasFDerivAt A dA p) :
-    HasFDerivAt (fun q => boundedContinuousMulLpL μ f (A q))
-      ((boundedContinuousMulLpL μ f).comp dA) p := by
-  exact (boundedContinuousMulLpL μ f).hasFDerivAt.comp p hA
 
 theorem memLp_inverse_norm_on_ball (R : ℝ) :
     MemLp (fun z : R3 => 1 / ‖z‖) 2 (volume.restrict (ball (0 : R3) R)) := by

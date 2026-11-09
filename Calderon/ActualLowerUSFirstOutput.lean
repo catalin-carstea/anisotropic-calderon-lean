@@ -40,25 +40,5 @@ def nativeFirstOut (g2 : MatrixField) (dr Ar : ℝ) (p : ℕ) (q : ℝ)
     (highFirstCoordinateCoefficient g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
       g2 dr Ar p q x j (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x))
 
-/-- Original native high/negative graph, retaining the same common formation
-room and selected canonical first coefficient. -/
-theorem nativeFirstOut_negative_graph
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (g2 : MatrixField) (dr Ar : ℝ) (p : ℕ) (q : ℝ) (j : Fin 3)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3)
-    (hx : (Tq dr Ar p q) x ∈ ParamRoom δ) :
-    sphereSobolevInclusionL 0 (-(1/2 : ℝ)) (by norm_num)
-      (sphereSobolevZeroEquiv hO hD
-        (nativeFirstOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-          g2 dr Ar p q j F x)) =
-    ActualHigherSFirstCoefficientJets.canonicalFirstCoordinateCoefficient
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      g2 dr Ar p q x j (finiteCoreSobolevLift hO hD (1/2 : ℝ) F x) := by
-  unfold nativeFirstOut
-  rw [sphereSobolevHalfToSphereL2L_negative_compatibility]
-  rw [highFirstCoordinateCoefficient_negative_graph g L y0 Φ B ε C ρ H a w hData hg hcalc
-    hF hO hD τ0 hreg δ0 W δ Cm g2 dr Ar p q j x hx]
-  rw [sphereSobolevInclusionL_finiteCoreSobolevLift]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSFirstOutput

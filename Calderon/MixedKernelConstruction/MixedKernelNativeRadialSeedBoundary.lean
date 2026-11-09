@@ -1,5 +1,5 @@
 import Calderon.MixedKernelConstruction.MixedKernelNativeRadialCoordinates
-import Calderon.MixedKernelConstruction.MixedKernelNativeIntermediateFront
+import Calderon.MixedKernelConstruction.MixedKernelNativeGlobalEnergyDelta
 import Mathlib.Topology.Order.Compact
 set_option autoImplicit false
 set_option maxHeartbeats 200000
@@ -87,27 +87,6 @@ theorem exists_uniform_native_radial_seed_boundary_cover (S : KnownSideSourceDat
   · exact Or.inl hW
   · exact Or.inr (by rw [hNorm];exact hTail.trans_le hFar)
 
-/-- Boundary coverage and openness are DISCHARGED for the actual seed, leaving one genuine compact interior room. -/
-theorem exists_uniform_compact_native_radial_unseeded_center_room (S : KnownSideSourceData) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ L : ℝ, 0 < L → ∀ C : NativeNormalCover S L,
-      ∀ lam : ℝ, 0 < lam → lam ≤ lam0 → lam ∈ Icc (0 : ℝ) C.dilationCeiling →
-      ∀ R : ℝ, 0 < R → R < C.radiusCeiling →
-      ∀ delta Rstar : ℝ, 0 < delta → 0 < Rstar → ∀ p : ℕ,
-      (∀ d ∈ Icc delta (1 : ℝ), ∀ y ∈ cylinder, referenceRadius d Rstar p L y < R) →
-      ∀ tail : ℝ, tail < Rstar*(depthPrimitive L (1/8) (1/4))^p →
-      ∃ K : Set R3, IsCompact K ∧ K ⊆ interior cylinder ∧
-        ∀ d ∈ Icc delta (1 : ℝ), ∀ q ∈ nativeSphereFront S L C lam d Rstar p,
-          q ∉ nativeRadialSeedRoom S L C lam R tail → q.2 ∈ K := by
-  obtain ⟨lam0,hlam0,H⟩ := exists_uniform_native_radial_seed_boundary_cover S
-  refine ⟨lam0,hlam0,?_⟩
-  intro L hL C lam hlamPos hlamSmall hlam R hR hRoom delta Rstar hd hRs p hRadius tail hTail
-  apply exists_compact_native_unseeded_center_room S L C lam hlam delta Rstar p hd hRs
-    (fun d hd' y hy => (hRadius d hd' y hy).trans hRoom)
-    (nativeRadialSeedRoom S L C lam R tail)
-    (isOpen_nativeRadialSeedRoom S L C lam hlam R hR hRoom tail)
-  intro d hd' q hq hFrontier
-  exact H L hL C lam hlamPos hlamSmall hlam R hR hRoom d Rstar (hd.trans_le hd'.1) hRs p
-    (hRadius d hd') tail hTail q hq hFrontier
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

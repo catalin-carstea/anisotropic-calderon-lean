@@ -43,39 +43,7 @@ theorem exists_low_compact_jet_bound
       ‖iteratedFDerivWithin ℝ n f S t‖ ≤ M :=
   exists_compact_iteratedFDerivWithin_bound f S hK hUnique hSm N
 
-/-- Concrete endpoint finite-family bound, proved directly by a finite sum
-of native single-family bounds, with no abstract-codomain conversion. -/
-theorem exists_finite_high_family_budget {ι : Type} [Fintype ι]
-    (f : ι → Tpar → Hi →L[ℝ] Half) (S : Set Tpar)
-    (hK : IsCompact S) (hUnique : UniqueDiffOn ℝ S)
-    (hSm : ∀ i, ContDiffOn ℝ ∞ (f i) S) (N : ℕ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ i : ι, ∀ n : ℕ, n ≤ N → ∀ t ∈ S,
-      ‖iteratedFDerivWithin ℝ n (f i) S t‖ ≤ M := by
-  classical
-  choose Mi hMi using fun i : ι => exists_high_compact_jet_bound (f i) S hK hUnique (hSm i) N
-  let M := ∑ i : ι, Mi i
-  refine ⟨M,Finset.sum_nonneg (fun i _ => (hMi i).1),?_⟩
-  intro i n hn t ht
-  have hOne : Mi i ≤ M := Finset.single_le_sum
-    (fun j _ => (hMi j).1) (Finset.mem_univ i)
-  exact ((hMi i).2 n hn t ht).trans hOne
 
-/-- Concrete endpoint finite-family bound, proved directly by a finite sum
-of native single-family bounds, with no abstract-codomain conversion. -/
-theorem exists_finite_low_family_budget {ι : Type} [Fintype ι]
-    (f : ι → Tpar → Half →L[ℝ] Neg) (S : Set Tpar)
-    (hK : IsCompact S) (hUnique : UniqueDiffOn ℝ S)
-    (hSm : ∀ i, ContDiffOn ℝ ∞ (f i) S) (N : ℕ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ i : ι, ∀ n : ℕ, n ≤ N → ∀ t ∈ S,
-      ‖iteratedFDerivWithin ℝ n (f i) S t‖ ≤ M := by
-  classical
-  choose Mi hMi using fun i : ι => exists_low_compact_jet_bound (f i) S hK hUnique (hSm i) N
-  let M := ∑ i : ι, Mi i
-  refine ⟨M,Finset.sum_nonneg (fun i _ => (hMi i).1),?_⟩
-  intro i n hn t ht
-  have hOne : Mi i ≤ M := Finset.single_le_sum
-    (fun j _ => (hMi j).1) (Finset.mem_univ i)
-  exact ((hMi i).2 n hn t ht).trans hOne
 
 /-- Complete joint allN high/low budget on opaque paired-index families.
 The proof has no endpoint-selection or graph-construction motive. -/

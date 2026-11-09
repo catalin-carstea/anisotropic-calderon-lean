@@ -1,5 +1,4 @@
 import Calderon.ActualFiniteHarmonicModelCoefficientCore
-import Calderon.ActualFiniteHarmonicCore
 
 set_option autoImplicit false
 noncomputable section

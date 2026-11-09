@@ -1,4 +1,3 @@
-import Calderon.ActualCurrentMainConditionalTransferIntegration
 import Calderon.ActualOriginalTwoDirectionPhysicalCoercivity
 
 set_option autoImplicit false
@@ -13,7 +12,7 @@ theorem main (g₁ g₂ : MatrixField)
   have hCoercive :
       MixedKernelConstructionTask.TwoSidedOriginalChosenCoverFinitePhysicalCoercivity g₁ g₂ :=
     MixedKernelConstructionTask.exists_two_sided_original_chosen_cover_finite_physical_coercivity g₁ g₂
-  exact MainAssemblyWithTransferProducer.exists_isometryFixingExterior_of_chosen_cover_finite_physical_coercivity
+  exact MixedKernelConstructionTask.exists_isometryFixingExterior_of_chosen_cover_finite_physical_coercivity
     g₁ g₂ hg₁ hg₂ hΛ hCoercive
 
 end OAI.AnisotropicCalderon

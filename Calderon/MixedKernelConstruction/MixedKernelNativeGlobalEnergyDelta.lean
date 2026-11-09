@@ -44,14 +44,6 @@ theorem contDiffOn_nativeGlobalEnergy_delta
       (referenceRadius a.1 Rstar p L a.2.2)^2)/2) V
   exact ((ContDiffOn.inner ℝ hVelocity hVelocity).sub (hRadius.pow 2)).div_const 2
 
-/-- Joint continuity retains the SAME phase and the SAME actual open normal image. -/
-theorem continuousOn_nativeGlobalEnergy_delta
-    (S : KnownSideSourceData) (L : ℝ) (C : NativeNormalCover S L)
-    (lam : ℝ) (hlam : lam ∈ Icc (0 : ℝ) C.dilationCeiling)
-    (R : ℝ) (hR : 0<R) (hRoom : R<C.radiusCeiling) (Rstar : ℝ) (p : ℕ) :
-    ContinuousOn (fun a : ℝ × (R3 × R3) => nativeGlobalEnergy S L C lam R a.1 Rstar p a.2)
-      (Ioi (0 : ℝ) ×ˢ nativeNormalImage S L C lam R) :=
-  (contDiffOn_nativeGlobalEnergy_delta S L C lam hlam R hR hRoom Rstar p).continuousOn
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

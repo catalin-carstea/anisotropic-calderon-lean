@@ -61,18 +61,6 @@ theorem referenceAngularHigh_eq (x : R3) (i : Fin 3) :
     _root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply,
     Finset.smul_sum,smul_smul,smul_neg,Finset.sum_neg_distrib]
 
-theorem referenceAngularLow_eq (x : R3) (i : Fin 3) :
-    referenceAngularLow g L q dr Ar p x i =
-      referenceLowerHorizontalAngularL g L q x i+
-        referenceFrameDerivative g L q i (fun y => Real.log (referenceRadius dr Ar p L y)) x •
-          sphereSobolevShiftedDegreeL (1/2 : ℝ) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  simp only [referenceAngularLow,referenceAngularZeroCoefficient,generatorLow,
-    referenceLowerHorizontalAngularL,_root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply]
-  simp only [Fintype.sum_sum_type,Fintype.sum_prod_type,Fintype.sum_unique,
-    _root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply,
-    Finset.smul_sum,smul_smul,smul_neg,Finset.sum_neg_distrib]
 
 theorem referenceAngularSharpHigh_eq (x : R3) (i : Fin 3) :
     referenceAngularSharpHigh g L q dr Ar p x i =
@@ -87,18 +75,6 @@ theorem referenceAngularSharpHigh_eq (x : R3) (i : Fin 3) :
     _root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply,
     Finset.smul_sum,smul_smul,smul_neg,Finset.sum_neg_distrib]
 
-theorem referenceAngularSharpLow_eq (x : R3) (i : Fin 3) :
-    referenceAngularSharpLow g L q dr Ar p x i =
-      -referenceLowerHorizontalAngularL g L q x i+
-        referenceFrameDerivative g L q i (fun y => Real.log (referenceRadius dr Ar p L y)) x •
-          sphereSobolevShiftedDegreeL (1/2 : ℝ) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  simp only [referenceAngularSharpLow,referenceAngularZeroCoefficient,generatorSharpLow,generatorLow,
-    referenceLowerHorizontalAngularL,_root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply]
-  simp only [Fintype.sum_sum_type,Fintype.sum_prod_type,Fintype.sum_unique,
-    _root_.sum_apply,_root_.smul_apply,_root_.add_apply,_root_.neg_apply,
-    Finset.smul_sum,smul_smul,smul_neg,Finset.sum_neg_distrib]
 end ReferenceFactors
 
 variable (g : MatrixField) (L : ℝ) (y0 : R3)

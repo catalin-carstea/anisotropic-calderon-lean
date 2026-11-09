@@ -187,14 +187,5 @@ theorem ambientDerivativeRaising_commutator_eq_normalized
       normalizedRaising_derivative_coordinate,hB,map_smul,smul_smul,mul_assoc,hFirst,hSecond]
     by_cases hij : i=j <;> simp [hij]
 
-theorem norm_ambientDerivativeRaising_commutator_le
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (i j : Fin 3) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ‖normalizedDerivative hF hO hD i (ambientRaisingBesselField hF hO hD j G hG x) -
-      normalizedRaising hF hO hD j (ambientDerivativeBesselField hF hO hD i G hG x)‖ ≤
-      15*‖ambientBesselField hO hD 1 (by norm_num) G hG x‖ := by
-  rw [ambientDerivativeRaising_commutator_eq_normalized]
-  exact (normalizedDerivativeRaisingCommutator hF hO hD i j).le_of_opNorm_le
-    (norm_normalizedDerivativeRaisingCommutator_le hF hO hD i j) _
 
 end OAI.AnisotropicCalderon.ActualAngularDerivativeRaisingCommutator

@@ -124,13 +124,6 @@ lemma sum_factored_rows {ι κ : Type*} [Fintype ι] [Fintype κ]
       rw [Finset.sum_comm]
       simp only [←Finset.smul_sum,Finset.sum_add_distrib]
 
-/-- Remainder of the literal zero coefficient after the second-row contraction. -/
-lemma assemble_zero_factors (r : ℝ) (A B D H Q S Z : V)
-    (hz : r^2 • Z = r • (r•A+B)+H) :
-    (r^2•Z+r^2•D)+r•Q+r^3•S =
-      r•(r•A+B+r•D+Q+r^2•S)+H := by
-  rw [hz]
-  module
 end ModuleAlgebra
 
 open EnergyBridge ConnectionError SphereHarmonic ActualAngularHighDraft ActualAngularPiDraft

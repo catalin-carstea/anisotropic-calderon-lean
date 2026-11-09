@@ -1,5 +1,4 @@
 import Calderon.ClassicalHarmonicL2Space
-import Calderon.LocalMetricGeodesicEndpoint
 import Calderon.MixedKernelConstruction.TaskInterface
 set_option autoImplicit false
 set_option maxHeartbeats 200000
@@ -13,15 +12,6 @@ open ExteriorSource ConnectionError MetricOperator MetricVolume
 open ActualNormalizedSecondMetricDrift NormalizedPrincipalMetric
 open CoordinateBootstrapJets ActualHigherRadiusProfile ConformalDepth ReferenceWeightedApproximation
 
-theorem coordinateOffDiagonal_isOpen (S : KnownSideSourceData) :
-    IsOpen (coordinateOffDiagonal S) := by
-  have h1 : IsOpen {v : R3 × R3 | v.1 ∈ S.coordinateRoom} :=
-    S.coordinateRoom_open.preimage continuous_fst
-  have h2 : IsOpen {v : R3 × R3 | v.2 ∈ S.coordinateRoom} :=
-    S.coordinateRoom_open.preimage continuous_snd
-  have h3 : IsOpen {v : R3 × R3 | v.1 ≠ v.2} :=
-    isOpen_ne_fun continuous_fst continuous_snd
-  exact h1.inter (h2.inter h3)
 
 /-- Transport of the SAME-kernel joint theorem through one actual
 branch. The input kernel class is the separately smooth one; its first
@@ -733,49 +723,6 @@ theorem movingSphere_mem_dilatedOffDiagonal (S : KnownSideSourceData) (L : ℝ)
   rw [hinj, mem_sphere, dist_self] at hz
   norm_num at hz
 
-/-- COMPONENT, not the endpoint: the endpoint's full quantifier skeleton, the
-cover returned before the shrinking parameters, its first conjunct, and the
-room of BOTH required domain pieces inside the dilated off-diagonal. The
-mixed kernel itself is NOT produced here. -/
-theorem actual_mixed_kernel_parameter_room :
-    ∀ (S : KnownSideSourceData) (bound separation : ℝ), 0 < bound → 0 < separation →
-    ∃ L0 : ℝ, 0 < L0 ∧ ∀ L : ℝ, L0 ≤ L →
-    ∃ cover : NativeNormalCover S L,
-    ∃ p0 : ℕ, 2 ≤ p0 ∧ ∀ p : ℕ, p0 ≤ p →
-    ∃ eps0 : ℝ, 0 < eps0 ∧ eps0 ≤ 1 ∧
-    ∀ eps : ℝ, 0 < eps → eps ≤ eps0 →
-    ∃ R0 : ℝ, 0 < R0 ∧ ∀ Rstar : ℝ, 0 < Rstar → Rstar ≤ R0 →
-    ∃ lam0 : ℝ, 0 < lam0 ∧ lam0 ≤ cover.dilationCeiling ∧
-    ∀ lam : ℝ, 0 < lam → lam ≤ lam0 →
-    ∀ delta : ℝ, 0 < delta → delta ≤ 1 →
-    (∀ delta' ∈ Icc delta (1 : ℝ), ∀ y ∈ cylinder,
-      referenceRadius delta' Rstar p L y < cover.radiusCeiling) ∧
-    fixedSeparationSet bound separation ⊆ dilatedOffDiagonal S lam ∧
-    ∀ i, ∀ y ∈ cylinder ∩ (cover.packet i).centers, ∀ z ∈ sphere (0 : R3) 1,
-      (packetEndpoint S L (cover.packet i) lam y (referenceRadius delta Rstar p L y) z, y) ∈
-        dilatedOffDiagonal S lam := by
-  intro S bound separation _ hsep
-  refine ⟨1, one_pos, fun L hL => ?_⟩
-  obtain ⟨cover⟩ := normal_packet_cover_exists S L (by linarith)
-  refine ⟨cover, 2, le_rfl, fun p _ => ⟨1, one_pos, le_rfl, fun eps _ _ => ?_⟩⟩
-  obtain ⟨R0, hR0, hrad⟩ :=
-    exists_referenceRadius_lt L p cover.radiusCeiling cover.radius_positive
-  refine ⟨R0, hR0, fun Rstar hR hRle => ?_⟩
-  obtain ⟨lam1, hlam1, hroom⟩ := exists_dilation_room S bound
-  refine ⟨min lam1 cover.dilationCeiling, lt_min hlam1 cover.dilation_positive,
-    min_le_right _ _, fun lam hl hlle delta hd hd1 => ⟨?_, ?_, ?_⟩⟩
-  · intro d hdI y hy
-    exact hrad Rstar hR hRle d (hd.trans_le hdI.1) hdI.2 y hy
-  · exact fixedSeparation_subset_dilatedOffDiagonal S bound separation lam hsep
-      (fun x hx => hroom lam hl.le (hlle.trans (min_le_left _ _)) x
-        (hx.trans (le_max_left _ _)))
-  · rintro i y ⟨hyc, hyi⟩ z hz
-    exact movingSphere_mem_dilatedOffDiagonal S L cover i lam
-      ⟨hl.le, hlle.trans (min_le_right _ _)⟩ y hyi
-      (hroom lam hl.le (hlle.trans (min_le_left _ _)) y
-        ((norm_le_two_of_mem_cylinder hyc).trans (le_max_right _ _)))
-      _ (referenceRadius_pos delta Rstar p L y hd hR)
-      (hrad Rstar hR hRle delta hd hd1 y hyc) z hz
 
 /-! ### C3-D1: jet-evaluation CLMs on the closed native harmonic L² space
 

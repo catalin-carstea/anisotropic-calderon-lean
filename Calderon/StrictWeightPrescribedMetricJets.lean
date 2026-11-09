@@ -1,4 +1,5 @@
-import Calderon.StrictWeightMetricCondition
+import Calderon.CollaboratorUCPWeightOct17
+import Calderon.MetricHessianQuadratic
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM

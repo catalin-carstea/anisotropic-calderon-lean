@@ -1,5 +1,4 @@
 import Calderon.ActualPPWeakLower
-import Calderon.ClmInheritedStructureData
 import Mathlib.Tactic.LinearCombination
 import Calderon.ActualPPCoefficientCaps
 import Calderon.ActualHigherSAdjointFormation
@@ -65,9 +64,7 @@ private lemma transpose_six_term_row
     (Pc l) (Pc k) (Dl l) (Dl k) hSym (hP l) (hP k) UU (DU k)
   have hNative6 := ActualPPWeakLower.transpose_two_factors Q IH JL
     (Dc k) (Dc l) (Pl k) (Pl l) hSym (hReversePivot k) (hReversePivot l) UU (DU l)
-  try simp only [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+  try simp only []
       at hNative1 hNative2 hNative3 hNative4 hNative5 hNative6
   have h1 : Q (IH UU) (dDl l l (Pc k (DU k))) =
       Q (IH (DU k)) (Dl k (dPc l l UU)) := hNative1

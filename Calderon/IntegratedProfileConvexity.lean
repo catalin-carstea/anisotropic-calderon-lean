@@ -33,13 +33,6 @@ lemma referenceProfileWeightedFrameEnergy_nonneg (g : MatrixField) (hg : IsAdmis
   exact mul_nonneg (mul_nonneg (referenceDensityFamily_pos g hg L (lam,x)).le
     (inv_nonneg.mpr (Real.sqrt_nonneg _))) (Finset.sum_nonneg (fun i _ => fischerInner_self_nonneg _))
 
-lemma referenceProfileWeightedTraceSquare_nonneg (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (lam δ R L : ℝ) (p : ℕ) (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (k s : ℝ) :
-    0 ≤ referenceProfileWeightedTraceSquare g lam δ R L p b c k s := by
-  apply integral_nonneg
-  intro x
-  exact mul_nonneg (mul_nonneg (referenceDensityFamily_pos g hg L (lam,x)).le
-    (inv_nonneg.mpr (Real.sqrt_nonneg _))) (fischerInner_self_nonneg _)
 
 lemma referenceProfileTrace_convex_bound_global (g : MatrixField) (hg : IsAdmissibleMetric g)
     (K : Set R3) (hK : IsClosed K) (L lam δ R : ℝ) (hL : 0 < L) (hδ : 0 < δ) (hR : 0 < R)

@@ -237,38 +237,5 @@ theorem exists_actual_leading_full_output_reference_form (hL : 0 < L)
       _ ≤ CRef*eta*∫ x, referenceDensityFamily g L (q,x)*
           finiteCoreReferenceProfileEnergy hO hD g hg L q (actualReferenceBeta g L q dr Ar p x) F x := hn.2.2
 
-/-- The leading full-output contract uses Main’s actual endpoint existence and one fixed record. -/
-theorem exists_actual_leading_full_output_reference_form_of_trace_kernel (hL : 0 < L)
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ selectedRoom : ReferenceGaugeNormalReciprocalRoom g L Φ a
-      (Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ)),
-    ∃ data : FullEPhysicalEndpointRoom g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg,
-    ∀ g2 : MatrixField, ∀ hg2 : IsAdmissibleMetric g2,
-    ∃ CRef : ℝ, 0 < CRef ∧ ∃ etaG : ℝ, 0 < etaG ∧ etaG ≤ data.eta0 ∧
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ dr : ℝ, ∀ hdr : 0 < dr, dr ≤ 1 →
-      ∀ Ar : ℝ, ∀ hAr : 0 < Ar, ∀ p : ℕ, 1 ≤ p →
-      ∀ eta : ℝ, 0 ≤ eta → eta ≤ etaG →
-      ∀ K : Set R3, IsCompact K → K ⊆ ball y0 ρ →
-      ∀ F : smoothCompactFiniteSphereCore hO hD, tsupport F.val ⊆ K →
-      (∀ x ∈ K, 1 ≤ actualReferenceBeta g L q dr Ar p x) →
-      (∀ x ∈ K, referenceRadius dr Ar p L x*(actualReferenceBeta g L q dr Ar p x)^2 ≤ eta) →
-      ContDiff ℝ ∞ (actualLeadingSignedSecondOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F) ∧
-      tsupport (actualLeadingSignedSecondOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F) ⊆ tsupport F.val ∧
-      HasCompactSupport (actualLeadingSignedSecondOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F) ∧
-      (∀ x, JL (actualLeadingSignedSecondHalf g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F x) = actualLeadingSignedSecondNeg g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F x) ∧
-      (∀ x ∈ K, ∀ l k : Fin 3, physicalLeadingGainGraph
-        g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q l k x) ∧
-      Integrable (fun x => referenceDensityFamily g L (q,x)*⟪F.val x,actualLeadingSignedSecondOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F x⟫_ℝ) ∧
-      Integrable (fun x => referenceDensityFamily g L (q,x)*
-        finiteCoreReferenceProfileEnergy hO hD g hg L q (actualReferenceBeta g L q dr Ar p x) F x) ∧
-      |∫ x, referenceDensityFamily g L (q,x)*⟪F.val x,actualLeadingSignedSecondOut g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 dr Ar p q F x⟫_ℝ| ≤
-        CRef*eta*∫ x, referenceDensityFamily g L (q,x)*
-          finiteCoreReferenceProfileEnergy hO hD g hg L q (actualReferenceBeta g L q dr Ar p x) F x := by
-  obtain ⟨selectedRoom,⟨data⟩⟩ := exists_actual_fullE_physical_endpoint_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hL hreg hKernel
-  refine ⟨selectedRoom,data,?_⟩
-  intro g2 hg2
-  exact exists_actual_leading_full_output_reference_form
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hL hreg data g2 hg2
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualFullEGainedAssembly

@@ -35,12 +35,6 @@ lemma hasCoreScalarExpansionBound_mono {ι : Type*} [Fintype ι]
   obtain ⟨c,hc,he,hb⟩ := h
   exact ⟨c,hc,he,hb.trans hCD⟩
 
-lemma hasCoreScalarExpansionBound_combination {ι : Type*} [Fintype ι]
-    (T : ι → Module.End ℝ (smoothCompactFiniteSphereCore hO hD))
-    (c : ι → R3 → ℝ) (hc : ∀ i, ContDiff ℝ ∞ (c i)) (x : R3) :
-    HasCoreScalarExpansionBound hO hD T (coreScalarCombination hO hD T c hc) x
-      (∑ i, |c i x|) := by
-  exact ⟨c,hc,rfl,le_rfl⟩
 
 lemma hasCoreScalarExpansionBound_zero {ι : Type*} [Fintype ι]
     (T : ι → Module.End ℝ (smoothCompactFiniteSphereCore hO hD)) (x : R3) :

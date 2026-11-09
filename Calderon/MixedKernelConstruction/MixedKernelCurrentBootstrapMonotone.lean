@@ -41,15 +41,6 @@ theorem nativeGlobalEnergy_antitone_delta
   unfold nativeGlobalEnergy
   nlinarith only [hSq]
 
-/-- Positive sides are nested in the SAME actual open normal image, with no interior-cylinder substitution. -/
-theorem native_positive_energy_side_mono_delta
-    (S : KnownSideSourceData) (L : ℝ) (C : NativeNormalCover S L)
-    (lam R delta delta' Rstar : ℝ) (p : ℕ)
-    (hd : 0<delta) (hle : delta ≤ delta') (hR : 0<Rstar) :
-    {q | q ∈ nativeNormalImage S L C lam R ∧ 0<nativeGlobalEnergy S L C lam R delta' Rstar p q}⊆
-      {q | q ∈ nativeNormalImage S L C lam R ∧ 0<nativeGlobalEnergy S L C lam R delta Rstar p q} := by
-  intro q hq
-  exact ⟨hq.1,hq.2.trans_le (nativeGlobalEnergy_antitone_delta S L C lam R delta delta' Rstar p q hd hle hR)⟩
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

@@ -86,13 +86,5 @@ theorem strongDirichletOperator_inverse_eq :
     (strongDirichletOperator_comp_solution hcalc hreg s F hsmooth ha hm hcoeff)
     (strongDirichletSolution_comp_operator hcalc hreg s F hsmooth ha hm hcoeff)
 
-theorem norm_strongDirichletOperator_inverse_le :
-    ‖(strongDirichletOperator hcalc s F).inverse‖ ≤
-      unitBallStrongSolutionBound hreg s hsmooth ha hcoeff := by
-  rw [strongDirichletOperator_inverse_eq hcalc hreg s F hsmooth ha hm hcoeff]
-  apply ContinuousLinearMap.opNorm_le_bound _
-    (unitBallStrongSolutionBound_nonneg hreg s hsmooth ha hcoeff)
-  intro f
-  exact norm_unitBallStrongSolution_le hreg s hsmooth ha hm hcoeff f
 
 end OAI.AnisotropicCalderon.DirichletFamily

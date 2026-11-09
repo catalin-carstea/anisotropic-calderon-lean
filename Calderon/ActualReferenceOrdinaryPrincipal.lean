@@ -11,7 +11,7 @@ open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity SpectralWe
   AngularShiftGraph BoundedAngularShift SmoothSphereFields SmoothAngularApplication
   SmoothAmbientAngularCasimir AmbientAngularShift SmoothMetricFrame MovingFrameConnection
   AmbientReferenceRaising AmbientReferenceCovariantCore ActualReferenceParallelRaising
-  ActualReferenceScaledRaisingTransport ActualReferenceModelTrace ActualReferenceDecomposition
+   ActualReferenceModelTrace ActualReferenceDecomposition
   ActualPhysicalPureAngular ActualPhysicalPureReferenceCancellation
   ActualPhysicalMixedReferenceCancellation ActualPhysicalMixedNative ActualPhysicalMixedFirst
   ActualPhysicalMixedProfile ActualPhysicalMixedConnection ActualHorizontalNormBridge
@@ -539,19 +539,6 @@ lemma contDiff_referenceWeightedFirstBaseTrace
       (contDiff_physicalMixedQFrameCoefficient g hg L lam h hh a b).smul
         (contDiff_referenceCovectorFirstBaseField hO hD g hg L lam δ R p hδ hR a b G hG))
 
-lemma integrable_referenceWeightedFirstBaseTrace_density_pair
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H)
-    (K : Set R3) (hK : IsCompact K) (hzH : ∀ x ∉ K, ∀ theta : UnitSphere, H (x,theta.val)=0) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG x,ambientSphereL2 H hH x⟫_ℝ) := by
-  exact integrable_density_pair_of_contDiff g hg L lam _ (ambientSphereL2 H hH)
-    (contDiff_referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p hδ hR h hh G hG)
-    (contDiff_ambientSphereL2 H hH) (hasCompactSupport_ambientSphereL2 H hH K hK hzH)
 
 lemma contDiff_referenceWeightedZeroBaseTrace
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -567,37 +554,6 @@ lemma contDiff_referenceWeightedZeroBaseTrace
       (contDiff_physicalMixedQFrameCoefficient g hg L lam h hh a b).smul
         (contDiff_referenceCovectorZeroBaseField hO hD g hg L lam δ R p hδ hR a b G hG))
 
-lemma integrable_referenceWeightedZeroBaseTrace_density_pair
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H)
-    (K : Set R3) (hK : IsCompact K) (hzH : ∀ x ∉ K, ∀ theta : UnitSphere, H (x,theta.val)=0) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG x,ambientSphereL2 H hH x⟫_ℝ) := by
-  exact integrable_density_pair_of_contDiff g hg L lam _ (ambientSphereL2 H hH)
-    (contDiff_referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p hδ hR h hh G hG)
-    (contDiff_ambientSphereL2 H hH) (hasCompactSupport_ambientSphereL2 H hH K hK hzH)
 
-theorem referenceModelTrace_ordinary_decomposition
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField)
-    (x : R3) (hsymm : ∀ i j, h x i j = h x j i)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    referenceModelTrace hF hO hD g hg L lam δ R p h G hG x =
-      (2 : ℝ) • referenceAllModeRaising hF hO hD g hg L lam
-        (fun y => Real.log (referenceRadius δ R p L y)) G hG x +
-      scalarSecondBase coordinateDirection (actualPrincipalMatrix g L lam δ R p h) (ambientSphereL2 G hG) x +
-      referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG x +
-      referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG x +
-      physicalMixedNativeRaising hF hO hD g hg L lam δ R p h G hG x +
-      physicalPureAngularRaising hF hO hD g L lam δ R p h G hG x := by
-  rw [referenceModelTrace_decomposition hF hO hD g hg L lam δ R p hδ hR h x hsymm G hG,
-    referenceWeightedCovectorTrace_ordinary_decomposition hO hD g hg L lam δ R p hδ hR h G hG x]
-  abel
 
 end OAI.AnisotropicCalderon.ActualReferenceOrdinaryPrincipal

@@ -1,5 +1,6 @@
 import Calderon.ActualReferenceBetaRadiusScale
-import Calderon.ActualKernelBetaRadiusProfile
+import Calderon.ActualMixedKernelGlobalSurfaceExtension
+import Calderon.ActualMixedKernelNativeH3Datum
 set_option autoImplicit false
 noncomputable section
 open Set Metric

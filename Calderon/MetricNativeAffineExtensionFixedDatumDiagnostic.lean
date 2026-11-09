@@ -1,4 +1,4 @@
-import Calderon.MetricNativeAffineExtensionSmoothDatumDiagnostic
+import Calderon.MetricNativeAffineExtensionContinuityDiagnostic
 import Calderon.NativeAffineForcingZero
 import Calderon.NativeAffineCorrectionZero
 

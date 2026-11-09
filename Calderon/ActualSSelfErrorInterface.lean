@@ -188,38 +188,5 @@ theorem exists_uniform_model_S_s_self_error_interface
       dr Ar p hdr hAr q CS CE eta F hC.1 hDecomp hTF
 
 -- L4: algebra only; the two named analytic bounds are hypotheses.
-lemma model_S_remaining_bound_of_named_TZS_and_ULS_bounds
-    (dr Ar : ℝ) (p : ℕ) (hdr : 0 < dr) (hAr : 0 < Ar) (q : ℝ)
-    (CS CE CTZS CULS eta : ℝ) (F : FC)
-    (hP : PCon CS eta dr Ar p hdr hAr q F)
-    (hDec : Dec dr Ar p hdr hAr q CE eta F)
-    (hTF : ∀ x ∈ tsupport F.val,(Tq dr Ar p q) x ∈ ParamRoom data.δ)
-    (hTZS : |4*(∫ x,referenceDensityFamily g L (q,x)*
-      (⟪((TT dr Ar p hdr hAr q) F).val x,(SO dr Ar p hdr hAr q) F x⟫_ℝ-
-       ⟪(((TD dr Ar p hdr hAr q) F)+((ZZ dr Ar p hdr hAr q) F)).val x,
-         (SD dr Ar p hdr hAr q) F x⟫_ℝ))| ≤
-      CTZS*eta*(∫ x,ED dr Ar p q F x))
-    (hULS : |2*(∫ x,referenceDensityFamily g L (q,x)*Lo dr Ar p hdr hAr q F x)| ≤
-      CULS*eta*(∫ x,ED dr Ar p q F x)) :
-    |∫ x,referenceDensityFamily g L (q,x)*Rem dr Ar p hdr hAr q F x| ≤
-      (CS+CTZS+CULS)*eta*(∫ x,ED dr Ar p q F x) := by
-  have hIdentity := integral_model_S_remaining_eq_original_s_self
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data g2 hg2
-    dr Ar p hdr hAr q CS CE eta F hP hDec hTF
-  rcases hP with ⟨_h01,_h02,_h03,_h04,_h05,_h06,_h07,_h08,_h09,_h10,_h11,_h12,
-    _h13,_h14,_h15,_h16,_h17,_h18,_h19,_h20,_h21,_h22,_h23,_h24,_h25,_h26,hSBound⟩
-  rw [hIdentity]
-  calc
-    _ ≤ |RS dr Ar p hdr hAr q F|+
-        |4*(∫ x,referenceDensityFamily g L (q,x)*
-          (⟪((TT dr Ar p hdr hAr q) F).val x,(SO dr Ar p hdr hAr q) F x⟫_ℝ-
-           ⟪(((TD dr Ar p hdr hAr q) F)+((ZZ dr Ar p hdr hAr q) F)).val x,
-             (SD dr Ar p hdr hAr q) F x⟫_ℝ))|+
-        |2*(∫ x,referenceDensityFamily g L (q,x)*Lo dr Ar p hdr hAr q F x)| :=
-      (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) (le_refl _))
-    _ ≤ CS*eta*(∫ x,ED dr Ar p q F x)+
-        CTZS*eta*(∫ x,ED dr Ar p q F x)+CULS*eta*(∫ x,ED dr Ar p q F x) :=
-      add_le_add (add_le_add hSBound hTZS) hULS
-    _ = _ := by ring
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualSSelfErrorInterface

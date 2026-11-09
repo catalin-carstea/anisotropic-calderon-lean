@@ -216,31 +216,6 @@ theorem exists_actual_first_coefficients_uniform_bound (hreg : FixedDirichletReg
     fun l => (hC l).trans
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hf0) (sq_nonneg r))⟩
 
-/-- SAME K with the original physical beta/radius substitution; a coefficient
-estimate, not a signed norm bound or L2 output estimate. -/
-theorem exists_actual_first_coordinate_small_profile_bound (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (W : CoeffRoom δ0) (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, Jac z)
-    (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ δr Ar : ℝ, ∀ p : ℕ, ∀ hδr : 0 < δr, ∀ hAr : 0 < Ar,
-      ∀ q : ℝ, q ∈ Icc (0 : ℝ) 1 → ∀ x : R3, (Tq δr Ar p q) x ∈ ParamRoom δ →
-      ∀ η : ℝ, 0 ≤ η → η ≤ 1 → 1 ≤ actualReferenceBeta g L q δr Ar p x →
-      referenceRadius δr Ar p L x*(actualReferenceBeta g L q δr Ar p x)^2 ≤ η →
-      ∀ l : Fin 3, actualReferenceBeta g L q δr Ar p x*‖BC g2 δr Ar p q x l‖ ≤ K*η := by
-  obtain ⟨K,hK,hcap⟩ := exists_actual_first_coefficients_uniform_bound g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac g2 hg2
-  refine ⟨K,hK,?_⟩
-  intro δr Ar p hδr hAr q hq x hx η hη0 hη1 hβ hsmall l
-  let β := actualReferenceBeta g L q δr Ar p x
-  let r := referenceRadius δr Ar p L x
-  have hr0 : 0 ≤ r := le_of_lt (referenceRadius_pos δr Ar p L x hδr hAr)
-  have hb0 : 0 ≤ β := le_trans zero_le_one hβ
-  have hs := beta_mul_radius_sq_le r β η hr0 hβ hη0 hη1 hsmall
-  have hc := (hcap δr Ar p hδr hAr q hq x hx).2 l
-  calc
-    β*‖BC g2 δr Ar p q x l‖ ≤ β*(K*r^2) := mul_le_mul_of_nonneg_left hc hb0
-    _ = K*(β*r^2) := by ring
-    _ ≤ K*η := mul_le_mul_of_nonneg_left hs hK
 
 end Actual
 

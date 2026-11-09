@@ -64,19 +64,5 @@ lemma densityWeightedDivergence_eq_metricHessian_trace_local (g : MatrixField) (
     (densityInverse_connection_contraction_local g x hg hp hs)
 
 
-lemma densityWeightedDivergence_eq_metricHessian_trace_on_open
-    (g : MatrixField) (f : R3 → ℝ) (Y : Set R3) (hY : IsOpen Y) (x : R3) (hx : x ∈ Y)
-    (hg : ∀ i j, DifferentiableAt ℝ (fun y => g y i j) x)
-    (hp : ∀ y ∈ Y, (g y).PosDef) (hf : DifferentiableAt ℝ (fderiv ℝ f) x) :
-    AngularPolynomial.densityWeightedDivergence (EuclideanSpace.basisFun (Fin 3) ℝ)
-      (vol g) (fun y => MetricOperator.matrixOperatorMap ((g y)⁻¹) (gradient f y)) x =
-    vol g x * ∑ i : Fin 3, ∑ j : Fin 3, (g x)⁻¹ i j *
-      RadiusProfile.coordinateHessian f
-        (fun X Y => ConnectionError.coordinateConnectionField
-          (ConnectionError.inverseMetricField (MetricOperator.metricOperatorField g))
-          (MetricOperator.metricOperatorField g) x X Y) x (coordinateVector i) (coordinateVector j) := by
-  apply densityWeightedDivergence_eq_metricHessian_trace_local g f x hg (hp x hx) _ hf
-  filter_upwards [hY.mem_nhds hx] with y hy
-  exact (hp y hy).isHermitian
 
 end OAI.AnisotropicCalderon.MetricVolume

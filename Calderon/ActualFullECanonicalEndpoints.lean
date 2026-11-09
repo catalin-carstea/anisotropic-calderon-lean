@@ -1,6 +1,7 @@
 import Calderon.ActualMovingAdjointPiDecomposition
 import Calderon.ActualNativeZeroCoordinateCovariantTransport
-import Calderon.ActualAngularPiMixedLowInstantiationDraft
+import Calderon.ActualAngularMixedEndpointPrimitives
+import Calderon.ActualAngularPiMixedLowDraft
 import Calderon.ActualJacobiCommonSupportMultiplierGerms
 import Calderon.ActualFirstCorrectionParameterJets
 import Calderon.ActualFirstCorrectionSobolevFamilies
@@ -148,16 +149,6 @@ attribute [local irreducible] referenceHighAdjointMovingDifferenceQuotient
   loweringHigh loweringLow raisingHigh raisingLow
   adjointHighRemainder adjointHalfRemainder sharpRemainder lowerSharpRemainder
 
-/-- Canonicalization uses the local zero-family germ, not a pointwise derivative assumption. -/
-theorem zeroCoordinate_germ_eq_raisingHigh
-    (hreg : FixedDirichletRegularity) (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1)
-    (y : R3) (hy : ‖y-y0‖ < ρ) (j : Fin 3) :
-    (fun x : R3 => referenceHighAdjointCoordinateBoundaryFamily
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,(x,0)) j) =ᶠ[𝓝 y]
-      (fun _ => raisingHigh hF hO hD j) := by
-  have h := referenceHighAdjointCoordinateBoundaryFamily_zero_eventually_eq_angularTranspose
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 hreg q hq y hy j
-  simpa only [sphereSobolevAngularCoordinateTransposeL, raisingHigh] using h
 
 /-- Literal current-profile E equals the canonical full first-order word. -/
 theorem movingDifferenceQuotient_eq_canonicalHigh
@@ -234,14 +225,6 @@ private lemma zeroCorrection_high_half (i : Fin 3) (p : Pphys) (u : Hi) :
     (fun j z => sphereSobolevInclusionL_linearCoordinateMul hF hO hD (3/2 : ℝ) (1/2 : ℝ) (by norm_num) (EuclideanSpace.single j (1 : ℝ)) z)
     (fun j z => actualJacobi_high_half g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i j p z) u
 
-private lemma zeroCorrection_half_negative (i : Fin 3) (p : Pphys) (v : Half) :
-    JL (ZL i p v) = ZN i p (JL v) := by
-  exact finiteTriple_compat JL p.2.2
-    (fun _j : Fin 3 => Dr (1/2 : ℝ) p) (fun j => Ml j) (fun j : Fin 3 => NL i j p)
-    (fun _j : Fin 3 => Dr (-(1/2 : ℝ)) p) (fun j => Mn j) (fun j : Fin 3 => NN i j p)
-    (fun _j z => sphereSobolevInclusionL_radialDriftAdjoint hF hO hD (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num) (referenceCenterDrift g L p.1 p.2.1) z)
-    (fun j z => sphereSobolevInclusionL_linearCoordinateMul hF hO hD (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num) (EuclideanSpace.single j (1 : ℝ)) z)
-    (fun j z => actualJacobi_half_negative g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i j p z) v
 
 private lemma zeroReverse_high_half (i : Fin 3) (p : Pphys) (u : Hi) :
     IH (zH i p u) = zL i p (IH u) := by
@@ -525,17 +508,6 @@ theorem zeroReverseEHigh_graph
   change JL ((zLi.comp EHi-EHi.comp zHi) u)=zNi (ELo (IH u))-ELo (zLi (IH u))
   exact orderedZeroReverse_graph IH JL EHi ELo zHi zLi zNi hE hZ hH u
 
-/-- Both H0/E norm estimates are ordinary products of their own endpoint norms. -/
-theorem zeroReverseE_norm_bounds (i j : Fin 3) (t : Tpar) :
-    ‖zeroReverseEHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i j t‖ ≤
-      ‖zL i t.1‖*‖EH j t‖ + ‖EH j t‖*‖zH i t.1‖ ∧
-    ‖zeroReverseELow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i j t‖ ≤
-      ‖zN i t.1‖*‖EL j t‖ + ‖EL j t‖*‖zL i t.1‖ := by
-  constructor
-  · change ‖(zL i t.1).comp (EH j t)-(EH j t).comp (zH i t.1)‖ ≤ _
-    exact norm_orderedZeroRow_le (zL i t.1) (EH j t) (zH i t.1)
-  · change ‖(zN i t.1).comp (EL j t)-(EL j t).comp (zL i t.1)‖ ≤ _
-    exact norm_orderedZeroRow_le (zN i t.1) (EL j t) (zL i t.1)
 
 /-- Actual original Pi and actual Jacobi germs sharing one physical room.
 The support witnesses are retained for subsequent gained finite assembly. -/

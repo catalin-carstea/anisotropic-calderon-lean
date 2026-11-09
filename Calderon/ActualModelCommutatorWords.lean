@@ -138,26 +138,6 @@ def zeroBaseWords (d H : Fin 3 → A) (H0 : A) (a : Fin 3 → Fin 3 → A)
   (∑ i : Fin 3, B i*coefficientDerivative (d i) H0) +
   (∑ l : Fin 3, H l*coefficientDerivative (d l) C) + commutator H0 C
 
-/-- Full three-dimensional coefficient words. In an invariant raw smooth
-operator domain, coefficientDerivative is the actual base coefficient derivative. -/
-theorem first_second_order_commutator_words
-    (d H : Fin 3 → A) (H0 : A) (a : Fin 3 → Fin 3 → A) (B : Fin 3 → A) (C : A)
-    (hd : ∀ i j, Commute (d i) (d j))
-    (hHa : ∀ l i j, Commute (H l) (a i j))
-    (hH0a : ∀ i j, Commute H0 (a i j)) :
-    commutator (modelFirstOrder d H H0) (modelSecondOrder d a B C) =
-      secondBaseWords d H a B + firstBaseWords d H H0 a B C +
-        zeroBaseWords d H H0 a B C := by
-  have hfs (l i j : Fin 3) := commutator_first_second (d l) (d i) (d j) (H l) (a i j)
-    (hHa l i j) (hd l i) (hd l j)
-  have hzs (i j : Fin 3) := commutator_zero_second (d i) (d j) H0 (a i j) (hH0a i j)
-  have hff (l i : Fin 3) := commutator_first_first (d l) (d i) (H l) (B i) (hd l i)
-  simp only [modelFirstOrder,modelSecondOrder,commutator_add_left,commutator_add_right,
-    commutator_sum_left,commutator_sum_right]
-  simp_rw [hfs,hzs,hff,commutator_zero_first,commutator_first_zero]
-  simp only [secondBaseWords,firstBaseWords,zeroBaseWords,Finset.sum_add_distrib,
-    Finset.sum_sub_distrib,Finset.sum_neg_distrib,neg_mul,Fin.sum_univ_three]
-  abel
 
 /-- Exact ordered Leibniz expansion of the UZ term, before taking adjoints. -/
 lemma second_coefficient_right_product_words (di dj a Z : A) :

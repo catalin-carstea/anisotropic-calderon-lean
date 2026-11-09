@@ -1,5 +1,4 @@
-import Calderon.UnitBallEnergyEquality
-import Calderon.CoerciveBilinearUniqueness
+import Calderon.UnitBallEnergyEvaluation
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10

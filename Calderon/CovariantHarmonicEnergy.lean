@@ -23,11 +23,6 @@ lemma finitePolynomialSphereMap_apply (b : ι → MvPolynomial (Fin 3) ℝ)
     finitePolynomialSphereMap b (c x) = polynomialSphereL2 (finitePolynomialField b c x) := by
   simp [finitePolynomialSphereMap,finitePolynomialField,map_sum,map_smul]
 
-lemma contDiff_polynomialSphereL2_finite (b : ι → MvPolynomial (Fin 3) ℝ)
-    (c : R3 → ι → ℝ) (hc : ContDiff ℝ ∞ c) :
-    ContDiff ℝ ∞ (fun x => polynomialSphereL2 (finitePolynomialField b c x)) := by
-  simpa only [Function.comp_def,finitePolynomialSphereMap_apply] using
-    (finitePolynomialSphereMap b).contDiff.comp hc
 
 lemma fderiv_polynomialSphereL2_finite (b : ι → MvPolynomial (Fin 3) ℝ)
     (c : R3 → ι → ℝ) (hc : ContDiff ℝ ∞ c) (x X : R3) :

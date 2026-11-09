@@ -1,12 +1,9 @@
 import Calderon.ActualAdjointSmoothMultiplierExtendedCenterJointGainTransferJointRegularity
 import Calderon.CompactWithinJetBounds
-import Calderon.ActualAdjointSmoothMultiplierHalfSignedTaylorGraphTransferJointRegularity
 import Calderon.ActualAdjointHighCommonSupportSecondTaylorSmoothnessTransferJointRegularity
 import Calderon.SphereSobolevBalancedDualInterpolationLinear
 import Calderon.SphereSobolevBalancedDualInterpolationValueBound
-import Calderon.SphereSobolevBalancedDualEndpointStructure
 import Calderon.SphereSobolevBesselOrderCompatibility
-import Calderon.SmoothKernelCodomainStructureTransport
 import Calderon.CollaboratorUnitBallValueTraceKernelOct17
 import Calderon.CompactInverseDerivativeBounds
 import Calderon.CoefficientFirstJetsCommonSupport
@@ -21,7 +18,6 @@ namespace OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 open EnergyBridge ConnectionError SphereHarmonic
 open NativeThreeHalfCoefficientMultiplier NativeCoefficientBoundaryMultiplier
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
-open OAI.AnisotropicCalderon.SmoothKernelCodomainStructureTransport
 
 variable {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
   [FiniteDimensional ℝ T]

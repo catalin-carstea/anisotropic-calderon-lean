@@ -1,5 +1,4 @@
 import Calderon.CoerciveSolutionScalarEstimate
-import Calderon.ScalarStabilityCurveHeader
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
 noncomputable section

@@ -1,7 +1,4 @@
 import Calderon.RadiusTwoNativeSourceFoundation
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 /-! EXPANSION.json precedes this actual fixed-native energy constructor normalization probe. -/
 set_option autoImplicit false
@@ -20,15 +17,6 @@ def radiusTwoMetricEnergyL0Normalized (g : MatrixField) (hg : IsAdmissibleMetric
     (memLp_radiusTwoMetricEnergyIntegrand g hg)
   try dsimp only [TauCeti.PDE.instSeminormedAddCommGroupW1p,
     TauCeti.PDE.instNormedSpaceW1p] at hE
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq] at hE
   exact hE
 
 end OAI.AnisotropicCalderon.ExteriorSource

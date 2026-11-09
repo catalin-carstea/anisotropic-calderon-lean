@@ -93,9 +93,5 @@ lemma positiveHarmonic_orthogonal_eq_constants (hO : OrthogonalSphereHarmonics)
     rintro u (rfl : u = _)
     exact sphereConstant_mem_positiveHarmonic_orthogonal hO
 
-lemma positiveHarmonicClosure_eq_meanZero (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) : positiveHarmonicSpan.topologicalClosure = meanZeroSphere := by
-  rw [← positiveHarmonicSpan.orthogonal_orthogonal_eq_closure,
-    positiveHarmonic_orthogonal_eq_constants hO hD,sphereConstantSpan_orthogonal_eq]
 
 end OAI.AnisotropicCalderon.SphereHarmonic

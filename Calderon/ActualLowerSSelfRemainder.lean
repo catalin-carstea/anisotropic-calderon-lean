@@ -485,19 +485,5 @@ theorem exists_original_lower_s_self_remainder (hL : 0 < L)
       (∫ x,referenceDensityFamily g L (q,x)*DR dr Ar p q F x)) hMixedEquality
   exact hExpanded.trans hReplace
 
-/-- The original whole signed physical integral is its leading integral plus
-its exact original lower S-self remainder, with the same retained packet. -/
-lemma integral_originalSignedNormDensity_eq_leading_add_remainder
-    (dr Ar : ℝ) (p : ℕ) (hdr : 0 < dr) (hAr : 0 < Ar) (q : ℝ)
-    (F : smoothCompactFiniteSphereCore hO hD) :
-    (∫ x,referenceDensityFamily g L (q,x)*
-      originalSignedNormDensity g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        Room hreg data g2 dr Ar p hdr hAr q F x) =
-    (∫ x,originalLeadingDensity g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      Room hreg data g2 dr Ar p q F x) +
-    originalLowerSSelfRemainder g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      Room hreg data g2 dr Ar p hdr hAr q F := by
-  unfold originalLowerSSelfRemainder
-  ring
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerSSelfRemainder

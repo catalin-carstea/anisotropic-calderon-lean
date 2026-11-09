@@ -8,8 +8,6 @@ namespace OAI.AnisotropicCalderon.MetricVolume
 def inverseMatrixDerivative (M : Mat) : Mat →L[ℝ] Mat :=
   -ContinuousLinearMap.mulLeftRight ℝ Mat M⁻¹ M⁻¹
 
-lemma inverseMatrixDerivative_apply (M H : Mat) :
-    inverseMatrixDerivative M H = -(M⁻¹ * H * M⁻¹) := rfl
 
 lemma hasFDerivAt_inverseMatrix_of_isUnit (M : Mat) (hM : IsUnit M) :
     HasFDerivAt (fun Y : Mat => Y⁻¹) (inverseMatrixDerivative M) M := by
@@ -31,13 +29,6 @@ lemma hasFDerivAt_inverseMetric_matrix (g : MatrixField) (x : R3)
   (hasFDerivAt_inverseMatrix_of_isUnit (g x) hp.isUnit).comp x
     (hasFDerivAt_matrixField_of_entries g x hg)
 
-lemma fderiv_inverseMetric_matrix_apply (g : MatrixField) (x V : R3)
-    (hg : ∀ i j, DifferentiableAt ℝ (fun y => g y i j) x)
-    (hp : (g x).PosDef) :
-    fderiv ℝ (fun y => (g y)⁻¹) x V =
-      -((g x)⁻¹ * matrixFieldDerivative g x V * (g x)⁻¹) := by
-  rw [(hasFDerivAt_inverseMetric_matrix g x hg hp).fderiv]
-  rfl
 
 lemma fderiv_inverseMetric_entry_apply (g : MatrixField) (x V : R3)
     (hg : ∀ i j, DifferentiableAt ℝ (fun y => g y i j) x)

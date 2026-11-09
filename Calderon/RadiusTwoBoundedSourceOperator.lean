@@ -19,12 +19,6 @@ def radiusTwoForcingL : RadiusTwoL2 →L[ℝ] StrongDual ℝ RadiusTwoH1Zero :=
     (ContinuousLinearMap.id ℝ RadiusTwoL2)
     (TauCeti.W1p0.valueL (mu := (volume : Measure R3)) (Omega := radiusTwoOpens) (p := 2))
 
-theorem radiusTwoForcingL_apply (f : RadiusTwoL2) :
-    radiusTwoForcingL f = TauCeti.PDE.dirichletForcing f := by
-  ext v
-  simp only [radiusTwoForcingL,ContinuousLinearMap.bilinearComp_apply,
-    ContinuousLinearMap.id_apply,innerSL_apply_apply,TauCeti.W1p0.valueL_apply,
-    TauCeti.PDE.dirichletForcing_apply]
 
 def radiusTwoSourceSolutionL (g : MatrixField) (hg : IsAdmissibleMetric g) :
     RadiusTwoL2 →L[ℝ] RadiusTwoH1Zero :=

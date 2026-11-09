@@ -44,27 +44,7 @@ theorem referenceLowerHorizontalAction_constantOne
     ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
     sphereSobolevRotationL_constantOne,smul_zero,Finset.sum_const_zero,add_zero]
 
-theorem referenceHighWeightedHorizontalAction_constantOne
-    (g : MatrixField) (L q : ℝ) (R : R3 → ℝ) (y : R3) (i : Fin 3) :
-    referenceHighWeightedHorizontalAction g L q R
-      (fun _ => sphereSobolevConstantOne (3/2:ℝ)) y i = 0 := by
-  simp only [referenceHighWeightedHorizontalAction,referenceHighHorizontalAction_constantOne,
-    sphereSobolevShiftedDegreeL_constantOne,smul_zero,add_zero]
 
-theorem referenceLowerWeightedHorizontalAction_constantOne
-    (g : MatrixField) (L q : ℝ) (R : R3 → ℝ) (y : R3) (i : Fin 3) :
-    referenceLowerWeightedHorizontalAction g L q R
-      (fun _ => sphereSobolevConstantOne (1/2:ℝ)) y i = 0 := by
-  simp only [referenceLowerWeightedHorizontalAction,referenceLowerHorizontalAction_constantOne,
-    sphereSobolevShiftedDegreeL_constantOne,smul_zero,add_zero]
 
-theorem referenceLowerWeightedHorizontalAction_zero
-    (g : MatrixField) (L q : ℝ) (R : R3 → ℝ) (y : R3) (i : Fin 3) :
-    referenceLowerWeightedHorizontalAction g L q R
-      (fun _ => (0 : SphereSobolev (1/2:ℝ))) y i = 0 := by
-  simp only [referenceLowerWeightedHorizontalAction,referenceLowerHorizontalAction,
-    referenceLowerHorizontalAngularL,fderiv_const_apply,ContinuousLinearMap.zero_apply,
-    map_zero,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,
-    smul_zero,Finset.sum_const_zero,add_zero]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

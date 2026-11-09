@@ -2,8 +2,6 @@ import Calderon.NativeH2OrthogonalPullbackExistence
 import Calderon.NativeHalfTraceOrthogonalPullback
 import Calderon.NativeFullHalfRadialTrace
 import Calderon.SphereSobolevCoordinateOrthogonalCovariance
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -44,16 +42,6 @@ lemma nativeHalfTrace_coordinateDerivative_nativeH2OrthogonalPullback
             (TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 i U))) := by
   have hg := continuousLinearMap_fin3_sum_smul_apply
     (V := BallH1) (W := SphereSobolev (1/2 : ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hg
   have hsum := hg (nativeHalfTraceL hF hO hD τ0)
     (fun i : Fin 3 => (e (EuclideanSpace.single j 1)) i)
     (fun i : Fin 3 => nativeH1OrthogonalPullback e

@@ -315,19 +315,6 @@ private lemma combine_graph_rooms {D U G : Type*} {A B C : D → Prop} {Q : D �
   rcases hU with ⟨u,hp,ht⟩
   exact f d u g ha hb hc hq hp ht
 
-theorem exists_commonRoom_actual_raisingE_high_graph
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-      ∀ i j : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u : Hi,
-        JL (CAE hreg δ0 W i j t u) = AL i (EH j t u) - EL j t (AH i u) := by
-  have hA := exists_raising_coordinate_graph_room
-    hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0 hreg hKernel
-  have hU := exists_raising_multiplier_graph_room
-    hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0 hreg hKernel δ0 hδ0 W
-  exact combine_graph_rooms hA hU (fun dA dU G hdA hdAρ hRoomA hGG hdU hUG =>
-    exists_raisingE_graph_on_given_rooms hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-      hreg δ0 hδ0 W dA dU hdA hdAρ hdU hRoomA G hGG hUG)
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualRaisingEHighGainedEndpoints

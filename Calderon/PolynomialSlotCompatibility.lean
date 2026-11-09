@@ -83,14 +83,5 @@ theorem referenceCovectorPolynomialDerivative_partial (g : MatrixField) (L lam :
     finitePolynomialField_partial,finitePolynomialFieldDerivative_partial,map_add]
   linear_combination h
 
-theorem referenceCovectorPolynomialDerivative_multiplication (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (x V : R3) (i : Fin 3) :
-    referenceCovectorPolynomialDerivative g L lam (fun j a => X a * b j) c x V i =
-      X i * referenceCovariantPolynomialDerivative g L lam b c x V := by
-  have h := referenceFrameAngularPolynomial_multiplication_commutator g hg L lam x V (finitePolynomialField b c x) i
-  simp only [referenceCovectorPolynomialDerivative,referenceCovariantPolynomialDerivative,
-    finitePolynomialField_multiplication,finitePolynomialFieldDerivative_multiplication,mul_add]
-  linear_combination h
 
 end OAI.AnisotropicCalderon.PolynomialSlotCompatibility

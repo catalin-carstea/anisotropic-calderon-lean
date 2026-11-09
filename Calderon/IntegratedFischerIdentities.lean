@@ -663,44 +663,7 @@ theorem exists_referenceIntegratedFullCovectorCurvature_uniform_bound (g : Matri
       integral_mono hE.abs (hU.const_mul _) hp
     _ = _ := integral_const_mul _ _
 
-theorem referenceLoweredWeighted_first_normalized_identity (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (b : ι → MvPolynomial (Fin 3) ℝ)
-    (c : R3 → ι → ℝ) (f : R3 → ℝ) (k : ℕ)
-    (hc : ContDiff ℝ ∞ c) (hf : ContDiff ℝ ∞ f) (hcompact : HasCompactSupport c) :
-    referenceLoweredWeightedCrossEnergy g L lam b c f k 1 / sphereNormalization 3 k =
-      referenceLoweredWeightedTraceSquare g L lam b c f k (-1) / sphereNormalization 3 k -
-      referenceLoweredHessianEnergy g L lam b c f k / sphereNormalization 3 k +
-      referenceIntegratedFullCovectorCurvature g L lam b c / sphereNormalization 3 k := by
-  rw [referenceLoweredWeighted_first_integrated_identity g hg L lam b c f k hc hf hcompact]
-  ring
 
-theorem referenceLoweredWeighted_second_normalized_inequality (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (k : ℕ) (hk : 1 ≤ k)
-    (b : ι → MvPolynomial (Fin 3) ℝ) (hb : ∀ a, b a ∈ harmonicHomogeneous k)
-    (c : R3 → ι → ℝ) (f : R3 → ℝ)
-    (hc : ContDiff ℝ ∞ c) (hf : ContDiff ℝ ∞ f) (hcompact : HasCompactSupport c) :
-    referenceLoweredWeightedTraceSquare g L lam b c f k 1 / sphereNormalization 3 k ≤
-      (k:ℝ)*(∫ x : R3, referenceDensityFamily g L (lam,x)*referenceWeightedFrameEnergy g L lam b c f k (-1) x) / sphereNormalization 3 k -
-      referenceLoweredHessianEnergy g L lam b c f k / sphereNormalization 3 k -
-      referenceIntegratedFullCovectorCurvature g L lam b c / sphereNormalization 3 k := by
-  have h := div_le_div_of_nonneg_right
-    (referenceLoweredWeighted_second_integrated_inequality g hg L lam k hk b hb c f hc hf hcompact)
-    (sphereNormalization_pos (n:=3) (by norm_num : 0 < 3) k).le
-  simpa only [sub_div] using h
 
-theorem exists_referenceIntegratedFullCovectorCurvature_uniform_normalized_bound (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ A : ℝ, 0 < A ∧ ∀ hF : SphereFischerInner, ∀ lam ∈ Set.Icc (0:ℝ) 1,
-      ∀ k : ℕ, 1 ≤ k → ∀ b : ι → MvPolynomial (Fin 3) ℝ,
-      (∀ a, b a ∈ harmonicHomogeneous k) → ∀ c : R3 → ι → ℝ,
-      ContDiff ℝ ∞ c → HasCompactSupport c → (∀ x ∉ K, finitePolynomialField b c x = 0) →
-      |referenceIntegratedFullCovectorCurvature g L lam b c| / sphereNormalization 3 k ≤
-        A*(k:ℝ)^2*((∫ x : R3, referenceDensityFamily g L (lam,x)*fischerInner (finitePolynomialField b c x) (finitePolynomialField b c x)) / sphereNormalization 3 k) := by
-  obtain ⟨A,hA,hbound⟩ := exists_referenceIntegratedFullCovectorCurvature_uniform_bound (ι:=ι) g hg L hL K hK
-  refine ⟨A,hA,?_⟩
-  intro hF lam hlam k hk b hb c hc hcompact hzero
-  have h := div_le_div_of_nonneg_right (hbound hF lam hlam k hk b hb c hc hcompact hzero)
-    (sphereNormalization_pos (n:=3) (by norm_num : 0 < 3) k).le
-  simpa only [mul_div_assoc] using h
 
 end OAI.AnisotropicCalderon.IntegratedFischerIdentities

@@ -74,9 +74,6 @@ def tensorFrameSquare (n : ℕ)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => R3) ℝ) (e : Fin 3 → R3) : ℝ :=
   ∑ I : Fin n → Fin 3, (T (fun j => e (I j))) ^ 2
 
-lemma tensorFrameSquare_nonneg (n : ℕ)
-    (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => R3) ℝ) (e : Fin 3 → R3) :
-    0 ≤ tensorFrameSquare n T e := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
 
 lemma tensorFrameSquare_le (n : ℕ)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin n => R3) ℝ) (e : Fin 3 → R3)

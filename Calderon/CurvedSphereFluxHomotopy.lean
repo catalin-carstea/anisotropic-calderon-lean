@@ -342,35 +342,6 @@ theorem hasDerivAt_volFlux (H : ℝ × R3 → R3) (Z : R3 → R3) (hH : ContDiff
   · exact ae_of_all _ fun x s _ =>
       hasDerivAt_time_slice (vol H Z) s x (hv.differentiable (by simp) _)
 
-theorem piolaSphereFlux_eq_of_divergence_eq_zero
-    (H : ℝ × R3 → R3) (Z : R3 → R3)
-    (hH : ContDiff ℝ ∞ H) (hZ : ContDiff ℝ ∞ Z)
-    (hJ : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ closedBall (0 : R3) 1,
-      IsUnit (coordinateJacobianMatrix (fun z => H (t,z)) x).det)
-    (hDiv : ∀ t ∈ Icc (0 : ℝ) 1, ∀ theta : UnitSphere,
-      coordinateFluxDivergence Z (H (t,theta.val)) = 0) :
-    piolaSphereFlux H Z 1 = piolaSphereFlux H Z 0
-    := by
-  have hderiv : ∀ t, HasDerivAt (volFlux H Z)
-      (∫ x in ball (0 : R3) 1, coordinateFluxDivergence (transportField H Z t) x) t := by
-    intro t
-    have h := hasDerivAt_volFlux H Z hH hZ t
-    simp_rw [fderiv_vol_time H Z hH hZ t] at h
-    exact h
-  obtain ⟨c, hc, hc'⟩ := exists_hasDerivAt_eq_slope (volFlux H Z) _ zero_lt_one
-    (fun t _ => (hderiv t).continuousAt.continuousWithinAt) (fun t _ => hderiv t)
-  have hcI : c ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self hc
-  have hzero : (∫ x in ball (0 : R3) 1,
-      coordinateFluxDivergence (transportField H Z c) x) = 0 := by
-    rw [integral_ball_coordinateFluxDivergence _ (contDiff_transportField H Z hH hZ c)]
-    have hT : ∀ θ : UnitSphere, transportField H Z c θ.val = 0 := by
-      intro θ
-      simp [transportField, hDiv c hcI θ]
-      rfl
-    simp [hT]
-  rw [piolaSphereFlux_eq_volFlux H Z hH hZ, piolaSphereFlux_eq_volFlux H Z hH hZ]
-  rw [hzero, sub_zero, div_one] at hc'
-  linarith
 
 end OAI.AnisotropicCalderon.CurvedSurfaceTransfer
 

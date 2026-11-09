@@ -112,23 +112,6 @@ def fullEJointWithinJetCaps (hreg : FixedDirichletRegularity)
         ‖iteratedFDerivWithin ℝ n
           (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ) t‖ ≤ M)
 
-/-- The packaged joint cap is definitionally the complete original proposition. -/
-theorem fullEJointWithinJetCaps_eq (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (germs : CoeffRoom δ0) (δ : ℝ)
-    (Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half)
-    (GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half)
-    (Cl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg) :
-    fullEJointWithinJetCaps g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg δ0 germs δ Gcoord GN Cl =
-  (∀ N : ℕ, ∃ M : ℝ, 0 ≤ M ∧ ∀ i j : Fin 3, ∀ n : ℕ, n ≤ N → ∀ t ∈ ParamRoom δ,
-        ‖iteratedFDerivWithin ℝ n
-          (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j) (ParamRoom δ) t‖ ≤ M ∧
-        ‖iteratedFDerivWithin ℝ n (Cl i j) (ParamRoom δ) t‖ ≤ M ∧
-        ‖iteratedFDerivWithin ℝ n (EH i) (ParamRoom δ) t‖ ≤ M ∧
-        ‖iteratedFDerivWithin ℝ n (EL i) (ParamRoom δ) t‖ ≤ M ∧
-        ‖iteratedFDerivWithin ℝ n
-          (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ) t‖ ≤ M ∧
-        ‖iteratedFDerivWithin ℝ n
-          (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ) t‖ ≤ M) := rfl
 
 /-- Transparent packaging of the original complete uniform physical caps. -/
 def fullEPhysicalCaps (hreg : FixedDirichletRegularity)
@@ -155,31 +138,6 @@ def fullEPhysicalCaps (hreg : FixedDirichletRegularity)
       physicalEndpointFirstCaps (L := L)
         (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) dr Ar p q x M KT
 
-/-- The packaged physical cap is definitionally the complete original proposition. -/
-theorem fullEPhysicalCaps_eq (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (germs : CoeffRoom δ0) (δ : ℝ)
-    (Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half)
-    (GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half)
-    (Cl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg)
-    (M KT eta0 : ℝ) :
-    fullEPhysicalCaps g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg δ0 germs δ Gcoord GN Cl M KT eta0 =
-  (∀ q ∈ Icc (0 : ℝ) 1,
-    ∀ dr : ℝ, ∀ hdr : 0 < dr, dr ≤ 1 → ∀ Ar : ℝ, ∀ hAr : 0 < Ar,
-    ∀ p : ℕ, 1 ≤ p → ∀ eta : ℝ, 0 ≤ eta → eta ≤ eta0 →
-    ∀ x ∈ closedBall y0 ρ, x ∈ ball y0 ρ →
-    1 ≤ actualReferenceBeta g L q dr Ar p x →
-    referenceRadius dr Ar p L x*(actualReferenceBeta g L q dr Ar p x)^2 ≤ eta →
-    ∀ i j : Fin 3,
-      physicalEndpointFirstCaps (L := L)
-        (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j)
-        dr Ar p q x M KT ∧
-      physicalEndpointFirstCaps (L := L) (Cl i j) dr Ar p q x M KT ∧
-      physicalEndpointFirstCaps (L := L) (EH i) dr Ar p q x M KT ∧
-      physicalEndpointFirstCaps (L := L) (EL i) dr Ar p q x M KT ∧
-      physicalEndpointFirstCaps (L := L)
-        (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) dr Ar p q x M KT ∧
-      physicalEndpointFirstCaps (L := L)
-        (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) dr Ar p q x M KT) := rfl
 
 /-- Transparent packaging of the complete original gained_smooth proposition. -/
 def fullEEndpointGainedSmooth (hreg : FixedDirichletRegularity)
@@ -191,16 +149,6 @@ def fullEEndpointGainedSmooth (hreg : FixedDirichletRegularity)
         ContDiffOn ℝ ∞ (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j) (ParamRoom δ) ∧
         ContDiffOn ℝ ∞ (Cl i j) (ParamRoom δ))
 
-/-- Definitional equality to the complete original gained_smooth proposition. -/
-theorem fullEEndpointGainedSmooth_eq (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (germs : CoeffRoom δ0) (δ : ℝ)
-    (Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half)
-    (GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half)
-    (Cl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg) :
-    fullEEndpointGainedSmooth g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg δ0 germs δ Gcoord GN Cl =
-  (∀ i j : Fin 3,
-        ContDiffOn ℝ ∞ (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j) (ParamRoom δ) ∧
-        ContDiffOn ℝ ∞ (Cl i j) (ParamRoom δ)) := rfl
 
 /-- Transparent packaging of the complete original ordinary_smooth proposition. -/
 def fullEEndpointOrdinarySmooth (δ : ℝ) : Prop :=
@@ -209,13 +157,6 @@ def fullEEndpointOrdinarySmooth (δ : ℝ) : Prop :=
         ContDiffOn ℝ ∞ (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ) ∧
         ContDiffOn ℝ ∞ (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ))
 
-/-- Definitional equality to the complete original ordinary_smooth proposition. -/
-theorem fullEEndpointOrdinarySmooth_eq (δ : ℝ) :
-    fullEEndpointOrdinarySmooth g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 δ =
-  (∀ i : Fin 3, ContDiffOn ℝ ∞ (EH i) (ParamRoom δ) ∧
-        ContDiffOn ℝ ∞ (EL i) (ParamRoom δ) ∧
-        ContDiffOn ℝ ∞ (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ) ∧
-        ContDiffOn ℝ ∞ (orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i) (ParamRoom δ)) := rfl
 
 /-- Transparent packaging of the complete original high_graph proposition. -/
 def fullEEndpointHighGraph (hreg : FixedDirichletRegularity)
@@ -227,16 +168,6 @@ def fullEEndpointHighGraph (hreg : FixedDirichletRegularity)
           orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t (EH j t u)-
             EL j t (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t u))
 
-/-- Definitional equality to the complete original high_graph proposition. -/
-theorem fullEEndpointHighGraph_eq (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (germs : CoeffRoom δ0) (δ : ℝ)
-    (Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half)
-    (GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half) :
-    fullEEndpointHighGraph g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg δ0 germs δ Gcoord GN =
-  (∀ i j : Fin 3, ∀ t ∈ ParamRoom δ, ∀ u : Hi,
-        JL (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j t u) =
-          orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t (EH j t u)-
-            EL j t (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t u)) := rfl
 
 /-- Transparent packaging of the complete original low_graph proposition. -/
 def fullEEndpointLowGraphs (hreg : FixedDirichletRegularity)
@@ -252,20 +183,6 @@ def fullEEndpointLowGraphs (hreg : FixedDirichletRegularity)
           (‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs j i t‖+
            ‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j t‖)/2)
 
-/-- Definitional equality to the complete original low_graph proposition. -/
-theorem fullEEndpointLowGraphs_eq (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (germs : CoeffRoom δ0) (δ : ℝ)
-    (Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half)
-    (GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half)
-    (Cl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg) :
-    fullEEndpointLowGraphs g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg δ0 germs δ Gcoord GN Cl =
-  (∀ i j : Fin 3, ∀ t ∈ ParamRoom δ,
-        (Cl i j t).comp IH=(JL).comp (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j t) ∧
-        (sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)).comp (Cl i j t)=
-          (v016TransposeL (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs j i t)).comp JL ∧
-        ‖Cl i j t‖ ≤
-          (‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs j i t‖+
-           ‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 germs i j t‖)/2) := rfl
 
 example : True := by
   run_tac do

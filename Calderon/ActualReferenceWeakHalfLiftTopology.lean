@@ -30,16 +30,7 @@ theorem contDiff_joint_referenceWeakDirichletEnergyFamily (hcalc : FixedSobolevC
     (TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2).toSubmodule.subtypeL
     hR
   unfold referenceWeakDirichletEnergyFamily
-  simpa only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using ht
+  simpa only [] using ht
 
 
 theorem referenceWeakHalfLiftFamily_eq_inverse
@@ -61,16 +52,7 @@ theorem referenceWeakHalfLiftFamily_eq_inverse
     (isCoercive_referenceWeakDirichletEnergyFamily
       g L y0 Φ B ε C ρ H a w hData hcalc p lam hs)
   unfold referenceWeakHalfLiftFamily
-  simpa only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using ht
+  simpa only [] using ht
 
 
 theorem contDiffAt_nativeHalfWeakLiftFormula_of_isInvertible

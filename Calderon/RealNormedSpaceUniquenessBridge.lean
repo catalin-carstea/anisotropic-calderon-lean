@@ -34,18 +34,6 @@ lemma real_normedSpace_eq
   exact @map_real_smul E _ s.toModule _ hs E _ t.toModule _ ht _
     (E →+ E) _ _ (AddMonoidHom.id E) continuous_id c x
 
-lemma contDiff_real_normedSpace_iff
-    {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [NormedAddCommGroup E] (s t : NormedSpace ℝ E) (f : P → E) :
-    (letI := s; ContDiff ℝ ∞ f) ↔ (letI := t; ContDiff ℝ ∞ f) := by
-  cases real_normedSpace_eq s t
-  rfl
 
-lemma contDiffAt_real_normedSpace_iff
-    {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [NormedAddCommGroup E] (s t : NormedSpace ℝ E) (f : P → E) (p : P) :
-    (letI := s; ContDiffAt ℝ ∞ f p) ↔ (letI := t; ContDiffAt ℝ ∞ f p) := by
-  cases real_normedSpace_eq s t
-  rfl
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

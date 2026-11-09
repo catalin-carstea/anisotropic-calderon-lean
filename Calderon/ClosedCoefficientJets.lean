@@ -35,11 +35,6 @@ def commonSupportClosedCoefficientFamily (r : ℕ) (g : H × R3 → ℝ)
     (hz : ∀ t x, x ∉ K → g (t,x) = 0) (t : H) : ClosedCoefficientJets r :=
   smoothCoefficientClosureInclusionL r (commonSupportCoefficientFamily r g hg K hK hz t)
 
-theorem commonSupportClosedCoefficientFamily_val (r : ℕ) (g : H × R3 → ℝ)
-    (hg : ContDiff ℝ ∞ g) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ t x, x ∉ K → g (t,x) = 0) (t : H) :
-    (commonSupportClosedCoefficientFamily r g hg K hK hz t).val =
-      (commonSupportCoefficientFamily r g hg K hK hz t).val := rfl
 
 theorem contDiff_commonSupportClosedCoefficientFamily [FiniteDimensional ℝ H]
     (r : ℕ) (g : H × R3 → ℝ) (hg : ContDiff ℝ ∞ g) (K : Set R3) (hK : IsCompact K)

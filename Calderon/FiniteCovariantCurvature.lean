@@ -159,13 +159,6 @@ theorem referenceIndexedPolynomialHessian_antisymm (g : MatrixField) (hg : IsAdm
     ← referenceIndexedPolynomialHessian_evaluation g hg L lam b c hc] at h
   simpa only [referenceMovingFramePolynomial,movingFramePolynomial,map_sub] using h
 
-lemma referenceCovectorPolynomialDerivative_partial_eq_augmented (g : MatrixField) (L lam : ℝ)
-    (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (V : R3 → R3) (x : R3) (l : Fin 3) :
-    referenceCovectorPolynomialDerivative g L lam (fun a t => pderiv t (b a)) c x (V x) l =
-    finitePolynomialField (fun a => pderiv l (covariantDerivativePolynomialFamily b a))
-      (covariantDerivativeCoefficientFamily g L lam c V) x := by
-  rw [referenceCovectorPolynomialDerivative_partial,
-    referenceCovariantPolynomialDerivative_eq_finite_augmented,finitePolynomialField_partial]
 
 def referenceLoweredCovectorIndexedHessian (g : MatrixField) (L lam : ℝ)
     (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (x : R3) (i j l : Fin 3) :

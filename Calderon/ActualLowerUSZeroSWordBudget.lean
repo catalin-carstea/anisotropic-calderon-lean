@@ -43,12 +43,6 @@ def lowerSZeroWordMass (g g2 : MatrixField) (L q dr Ar : ℝ) (p : ℕ) (x : R3)
   2*r*(∑ a : Fin 3, ∑ b : Fin 3, QQ a b) +
   r^3*(∑ a : Fin 3, ∑ b : Fin 3, QQ a b)
 
-theorem lowerSZeroWordMass_nonneg (g g2 : MatrixField) (L q dr Ar : ℝ)
-    (p : ℕ) (hdr : 0 < dr) (hAr : 0 < Ar) (x : R3) :
-    0 ≤ lowerSZeroWordMass g g2 L q dr Ar p x := by
-  have hr := (referenceRadius_pos dr Ar p L x hdr hAr).le
-  unfold lowerSZeroWordMass lowerSConnectionWordMass
-  positivity
 
 private lemma horizontalLog_eq_frameLog (g : MatrixField) (L q dr Ar : ℝ)
     (p : ℕ) (x : R3) (i : Fin 3) :

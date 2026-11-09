@@ -1,6 +1,7 @@
-import Calderon.ActualAngularPiMixedLowInstantiationDraft
+import Calderon.ActualAngularDerivativeRaisingCommutator
+import Calderon.ActualAngularMixedEndpointPrimitives
+import Calderon.ActualAngularPiMixedLowDraft
 import Calderon.SphereSobolevAngularRaisingSingle
-import Calderon.ActualAngularCommutatorHalfForm
 import Calderon.SectionFiveErrorForms
 
 /-! Literal canonical [a_i,A_j] graph and independently constructed Hi/Half endpoints.
@@ -430,10 +431,6 @@ theorem gainedLow_balanced_weak_graph (i j : Fin 3) :
   rw [hEq] at hB
   exact ⟨hB.2.1,hB.2.2⟩
 
-/-- The actual angular primitive is constant and smooth in every physical parameter. -/
-theorem contDiff_const_gainedAtOrder {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (s : ℝ) (i j : Fin 3) :
-    ContDiff ℝ ∞ (fun _ : P => gainedAtOrder hF hO hD s i j) := contDiff_const
 
 /-- Both genuine completion endpoints, with independent norm caps and the exact
 negative ordered graph; this has no callback or finite-output premise. -/

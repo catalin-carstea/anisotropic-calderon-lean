@@ -93,19 +93,5 @@ theorem actual_principal_leading_scalar_S_reference_bound (hL : 0 < L)
   exact hBound q hq dr hdr hdr1 Ar hAr p hp eta heta hetaJ K hK hKball
     (HQ g2 q) hh F hsupp hb hs hjet hsym
 
-/-- One actual Main endpoint record carries the actual principal contribution for every g2. -/
-theorem exists_actual_principal_leading_scalar_S_reference_bound (hL : 0 < L)
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ selectedRoom : ReferenceGaugeNormalReciprocalRoom g L Φ a
-      (Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ)),
-    ∃ data : FullEPhysicalEndpointRoom g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg,
-    ∀ g2 : MatrixField, IsAdmissibleMetric g2 →
-      ActualPrincipalLeadingScalarSReferenceBound g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg data g2 := by
-  obtain ⟨selectedRoom,⟨data⟩⟩ := exists_actual_fullE_physical_endpoint_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hL hreg hKernel
-  refine ⟨selectedRoom,data,?_⟩
-  intro g2 hg2
-  exact actual_principal_leading_scalar_S_reference_bound
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hL hreg hKernel data g2 hg2
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualFullEGainedAssembly

@@ -96,16 +96,6 @@ lemma mul_le_weighted_sq (beta a b : ℝ) (hbeta : 0 < beta) :
   field_simp
   nlinarith [sq_nonneg (a-beta*b), sq_nonneg a, sq_nonneg b]
 
-theorem abs_inner_bessel_two_le_weighted_sq
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (beta : ℝ) (hbeta : 0 < beta) (u a uhalf v vthreehalf : SphereL2)
-    (ha : (u,a) ∈ sphereBesselGraph hO hD 2)
-    (hu : (u,uhalf) ∈ sphereBesselGraph hO hD (1/2))
-    (hv : (v,vthreehalf) ∈ sphereBesselGraph hO hD (3/2)) :
-    |⟪a,v⟫_ℝ| ≤ beta⁻¹ * ‖uhalf‖^2 + beta * ‖vthreehalf‖^2 := by
-  have h := abs_inner_besselGraph_le hO hD (1/2) (3/2) u a uhalf v vthreehalf
-    (by norm_num at ha ⊢; exact ha) hu hv
-  exact h.trans (mul_le_weighted_sq beta ‖uhalf‖ ‖vthreehalf‖ hbeta)
 
 /-- The exact four angular/base terms of the source norm, with finite tensor slots. -/
 def sourceNormSquareIntegrand {ι : Type*} [Fintype ι] (beta : ℝ)

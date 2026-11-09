@@ -25,9 +25,7 @@ import Calderon.ActualAdjointHighCommonSupportSecondTaylorSmoothnessTransferJoin
 import Calderon.NativeOrderOneCoefficientMultiplier
 import Calderon.SphereSobolevBalancedDualInterpolationLinear
 import Calderon.SphereSobolevBalancedDualInterpolationValueBound
-import Calderon.SphereSobolevBalancedDualEndpointStructure
 import Calderon.SphereSobolevBesselOrderCompatibility
-import Calderon.SmoothKernelCodomainStructureTransport
 import Calderon.CoefficientFirstJetsCommonSupport
 import Calderon.CollaboratorUnitBallValueTraceKernelOct17
 import Mathlib.Analysis.Calculus.TangentCone.Real
@@ -40,7 +38,6 @@ namespace OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 open EnergyBridge ConnectionError SphereHarmonic MetricOperator
 open NativeThreeHalfCoefficientMultiplier NativeCoefficientBoundaryMultiplier
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
-open OAI.AnisotropicCalderon.SmoothKernelCodomainStructureTransport
 
 variable {T : Type} [NormedAddCommGroup T] [NormedSpace ℝ T]
   [FiniteDimensional ℝ T]

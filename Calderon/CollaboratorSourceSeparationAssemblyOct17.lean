@@ -68,20 +68,6 @@ theorem weak_testFn {A : R3 → Matrix (Fin 3) (Fin 3) ℝ} (hA : ContDiff ℝ �
     · rw [RungeAux.eq_zero_of_notMem φ hz, zero_mul]
   simp [this]
 
-/-- The local Sobolev jet bound, value and gradient components, on `ballO p r`. -/
-theorem jet_bound_ballO (p : R3) {r : ℝ} (hr : 0 < r) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : Wkp (volume : Measure R3) (ballO p r) 2 5) (uSmooth : R3 → ℝ),
-      ContDiffOn ℝ ∞ uSmooth (ball p r) →
-      (⇑(Wkp.value 5 u) =ᵐ[(volume : Measure R3).restrict (ball p r)] uSmooth) →
-      |uSmooth p| ≤ C * nrm u ∧ ‖fderiv ℝ uSmooth p‖ ≤ C * nrm u := by
-  obtain ⟨C, hC, hj⟩ := localSobolevRawTwoJetBound p r hr
-  refine ⟨C, hC, fun u uS hs hae => ?_⟩
-  have h := hj u uS hs hae
-  erw [norm_eq_nrm u] at h
-  have h' := norm_prod_le_iff.1 h
-  refine ⟨?_, (norm_prod_le_iff.1 h'.2).1⟩
-  have h0 := h'.1
-  rwa [Real.norm_eq_abs] at h0
 
 /-- **Pointwise jet error from `L²` error.** On a ball `ball p r₂` where the source vanishes and
 a compactly supported smooth `ψ` solves the equation, the `L²(ball p r₂)` distance between the

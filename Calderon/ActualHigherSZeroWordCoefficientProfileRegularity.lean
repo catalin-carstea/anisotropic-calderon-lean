@@ -25,12 +25,6 @@ lemma contDiff_coefficientFixedSlice (F : (ℝ × R3) → ℝ)
   ContDiff.fun_comp (g := F) (f := fun x : R3 => (q,x)) hF
     (contDiff_coefficientParameterSlice q)
 
-lemma actualWordConnection_eq_baseSlice (g : MatrixField) (L dr Ar : ℝ) (p : ℕ)
-    (q : ℝ) (x : R3) (i a b : Fin 3) :
-    ActualHigherSZeroCoefficientFactorisation.parameterConnection g L i a b
-      (ActualHigherSFormation.higherSParam L dr Ar p q x) =
-    ActualHorizontalNormBridge.referenceFrameConnectionJoint g L (fun y => referenceMetricGramFrame g L y i)
-      (q,x) a b := rfl
 
 lemma actualWordCoefficient_eq_baseComponents (g g2 : MatrixField) (L dr Ar : ℝ)
     (p : ℕ) (q : ℝ) (x : R3) (z : ZeroWord) :

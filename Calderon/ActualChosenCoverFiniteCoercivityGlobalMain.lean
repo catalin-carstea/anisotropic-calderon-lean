@@ -1,5 +1,4 @@
 import Calderon.ActualOriginalLocalFrontierOnNativeCover
-import Calderon.ActualOriginalPairFiniteCoercivity
 import Calderon.ActualCenteredNativeCover
 import Calderon.ActualPairLocalCarrierSourceImage
 import Calderon.ActualNormalizedSmoothSourceKernelBundle
@@ -53,25 +52,6 @@ def TwoSidedOriginalChosenCoverFinitePhysicalCoercivity (original1 original2:Mat
     OriginalPairChosenCoverFinitePhysicalCoercivity original1 original2 tau0 ∧
     OriginalPairChosenCoverFinitePhysicalCoercivity original2 original1 tau0
 
-/-- The sufficient all-cover estimate implies this strictly less prescriptive
-chosen-cover estimate. -/
-theorem original_pair_chosen_cover_finite_coercivity_of_all_cover_estimate
-    (original1 original2:MatrixField) (tau0:UnitBallValueTrace)
-    (h:OriginalPairFinitePhysicalCoercivity original1 original2 tau0):
-    OriginalPairChosenCoverFinitePhysicalCoercivity original1 original2 tau0 := by
-  intro S hOrig1 hOrig2 hFirst hSecond hFree hMatch
-  obtain ⟨L0,hL0,HL⟩ := h S hOrig1 hOrig2 hFirst hSecond hFree hMatch
-  refine ⟨L0,hL0,?_⟩
-  intro L hL
-  obtain ⟨cover,hCenter⟩ := NativeCenteredCover.exists_nativeNormalCover_with_rho_center_room S L
-  exact ⟨cover,hCenter,HL L hL cover hCenter⟩
-
-theorem twoSided_original_chosen_cover_finite_coercivity_of_all_cover_estimate
-    (original1 original2:MatrixField) (h:TwoSidedOriginalFinitePhysicalCoercivity original1 original2):
-    TwoSidedOriginalChosenCoverFinitePhysicalCoercivity original1 original2 := by
-  obtain ⟨tau0,h12,h21⟩ := h
-  exact ⟨tau0,original_pair_chosen_cover_finite_coercivity_of_all_cover_estimate original1 original2 tau0 h12,
-    original_pair_chosen_cover_finite_coercivity_of_all_cover_estimate original2 original1 tau0 h21⟩
 
 /-- Cofinal finite physical coercivity meets the already proved original
 source-free continuation profile on exactly the same cover and cutoff. -/

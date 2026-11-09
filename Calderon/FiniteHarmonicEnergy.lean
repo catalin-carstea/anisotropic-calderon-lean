@@ -107,28 +107,6 @@ def finiteReferenceSection (g : MatrixField) (L lam : ℝ)
     (b : σ → ι → MvPolynomial (Fin 3) ℝ) (c : σ → R3 → ι → ℝ) : R3 × R3 → ℝ :=
   fun z => ∑ a, evaluatedReferencePolynomialField g L lam (b a) (c a) z
 
-theorem fderiv_finiteReferenceSection_horizontal (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (b : σ → ι → MvPolynomial (Fin 3) ℝ) (c : σ → R3 → ι → ℝ)
-    (hc : ∀ a, ContDiff ℝ ∞ (c a)) (x v X : R3) :
-    fderiv ℝ (finiteReferenceSection g L lam b c) (x,v)
-      (X,-referenceConnectionFamily g L (lam,x) X v) =
-      metricFramePolynomial (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x)
-        (referenceMetricGramFrame g L (lam,x))
-        (∑ a, referenceCovariantPolynomialDerivative g L lam (b a) (c a) x X) v := by
-  unfold finiteReferenceSection
-  rw [fderiv_fun_sum (fun a _ =>
-    (contDiff_evaluatedReferencePolynomialField g hg L lam (b a) (c a) (hc a)).differentiable (by simp) (x,v))]
-  simp only [ContinuousLinearMap.sum_apply]
-  simp_rw [fderiv_evaluatedReferencePolynomialField_horizontal g hg L lam _ _ (hc _) x v X]
-  have hcoords : metricFrameCoordinates (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x)
-      (referenceMetricGramFrame g L (lam,x)) v =
-      fun i => ⟪metricOperatorField (referenceMetric (dilatedMetric g lam) L) x v,
-        referenceMetricGramFrame g L (lam,x) i⟫_ℝ := by
-    funext i
-    exact metricFrameCoordinates_apply _ _ v i
-  simp only [referenceMovingFramePolynomial,movingFramePolynomial,metricFramePolynomial,map_sum]
-  rw [hcoords]
-  rfl
 
 lemma harmonic_sum_sphere_zero_imp_components (hF : SphereFischerInner)
     (hO : OrthogonalSphereHarmonics) (d : σ → ℕ) (hd : Function.Injective d)
@@ -288,47 +266,5 @@ lemma finiteReferenceSection_eq_metricFramePolynomial (g : MatrixField) (L lam :
     map_sum,map_smul,smul_eq_C_mul,map_mul,eval_C]
   rw [hcoords]
 
-theorem exists_finiteReferenceProfileEnergy_uniform_coercivity (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L cRaise : ℝ, 0 < L ∧ 0 < cRaise ∧
-      ∀ ε : ℝ, 0 < ε → ∃ p : ℕ, 2 ≤ p ∧ ∃ R : ℝ, 0 < R ∧
-        (∀ lam ∈ Set.Icc (0:ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ x ∈ K,
-          ‖fderiv ℝ (referenceRadius δ R p L) x‖ ≤ ε ∧
-          referenceRadius δ R p L x * referenceProfileNorm g lam δ R p L x^2 ≤ ε) ∧
-        ∀ (ζ : Type v) [Fintype ζ] (τ : Type u) [Fintype τ],
-          ∀ hF : SphereFischerInner, ∀ hO : OrthogonalSphereHarmonics,
-          ∀ lam ∈ Set.Icc (0:ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-          ∀ m : ζ → ℕ, Function.Injective m →
-          ∀ b : ζ → τ → MvPolynomial (Fin 3) ℝ, (∀ a j, b a j ∈ harmonicHomogeneous (m a+1)) →
-          ∀ c : ζ → R3 → τ → ℝ, (∀ a, ContDiff ℝ ∞ (c a)) → (∀ a, HasCompactSupport (c a)) →
-          (∀ x ∉ K, ∀ v ∈ metricUnitFiber (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x),
-            finiteReferenceSection g L lam b c (x,v) = 0) →
-          cRaise*finiteReferenceProfileEnergy g hg lam δ R L p m b c ≤
-            finiteReferenceRaisingEnergy g hg L lam m b c (referenceLogRadius δ R p L) -
-              finiteReferenceLoweringEnergy g hg L lam m b c (referenceLogRadius δ R p L) := by
-  obtain ⟨L,C,hL,hC,hall⟩ := exists_referenceProfileModeEnergy_uniform_coercivity.{u} g hg K hK
-  refine ⟨L,C,hL,hC,?_⟩
-  intro ε hε
-  obtain ⟨p,hp,R,hR,hsmall,hone⟩ := hall ε hε
-  refine ⟨p,hp,R,hR,hsmall,?_⟩
-  intro ζ instζ τ instτ hF hO lam hlam δ hδ hδ1 m hm b hb c hc hcompact hzero
-  have hcomponent : ∀ a x, x ∉ K → finitePolynomialField (b a) (c a) x = 0 := by
-    intro a x hx
-    apply harmonic_sum_sphere_zero_imp_components hF hO (fun a => m a+1)
-      (fun a b h => hm (Nat.add_right_cancel h)) (fun a => finitePolynomialField (b a) (c a) x)
-      (fun a => finitePolynomialField_harmonicHomogeneous _ _ (hb a) _ x) ?_ a
-    intro theta
-    have hh := hzero x hx _ (metricFrameSphereMap_mem_metricUnitFiber _ _
-      (referenceMetricGramFrame_isMetricOrthonormalFrame g hg L (lam,x)) theta)
-    rw [finiteReferenceSection_eq_metricFramePolynomial,metricFrameSphereMap,metricFramePolynomial_synthesis] at hh
-    exact hh
-  have hf : ContDiff ℝ ∞ (referenceLogRadius δ R p L) := contDiff_log_referenceRadius δ R p L hδ hR
-  rw [(finiteReferenceProfileEnergy_integrable_and_eq hF hO g hg lam δ R L p hδ hR hL
-      (by omega) m hm b hb c hc hcompact).2,
-    (finiteReferenceRaisingEnergy_integrable_and_eq hF hO g hg L lam m hm b hb c (referenceLogRadius δ R p L) hc hf hcompact).2,
-    (finiteReferenceLoweringEnergy_integrable_and_eq hF hO g hg L lam m hm b hb c (referenceLogRadius δ R p L) hc hf hcompact).2,
-    Finset.mul_sum,← Finset.sum_sub_distrib]
-  exact Finset.sum_le_sum (fun a _ => hone τ hF lam hlam δ hδ hδ1 (m a) (b a) (hb a)
-    (c a) (hc a) (hcompact a) (fun x hx => hcomponent a x hx))
 
 end OAI.AnisotropicCalderon.FiniteHarmonicEnergy

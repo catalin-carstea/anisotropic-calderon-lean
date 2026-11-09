@@ -45,11 +45,6 @@ def actualPrincipalMatrix (g : MatrixField) (L lam δ R : ℝ) (p : ℕ)
   fun i j => referenceRadius δ R p L x *
     (referenceInverseEntryFamily g L i j (lam,x) + h x i j)
 
-lemma actualPrincipalMatrix_entry (g : MatrixField) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (i j : Fin 3) :
-    (fun x => actualPrincipalMatrix g L lam δ R p h x i j) =
-      principalEntry (referenceRadius δ R p L)
-        (fun x => referenceInverseEntryFamily g L i j (lam,x)) (fun x => h x i j) := rfl
 
 /-- All constants are selected from the actual fixed background before shrink parameters or h. -/
 theorem exists_actual_weighted_principal_uniform_bounds (g : MatrixField)

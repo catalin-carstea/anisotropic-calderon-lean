@@ -110,13 +110,6 @@ theorem smoothSobolev_add (f h : SmoothData) :
   simp only [TauCeti.W1p.valueL_apply, value_smoothSobolev]
   exact MemLp.toLp_add (memLp_smooth_value f) (memLp_smooth_value h)
 
-/-- The canonical embedding also respects differences of globally smooth data. -/
-theorem smoothSobolev_sub (f h : SmoothData) :
-    smoothSobolev ⟨f.1 - h.1, f.2.sub h.2⟩ = smoothSobolev f - smoothSobolev h := by
-  apply TauCeti.W1p.ext_value
-  simp only [← TauCeti.W1p.valueL_apply, map_sub]
-  simp only [TauCeti.W1p.valueL_apply, value_smoothSobolev]
-  exact MemLp.toLp_sub (memLp_smooth_value f) (memLp_smooth_value h)
 
 /-- The zero-trace interface: a smooth function vanishing on the unit sphere embeds into
 `H1_0` of the ball. This is not an axiom; theorems that use it take it as a hypothesis. -/

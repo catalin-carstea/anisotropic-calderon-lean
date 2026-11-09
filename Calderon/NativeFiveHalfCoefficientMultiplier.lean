@@ -39,15 +39,5 @@ lemma sphereSobolevInclusionL_nativeFiveHalfCoefficientMulL
     NativeFiveHalfHarmonicLift.lowerOrder_harmonicLiftCompletion hF hO]
   rfl
 
-lemma norm_nativeFiveHalfCoefficientMulL_le (hcalc : FixedSobolevCalculus)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (F : SmoothCoefficientJets 4) :
-    ‖nativeFiveHalfCoefficientMulL hcalc hF hO hD τ0 F‖ ≤
-      ‖nativeFiveHalfValueTraceL hcalc hF hO hD τ0‖ *
-        ((sobolevMultiplierBound hcalc 3*‖F‖)*‖NativeFiveHalfHarmonicLift.harmonicLiftCompletion hF‖) := by
-  apply (ContinuousLinearMap.opNorm_comp_le _ _).trans
-  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-  exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-    (mul_le_mul_of_nonneg_right (norm_coefficientMultiplier_le hcalc 3 F) (norm_nonneg _))
 
 end OAI.AnisotropicCalderon.NativeFiveHalfCoefficientMultiplier

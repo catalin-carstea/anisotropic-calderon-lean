@@ -164,16 +164,6 @@ lemma contDiff_referenceRotationWeakEnergyFamily_as_family (hcalc : FixedSobolev
     contDiff_referenceRotationWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc i j
   have hc := contDiff_nativeRotationFamily_congr
     (P := ℝ × (ℝ × (R3 × ℝ))) (W := BallH1 →L[ℝ] StrongDual ℝ BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hc
   have hR : ContDiff ℝ ∞ R := hc R _ hSmooth hEq
   exact hR
 
@@ -209,16 +199,6 @@ lemma contDiff_referenceRotationWeakDirichletEnergyFamily_as_family (hcalc : Fix
     contDiff_referenceRotationWeakDirichletEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc i j
   have hc := contDiff_nativeRotationFamily_congr
     (P := ℝ × (ℝ × (R3 × ℝ))) (W := BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hc
   have hA : ContDiff ℝ ∞ A := hc A _ hSmooth hEq
   exact hA
 

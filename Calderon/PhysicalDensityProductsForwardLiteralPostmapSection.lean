@@ -1,15 +1,8 @@
 import Calderon.ActualPhysicalDensityProductsAdjointOperatorCore
-import Calderon.ActualPhysicalDensityProductsWeightedAdjunction
 import Calderon.FiniteOperatorProductsSmoothness
 import Calderon.ActualPhysicalDensityProductsOperatorIdentities
 import Calderon.PhysicalDensityProductsOperatorSmoothness
 import Calderon.SupportedOperatorSection
-import Calderon.PhysicalDensityProductsFiniteCorePairing
-import Calderon.PhysicalDensityProductsNegativeGraph
-import Calderon.SphereSobolevHalfToL2
-import Calderon.SupportedOperatorSectionsOfPairing
-import Calderon.PhysicalDensityProductsFiniteCoreProjection
-import Calderon.WeightedIntegralCongruence
 
 /-! Public extraction of the five facts of the forward literal postmap. -/
 set_option autoImplicit false

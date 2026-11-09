@@ -111,17 +111,5 @@ theorem sphereTangentialDerivativeL_nativeHalfTrace_H2
       (nativeH2_coordinate_rotation_sum hcalc τ0 U i)
   exact hsum.trans ((Finset.sum_congr rfl (fun j hj => hterm j)).trans (hmap.trans hvalue))
 
-theorem sphereSobolevCoefficientL_tangential_nativeHalfTrace_H2
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (U : BallSobolev 2) (i : Fin 3) (k : ℕ) :
-    sphereSobolevCoefficientL (-1/2 : ℝ) k
-      (sphereTangentialDerivativeL hF hO hD i
-        (nativeHalfTraceL hF hO hD τ0 (TauCeti.Wkp.firstOrder 1 U))) =
-      sphereHarmonicCoordinate hO hD k
-        (strongCoordinateTraceL hcalc τ0 i U -
-          sphereCoordinateMulL i (outwardRadialTraceL hcalc τ0 U)) := by
-  rw [sphereTangentialDerivativeL_nativeHalfTrace_H2 hcalc hF hO hD τ0 U i,
-    sphereSobolevCoefficientL_inclusion,sphereSobolevCoefficientL_zeroEquiv]
 
 end OAI.AnisotropicCalderon.SphereHarmonic

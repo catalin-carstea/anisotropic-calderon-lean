@@ -39,22 +39,7 @@ lemma contDiff_variableCoefficientDerivative (c : R3 → ι → ℝ) (V : R3 →
     ContDiff ℝ ∞ (fun x => fderiv ℝ c x (V x)) :=
   (hc.fderiv_right (m := ∞) (by simp)).clm_apply hV
 
-lemma hasCompactSupport_variableCoefficientDerivative (c : R3 → ι → ℝ) (V : R3 → R3)
-    (hc : HasCompactSupport c) : HasCompactSupport (fun x => fderiv ℝ c x (V x)) := by
-  apply (hc.fderiv (𝕜 := ℝ)).mono
-  intro x hx
-  simp only [Function.mem_support] at hx ⊢
-  contrapose! hx
-  simp [hx]
 
-lemma hasCompactSupport_fischerPair_second (b : ι → MvPolynomial (Fin 3) ℝ)
-    (d : κ → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (z : R3 → κ → ℝ)
-    (hz : HasCompactSupport z) : HasCompactSupport (fun x =>
-      fischerInner (finitePolynomialField b c x) (finitePolynomialField d z x)) := by
-  have h := hasCompactSupport_fischerPair d b z c hz
-  convert h using 1
-  funext x
-  exact fischerInner_symm _ _
 
 lemma referenceCovariantPolynomialDerivative_fischer_left_eq (g : MatrixField) (L lam : ℝ)
     (b : ι → MvPolynomial (Fin 3) ℝ) (d : κ → MvPolynomial (Fin 3) ℝ)

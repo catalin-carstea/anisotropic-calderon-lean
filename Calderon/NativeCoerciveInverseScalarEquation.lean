@@ -13,16 +13,6 @@ theorem nativeZeroFunctionalInverse_scalar_equation_of_coercive
     (ell : StrongDual ℝ BallH1Zero) (v : BallH1Zero) :
     B (nativeZeroFunctionalInverse B ell) v = ell v := by
   have hg := apply_functionalInverse (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   have hEq := congrArg (fun z : BallH1Zero => B z v) (nativeZeroFunctionalInverse_apply B ell)
   exact hEq.trans (hg B hB ell v)
 

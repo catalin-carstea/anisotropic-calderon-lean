@@ -117,46 +117,6 @@ theorem compact_angularFirstBase_adjoint (v : Fin 3 → R3) (mu : R3 → ℝ)
   intro i _
   exact compact_angular_first_adjoint (v i) mu (B i) u w hm (hB i) hu hw hc hp
 
-/-- Genuine full weighted formal-adjoint identity. This is a compact smooth-domain
- result, not equality of maximal closed unbounded operator domains. -/
-theorem compact_naturalFormalAdjoint (v : Fin 3 → R3) (mu : R3 → ℝ) (a : MatrixField)
-    (B : Fin 3 → R3 → E →L[ℝ] E) (C : R3 → E →L[ℝ] E) (u w : R3 → E)
-    (hm : ContDiff ℝ ∞ mu) (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j))
-    (hB : ∀ i, ContDiff ℝ ∞ (B i)) (hC : ContDiff ℝ ∞ C)
-    (hu : ContDiff ℝ ∞ u) (hw : ContDiff ℝ ∞ w)
-    (hc : HasCompactSupport u) (hp : ∀ x, 0 < mu x) :
-    (∫ x : R3, mu x * ⟪naturalOperator v a B C u x, w x⟫_ℝ) =
-      ∫ x : R3, mu x * ⟪u x, naturalFormalAdjoint v mu a B C w x⟫_ℝ := by
-  have hp0 : ∀ x, mu x ≠ 0 := fun x => ne_of_gt (hp x)
-  have hsL := compact_weighted_inner_integrable mu (scalarSecondBase v a u) w
-    hm.continuous (contDiff_scalarSecondBase v a u ha hu).continuous hw.continuous
-    (hasCompactSupport_scalarSecondBase v a u hc)
-  have hfL := compact_weighted_inner_integrable mu (angularFirstBase v B u) w
-    hm.continuous (contDiff_angularFirstBase v B u hB hu).continuous hw.continuous
-    (hasCompactSupport_angularFirstBase v B u hc)
-  have hzL := compact_weighted_inner_integrable mu (fun x => C x (u x)) w
-    hm.continuous (hC.clm_apply hu).continuous hw.continuous
-    (hasCompactSupport_clm_apply C u hc)
-  have hsR := compact_weighted_inner_integrable mu u (scalarSecondBaseAdjoint v mu a w)
-    hm.continuous hu.continuous
-    (contDiff_scalarSecondBaseAdjoint v mu a w hm ha hw hp0).continuous hc
-  have hfR := compact_weighted_inner_integrable mu u (angularFirstBaseAdjoint v mu B w)
-    hm.continuous hu.continuous
-    (contDiff_angularFirstBaseAdjoint v mu B w hm hB hw hp0).continuous hc
-  have hzR := compact_weighted_inner_integrable mu u (fun x => angularAdjoint C x (w x))
-    hm.continuous hu.continuous ((contDiff_angularAdjoint C hC).clm_apply hw).continuous hc
-  have hsLf : Integrable (fun x : R3 =>
-      mu x * ⟪scalarSecondBase v a u x, w x⟫_ℝ +
-      mu x * ⟪angularFirstBase v B u x, w x⟫_ℝ) := hsL.add hfL
-  have hsRf : Integrable (fun x : R3 =>
-      mu x * ⟪u x, scalarSecondBaseAdjoint v mu a w x⟫_ℝ +
-      mu x * ⟪u x, angularFirstBaseAdjoint v mu B w x⟫_ℝ) := hsR.add hfR
-  simp only [naturalOperator, naturalFormalAdjoint, inner_add_left, inner_add_right, mul_add]
-  rw [integral_add hsLf hzL, integral_add hsL hfL,
-    integral_add hsRf hzR, integral_add hsR hfR,
-    compact_scalarSecondBase_adjoint v mu a u w hm ha hu hw hc hp,
-    compact_angularFirstBase_adjoint v mu B u w hm hB hu hw hc hp0,
-    compact_angular_zero_adjoint mu C u w]
 
 lemma contDiff_adjointFirstCoefficient (v : Fin 3 → R3) (mu : R3 → ℝ) (a : MatrixField)
     (hm : ContDiff ℝ ∞ mu) (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j))
@@ -181,44 +141,6 @@ lemma contDiff_defectFirstCoefficient (v : Fin 3 → R3) (mu : R3 → ℝ) (a : 
   exact (((contDiff_adjointFirstCoefficient v mu a hm ha hp i).smul contDiff_const).sub
     (hB i)).sub (contDiff_angularAdjoint (B i) (hB i))
 
-lemma contDiff_defectZeroCoefficient (v : Fin 3 → R3) (mu : R3 → ℝ) (a : MatrixField)
-    (B : Fin 3 → R3 → E →L[ℝ] E) (C : R3 → E →L[ℝ] E)
-    (hm : ContDiff ℝ ∞ mu) (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j))
-    (hB : ∀ i, ContDiff ℝ ∞ (B i)) (hC : ContDiff ℝ ∞ C)
-    (hp : ∀ x, mu x ≠ 0) : ContDiff ℝ ∞ (defectZeroCoefficient v mu a B C) := by
-  exact ((((contDiff_adjointZeroCoefficient v mu a hm ha hp).smul contDiff_const).sub
-    ((hm.inv hp).smul (ContDiff.sum (fun i _ =>
-      contDiff_directionalFDeriv (v i) _ (hm.smul (contDiff_angularAdjoint (B i) (hB i))))))).add
-    (contDiff_angularAdjoint C hC)).sub hC
 
-/-- The actual computed defect first coefficient has no third-base term against
- the scalar principal part. Smoothness of the computed coefficient is derived. -/
-theorem defect_first_scalar_principal_commutator (v : Fin 3 → R3)
-    (mu : R3 → ℝ) (a : MatrixField) (B : Fin 3 → R3 → E →L[ℝ] E)
-    (w : R3 → E) (hm : ContDiff ℝ ∞ mu)
-    (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j))
-    (hB : ∀ i, ContDiff ℝ ∞ (B i)) (hw : ContDiff ℝ ∞ w)
-    (hp : ∀ x, mu x ≠ 0) (i j k : Fin 3) (x : R3) :
-    defectFirstCoefficient v mu a B x k
-      (directionalFDeriv (v k) (fun y => a y i j •
-        directionalFDeriv (v i) (directionalFDeriv (v j) w) y) x) -
-      a x i j • directionalFDeriv (v i) (directionalFDeriv (v j)
-        (fun y => defectFirstCoefficient v mu a B y k
-          (directionalFDeriv (v k) w y))) x =
-    directionalFDeriv (v k) (fun y => a y i j) x •
-      defectFirstCoefficient v mu a B x k
-        (directionalFDeriv (v i) (directionalFDeriv (v j) w) x) -
-    a x i j • directionalFDeriv (v i)
-      (directionalFDeriv (v j) (fun y => defectFirstCoefficient v mu a B y k)) x
-        (directionalFDeriv (v k) w x) -
-    a x i j • directionalFDeriv (v j)
-      (fun y => defectFirstCoefficient v mu a B y k) x
-        (directionalFDeriv (v i) (directionalFDeriv (v k) w) x) -
-    a x i j • directionalFDeriv (v i)
-      (fun y => defectFirstCoefficient v mu a B y k) x
-        (directionalFDeriv (v j) (directionalFDeriv (v k) w) x) := by
-  exact scalar_principal_directional_commutator (v i) (v j) (v k)
-    (fun y => a y i j) (fun y => defectFirstCoefficient v mu a B y k) w
-    (ha i j) (contDiff_defectFirstCoefficient v mu a B hm ha hB hp k) hw x
 
 end OAI.AnisotropicCalderon.NaturalAngularAdjoint

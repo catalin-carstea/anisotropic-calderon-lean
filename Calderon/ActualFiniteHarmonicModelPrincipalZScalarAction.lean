@@ -1,4 +1,5 @@
-import Calderon.ActualFiniteHarmonicModelUZSecondBaseAdjointRegularity
+import Calderon.ActualFiniteHarmonicModelPrincipalZFirstAngular
+import Calderon.ActualFiniteHarmonicModelUZSecondBaseOperator
 
 set_option autoImplicit false
 noncomputable section

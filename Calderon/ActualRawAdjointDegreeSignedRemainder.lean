@@ -1,12 +1,10 @@
-import Calderon.ActualRawAdjointDegreePivot
+import Calderon.ActualRawAdjointDegreeCore
 import Calderon.ActualReferenceDegreeHalfChosenRadialValueCorrespondence
 import Calderon.ActualReferenceAdjointDegreeSecondRemainderGraph
 import Calderon.NativeLowerTransposeSignedTaylor
 import Calderon.SignedTaylorOperatorIntertwining
 import Calderon.LocalSmoothSignedTaylorRemainder
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -96,11 +94,7 @@ lemma gainedHighSecondRemainder_lower_compatibility (q : ℝ) (y : R3) (r : ℝ)
       g L y0 Φ B ε C ρ H a w hData hcalc hreg hF hO hD τ0 (q,(y,z)) hz
   have hLaw := secondTaylorRemainder_operator_intertwining
     (X := SphereSobolev (3/2:ℝ)) (Y := SphereSobolev (1/2:ℝ)) (Z := SphereSobolev (-(1/2:ℝ)))
-  try simp (config := { instances := true }) only [real_nontriviallyNormedField_normedField_eq,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,sequenceLp_normedSpace_module_eq_natural,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hLaw
+  try simp (config := { instances := true }) only [sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural] at hLaw
   exact hLaw U A I J r hUS hAS hEq
 
 include hreg in

@@ -17,16 +17,7 @@ variable (g : MatrixField) (L : ℝ) (y0 : R3)
 
 theorem contDiff_referenceWeakEnergyFamily_native (hcalc : FixedSobolevCalculus) :
     ContDiff ℝ ∞ (referenceWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc) := by
-  simpa only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using (contDiff_referenceWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc)
+  simpa only [] using (contDiff_referenceWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc)
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 

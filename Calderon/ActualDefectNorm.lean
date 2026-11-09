@@ -73,14 +73,5 @@ theorem exists_actual_scalar_adjoint_defect_uniform_norm_bound
   exact norm_scalar_first_order_remainder_le w x _ _ beta eps Cfirst Czero
     (by linarith) he hCf.le hCz.le hzero hfirst
 
-lemma sq_le_twice_sum_sq_of_le (s C eps u v : ℝ)
-    (hs : 0 ≤ s) (hC : 0 ≤ C) (he : 0 ≤ eps)
-    (hu : 0 ≤ u) (hv : 0 ≤ v) (h : s ≤ C*eps*(u+v)) :
-    s^2 ≤ 2*C^2*eps^2*(u^2+v^2) := by
-  have hsquare : s^2 ≤ (C*eps*(u+v))^2 :=
-    (sq_le_sq₀ hs (by positivity)).2 h
-  have huv : (u+v)^2 ≤ 2*(u^2+v^2) := by nlinarith [sq_nonneg (u-v)]
-  have ht := mul_le_mul_of_nonneg_left huv (sq_nonneg (C*eps))
-  nlinarith
 
 end OAI.AnisotropicCalderon.ActualDefectNorm

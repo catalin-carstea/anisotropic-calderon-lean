@@ -85,41 +85,8 @@ theorem energyFormLpVariable_apply (μ : Measure X) (a : X → Matrix n n ℝ)
   filter_upwards [hcoe] with x hx
   rw [hx]
 
-/-- The variable-coefficient energy form is independent of the proof that its coefficient
-field belongs to `L∞`. -/
-theorem energyFormLpVariable_proof_irrel (μ : Measure X) (a : X → Matrix n n ℝ)
-    (b : X → EuclideanSpace ℝ n) (c : X → ℝ)
-    (hcoeff hcoeff' : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ μ) :
-    energyFormLpVariable μ a b c hcoeff = energyFormLpVariable μ a b c hcoeff' := by
-  congr
 
-/-- Almost-everywhere equal coefficient fields induce the same variable-coefficient energy
-form. -/
-theorem energyFormLpVariable_congr_ae {μ : Measure X}
-    {a a' : X → Matrix n n ℝ} {b b' : X → EuclideanSpace ℝ n} {c c' : X → ℝ}
-    (ha : a =ᵐ[μ] a') (hb : b =ᵐ[μ] b') (hc : c =ᵐ[μ] c')
-    (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ μ)
-    (hcoeff' : MemLp (fun x ↦ energyIntegrand (a' x) (b' x) (c' x)) ⊤ μ) :
-    energyFormLpVariable μ a b c hcoeff = energyFormLpVariable μ a' b' c' hcoeff' := by
-  ext U V
-  rw [energyFormLpVariable_apply, energyFormLpVariable_apply]
-  apply integral_congr_ae
-  filter_upwards [ha, hb, hc] with x hax hbx hcx
-  rw [hax, hbx, hcx]
 
-/-- Transposing the principal coefficient swaps the arguments of a variable zero-drift energy
-form. -/
-theorem energyFormLpVariable_zero_drift_transpose_apply (μ : Measure X)
-    (a : X → Matrix n n ℝ) (c : X → ℝ)
-    (hcoeff : MemLp (fun x ↦ energyIntegrand (a x)ᵀ 0 (c x)) ⊤ μ)
-    (hcoeff' : MemLp (fun x ↦ energyIntegrand (a x) 0 (c x)) ⊤ μ)
-    (U V : Lp (ℝ × EuclideanSpace ℝ n) 2 μ) :
-    energyFormLpVariable μ (fun x ↦ (a x)ᵀ) (fun _ ↦ 0) c hcoeff U V =
-      energyFormLpVariable μ a (fun _ ↦ 0) c hcoeff' V U := by
-  rw [energyFormLpVariable_apply, energyFormLpVariable_apply]
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall fun x ↦
-    energyIntegrand_zero_drift_transpose_apply (a x) (c x) (U x) (V x)
 
 /-- An a.e. symmetric principal coefficient gives a symmetric variable zero-drift energy
 form. -/
@@ -145,53 +112,8 @@ theorem energyFormLpVariable_zero_drift_flip_eq_of_isSymm_ae {μ : Measure X}
   ext U V
   exact energyFormLpVariable_zero_drift_comm_of_isSymm_ae ha c hcoeff V U
 
-/-- Replacing the principal coefficient by its symmetric part does not change the diagonal
-variable energy form. -/
-theorem energyFormLpVariable_coefficientSymmetricPart_self (μ : Measure X)
-    (a : X → Matrix n n ℝ) (b : X → EuclideanSpace ℝ n) (c : X → ℝ)
-    (hcoeff : MemLp (fun x ↦ energyIntegrand (coefficientSymmetricPart (a x)) (b x) (c x)) ⊤ μ)
-    (hcoeff' : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ μ)
-    (U : Lp (ℝ × EuclideanSpace ℝ n) 2 μ) :
-    energyFormLpVariable μ (fun x ↦ coefficientSymmetricPart (a x)) b c hcoeff U U =
-      energyFormLpVariable μ a b c hcoeff' U U := by
-  rw [energyFormLpVariable_apply, energyFormLpVariable_apply]
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall fun x ↦
-    energyIntegrand_coefficientSymmetricPart_self (a x) (b x) (c x) (U x)
 
-/-- The symmetric-part variable zero-drift energy form is the average of the original form and
-its transpose. -/
-theorem energyFormLpVariable_coefficientSymmetricPart_zero_drift_apply (μ : Measure X)
-    (a : X → Matrix n n ℝ) (c : X → ℝ)
-    (hsymm : MemLp (fun x ↦ energyIntegrand (coefficientSymmetricPart (a x)) 0 (c x)) ⊤ μ)
-    (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) 0 (c x)) ⊤ μ)
-    (U V : Lp (ℝ × EuclideanSpace ℝ n) 2 μ) :
-    energyFormLpVariable μ (fun x ↦ coefficientSymmetricPart (a x))
-        (fun _ ↦ 0) c hsymm U V =
-      (energyFormLpVariable μ a (fun _ ↦ 0) c hcoeff U V +
-        energyFormLpVariable μ a (fun _ ↦ 0) c hcoeff V U) / 2 := by
-  rw [energyFormLpVariable_apply, energyFormLpVariable_apply,
-    energyFormLpVariable_apply]
-  have hUV : Integrable (fun x ↦ energyIntegrand (a x) 0 (c x) (U x) (V x)) μ :=
-    integrable_bilinear_apply_of_memLp hcoeff U V
-  have hVU : Integrable (fun x ↦ energyIntegrand (a x) 0 (c x) (V x) (U x)) μ :=
-    integrable_bilinear_apply_of_memLp hcoeff V U
-  rw [← integral_add hUV hVU, ← integral_div]
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall fun x ↦
-    energyIntegrand_coefficientSymmetricPart_zero_drift_apply (a x) (c x) (U x) (V x)
 
-/-- The symmetric-part variable zero-drift energy form is symmetric. -/
-theorem energyFormLpVariable_coefficientSymmetricPart_zero_drift_comm (μ : Measure X)
-    (a : X → Matrix n n ℝ) (c : X → ℝ)
-    (hcoeff : MemLp (fun x ↦ energyIntegrand (coefficientSymmetricPart (a x)) 0 (c x)) ⊤ μ)
-    (U V : Lp (ℝ × EuclideanSpace ℝ n) 2 μ) :
-    energyFormLpVariable μ (fun x ↦ coefficientSymmetricPart (a x))
-        (fun _ ↦ 0) c hcoeff U V =
-      energyFormLpVariable μ (fun x ↦ coefficientSymmetricPart (a x))
-        (fun _ ↦ 0) c hcoeff V U :=
-  energyFormLpVariable_zero_drift_comm_of_isSymm_ae
-    (Filter.Eventually.of_forall fun _ ↦ coefficientSymmetricPart_isSymm _) c hcoeff U V
 
 /-- The symmetric-part variable zero-drift energy form is equal to its flip. -/
 @[simp]

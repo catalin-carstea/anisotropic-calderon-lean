@@ -5,9 +5,7 @@ import Calderon.MixedKernelConstruction.MixedKernelCurrentCommonPair
 import Calderon.MixedKernelConstruction.MixedKernelProductOpenUCP
 import Calderon.MixedKernelConstruction.MixedKernelCenteredRooms
 import Calderon.MixedKernelConstruction.MixedKernelFiniteInterpolation
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideNearOne
 import Calderon.MixedKernelConstruction.MixedKernelAnnulusGeometry
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideCompactBuffer
 import Calderon.MixedKernelConstruction.MixedKernelActualSeparatorAnchors
 import Calderon.MixedKernelConstruction.MixedKernelKnownSideNeighborhood
 import Calderon.MixedKernelConstruction.MixedKernelCompatibleGluing
@@ -25,9 +23,6 @@ open ActualNormalizedSecondMetricDrift NormalizedPrincipalMetric
 open CoordinateBootstrapJets ActualHigherRadiusProfile ConformalDepth ReferenceWeightedApproximation
 
 open Geometry
-
-
-
 
 
 section RestrictedFactorJets
@@ -89,26 +84,6 @@ theorem restrictRep_spec_and_jet_bound (D : Set R3) (hD : IsOpen D)
     (fun x hx => hpos x (hOD hx)) K hK hKO n
   exact ⟨C, hC, fun u x hx => hbound _ x hx⟩
 
-/-- SL-4: the ACTUAL first factor. For the SAME family `fᵢ = R_{O1} wᵢ` with the actual arm bound
-`‖fᵢ‖ ≤ K₁ μᵢ^γ₁`, the smooth representatives `Wᵢ` have every order-`n` derivative on a compact
-`K ⊆ O1` bounded by `C K₁ μᵢ^γ₁`, with `C` independent of the basis index. -/
-theorem firstFactor_jet_bound (S : KnownSideSourceData) (lam : ℝ) (D1 : Set R3)
-    (hD1 : IsOpen D1) (O1 : Set R3) (hO1 : IsOpen O1) (hO1D1 : O1 ⊆ D1)
-    (K : Set R3) (hK : IsCompact K) (hKO1 : K ⊆ O1) (n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {ι : Type}
-      (w : HilbertBasis ι ℝ (harmonicSub D1 hD1 (dilatedFirstPrincipal S lam)
-        (contDiff_dilatedFirstPrincipal S lam).contDiffOn)) (μ : ι → ℝ) (K1i γ1 : ℝ),
-      (∀ i, ‖firstRestrictFamily S lam D1 hD1 O1 hO1D1 w i‖ ≤ K1i * μ i ^ γ1) →
-      ∀ i, ∀ x ∈ K,
-        ‖iteratedFDeriv ℝ n (restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-          (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i)) x‖ ≤
-          C * (K1i * μ i ^ γ1) := by
-  obtain ⟨C, hC, hbound⟩ := (restrictRep_spec_and_jet_bound D1 hD1 (dilatedFirstPrincipal S lam)
-    (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-    (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1).2 K hK hKO1 n
-  refine ⟨C, hC, fun w μ K1i γ1 hw i x hx => ?_⟩
-  exact (hbound (w i) x hx).trans (mul_le_mul_of_nonneg_left (hw i) hC)
 
 /-- SL-5a: a smooth solution `b` of the literal equation on open `O` with an `L²(O)` class `g`
 has every order-`n` derivative on a compact `K ⊆ O` bounded by `C ‖g‖`, `C` chosen BEFORE `b`.

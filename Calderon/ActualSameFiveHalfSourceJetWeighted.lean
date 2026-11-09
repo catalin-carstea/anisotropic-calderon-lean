@@ -82,10 +82,6 @@ lemma contDiff_sphereSobolevPartialSumL_fiveHalf
     ContDiff ℝ ∞ (fun y => sphereSobolevPartialSumL (5/2 : ℝ) n (U y)) :=
   (sphereSobolevPartialSumL (5/2 : ℝ) n).contDiff.comp hU
 
-lemma hasCompactSupport_sphereSobolevPartialSumL_fiveHalf
-    (U : R3 → SphereSobolev (5/2 : ℝ)) (hcomp : HasCompactSupport U) (n : ℕ) :
-    HasCompactSupport (fun y => sphereSobolevPartialSumL (5/2 : ℝ) n (U y)) :=
-  hcomp.comp_left (map_zero _)
 
 lemma fderiv_sphereSobolevPartialSumL_fiveHalf
     (U : R3 → SphereSobolev (5/2 : ℝ)) (hU : ContDiff ℝ ∞ U)
@@ -114,43 +110,8 @@ lemma secondFderiv_sphereSobolevPartialSumL_fiveHalf
   exact hEqF.trans (fderiv_sphereSobolevPartialSumL_fiveHalf _
     ((hU.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const) n y Y)
 
-theorem tendsto_integral_sphereSobolevPartialSumL_fiveHalf_sub_sq
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (U : R3 → SphereSobolev (5/2 : ℝ))
-    (hU : ContDiff ℝ ∞ U) (hcomp : HasCompactSupport U) :
-    Tendsto (fun n : ℕ => ∫ y, referenceDensityFamily g L (lam,y) *
-      ‖sphereSobolevPartialSumL (5/2 : ℝ) n (U y) - U y‖ ^ 2)
-      atTop (𝓝 0) :=
-  tendsto_integral_sphereSobolevPartialSumL_sub_sq g hg L lam U hU.continuous hcomp
 
-theorem tendsto_integral_fderiv_sphereSobolevPartialSumL_fiveHalf_sub_sq
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (U : R3 → SphereSobolev (5/2 : ℝ))
-    (hU : ContDiff ℝ ∞ U) (hcomp : HasCompactSupport U) (X : R3) :
-    Tendsto (fun n : ℕ => ∫ y, referenceDensityFamily g L (lam,y) *
-      ‖fderiv ℝ (fun z => sphereSobolevPartialSumL (5/2 : ℝ) n (U z)) y X -
-        fderiv ℝ U y X‖ ^ 2) atTop (𝓝 0) := by
-  simp_rw [fderiv_sphereSobolevPartialSumL_fiveHalf U hU]
-  have hV : ContDiff ℝ ∞ (fun y => fderiv ℝ U y X) :=
-    (hU.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
-  exact tendsto_integral_sphereSobolevPartialSumL_sub_sq g hg L lam _
-    hV.continuous (hcomp.fderiv_apply ℝ X)
 
-theorem tendsto_integral_secondFderiv_sphereSobolevPartialSumL_fiveHalf_sub_sq
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (U : R3 → SphereSobolev (5/2 : ℝ))
-    (hU : ContDiff ℝ ∞ U) (hcomp : HasCompactSupport U) (X Y : R3) :
-    Tendsto (fun n : ℕ => ∫ y, referenceDensityFamily g L (lam,y) *
-      ‖fderiv ℝ (fun z => fderiv ℝ
-          (fun z' => sphereSobolevPartialSumL (5/2 : ℝ) n (U z')) z X) y Y -
-        fderiv ℝ (fun z => fderiv ℝ U z X) y Y‖ ^ 2) atTop (𝓝 0) := by
-  simp_rw [secondFderiv_sphereSobolevPartialSumL_fiveHalf U hU]
-  have hV : ContDiff ℝ ∞ (fun y => fderiv ℝ U y X) :=
-    (hU.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
-  have hVV : ContDiff ℝ ∞ (fun y => fderiv ℝ (fun z => fderiv ℝ U z X) y Y) :=
-    (hV.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
-  exact tendsto_integral_sphereSobolevPartialSumL_sub_sq g hg L lam _
-    hVV.continuous ((hcomp.fderiv_apply ℝ X).fderiv_apply ℝ Y)
 
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicCore

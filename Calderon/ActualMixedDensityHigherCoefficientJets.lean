@@ -1,4 +1,5 @@
-import Calderon.ActualMixedDensityCoefficientJets
+import Calderon.ActualAngularDerivativeRaisingCommutator
+import Calderon.ActualNormalizedSecondModelCoefficients
 import Calderon.ActualCoordinateOrderedH8
 
 set_option autoImplicit false
@@ -9,8 +10,8 @@ namespace OAI.AnisotropicCalderon.ActualMixedDensityHigherCoefficientJets
 open SphereHarmonic SphereHilbertDecomposition SmoothSphereFields SmoothAngularApplication
   SmoothMetricFrame PerturbedDensityAdjoint ReferenceDensityBounds PrincipalCommutator ActualPhysicalMixedFirst ActualHorizontalNormBridge
   ActualReferenceDDHigherGeometryJets ActualCoordinateOrderedH8 CoordinateBootstrapJets
-  ActualMixedDensityCoefficientJets ActualNormalizedSecondModelErrorAssembly
-  ActualNormalizedSecondMixedCommutatorForm NormalizedPrincipalMetric NormalizedPrincipalMetricSmooth
+   ActualNormalizedSecondModelErrorAssembly
+   NormalizedPrincipalMetric NormalizedPrincipalMetricSmooth
 
 /-- Literal ordered coordinate words agree with the selected source H8 word convention. -/
 lemma coordinateFieldWordPartial_eq_source_word
@@ -223,124 +224,5 @@ theorem abs_physicalMixedFirstCoefficient_coordinate_word_le
       mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun u _ => ht u)) (by norm_num)
     _ = _ := by simp only [Fin.sum_univ_three]; ring
 
-/-- All coordinate coefficient jets of the actual retained second word,
-with the small quadratic h contribution allocated honestly by epsilon*r<=1. -/
-theorem abs_mixedSecondWordCoefficient_coordinate_word_le
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam : ℝ) (x : R3) (eps radius M : ℝ) (N : ℕ) (hN : N ≤ 8)
-    (heps : 0 ≤ eps) (hradius : 0 ≤ radius) (hM : 0 ≤ M) (hsmall : eps*radius ≤ 1)
-    (hgeom : MixedBackgroundCoordinateJetBound g1 L lam x M N)
-    (hH8 : coordinateH8 (referenceNormalizedPrincipalDifference g1 g2 L lam) x ≤ eps*radius)
-    (w : List (Fin 3)) (hw : w.length ≤ N) (i j a b : Fin 3) :
-    |coordinateFieldWordPartial w (mixedSecondWordCoefficient g1 g2 L lam i j a b) x| ≤
-      mixedSecondWordJetConstant N*M^2*eps*radius := by
-  let ma : R3 → ℝ := physicalMixedFirstCoefficient g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a i
-  let mb : R3 → ℝ := physicalMixedFirstCoefficient g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) b j
-  let ea : R3 → ℝ := fun y => referenceMetricGramFrame g1 L (lam,y) a i
-  let eb : R3 → ℝ := fun y => referenceMetricGramFrame g1 L (lam,y) b j
-  let q : ℝ := (2 : ℝ)^N
-  let t : ℝ := eps*radius
-  let D : ℝ := 6*q*M*t
-  have ht : 0 ≤ t := mul_nonneg heps hradius
-  have hD : 0 ≤ D := by dsimp [D,q]; positivity
-  have he (a i : Fin 3) : ContDiff ℝ ∞ (fun y => referenceMetricGramFrame g1 L (lam,y) a i) :=
-    (contDiff_piLp_apply (p := 2) (i := i) : ContDiff ℝ ∞ (fun v : R3 => v i)).comp
-      (contDiff_referenceMetricGramFrame_slice g1 hg1 L lam a)
-  have hm (a i : Fin 3) := contDiff_physicalMixedFirstCoefficient g1 hg1 L lam
-    (referenceNormalizedPrincipalDifference g1 g2 L lam)
-    (fun u v => contDiff_referenceNormalizedPrincipalDifference_entry g1 g2 hg1 hg2 L lam u v) a i
-  have hma (v : List (Fin 3)) (hv : v.length ≤ w.length) : |coordinateFieldWordPartial v ma x| ≤ D := by
-    simpa only [ma,D,q,t,mul_assoc] using abs_physicalMixedFirstCoefficient_coordinate_word_le
-      g1 g2 hg1 hg2 L lam x eps radius M N hN heps hradius hM hgeom hH8 v (le_trans hv hw) a i
-  have hmb (v : List (Fin 3)) (hv : v.length ≤ w.length) : |coordinateFieldWordPartial v mb x| ≤ D := by
-    simpa only [mb,D,q,t,mul_assoc] using abs_physicalMixedFirstCoefficient_coordinate_word_le
-      g1 g2 hg1 hg2 L lam x eps radius M N hN heps hradius hM hgeom hH8 v (le_trans hv hw) b j
-  have hea (v : List (Fin 3)) (hv : v.length ≤ w.length) : |coordinateFieldWordPartial v ea x| ≤ M :=
-    hgeom.1 v (le_trans hv hw) a i
-  have heb (v : List (Fin 3)) (hv : v.length ≤ w.length) : |coordinateFieldWordPartial v eb x| ≤ M :=
-    hgeom.1 v (le_trans hv hw) b j
-  have hfbound (v : List (Fin 3)) (hv : v.length ≤ w.length) :
-      |coordinateFieldWordPartial v (fun y => 2*ea y+ma y) x| ≤ 2*M+D := by
-    rw [coordinateFieldWordPartial_add v _ _ (contDiff_const.mul (he a i)) (hm a i),
-      coordinateFieldWordPartial_const_mul v 2 ea (he a i)]
-    calc
-      _ ≤ |2*coordinateFieldWordPartial v ea x|+|coordinateFieldWordPartial v ma x| := abs_add_le _ _
-      _ ≤ 2*M+D := by
-        rw [abs_mul,show |(2 : ℝ)|=2 by norm_num]
-        exact add_le_add (mul_le_mul_of_nonneg_left (hea v hv) (by norm_num)) (hma v hv)
-  have hpow : (2 : ℝ)^w.length ≤ q := pow_le_pow_right₀ (by norm_num) hw
-  have hfirst := abs_coordinateFieldWordPartial_mul_le w (fun y => 2*ea y+ma y) mb
-    ((contDiff_const.mul (he a i)).add (hm a i)) (hm b j) x (2*M+D) D (by positivity) hD hfbound hmb
-  have hsecond := abs_coordinateFieldWordPartial_mul_le w ma eb (hm a i) (he b j) x D M hD hM hma heb
-  have hfLe : |coordinateFieldWordPartial w (fun y => (2*ea y+ma y)*mb y) x| ≤ q*(2*M+D)*D :=
-    hfirst.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow (by positivity)) hD)
-  have hsLe : |coordinateFieldWordPartial w (fun y => ma y*eb y) x| ≤ q*D*M :=
-    hsecond.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hD) hM)
-  have hcEq : mixedSecondWordCoefficient g1 g2 L lam i j a b =
-      fun y => (2*ea y+ma y)*mb y+2*(ma y*eb y) := by
-    funext y
-    dsimp [mixedSecondWordCoefficient,ea,eb,ma,mb]
-    ring
-  rw [hcEq,coordinateFieldWordPartial_add w _ _
-    (((contDiff_const.mul (he a i)).add (hm a i)).mul (hm b j))
-    (contDiff_const.mul ((hm a i).mul (he b j))),
-    coordinateFieldWordPartial_const_mul w 2 _ ((hm a i).mul (he b j))]
-  have ht2 : t^2 ≤ t := by change t ≤ 1 at hsmall; nlinarith
-  have hquad := mul_le_mul_of_nonneg_left ht2 (by positivity : 0 ≤ 36*q^3*M^2)
-  calc
-    _ ≤ |coordinateFieldWordPartial w (fun y => (2*ea y+ma y)*mb y) x|+
-        |2*coordinateFieldWordPartial w (fun y => ma y*eb y) x| := abs_add_le _ _
-    _ ≤ q*(2*M+D)*D+2*(q*D*M) := by
-      rw [abs_mul,show |(2 : ℝ)|=2 by norm_num]
-      exact add_le_add hfLe (mul_le_mul_of_nonneg_left hsLe (by norm_num))
-    _ = 24*q^2*M^2*t+36*q^3*M^2*t^2 := by dsimp [D]; ring
-    _ ≤ 24*q^2*M^2*t+36*q^3*M^2*t := add_le_add le_rfl hquad
-    _ = _ := by dsimp [mixedSecondWordJetConstant,q,t]; ring
-
-/-- Genuine differentiated weighted coefficient jets: all derivatives of mu,
-mu inverse and c are retained. One additional h derivative is paid by N+1<=8. -/
-theorem abs_mixedDensityDerivativeCoefficient_coordinate_word_le
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam : ℝ) (x : R3) (eps radius M : ℝ) (N : ℕ) (hN : N+1 ≤ 8)
-    (heps : 0 ≤ eps) (hradius : 0 ≤ radius) (hM : 0 ≤ M) (hsmall : eps*radius ≤ 1)
-    (hgeom : MixedBackgroundCoordinateJetBound g1 L lam x M (N+1))
-    (hH8 : coordinateH8 (referenceNormalizedPrincipalDifference g1 g2 L lam) x ≤ eps*radius)
-    (w : List (Fin 3)) (hw : w.length ≤ N) (k i j a b : Fin 3) :
-    |coordinateFieldWordPartial w (mixedDensityDerivativeCoefficient g1 g2 L lam k i j a b) x| ≤
-      mixedDensityDerivativeJetConstant N*M^4*eps*radius := by
-  let mu : R3 → ℝ := fun y => referenceDensityFamily g1 L (lam,y)
-  let mui : R3 → ℝ := fun y => (referenceDensityFamily g1 L (lam,y))⁻¹
-  let c : R3 → ℝ := mixedSecondWordCoefficient g1 g2 L lam i j a b
-  let dmc : R3 → ℝ := directionalFDeriv (coordinateDirection k) (fun y => mu y*c y)
-  let C : ℝ := mixedSecondWordJetConstant (N+1)*M^2*eps*radius
-  let A : ℝ := (2 : ℝ)^(N+1)*M*C
-  have hC : 0 ≤ C := by dsimp [C,mixedSecondWordJetConstant]; positivity
-  have hA : 0 ≤ A := by dsimp [A]; positivity
-  have hm : ContDiff ℝ ∞ mu :=
-    (contDiff_referenceDensityFamily g1 hg1 L).comp (contDiff_const.prodMk contDiff_id)
-  have hmi : ContDiff ℝ ∞ mui :=
-    (contDiff_referenceDensityFamily_inv g1 hg1 L).comp (contDiff_const.prodMk contDiff_id)
-  have hc : ContDiff ℝ ∞ c :=
-    OAI.AnisotropicCalderon.ActualNormalizedSecondMixedWeakPairing.contDiff_mixedSecondWordCoefficient g1 g2 hg1 hg2 L lam i j a b
-  have hdmc : ContDiff ℝ ∞ dmc := contDiff_directionalFDeriv (coordinateDirection k) _ (hm.mul hc)
-  have hprod (v : List (Fin 3)) (hv : v.length ≤ N+1) :
-      |coordinateFieldWordPartial v (fun y => mu y*c y) x| ≤ A := by
-    have hp := abs_coordinateFieldWordPartial_mul_le v mu c hm hc x M C hM hC
-      (fun z hz => hgeom.2.2.1 z (le_trans hz hv))
-      (fun z hz => abs_mixedSecondWordCoefficient_coordinate_word_le g1 g2 hg1 hg2 L lam x
-        eps radius M (N+1) hN heps hradius hM hsmall hgeom hH8 z (le_trans hz hv) i j a b)
-    have hpow : (2 : ℝ)^v.length ≤ (2 : ℝ)^(N+1) := pow_le_pow_right₀ (by norm_num) hv
-    exact hp.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hM) hC)
-  have hdc (v : List (Fin 3)) (hv : v.length ≤ w.length) : |coordinateFieldWordPartial v dmc x| ≤ A := by
-    have hp := hprod (v++[k]) (by simp only [List.length_append,List.length_singleton]; omega)
-    simpa only [coordinateFieldWordPartial_append,coordinateFieldWordPartial,dmc] using hp
-  have hp := abs_coordinateFieldWordPartial_mul_le w mui dmc hmi hdmc x M A hM hA
-    (fun v hv => hgeom.2.2.2 v (by omega)) hdc
-  have hpow : (2 : ℝ)^w.length ≤ (2 : ℝ)^N := pow_le_pow_right₀ (by norm_num) hw
-  change |coordinateFieldWordPartial w (fun y => mui y*dmc y) x| ≤ _
-  calc
-    _ ≤ (2 : ℝ)^w.length*M*A := hp
-    _ ≤ (2 : ℝ)^N*M*A := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hM) hA
-    _ = _ := by dsimp [A,C,mixedDensityDerivativeJetConstant]; ring
 
 end OAI.AnisotropicCalderon.ActualMixedDensityHigherCoefficientJets

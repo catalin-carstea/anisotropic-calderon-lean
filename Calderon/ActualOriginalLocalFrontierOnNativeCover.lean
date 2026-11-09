@@ -1,6 +1,5 @@
 import Calderon.ActualFiniteGraphDensityOnNativeCover
 import Calderon.ActualCutoffDensityNormDictionary
-import Calderon.ActualOrderedDensityCoercivityProfile
 import Calderon.ActualSourceFreeFactoryLocalFrontier
 
 set_option autoImplicit false

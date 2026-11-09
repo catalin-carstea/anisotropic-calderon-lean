@@ -1,25 +1,11 @@
 import Calderon.SphereSobolevMidpointExtension
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option autoImplicit false
 noncomputable section
 namespace OAI.AnisotropicCalderon.SphereHarmonic
-open DirichletFamily.DriftBootstrap
 
-theorem sphereInterpolation_subtype_pseudoEMetric_eq
-    (V : Type*) [PseudoMetricSpace V] (S : Set V) :
-    (inferInstance : PseudoMetricSpace S).toPseudoEMetricSpace =
-      (inferInstance : PseudoEMetricSpace S) := by
-  rfl
 
-theorem sphereInterpolation_metric_pseudoEMetric_eq
-    (V : Type*) [MetricSpace V] :
-    (inferInstance : PseudoMetricSpace V).toPseudoEMetricSpace =
-      (inferInstance : EMetricSpace V).toPseudoEMetricSpace := by
-  rfl
 
 theorem sphereInterpolation_subtype_clm_lipschitz
     {V W Z : Type*} [PseudoMetricSpace V]
@@ -124,17 +110,7 @@ local instance sphereSobolevCompatibleMidpointOperatorNorm :
   have hNorm := ContinuousLinearMap.hasOpNorm
     (E := sphereSobolevCompatibleEndpoints)
     (F := SphereSobolev 1 →L[ℝ] SphereSobolev 0) (σ₁₂ := RingHom.id ℝ)
-  simpa only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    sphereSobolevCompatibleEndpointsNormedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using hNorm
+  simpa only [sphereSobolevCompatibleEndpointsNormedSpace_module_eq] using hNorm
 
 def sphereSobolevCompatibleMidpoint (T : sphereSobolevCompatibleEndpoints) :
     SphereSobolev 1 →L[ℝ] SphereSobolev 0 :=
@@ -230,39 +206,8 @@ def sphereSobolevCompatibleMidpointL :
   toLinearMap := sphereSobolevCompatibleMidpointLinear
   cont := lipschitzWith_sphereSobolevCompatibleMidpoint.continuous
 
-theorem sphereSobolevCompatibleMidpointL_apply (T : sphereSobolevCompatibleEndpoints) :
-    sphereSobolevCompatibleMidpointL T = sphereSobolevMidpointL T.1.1 T.1.2 T.2 := rfl
 
-theorem norm_sphereSobolevCompatibleMidpointL_le : ‖sphereSobolevCompatibleMidpointL‖ ≤ 1 := by
-  have hBound := ContinuousLinearMap.opNorm_le_bound
-    (E := sphereSobolevCompatibleEndpoints)
-    (F := SphereSobolev 1 →L[ℝ] SphereSobolev 0) (σ₁₂ := RingHom.id ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    sphereSobolevCompatibleEndpointsNormedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hBound
-  apply hBound sphereSobolevCompatibleMidpointL zero_le_one
-  intro T
-  change ‖sphereSobolevCompatibleMidpoint T‖ ≤ 1*‖T‖
-  simpa only [one_mul] using norm_sphereSobolevCompatibleMidpoint_le T
 
-theorem sphereSobolevCompatibleMidpointL_lower_inclusion (T : sphereSobolevCompatibleEndpoints) :
-    (sphereSobolevInclusionL 0 (-1/2 : ℝ) (by norm_num)).comp
-      (sphereSobolevCompatibleMidpointL T) =
-    T.1.1.comp (sphereSobolevInclusionL 1 (1/2 : ℝ) (by norm_num)) :=
-  sphereSobolevInclusionL_midpoint T.1.1 T.1.2 T.2
 
-theorem sphereSobolevCompatibleMidpointL_upper_inclusion (T : sphereSobolevCompatibleEndpoints) :
-    (sphereSobolevCompatibleMidpointL T).comp
-      (sphereSobolevInclusionL (3/2 : ℝ) 1 (by norm_num)) =
-    (sphereSobolevInclusionL (1/2 : ℝ) 0 (by norm_num)).comp T.1.2 :=
-  sphereSobolevMidpointL_inclusion T.1.1 T.1.2 T.2
 
 end OAI.AnisotropicCalderon.SphereHarmonic

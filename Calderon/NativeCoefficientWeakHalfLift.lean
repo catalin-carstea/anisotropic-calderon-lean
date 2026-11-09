@@ -4,9 +4,6 @@ import Calderon.NativeHarmonicH1LiftCompletion
 import Calderon.NativeContinuousCoefficientOrthogonalEnergy
 import Calderon.InvertibleFunctionalInverseEquality
 import Calderon.WeakAffineLiftAssembly
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -28,16 +25,6 @@ lemma nativeWeakAffineLiftAssembly_apply
     weakAffineLiftAssembly J I R P f = P f-J (I (R (P f))) := by
   have hg := weakAffineLiftAssembly_apply (U := BallH1) (V := BallH1Zero)
     (X := SphereSobolev (1/2 : ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg J I R P f
 
 lemma nativeWeakAffineLiftAssembly_kernel
@@ -49,16 +36,6 @@ lemma nativeWeakAffineLiftAssembly_kernel
     R (weakAffineLiftAssembly J I R P f) v = 0 := by
   have hg := weakAffineLiftAssembly_kernel (U := BallH1) (V := BallH1Zero)
     (X := SphereSobolev (1/2 : ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg J I R P hcancel f v
 
 variable (a : MatrixField) (b : R3 → R3) (c : R3 → ℝ)
@@ -68,16 +45,6 @@ variable (a : MatrixField) (b : R3 → R3) (c : R3 → ℝ)
 def nativeWeakHalfLift (hF : SphereFischerInner) : SphereSobolev (1/2 : ℝ) →L[ℝ] BallH1 := by
   have hAssembly := weakAffineLiftAssembly (U := BallH1) (V := BallH1Zero)
     (X := SphereSobolev (1/2 : ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hAssembly
   exact hAssembly (TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2).toSubmodule.subtypeL
     (nativeCoefficientWeakFunctionalInverse a b c hcoeff)
     (nativeCoefficientWeakEnergyL a b c hcoeff) (harmonicFirstOrderLiftCompletion hF)

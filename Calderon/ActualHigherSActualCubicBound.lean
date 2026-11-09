@@ -68,10 +68,6 @@ attribute [local instance] pairingFormSpace
 
 private lemma high_forms_isBoundedSMul : IsBoundedSMul ℝ (Hi →L[ℝ] Hi →L[ℝ] ℝ) := by
   have h := NormedSpace.toIsBoundedSMul (𝕜 := ℝ) (E := Hi →L[ℝ] Hi →L[ℝ] ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq, normedAddCommGroup_ofSeparation_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h
 attribute [local instance] high_forms_isBoundedSMul
 

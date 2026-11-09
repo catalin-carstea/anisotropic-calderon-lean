@@ -1,4 +1,4 @@
-import Calderon.SphereSobolevBalancedDualEndpointStructure
+import Calderon.SphereSobolevBalancedDualEndpointNormedSpace
 
 set_option autoImplicit false
 noncomputable section
@@ -6,7 +6,6 @@ open Set
 open scoped ContDiff
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
 namespace OAI.AnisotropicCalderon.SphereHarmonic
-open DirichletFamily.DriftBootstrap
 
 lemma sphereSobolevBalancedDualCompatible_inclusion_comp_eq
     (T : sphereSobolevBalancedDualCompatibleEndpoints) :

@@ -141,7 +141,6 @@ def quadraticZeroReverseHalf (g2 : MatrixField) (dr Ar : ℝ) (p : ℕ) (q : ℝ
   ∑ z : ZeroWord, WC g2 dr Ar p q x z •
     wordReverseHalf g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 ((Tq dr Ar p q) x) v z
 
-lemma card_zeroAtom : Fintype.card ZeroAtom = 16 := by decide
 lemma card_zeroWord : Fintype.card ZeroWord = 207 := by
   norm_num [ZeroWord, ZeroWordKind]
 

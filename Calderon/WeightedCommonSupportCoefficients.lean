@@ -35,10 +35,6 @@ theorem cutoffPrincipalCoefficient_eq_on_unitBall
     cutoffPrincipalCoefficient G p = matrixPrincipalCoefficient G p := by
   simp [cutoffPrincipalCoefficient,coefficientSpatialBump_eq_one p.2 hz]
 
-theorem cutoffVolumeDensity_eq_on_unitBall
-    (G : P × R3 → Matrix (Fin 3) (Fin 3) ℝ) (p : P × R3) (hz : ‖p.2‖ ≤ 1) :
-    cutoffVolumeDensity G p = matrixVolumeDensity G p := by
-  simp [cutoffVolumeDensity,coefficientSpatialBump_eq_one p.2 hz]
 
 theorem contDiff_cutoffPrincipalCoefficient
     (G : P × R3 → Matrix (Fin 3) (Fin 3) ℝ) (hG : ContDiff ℝ ∞ G)

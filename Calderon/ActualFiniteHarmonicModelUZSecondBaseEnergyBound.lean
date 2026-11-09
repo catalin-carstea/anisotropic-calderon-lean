@@ -1,6 +1,5 @@
 import Calderon.ActualFiniteHarmonicModelAngularSecondEnergyIntegral
 import Calderon.ActualFiniteHarmonicModelPrincipalZWeightedScalarBounds
-import Calderon.ActualFiniteHarmonicModelUZSecondBaseFullOneParts
 
 set_option autoImplicit false
 noncomputable section

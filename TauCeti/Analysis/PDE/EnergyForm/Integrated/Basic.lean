@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Linearity
-public import TauCeti.Analysis.PDE.Ellipticity.Energy
+public import TauCeti.Analysis.PDE.EnergyLowerBounds
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
@@ -217,33 +217,7 @@ lemma energyFormIntegral_add
       (fun x ↦ by simp),
     integral_add h h']
 
-/-- The integrated energy form is subtractive in the coefficient triple, under the
-corresponding integrability assumptions for the two densities. -/
-lemma energyFormIntegral_sub
-    (h : Integrable (fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (V x)) μ)
-    (h' : Integrable (fun x ↦ energyIntegrand (a' x) (b' x) (c' x) (U x) (V x)) μ) :
-    energyFormIntegral μ (fun x ↦ a x - a' x) (fun x ↦ b x - b' x) (fun x ↦ c x - c' x)
-        U V =
-      energyFormIntegral μ a b c U V - energyFormIntegral μ a' b' c' U V := by
-  simp only [energyFormIntegral_def]
-  rw [integral_congr_forall (μ := μ)
-      (f := fun x ↦ energyIntegrand (a x - a' x) (b x - b' x) (c x - c' x) (U x) (V x))
-      (g := fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (V x) -
-          energyIntegrand (a' x) (b' x) (c' x) (U x) (V x))
-      (fun x ↦ by simp),
-    integral_sub h h']
 
-/-- The integrated energy form is homogeneous in the coefficient triple. -/
-lemma energyFormIntegral_smul :
-    energyFormIntegral μ (fun x ↦ r • a x) (fun x ↦ r • b x) (fun x ↦ r * c x) U V =
-      r * energyFormIntegral μ a b c U V := by
-  simp only [energyFormIntegral_def]
-  rw [integral_congr_forall (μ := μ)
-      (f := fun x ↦ energyIntegrand (r • a x) (r • b x) (r * c x) (U x) (V x))
-      (g := fun x ↦ r • energyIntegrand (a x) (b x) (c x) (U x) (V x))
-      (fun x ↦ by simp),
-    MeasureTheory.integral_smul]
-  simp [smul_eq_mul]
 
 /-- The integrated full energy form splits into its principal and lower-order parts. -/
 lemma energyFormIntegral_principal_add_lowerOrder
@@ -310,17 +284,6 @@ lemma energyFormIntegral_eq_one_zero_baseMass_add_perturbation (hmodel : Integra
         (a x) (b x) (c x) (m x) (U x) (V x)),
     integral_add hmodel hpert]
 
-/-- The integrated full energy form is the shifted-Laplacian form with the same mass plus the
-principal-and-drift perturbation. -/
-lemma energyFormIntegral_eq_one_zero_mass_add_perturbation (hmodel : Integrable
-      (fun x ↦ energyIntegrand (1 : Matrix n n ℝ) 0 (c x) (U x) (V x)) μ) (hpert : Integrable
-      (fun x ↦ energyIntegrand (a x - 1) (b x) 0 (U x) (V x)) μ) :
-    energyFormIntegral μ a b c U V =
-      energyFormIntegral μ (fun _ ↦ (1 : Matrix n n ℝ)) (fun _ ↦ 0) c U V +
-        energyFormIntegral μ (fun x ↦ a x - 1) b (fun _ ↦ 0) U V := by
-  simpa using
-    energyFormIntegral_eq_one_zero_baseMass_add_perturbation μ a b c U V c hmodel
-      (by simpa using hpert)
 
 /-- The integrated `−Δ` model form is the integral of the dot product of the two gradient
 components of the jet fields. -/
@@ -342,15 +305,6 @@ lemma energyFormIntegral_one_zero_mass (m : X → ℝ) :
   exact Filter.Eventually.of_forall fun x ↦
     by simp
 
-/-- The diagonal of the integrated shifted Laplacian model is the integral of
-`‖∇u‖² + c u²` at the jet level. -/
-lemma energyFormIntegral_one_zero_mass_self (m : X → ℝ) :
-    energyFormIntegral μ (fun _ ↦ (1 : Matrix n n ℝ)) (fun _ ↦ 0) m U U =
-      ∫ x, (‖(U x).2‖ ^ 2 + m x * (U x).1 ^ 2) ∂μ := by
-  rw [energyFormIntegral_def]
-  apply MeasureTheory.integral_congr_ae
-  exact Filter.Eventually.of_forall fun x ↦
-    by simpa using energyIntegrand_one_zero_mass_self (m x) (U x)
 
 variable {Lam beta gamma : ℝ}
 
@@ -428,20 +382,6 @@ lemma garding_energyFormIntegral_self_of_mass_lower_bound_of_bounds (hlam : 0 < 
   exact garding_energyIntegrand_self_of_mass_lower_bound_of_bounds hlam
     (fun ξ ↦ by simpa [Matrix.toQuadraticForm'_apply] using hax ξ) hbx hcx (U x)
 
-/-- Integrated zero-drift diagonal lower bound from an a.e. nonnegative principal quadratic
-lower bound and an arbitrary mass coefficient. -/
-lemma integral_min_lam_mass_mul_norm_sq_le_energyFormIntegral_zero_drift_self (hlam : 0 ≤ lam)
-    (ha : ∀ᵐ x ∂μ, ∀ ξ : EuclideanSpace ℝ n,
-      lam * ‖ξ‖ ^ 2 ≤ ξ ⬝ᵥ (a x *ᵥ ξ))
-    (hlower : Integrable (fun x ↦ min lam (c x) * ‖U x‖ ^ 2) μ)
-    (henergy : Integrable (fun x ↦ energyIntegrand (a x) 0 (c x) (U x) (U x)) μ) :
-    ∫ x, (min lam (c x) * ‖U x‖ ^ 2) ∂μ
-      ≤ energyFormIntegral μ a (fun _ ↦ 0) c U U := by
-  rw [energyFormIntegral_def]
-  refine integral_mono_ae hlower henergy ?_
-  filter_upwards [ha] with x hax
-  exact min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self hlam
-    (fun ξ ↦ by simpa [Matrix.toQuadraticForm'_apply] using hax ξ) (U x)
 
 /-- An integrated zero-drift energy form dominates the integral of the squared gradient
 component under an a.e. principal quadratic lower bound and nonnegative mass coefficient. -/
@@ -458,36 +398,6 @@ lemma integral_mul_norm_snd_sq_le_energyFormIntegral_zero_drift_self
   exact mul_norm_snd_sq_le_energyIntegrand_zero_drift_self
     (fun ξ ↦ by simpa [Matrix.toQuadraticForm'_apply] using hax ξ) hcx (U x)
 
-/-- A zero-drift diagonal integrated energy form is nonnegative when the principal quadratic
-form and mass coefficient are a.e. nonnegative. -/
-lemma energyFormIntegral_zero_drift_self_nonneg
-    (ha : ∀ᵐ x ∂μ, ∀ ξ : EuclideanSpace ℝ n, 0 ≤ ξ ⬝ᵥ (a x *ᵥ ξ)) (hc : ∀ᵐ x ∂μ, 0 ≤ c x) :
-    0 ≤ energyFormIntegral μ a (fun _ ↦ 0) c U U := by
-  rw [energyFormIntegral_def]
-  refine integral_nonneg_of_ae ?_
-  filter_upwards [ha, hc] with x hax hcx
-  have hpoint :=
-    min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self (lam := 0) (c₀ := c x)
-      le_rfl (fun ξ ↦ by simpa [Matrix.toQuadraticForm'_apply] using hax ξ)
-      (U x)
-  simpa [min_eq_left hcx] using hpoint
-
-/-- Integrated explicit diagonal lower bound from a.e. lower ellipticity, a.e.
-lower-order coefficient hypotheses, allowing a signed mass floor. -/
-lemma integral_min_diagonal_lower_bound_mul_norm_sq_le_energyFormIntegral_self_of_bounds
-    (hlam : 0 < lam) (ha : ∀ᵐ x ∂μ, ∀ ξ : EuclideanSpace ℝ n,
-      lam * ‖ξ‖ ^ 2 ≤ ξ ⬝ᵥ (a x *ᵥ ξ))
-    (hb : ∀ᵐ x ∂μ, ‖b x‖ ≤ beta) (hc : ∀ᵐ x ∂μ, mu ≤ c x)
-    (hlower : Integrable
-      (fun x ↦ min (lam / 2) (mu - beta ^ 2 / (2 * lam)) * ‖U x‖ ^ 2) μ)
-    (henergy : Integrable (fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (U x)) μ) :
-    ∫ x, (min (lam / 2) (mu - beta ^ 2 / (2 * lam)) * ‖U x‖ ^ 2) ∂μ
-      ≤ energyFormIntegral μ a b c U U := by
-  rw [energyFormIntegral_def]
-  refine integral_mono_ae hlower henergy ?_
-  filter_upwards [ha, hb, hc] with x hax hbx hcx
-  exact min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self hlam
-    (fun ξ ↦ by simpa [Matrix.toQuadraticForm'_apply] using hax ξ) hbx hcx (U x)
 
 namespace UniformlyEllipticOn
 
@@ -507,19 +417,6 @@ lemma norm_energyFormIntegral_le_on (h : UniformlyEllipticOn Ω a lam Lam)
   filter_upwards [hΩ] with x hx
   exact h.upper_bound hx
 
-/-- Integrated Gårding lower bound from uniform ellipticity and a.e. lower-order
-coefficient hypotheses. -/
-lemma garding_energyFormIntegral_self_on (h : UniformlyEllipticOn Ω a lam Lam)
-    (hΩ : ∀ᵐ x ∂μ, x ∈ Ω) (hb : ∀ᵐ x ∂μ, ‖b x‖ ≤ beta) (hc : ∀ᵐ x ∂μ, 0 ≤ c x)
-    (hlower : Integrable (fun x ↦ lam / 2 * ‖(U x).2‖ ^ 2 - beta ^ 2 / (2 * lam) * (U x).1 ^ 2) μ)
-    (henergy : Integrable (fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (U x)) μ) :
-    ∫ x, (lam / 2 * ‖(U x).2‖ ^ 2 - beta ^ 2 / (2 * lam) * (U x).1 ^ 2) ∂μ
-      ≤ energyFormIntegral μ a b c U U := by
-  refine PDE.garding_energyFormIntegral_self_of_bounds (μ := μ) (a := a) (b := b) (c := c)
-    (U := U) h.pos ?_ hb hc hlower henergy
-  filter_upwards [hΩ] with x hx
-  intro ξ
-  simpa [Matrix.toQuadraticForm'_apply] using h.lower_bound hx ξ
 
 /-- The integrated mass-floor Gårding bound with uniform ellipticity and any positive
 Young parameter. The drift bound and mass floor are required only almost everywhere. -/
@@ -540,36 +437,7 @@ lemma garding_energyFormIntegral_self_of_mass_lower_bound_with_parameter_on
   intro ξ
   simpa only [Matrix.toQuadraticForm'_apply] using h.lower_bound hx ξ
 
-/-- Integrated Gårding lower bound with a mass floor from uniform ellipticity and a.e.
-coefficient hypotheses. -/
-lemma garding_energyFormIntegral_self_of_mass_lower_bound_on
-    (h : UniformlyEllipticOn Ω a lam Lam) (hΩ : ∀ᵐ x ∂μ, x ∈ Ω)
-    (hb : ∀ᵐ x ∂μ, ‖b x‖ ≤ beta) (hc : ∀ᵐ x ∂μ, mu ≤ c x) (hlower : Integrable
-      (fun x ↦ lam / 2 * ‖(U x).2‖ ^ 2 + (mu - beta ^ 2 / (2 * lam)) * (U x).1 ^ 2) μ)
-    (henergy : Integrable (fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (U x)) μ) :
-    ∫ x, (lam / 2 * ‖(U x).2‖ ^ 2 +
-        (mu - beta ^ 2 / (2 * lam)) * (U x).1 ^ 2) ∂μ
-      ≤ energyFormIntegral μ a b c U U := by
-  refine PDE.garding_energyFormIntegral_self_of_mass_lower_bound_of_bounds (μ := μ) (a := a)
-    (b := b) (c := c) (U := U) h.pos ?_ hb hc hlower henergy
-  filter_upwards [hΩ] with x hx
-  intro ξ
-  simpa [Matrix.toQuadraticForm'_apply] using h.lower_bound hx ξ
 
-/-- Integrated explicit diagonal lower bound from uniform ellipticity, a.e.
-coefficient hypotheses, allowing a signed mass floor. -/
-lemma integral_min_diagonal_lower_bound_mul_norm_sq_le_energyFormIntegral_self_on
-    (h : UniformlyEllipticOn Ω a lam Lam) (hΩ : ∀ᵐ x ∂μ, x ∈ Ω)
-    (hb : ∀ᵐ x ∂μ, ‖b x‖ ≤ beta) (hc : ∀ᵐ x ∂μ, mu ≤ c x)
-    (hlower : Integrable (fun x ↦ min (lam / 2) (mu - beta ^ 2 / (2 * lam)) * ‖U x‖ ^ 2) μ)
-    (henergy : Integrable (fun x ↦ energyIntegrand (a x) (b x) (c x) (U x) (U x)) μ) :
-    ∫ x, (min (lam / 2) (mu - beta ^ 2 / (2 * lam)) * ‖U x‖ ^ 2) ∂μ
-      ≤ energyFormIntegral μ a b c U U := by
-  refine PDE.integral_min_diagonal_lower_bound_mul_norm_sq_le_energyFormIntegral_self_of_bounds
-    (μ := μ) (a := a) (b := b) (c := c) (U := U) h.pos ?_ hb hc hlower henergy
-  filter_upwards [hΩ] with x hx
-  intro ξ
-  simpa [Matrix.toQuadraticForm'_apply] using h.lower_bound hx ξ
 
 end UniformlyEllipticOn
 

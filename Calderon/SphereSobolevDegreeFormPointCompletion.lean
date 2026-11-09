@@ -1,7 +1,4 @@
 import Calderon.SphereSobolevFiniteDegreePairBound
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Calderon.SphereSobolevFiniteDegreeDualForm
 import Calderon.SphereSobolevFinitePhysicalHalfDualPackets
 import Calderon.SphereSobolevFiniteHalfDualDenseExtension
@@ -34,14 +31,6 @@ lemma exists_half_degree_extension_of_decoded_form_bound
   run_tac do let out ← IO.getStdout; out.putStrLn "POINT_FINITE_PAIR_READY"; out.flush
   have hGeneric := exists_half_extension_of_finite_half_dual_pairs
   run_tac do let out ← IO.getStdout; out.putStrLn "POINT_EXTENSION_GENERIC_CACHED"; out.flush
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   run_tac do let out ← IO.getStdout; out.putStrLn "POINT_EXTENSION_GENERIC_NORMALIZED"; out.flush
   have hExtension :
     ∃ S : SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)),
@@ -51,14 +40,7 @@ lemma exists_half_degree_extension_of_decoded_form_bound
         sphereSobolevCoefficientL (-(1/2:ℝ)) m (S (sphereSobolevSingleL (1/2:ℝ) n z)) =
         sphereSobolevCoefficientL (-(1/2:ℝ)) m (T (sphereSobolevSingleL (3/2:ℝ) n z))) := by
     run_tac do let out ← IO.getStdout; out.putStrLn "POINT_EXTENSION_TYPED_RESULT_ENTER"; out.flush
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+    try simp only []
     exact hGeneric T M hM hFinite
   run_tac do let out ← IO.getStdout; out.putStrLn "POINT_EXTENSION_TYPED_RESULT_READY"; out.flush
   obtain ⟨S,hNorm,hGraph,hCoeffs⟩ := hExtension

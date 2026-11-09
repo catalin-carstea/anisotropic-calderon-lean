@@ -1,5 +1,3 @@
-import Calderon.SubmoduleRealNaturalStructureData
-import Calderon.InheritedNormedStructureData
 import Calderon.ActualReferenceTwoAngleWeakOperatorContinuity
 import Calderon.ActualReferenceTwoAngleFirstMidpointDerivative
 import Calderon.ActualReferenceTwoAngleMidpointCovariance
@@ -66,11 +64,7 @@ lemma referenceTwoAngleFirstMidpointDerivativeFamily_harmonic_block
       (fun θ : ℝ => C0 (M θ (J (harmonicSphereOrthogonalPullback (coordinateRotationIsometry i j θ) n u))))
       (C0 (D (J u) + M 0 (J (harmonicSphereRotation n i j u)))) 0 := by
     simpa (config := { instances := true }) only
-      [Function.comp_def, harmonicSphereOrthogonalPullback_coordinate_zero,
-       submodule_normedAddCommGroup_addCommGroup_eq_natural,
-       submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-       submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-       submodule_normedSpace_module_eq] using hProjected
+      [Function.comp_def, harmonicSphereOrthogonalPullback_coordinate_zero, submodule_normedAddCommGroup_addCommGroup_eq_natural] using hProjected
   have hRight := hasDerivAt_harmonicSphereOrthogonalPullback_coordinate_zero
     hO hD i j m (C0 (M 0 (J u)))
   have hNear : ∀ᶠ θ : ℝ in 𝓝 0, (θ,(φ,p)) ∈ referenceTwoAngleRadialInvertibleLocus

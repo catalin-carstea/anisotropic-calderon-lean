@@ -111,8 +111,6 @@ lemma coordinateRotation_zero (i j : Fin 3) (x : R3) :
   · by_cases hli : l=i <;> by_cases hlj : l=j <;>
       simp [coordinateRotation,hij,Ne.symm hij,hli,hlj]
 
-lemma rotationVector_self (i : Fin 3) (x : R3) : rotationVector i i x = 0 := by
-  simp [rotationVector]
 
 lemma contDiff_coordinateRotation (i j : Fin 3) :
     ContDiff ℝ ∞ (fun q : ℝ × R3 => coordinateRotation i j q.1 q.2) := by

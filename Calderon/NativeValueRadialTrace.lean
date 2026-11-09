@@ -83,11 +83,6 @@ def sphereCoordinateMulL (i : Fin 3) : SphereL2 →L[ℝ] SphereL2 :=
       change ‖sphereCoordinateMul i u‖ ≤ 1 * ‖u‖
       simpa only [one_mul] using norm_sphereCoordinateMul_le i u)
 
-theorem norm_sphereCoordinateMulL_le (i : Fin 3) : ‖sphereCoordinateMulL i‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  change ‖sphereCoordinateMul i u‖ ≤ 1 * ‖u‖
-  simpa only [one_mul] using norm_sphereCoordinateMul_le i u
 
 theorem sphereCoordinateMulL_toLp (i : Fin 3) (f : C(UnitSphere, ℝ)) :
     sphereCoordinateMulL i ((ContinuousMap.toLp 2 sphereProbability ℝ) f) =
@@ -125,27 +120,6 @@ theorem outwardRadialTraceL_apply (hcalc : FixedSobolevCalculus) (τ0 : UnitBall
     (TauCeti.Wkp.firstOrderL_apply (mu := (volume : Measure R3))
       (Omega := ballOpens) (p := 2) 0 (unitBallCoordinateDerivativeL hcalc 1 i u))
 
-theorem norm_outwardRadialTraceL_apply_le
-    (hcalc : FixedSobolevCalculus) (τ0 : UnitBallValueTrace) (u : BallSobolev 2) :
-    ‖outwardRadialTraceL hcalc τ0 u‖ ≤
-      ∑ i : Fin 3, ‖τ0.valueTraceL‖ * ‖unitBallCoordinateDerivativeL hcalc 1 i‖ * ‖u‖ := by
-  rw [outwardRadialTraceL_apply]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-  calc
-    ‖sphereCoordinateMulL i (τ0.valueTraceL
-        (TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 i u)))‖
-        ≤ ‖τ0.valueTraceL
-          (TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 i u))‖ :=
-      norm_sphereCoordinateMul_le i _
-    _ ≤ ‖τ0.valueTraceL‖ *
-        ‖TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 i u)‖ :=
-      τ0.valueTraceL.le_opNorm _
-    _ ≤ ‖τ0.valueTraceL‖ * ‖unitBallCoordinateDerivativeL hcalc 1 i u‖ :=
-      mul_le_mul_of_nonneg_left (norm_unitBall_firstOrder_le 0 _) τ0.valueTraceL.opNorm_nonneg
-    _ ≤ ‖τ0.valueTraceL‖ * (‖unitBallCoordinateDerivativeL hcalc 1 i‖ * ‖u‖) :=
-      mul_le_mul_of_nonneg_left ((unitBallCoordinateDerivativeL hcalc 1 i).le_opNorm u)
-        τ0.valueTraceL.opNorm_nonneg
-    _ = ‖τ0.valueTraceL‖ * ‖unitBallCoordinateDerivativeL hcalc 1 i‖ * ‖u‖ := by ring
 
 def smoothRadialSphere (f : SmoothData) : C(UnitSphere, ℝ) :=
   ⟨fun x => fderiv ℝ f.1 x.val x.val,

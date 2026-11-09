@@ -47,11 +47,6 @@ def spectralGraph (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     rw [map_smul,map_smul]
     rw [hz k,smul_comm]
 
-lemma mem_spectralGraph_iff (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u v : SphereL2) :
-    (u,v) ∈ spectralGraph hO hD w ↔ ∀ k,
-      sphereHarmonicCoordinate hO hD k v =
-        w k • sphereHarmonicCoordinate hO hD k u := Iff.rfl
 
 theorem spectralGraph_output_unique (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u v v' : SphereL2)
@@ -62,10 +57,6 @@ theorem spectralGraph_output_unique (hO : OrthogonalSphereHarmonics)
   funext k
   exact (hv k).trans (hv' k).symm
 
-lemma spectralGraph_zero_input (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (v : SphereL2)
-    (hv : (0,v) ∈ spectralGraph hO hD w) : v = 0 :=
-  spectralGraph_output_unique hO hD w 0 v 0 hv (spectralGraph hO hD w).zero_mem
 
 theorem isClosed_spectralGraph (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (w : ℕ → ℝ) :
@@ -112,15 +103,6 @@ theorem tendsto_spectralGraph_partialSum (hO : OrthogonalSphereHarmonics)
   (tendsto_sphereHarmonicPartialSum hO hD z.1).prodMk_nhds
     (tendsto_sphereHarmonicPartialSum hO hD z.2)
 
-theorem closure_spectralFiniteGraph (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (w : ℕ → ℝ) :
-    closure (spectralFiniteGraph hO hD w) =
-      (spectralGraph hO hD w : Set (SphereL2 × SphereL2)) := by
-  apply Subset.antisymm
-  · exact closure_minimal (fun _ hz => hz.1) (isClosed_spectralGraph hO hD w)
-  · intro z hz
-    exact isClosed_closure.mem_of_tendsto (tendsto_spectralGraph_partialSum hO hD z)
-      (Eventually.of_forall (fun n => subset_closure (spectralFiniteGraph_partialSum hO hD w z hz n)))
 
 theorem norm_sq_spectralGraph_output (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u v : SphereL2)
@@ -146,10 +128,6 @@ lemma besselWeight_zero_order (k : ℕ) : besselWeight 0 k = 1 := by
 def sphereBesselGraph (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     (s : ℝ) : Submodule ℝ (SphereL2 × SphereL2) := spectralGraph hO hD (besselWeight s)
 
-theorem isClosed_sphereBesselGraph (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (s : ℝ) :
-    IsClosed (sphereBesselGraph hO hD s : Set (SphereL2 × SphereL2)) :=
-  isClosed_spectralGraph hO hD (besselWeight s)
 
 lemma inner_sphereHarmonicCoordinate_right (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (k : ℕ) (u : SphereL2) (a : harmonicSphereSubspace k) :
@@ -218,17 +196,6 @@ theorem mem_spectralGraph_iff_inner_finite (hO : OrthogonalSphereHarmonics)
     have hz : q = 0 := (inner_self_eq_zero).mp hq
     exact sub_eq_zero.mp hz
 
-theorem mem_spectralGraph_iff_inner_all (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u v : SphereL2) :
-    (u,v) ∈ spectralGraph hO hD w ↔ ∀ z ∈ spectralGraph hO hD w,
-      ⟪v,z.1⟫_ℝ = ⟪u,z.2⟫_ℝ := by
-  constructor
-  · intro huv z hz
-    exact spectralGraph_inner_symm hO hD w u v z.1 z.2 huv hz
-  · intro ht
-    apply (mem_spectralGraph_iff_inner_finite hO hD w u v).mpr
-    intro z hz
-    exact ht z hz.1
 
 def spectralCoordinateSequence (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u : SphereL2) :
@@ -266,15 +233,5 @@ theorem exists_spectralGraph_iff_summable (hO : OrthogonalSphereHarmonics)
     rw [sphereHarmonicCoordinate_apply,LinearIsometryEquiv.apply_symm_apply]
     rfl
 
-theorem hasSum_spectralGraph_output (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (w : ℕ → ℝ) (u v : SphereL2)
-    (hv : (u,v) ∈ spectralGraph hO hD w) :
-    HasSum (fun k : ℕ => w k • (sphereHarmonicCoordinate hO hD k u : SphereL2)) v := by
-  have he : (fun k : ℕ => w k • (sphereHarmonicCoordinate hO hD k u : SphereL2)) =
-      (fun k : ℕ => (sphereHarmonicDecomposition hO hD v k : SphereL2)) := by
-    funext k
-    exact congrArg (fun a : harmonicSphereSubspace k => (a : SphereL2)) (hv k).symm
-  rw [he]
-  exact hasSum_sphereHarmonicDecomposition hO hD v
 
 end OAI.AnisotropicCalderon.SpectralWeightedGraph

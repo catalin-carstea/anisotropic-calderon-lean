@@ -27,10 +27,7 @@ lemma memLp_nativeEnergyIntegrand_of_continuous
   have hbridge : Continuous (fun x : R3 => TauCeti.PDE.energyIntegrand (a x) (b x) (c x)) →
       MemLp (fun x : R3 => TauCeti.PDE.energyIntegrand (a x) (b x) (c x)) ⊤
         ((volume : Measure R3).restrict ballOpens) := by
-    simpa only [real_nontriviallyNormedField_normedField_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] using ht
+    simpa only [] using ht
   exact hbridge (TauCeti.PDE.Continuous.energyIntegrand ha hb hc)
 
 lemma energyFormH1_orthogonal_covariance

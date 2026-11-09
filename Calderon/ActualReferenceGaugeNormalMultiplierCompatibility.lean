@@ -1,7 +1,6 @@
 import Calderon.ActualReferenceGaugeNormalMultiplierInverse
 import Calderon.SphereSobolevTangentialEndpointCompatibility
 import Calderon.NativeHalfCoefficientInverseCompatibility
-import Calderon.InversePairingTransport
 
 /-! SAME reciprocal normal multipliers, actual pivot pairing and actual half/negative-half inclusion. -/
 set_option autoImplicit false
@@ -40,26 +39,6 @@ attribute [local irreducible] referenceGaugeNormalHalfMultiplierFamily
   NativeCoefficientBoundaryMultiplier.nativeHalfCoefficientMulL
   NativeCoefficientBoundaryMultiplier.nativeNegativeHalfCoefficientMulL
 
-theorem sphereSobolevDualPairing_referenceGaugeNormalMultiplier_inverse
-    (p : ℝ × (R3 × ℝ))
-    (u : SphereSobolev (-(1/2 : ℝ))) (v : SphereSobolev (1/2 : ℝ)) :
-    sphereSobolevDualPairing (-(1/2 : ℝ))
-      ((referenceGaugeNormalNegativeHalfMultiplierFamily
-        g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p).inverse u) v =
-    sphereSobolevDualPairing (-(1/2 : ℝ)) u
-      ((referenceGaugeNormalHalfMultiplierFamily
-        g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p).inverse v) := by
-  let P : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) :=
-    referenceGaugeNormalHalfMultiplierFamily g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p
-  let N : SphereSobolev (-(1/2 : ℝ)) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) :=
-    referenceGaugeNormalNegativeHalfMultiplierFamily g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p
-  have hi := referenceGaugeNormalMultiplierFamilies_isInvertible
-    g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p
-  exact pairing_inverse_eq_of_forward_pairing
-    (sphereSobolevDualPairing (-(1/2 : ℝ))) P N P.inverse N.inverse
-    hi.1.self_apply_inverse hi.2.self_apply_inverse
-    (sphereSobolevDualPairing_referenceGaugeNormalMultiplier
-      g L Φ y0 B ε C ρ H a w hData hg hcalc hF hO hD τ0 p) u v
 
 theorem referenceGaugeNormalMultiplier_inverse_half_negative_compatibility
     (p : ℝ × (R3 × ℝ)) :
@@ -88,5 +67,4 @@ theorem referenceGaugeNormalMultiplier_inverse_half_negative_compatibility
 end OAI.AnisotropicCalderon.ConnectionError
 
 #print axioms OAI.AnisotropicCalderon.ConnectionError.sphereSobolevDualPairing_referenceGaugeNormalMultiplier
-#print axioms OAI.AnisotropicCalderon.ConnectionError.sphereSobolevDualPairing_referenceGaugeNormalMultiplier_inverse
 #print axioms OAI.AnisotropicCalderon.ConnectionError.referenceGaugeNormalMultiplier_inverse_half_negative_compatibility

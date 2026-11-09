@@ -143,11 +143,6 @@ def normalizedRotation (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmoni
        map_smul' := normalizedRotationOutput_smul hO hD a b } : SphereL2 →ₗ[ℝ] SphereL2)
     (Real.sqrt 2) (norm_normalizedRotationOutput_le hO hD a b)
 
-lemma norm_normalizedRotation_le (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (a b : Fin 3) :
-    ‖normalizedRotation hO hD a b‖ ≤ Real.sqrt 2 :=
-  (normalizedRotation hO hD a b).opNorm_le_bound (Real.sqrt_nonneg _)
-    (norm_normalizedRotationOutput_le hO hD a b)
 
 lemma normalizedRotation_graph (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (a b : Fin 3) (u U : SphereL2)

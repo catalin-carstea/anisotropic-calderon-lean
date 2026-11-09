@@ -3,7 +3,6 @@ import Calderon.ActualAdjointRadialSmoothMultiplierNegativeFactor
 import Calderon.ActualReferenceSmoothMultiplierJointTopology
 import Calderon.ActualReferenceAdjointRadialSignedRemainder
 import Calderon.SignedTaylorFixedBimoduleTransport
-import Calderon.ClmNaturalStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -74,11 +73,6 @@ lemma referenceAdjointHalfRadialSecondRemainder_smoothMultiplier_negative_factor
   have hSmoothCLM := ContinuousLinearMap.contDiff (𝕜 := ℝ)
     (E := SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
     (F := SphereSobolev (-(1/2 : ℝ)) →L[ℝ] SphereSobolev (-(1/2 : ℝ))) (n := ∞)
-  simp (config := { instances := true }) only
-    [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq_natural,
-      clm_seminormedAddCommGroup_addCommMonoid_eq_natural,
-      clm_normedSpace_module_eq_natural] at hSmoothCLM
   have hAdjointSmooth : ContDiff ℝ ∞
       (fun A : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>
         realHalfOperatorAdjointL A) := hSmoothCLM realHalfOperatorAdjointL
@@ -107,11 +101,6 @@ lemma referenceAdjointHalfRadialSecondRemainder_smoothMultiplier_negative_factor
   have hFixedLinear := secondTaylorRemainder_fixed_linear_map
     (V := SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
     (W := SphereSobolev (-(1/2 : ℝ)) →L[ℝ] SphereSobolev (-(1/2 : ℝ)))
-  simp (config := { instances := true }) only
-    [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq_natural,
-      clm_seminormedAddCommGroup_addCommMonoid_eq_natural,
-      clm_normedSpace_module_eq_natural] at hFixedLinear
   have hAdj := hFixedLinear G realHalfOperatorAdjointL r hG
   have hAdjValue := congrArg
     (fun K : SphereSobolev (-(1/2 : ℝ)) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) =>

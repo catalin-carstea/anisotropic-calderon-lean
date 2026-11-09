@@ -1,8 +1,5 @@
 import Calderon.NativeHarmonicHalfCoarseDualPairing
 import Calderon.OperatorCurveFixedArgumentDerivative
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 set_option autoImplicit false
@@ -28,20 +25,10 @@ lemma sphereSobolevHalfMidpointPairing_deriv
   let Z := sphereSobolevInclusionL 1 0 (by norm_num)
   have hEvalHalf := OAI.AnisotropicCalderon.OperatorCurveDerivative.hasDerivAt_clm_fixed_argument_of_differentiableAt
     (X := SphereSobolev (1/2:ℝ)) (Y := SphereSobolev (-(1/2:ℝ)))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hEvalHalf
   have hAe : HasDerivAt (fun θ : ℝ => A θ (I u)) (deriv A 0 (I u)) 0 :=
     hEvalHalf A 0 hA (I u)
   have hEvalMid := OAI.AnisotropicCalderon.OperatorCurveDerivative.hasDerivAt_clm_fixed_argument_of_differentiableAt
     (X := SphereSobolev 1) (Y := SphereSobolev 0)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hEvalMid
   have hMe : HasDerivAt (fun θ : ℝ => M θ v) (deriv M 0 v) 0 :=
     hEvalMid M 0 hM v
   have hLeft : HasDerivAt (fun θ : ℝ => sphereSobolevDualPairing (1/2:ℝ) (I v) (A θ (I u)))

@@ -64,18 +64,5 @@ theorem smoothSphereValue_coordinate_driftFirstVariation (k : ℕ)
   exact eval_pderiv_radialFirstVariation_at_sphere (k-1)
     (GreenRadialTrace.driftDerivative d p) (polynomialCoordinateMap x.val) (unitSphere_sum_sq x) i
 
-theorem strongCoordinateTraceL_driftFirstVariation
-    (hcalc : FixedSobolevCalculus) (τ0 : UnitBallValueTrace)
-    (k : ℕ) (d : Fin 3 → ℝ) (p : MvPolynomial (Fin 3) ℝ) (i : Fin 3) :
-    strongCoordinateTraceL hcalc τ0 i
-      (polynomialBallSobolev 2 (GreenRadialTrace.driftFirstVariation k d p)) =
-      sphereCoordinateMulL i (outwardRadialTraceL hcalc τ0
-        (polynomialBallSobolev 2 (GreenRadialTrace.driftFirstVariation k d p))) := by
-  change strongCoordinateTraceL hcalc τ0 i
-    (smoothBallSobolev 2 (smoothPolynomialData (GreenRadialTrace.driftFirstVariation k d p))) =
-      sphereCoordinateMulL i (outwardRadialTraceL hcalc τ0
-        (smoothBallSobolev 2 (smoothPolynomialData (GreenRadialTrace.driftFirstVariation k d p))))
-  rw [strongCoordinateTraceL_smooth,smoothSphereValue_coordinate_driftFirstVariation,
-    outwardRadialTraceL_smoothBallSobolev,sphereCoordinateMulL_toLp]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

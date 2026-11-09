@@ -1,5 +1,5 @@
 import Calderon.JointConformalReferenceFramedDriftData
-import Calderon.CompactParameterReferenceRawCoefficientJets
+import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -21,14 +21,6 @@ variable (g : MatrixField) (L : ℝ) (y0 : R3)
 
 include hData
 
-theorem jointReference_raw_coefficient_jets :
-    JointRawCoefficientMixedJetIdentities y0 ρ H a
-      (referenceFramedNormalMatrixForCoefficients g L Φ) w ∧
-    JointRawCoefficientNonradialBounds y0 ρ (referenceFramedNormalMatrixForCoefficients g L Φ) ∧
-    JointRawCoefficientZeroRadialJets y0 ρ (referenceFramedNormalMatrixForCoefficients g L Φ) := by
-  have hOld : ConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w := by
-    simpa only [JointConformalReferenceFramedDriftData, ConformalReferenceFramedDriftData] using hData
-  exact conformalReferenceFramedDriftData_raw_coefficient_jets g L y0 Φ B ε C ρ H a w hOld
 
 theorem jointReference_coefficient_zero_radial_jets
     (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 2*ρ)
@@ -75,15 +67,5 @@ theorem jointReferenceFramedDriftBase_zero
   rw [map_one]
   rfl
 
-theorem jointReferenceWeightedFramedDrift_zero_radial_jet
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 2*ρ)
-    (z : R3) (hz : ‖z‖ ≤ 2) :
-    conformalReferenceWeightedFramedDrift g L Φ H w ((q,(y,0)),z) = 0 ∧
-    HasDerivAt (fun r : ℝ => conformalReferenceWeightedFramedDrift g L Φ H w ((q,(y,r)),z))
-      (-referenceCenterDrift g L q y) 0 := by
-  have hb := jointReferenceFramedDriftBase_zero g L y0 Φ B ε C ρ H a w hData q hq y hy z hz
-  rcases hData with ⟨_,_,_,_,_,_,_,hZero,_,hJet,_,_,_,_⟩
-  refine ⟨(hZero q y z).2, ?_⟩
-  simpa only [hb,referenceCenterDrift,neg_smul] using hJet q hq y hy z hz
 
 end OAI.AnisotropicCalderon.ConnectionError

@@ -88,24 +88,6 @@ theorem integral_normalizedHalfGaugePotential_principal_of_normal_jets
   rw [mul_add,hPole]
   ring
 
-theorem integral_referenceNativeInverseNormPotential_principal
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ)
-    (φ : R3 → ℝ) (hφ : ContDiff ℝ ∞ φ) (hCompact : HasCompactSupport φ) :
-    (∫ z : R3, inverseNormPotential sphereSurfaceMass⁻¹ z *
-      (-coordinateFluxDivergence (fun x => matrixOperatorMap (a ((q,(y,r)),x)) (gradient φ x)) z)) =
-      φ 0 + ∫ z : R3, normalCoefficientResidualProfile a sphereSurfaceMass⁻¹ ((q,(y,r)),z) * φ z := by
-  have hJet := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact integral_inverseNormPotential_principal_of_normal_jets
-    a hData.1.2.2.2.2.2.2.2.2.1 (q,(y,r)) hJet.1 hJet.2.fderiv
-    (fun z => referenceNativePrincipalCoefficient_isSymm g L y0 Φ B ε C ρ H a w hData ((q,(y,r)),z))
-    φ hφ hCompact
 
 theorem integral_referenceNormalizedHalfGaugePotential_principal
     (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)

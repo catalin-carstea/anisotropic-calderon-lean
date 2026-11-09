@@ -96,12 +96,5 @@ lemma actualPrincipalMatrix_normalized_eq (g1 g2 : MatrixField) (L lam δ R : �
     Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   ring
 
-lemma actualPrincipalMatrix_normalized_isHermitian (g1 g2 : MatrixField)
-    (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (x : R3) :
-    (actualPrincipalMatrix g1 L lam δ R p
-      (referenceNormalizedPrincipalDifference g1 g2 L lam) x).IsHermitian :=
-  actualPrincipalMatrix_isHermitian g1 hg1 L lam δ R p _ x
-    (referenceNormalizedPrincipalDifference_isHermitian g1 g2 hg1 hg2 L lam x)
 
 end OAI.AnisotropicCalderon.NormalizedPrincipalMetric

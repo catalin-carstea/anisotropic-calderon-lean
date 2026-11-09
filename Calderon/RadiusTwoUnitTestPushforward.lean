@@ -29,8 +29,6 @@ def radiusTwoUnitTestPushforward (phi : 𝓓(ballOpens, ℝ)) : 𝓓(radiusTwoOp
     rw [mem_ball,dist_zero_right]
     linarith
 
-theorem radiusTwoUnitTestPushforward_apply (phi : 𝓓(ballOpens, ℝ)) (z : R3) :
-    radiusTwoUnitTestPushforward phi z = phi ((1/2 : ℝ) • z) := rfl
 
 theorem radiusTwoTestPullback_unitTestPushforward (phi : 𝓓(ballOpens, ℝ)) :
     radiusTwoTestPullback (radiusTwoUnitTestPushforward phi) = phi := by

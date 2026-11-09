@@ -1,7 +1,6 @@
 import Calderon.ActualHighSmoothMultiplierStrongDefect
 import Calderon.NativeH3ThreeHalfRadialTrace
 import Calderon.NativeHighStrongOutwardTrace
-import Calderon.NativeHighStrongOutwardTraceNorm
 import Calderon.NativeThreeHalfNormalDerivativeMultiplier
 import Calderon.ActualReferenceSmoothMultiplierBoundaryCommutator
 
@@ -33,7 +32,6 @@ attribute [local instance] highStrongNativeH3Group
 attribute [local instance] highStrongNativeH3Space
 attribute [local irreducible] TauCeti.SobolevStage.instNormedAddCommGroup
 attribute [local irreducible] TauCeti.SobolevStage.instNormedSpace
-attribute [local instance] nativeOutwardStageCanonicalNorm
 
 def referenceHighSmoothMultiplierBoundaryCommutatorFamily
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
@@ -66,31 +64,6 @@ lemma referenceHighSmoothMultiplierBoundaryCommutatorFamily_apply
       z + nativeThreeHalfNormalDerivativeMulL hcalc hF hO hD τ0 Q f) hGraph
   simpa only [referenceHighSmoothMultiplierBoundaryCommutatorFamily,
     add_apply, ContinuousLinearMap.comp_apply] using hAdd
-
-lemma norm_referenceHighSmoothMultiplierBoundaryCommutatorFamily_le
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (Q : SmoothCoefficientJets 3) (p : ℝ × (R3 × ℝ)) :
-    ‖referenceHighSmoothMultiplierBoundaryCommutatorFamily g L y0 Φ B ε C ρ H a w hData
-      hcalc hF hO hD τ0 Q p‖ ≤
-    ‖nativeThreeHalfOutwardTraceL hcalc hF hO hD τ0‖ *
-      ‖referenceHighSmoothMultiplierStrongDefectFamily g L y0 Φ B ε C ρ H a w hData hcalc hF Q p‖ +
-    ‖nativeThreeHalfNormalDerivativeMulL hcalc hF hO hD τ0 Q‖ := by
-  let O := nativeHighStrongOutwardTraceL hcalc hF hO hD τ0
-  let V := referenceHighSmoothMultiplierStrongDefectFamily
-    g L y0 Φ B ε C ρ H a w hData hcalc hF Q p
-  let M := nativeThreeHalfNormalDerivativeMulL hcalc hF hO hD τ0 Q
-  have hComp : ‖O.comp V‖ ≤ ContinuousLinearMap.opNorm O * ‖V‖ :=
-    ContinuousLinearMap.opNorm_comp_le O V
-  have hNorm := opNorm_nativeHighStrongOutwardTraceL_eq_original hcalc hF hO hD τ0
-  calc
-    ‖referenceHighSmoothMultiplierBoundaryCommutatorFamily
-        g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 Q p‖ =
-        ‖O.comp V + M‖ := rfl
-    _ ≤ ContinuousLinearMap.opNorm O * ‖V‖ + ‖M‖ :=
-      (norm_add_le _ _).trans (add_le_add hComp le_rfl)
-    _ = ‖nativeThreeHalfOutwardTraceL hcalc hF hO hD τ0‖ * ‖V‖ + ‖M‖ :=
-      congrArg (fun c : ℝ => c * ‖V‖ + ‖M‖) hNorm
 
 
 lemma referenceHighSmoothMultiplierBoundaryCommutatorFamily_lower
@@ -155,7 +128,5 @@ end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierBoundaryCommutatorFamily
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierBoundaryCommutatorFamily_apply
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.norm_referenceHighSmoothMultiplierBoundaryCommutatorFamily_le
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierBoundaryCommutatorFamily_lower
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierBoundaryCommutatorFamily_inclusion
-

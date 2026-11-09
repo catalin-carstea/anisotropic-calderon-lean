@@ -37,19 +37,6 @@ lemma firstForm_integrable
     (contDiff_directionalFDeriv Y u hu)
     (fun x hx => directional_eq_zero_off u K hK.isClosed h0 Y x hx) hA
 
-/-- Integrability of the full second row is obtained from derivative locality. -/
-lemma secondForm_integrable
-    (P : E →L[ℝ] F →L[ℝ] ℝ) (mu : R3 → ℝ) (u : R3 → E)
-    (A : R3 → E →L[ℝ] F) (K : Set R3) (hK : IsCompact K)
-    (hm : Continuous mu) (hu : ContDiff ℝ ∞ u)
-    (h0 : ∀ x ∉ K, u x = 0) (hA : ∀ x ∈ K, ContDiffAt ℝ ∞ A x) (X Y : R3) :
-    Integrable (fun x => mu x*P (u x) (A x (directionalFDeriv X (directionalFDeriv Y u) x))) := by
-  have hv : ContDiff ℝ ∞ (directionalFDeriv Y u) := contDiff_directionalFDeriv Y u hu
-  have hv0 : ∀ x ∉ K, directionalFDeriv Y u x=0 :=
-    fun x hx => directional_eq_zero_off u K hK.isClosed h0 Y x hx
-  exact integrable_weighted_supported_operator_pair P mu u _ A K hK hm hu.continuous
-    (contDiff_directionalFDeriv X _ hv)
-    (fun x hx => directional_eq_zero_off _ K hK.isClosed hv0 X x hx) hA
 
 /-- Both density and operator derivative terms in the lower row are integrable. -/
 lemma lowerForm_integrable
@@ -155,24 +142,5 @@ lemma firstForm_symmetric_sum
   · simp only [directional_eq_zero_off u K hK.isClosed h0 Y x hx,map_zero,mul_zero,add_zero]
 
 
-/-- Exact principal cancellation; coefficient and density first rows remain explicit. -/
-theorem principal_signed_form_eq_gained_second_and_lower
-    (P : E →L[ℝ] F →L[ℝ] ℝ) (mu : R3 → ℝ) (u : R3 → E)
-    (A At C Ct : R3 → E →L[ℝ] F) (K : Set R3) (hK : IsCompact K)
-    (hm : ContDiff ℝ ∞ mu) (hu : ContDiff ℝ ∞ u) (h0 : ∀ x ∉ K, u x = 0)
-    (hA : ∀ x ∈ K, ContDiffAt ℝ ∞ A x) (hAt : ∀ x ∈ K, ContDiffAt ℝ ∞ At x)
-    (hC : ∀ x ∈ K, ContDiffAt ℝ ∞ C x) (hCt : ∀ x ∈ K, ContDiffAt ℝ ∞ Ct x)
-    (hAadj : ∀ x ∈ K, ∀ v w, P v (At x w)=P w (A x v))
-    (hCadj : ∀ x ∈ K, ∀ v w, P v (Ct x w)=P w (C x v))
-    (hsym : ∀ x ∈ K, A x+At x=C x+Ct x) (X Y : R3) :
-    firstForm P mu u A X Y = -secondForm P mu u C X Y-
-      (lowerForm P mu u C X Y+lowerForm P mu u C Y X)/2+
-      (lowerForm P mu u A Y X-lowerForm P mu u A X Y)/2 := by
-  have hsymI := firstForm_symmetric_sum P mu u A At C Ct K hK hm.continuous hu h0
-    hA hAt hC hCt hsym X Y
-  have hAI := firstForm_sub_adjoint P mu u A At K hK hm hu h0 hA hAadj X Y
-  have hCI := firstForm_sub_adjoint P mu u C Ct K hK hm hu h0 hC hCadj X Y
-  have hCJ := secondForm_add_firstForm_add_lowerForm P mu u C K hK hm hu h0 hC X Y
-  linarith only [hsymI,hAI,hCI,hCJ]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualTSPrincipalGreen

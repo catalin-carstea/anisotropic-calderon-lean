@@ -18,12 +18,6 @@ lemma sphereHarmonicCoordinate_apply (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (k : ℕ) (u : SphereL2) :
     sphereHarmonicCoordinate hO hD k u = sphereHarmonicDecomposition hO hD u k := rfl
 
-lemma norm_sphereHarmonicCoordinate_le (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (k : ℕ) (u : SphereL2) :
-    ‖sphereHarmonicCoordinate hO hD k u‖ ≤ ‖u‖ := by
-  have h := lp.norm_apply_le_norm (show (2 : ℝ≥0∞) ≠ 0 by norm_num)
-    (sphereHarmonicDecomposition hO hD u) k
-  simpa only [sphereHarmonicCoordinate_apply, LinearIsometryEquiv.norm_map] using h
 
 lemma sphereHarmonicCoordinate_subtype (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (k : ℕ) (v : harmonicSphereSubspace k) :
@@ -54,11 +48,6 @@ lemma contDiff_sphereHarmonicCoordinate (hO : OrthogonalSphereHarmonics)
     ContDiff ℝ ∞ (fun x => sphereHarmonicCoordinate hO hD k (U x)) :=
   (sphereHarmonicCoordinate hO hD k).contDiff.comp hU
 
-lemma contDiff_sphereHarmonicPartialSum (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2)
-    (hU : ContDiff ℝ ∞ U) :
-    ContDiff ℝ ∞ (fun x => sphereHarmonicPartialSum hO hD n (U x)) :=
-  (sphereHarmonicPartialSum hO hD n).contDiff.comp hU
 
 lemma fderiv_sphereHarmonicCoordinate (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (k : ℕ) (U : R3 → SphereL2) (x : R3)
@@ -74,25 +63,8 @@ lemma fderiv_sphereHarmonicPartialSum (hO : OrthogonalSphereHarmonics)
       (sphereHarmonicPartialSum hO hD n).comp (fderiv ℝ U x) :=
   ((sphereHarmonicPartialSum hO hD n).hasFDerivAt.comp x hU.hasFDerivAt).fderiv
 
-theorem tendsto_fderiv_sphereHarmonicPartialSum_apply (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (U : R3 → SphereL2) (x X : R3)
-    (hU : DifferentiableAt ℝ U x) :
-    Tendsto (fun n : ℕ => fderiv ℝ
-      (fun y => sphereHarmonicPartialSum hO hD n (U y)) x X)
-      atTop (𝓝 (fderiv ℝ U x X)) := by
-  simp_rw [fderiv_sphereHarmonicPartialSum hO hD _ U x hU,
-    ContinuousLinearMap.comp_apply]
-  exact tendsto_sphereHarmonicPartialSum hO hD (fderiv ℝ U x X)
 
-lemma sphereHarmonicCoordinate_eq_zero_of_eq_zero (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (k : ℕ) (U : R3 → SphereL2) (x : R3)
-    (hU : U x = 0) : sphereHarmonicCoordinate hO hD k (U x) = 0 := by
-  rw [hU, map_zero]
 
-lemma sphereHarmonicPartialSum_eq_zero_of_eq_zero (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (n : ℕ) (U : R3 → SphereL2) (x : R3)
-    (hU : U x = 0) : sphereHarmonicPartialSum hO hD n (U x) = 0 := by
-  rw [hU, map_zero]
 
 lemma hasCompactSupport_sphereHarmonicCoordinate (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (k : ℕ) (U : R3 → SphereL2)

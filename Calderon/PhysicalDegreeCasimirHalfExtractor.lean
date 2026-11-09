@@ -1,11 +1,7 @@
 import Calderon.PhysicalDegreeCasimirCompatibleRawGraph
-import Calderon.PhysicalDegreeCasimirCanonicalProjectionComparison
 import Calderon.SphereSobolevCompatibleEndpointInterpolation
 import Calderon.SphereSobolevDegreeFormPointCompletion
 import Calderon.DenseOperatorSignedTaylorCompletion
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 set_option autoImplicit false
 noncomputable section
 open scoped InnerProductSpace ENNReal
@@ -20,14 +16,6 @@ lemma norm_compatibleDegreeRawHighL_le_half_input
     ‖compatibleDegreeRawHighL hO hD x u‖ ≤
       (12*Real.sqrt 2*‖x‖)*‖sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num) u‖ := by
   have hGeneric := exists_half_degree_extension_of_decoded_form_bound
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   have hExtension : ∃ S : SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)),
       ‖S‖ ≤ 12*Real.sqrt 2*‖x‖ ∧
       (∀ z, S (sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num) z) =
@@ -35,14 +23,7 @@ lemma norm_compatibleDegreeRawHighL_le_half_input
       ∀ m n : ℕ, ∀ z : harmonicSphereSubspace n,
         sphereSobolevCoefficientL (-(1/2:ℝ)) m (S (sphereSobolevSingleL (1/2:ℝ) n z)) =
           ((m:ℝ)-(n:ℝ)) • compatibleDegreeSharpBlockL hO hD x m n z := by
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+    try simp only []
     exact hGeneric (compatibleDegreeRawHighL hO hD x) (compatibleDegreeSharpBlockL hO hD x)
       (compatibleDegreeRawHighL_physical_harmonic_block hO hD x)
       (12*Real.sqrt 2*‖x‖) (by positivity) (compatibleDegree_finite_degree_half_bound hO hD x)
@@ -137,21 +118,7 @@ local instance compatibleDegreeHalfExtractorOperatorNorm
     (E := physicalDegreeCasimirCompatibleData hO hD)
     (F := SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)))
     (σ₁₂ := RingHom.id ℝ)
-  simpa only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq,
-    physicalDegreeCasimirCompatibleData_addCommMonoid_eq_standard,
-    physicalDegreeCasimirCompatibleData_module_eq_standard,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,
-    lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,
-    clm_normedSpace_module_eq] using hNorm
+  simpa only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq] using hNorm
 
 def compatibleDegreeHalfExtractorL
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) :
@@ -166,21 +133,7 @@ def compatibleDegreeHalfExtractorL
     (X := physicalDegreeCasimirCompatibleData hO hD)
     (Y := SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)))
   run_tac do let out ← IO.getStdout; out.putStrLn "HALF_EXTRACTOR_CONSTRUCTOR_CACHED"; out.flush
-  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq,
-    physicalDegreeCasimirCompatibleData_addCommMonoid_eq_standard,
-    physicalDegreeCasimirCompatibleData_module_eq_standard,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,
-    lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,
-    clm_normedSpace_module_eq] at hConstructor
+  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq] at hConstructor
   run_tac do let out ← IO.getStdout; out.putStrLn "HALF_EXTRACTOR_CONSTRUCTOR_NORMALIZED"; out.flush
   exact hConstructor A (12*Real.sqrt 2) (norm_compatibleDegreeHalfExtension_le hO hD)
 
@@ -204,21 +157,7 @@ lemma norm_compatibleDegreeHalfExtractorL_le
     (E := physicalDegreeCasimirCompatibleData hO hD)
     (F := SphereSobolev (1/2:ℝ) →L[ℝ] SphereSobolev (-(1/2:ℝ)))
     (σ₁₂ := RingHom.id ℝ)
-  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq,
-    physicalDegreeCasimirCompatibleData_addCommMonoid_eq_standard,
-    physicalDegreeCasimirCompatibleData_module_eq_standard,
-    real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,
-    lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,
-    clm_normedSpace_module_eq] at hBound
+  try simp only [physicalDegreeCasimirCompatibleData_topologicalSpace_eq] at hBound
   apply hBound (compatibleDegreeHalfExtractorL hO hD) (by positivity)
   intro x
   change ‖compatibleDegreeHalfExtension hO hD x‖ ≤ (12*Real.sqrt 2)*‖x‖

@@ -211,30 +211,6 @@ theorem higherSPhysicalPairingConclusions_of_output (hreg : FixedDirichletRegula
 
 end Profile
 
-/-- **Actual uniform producer.** Original witnesses `δ0, W, δ` from
-`higherSUniformFormationContract_proof`, chosen BEFORE every profile, `q` and finite input; the only
-input premise is ParamRoom membership on `tsupport F0`. Both output and physical conclusions at the
-same witnesses. -/
-theorem higherS_physical_pairing_actual (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (g2 : MatrixField) (hg2 : IsAdmissibleMetric g2) :
-    ∃ δ0 : ℝ, 0 < δ0 ∧ ∃ W : CoeffRoom δ0, ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-    commonRoom y0 ρ δ ⊆ Ω ∧
-    ∀ (δr Ar : ℝ) (hδr : 0 < δr) (hAr : 0 < Ar) (p : ℕ) (q : ℝ), q ∈ Icc (0 : ℝ) 1 →
-      ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-        (∀ x ∈ tsupport (F0 : R3 → SphereL2), higherSParam L δr Ar p q x ∈ ParamRoom δ) →
-        HigherSOutputConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-            δr Ar p hδr hAr q hreg δ0 W g2 F0 ∧
-        HigherSPhysicalPairingConclusions hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0
-            δr Ar p hδr hAr q hreg δ0 W g2 F0 := by
-  have hC := higherSUniformFormationContract_proof hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc
-    τ0 hreg hKernel g2 hg2
-  unfold HigherSUniformFormationContract at hC
-  obtain ⟨δ0, hδ0, W, δ, hδ, hδδ0, hδρ, hΩ, hAll⟩ := hC
-  refine ⟨δ0, hδ0, W, δ, hδ, hδδ0, hδρ, hΩ, ?_⟩
-  intro δr Ar hδr hAr p q hq F0 hMem
-  have hOut := hAll δr Ar hδr hAr p q hq F0 hMem
-  exact ⟨hOut, higherSPhysicalPairingConclusions_of_output hF hO hD g L y0 Φ B ε C ρ H a w hData
-    hg hcalc τ0 δr Ar p hδr hAr q hreg δ0 W g2 F0 hOut⟩
 
 end Literal
 

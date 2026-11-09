@@ -33,10 +33,6 @@ theorem norm_fderiv_comp_of_eventually_mem (f : P → V) (T : R3 → P) (K : Set
   rw [fderiv_comp_of_eventually_mem f T K x hf hT hmem]
   exact ContinuousLinearMap.opNorm_comp_le _ _
 
-/-- Only a proved parameter-neighborhood pullback is used to transport a family graph. -/
-theorem comp_eventuallyEq_of_eqOn (f g : P → V) (T : R3 → P) (K : Set P) (x : R3)
-    (he : Set.EqOn f g K) (hmem : ∀ᶠ y in 𝓝 x, T y ∈ K) :
-    (fun y => f (T y)) =ᶠ[𝓝 x] (fun y => g (T y)) := hmem.mono (fun y hy => he hy)
 end Generic
 local notation "Pphys" => ℝ × (R3 × ℝ)
 local notation "Tpar" => Pphys × (R3 →L[ℝ] ℝ)

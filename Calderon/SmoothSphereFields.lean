@@ -29,10 +29,6 @@ lemma contDiff_ambientSphereL2 (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) 
   exact (ContinuousMap.toLp 2 sphereProbability ℝ : C(UnitSphere,ℝ) →L[ℝ] SphereL2).contDiff.comp
     (contDiff_ambientSphereSection G hG)
 
-lemma ambientSphereL2_ae (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ambientSphereL2 G hG x =ᵐ[sphereProbability] (fun theta : UnitSphere => G (x,theta.val)) :=
-  ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℝ) sphereProbability
-    (ambientSphereSection G hG x)
 
 def ambientBasePartialSphere (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
     C(UnitSphere,R3 →L[ℝ] ℝ) :=
@@ -59,12 +55,6 @@ lemma fderiv_ambientSphereL2 (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x
   exact ((ContinuousMap.toLp 2 sphereProbability ℝ : C(UnitSphere,ℝ) →L[ℝ] SphereL2).hasFDerivAt.comp x
     (hasFDerivAt_ambientSphereSection G hG x)).fderiv
 
-lemma fderiv_ambientSphereL2_ae (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x X : R3) :
-    fderiv ℝ (ambientSphereL2 G hG) x X =ᵐ[sphereProbability]
-      (fun theta : UnitSphere => fderiv ℝ G (x,theta.val) (X,0)) := by
-  rw [fderiv_ambientSphereL2,ContinuousLinearMap.comp_apply]
-  exact ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℝ) sphereProbability
-    (transposeContinuousFamily (ambientBasePartialSphere G hG x) X)
 
 lemma ambientSphereSection_eq_zero (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3)
     (hz : ∀ theta : UnitSphere, G (x,theta.val)=0) : ambientSphereSection G hG x = 0 := by
@@ -76,11 +66,6 @@ lemma ambientSphereL2_eq_zero (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (
   change ContinuousMap.toLp 2 sphereProbability ℝ (ambientSphereSection G hG x)=0
   rw [ambientSphereSection_eq_zero G hG x hz,map_zero]
 
-lemma hasCompactSupport_ambientSphereSection (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (ambientSphereSection G hG) :=
-  HasCompactSupport.intro hK (fun x hx => ambientSphereSection_eq_zero G hG x (hz x hx))
 
 lemma hasCompactSupport_ambientSphereL2 (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
     (K : Set R3) (hK : IsCompact K)
@@ -88,10 +73,5 @@ lemma hasCompactSupport_ambientSphereL2 (G : R3 × R3 → ℝ) (hG : ContDiff �
     HasCompactSupport (ambientSphereL2 G hG) :=
   HasCompactSupport.intro hK (fun x hx => ambientSphereL2_eq_zero G hG x (hz x hx))
 
-lemma hasCompactSupport_fderiv_ambientSphereL2 (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) (X : R3) :
-    HasCompactSupport (fun x => fderiv ℝ (ambientSphereL2 G hG) x X) :=
-  (hasCompactSupport_ambientSphereL2 G hG K hK hz).fderiv_apply ℝ X
 
 end OAI.AnisotropicCalderon.SmoothSphereFields

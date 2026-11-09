@@ -184,32 +184,6 @@ private lemma generator_low_pivots (V : Generator) (x y : Half) :
     rw [sphereLowerDistributionalTranspose_shiftedDegree_half] at h
     simpa only [generatorLow, generatorSharpLow] using And.intro h h
 
-theorem fixedGeneratorGainHigh_paired (V W : Generator) (U Z : Hi) :
-    PP (IH Z) (JL (fixedGeneratorGainHigh V W U)) =
-      PP (IH U) (JL (fixedGeneratorGainHigh W V Z)) := by
-  have hForward (A : Generator) (u : Hi) (x : Half) :
-      PP (IH u) (generatorLow A x) = PP x (JL (generatorSharpHigh A u)) :=
-    (generator_low_pivots A (IH u) x).1.trans
-      (congrArg (PP x) (generatorSharp_compat A u).symm)
-  have hReverse (A : Generator) (u : Hi) (x : Half) :
-      PP (IH u) (generatorSharpLow A x) = PP x (JL (generatorHigh A u)) :=
-    (generator_low_pivots A (IH u) x).2.trans
-      (congrArg (PP x) (generator_compat A u).symm)
-  have h1 : PP (IH Z) (generatorSharpLow V (generatorHigh W U)) =
-      PP (IH U) (generatorSharpLow W (generatorHigh V Z)) :=
-    (hReverse V Z (generatorHigh W U)).trans
-      ((v016_pairing_inclusion_symm (generatorHigh W U) (generatorHigh V Z)).trans
-        (hReverse W U (generatorHigh V Z)).symm)
-  have h2 : PP (IH Z) (generatorLow W (generatorSharpHigh V U)) =
-      PP (IH U) (generatorLow V (generatorSharpHigh W Z)) :=
-    (hForward W Z (generatorSharpHigh V U)).trans
-      ((v016_pairing_inclusion_symm (generatorSharpHigh V U) (generatorSharpHigh W Z)).trans
-        (hForward V U (generatorSharpHigh W Z)).symm)
-  have hleft := (congrArg (fun n : Neg => PP (IH Z) n)
-    (fixedGeneratorGainHigh_graph V W U)).trans (v016_pairing_sub_right (IH Z) _ _)
-  have hright := (congrArg (fun n : Neg => PP (IH U) n)
-    (fixedGeneratorGainHigh_graph W V Z)).trans (v016_pairing_sub_right (IH U) _ _)
-  exact hleft.trans ((congrArg₂ (fun x y : ℝ => x-y) h1 h2).trans hright.symm)
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualFixedGeneratorPairedGains

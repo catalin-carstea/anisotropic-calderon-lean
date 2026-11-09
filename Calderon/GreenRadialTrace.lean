@@ -155,13 +155,7 @@ theorem fderiv_driftFirstVariation_three_at_sphere {k : ℕ} (hk : 1 ≤ k)
 lemma driftDerivative_C (b : σ → ℝ) (c : ℝ) : driftDerivative b (C c) = 0 := by
   simp [driftDerivative]
 
-lemma driftFirstVariation_C (k : ℕ) (b : σ → ℝ) (c : ℝ) :
-    driftFirstVariation k b (C c) = 0 := by
-  simp [driftFirstVariation, driftDerivative_C, radialFirstVariation]
 
-lemma driftDerivative_X (b : σ → ℝ) (j : σ) : driftDerivative b (X j) = C (b j) := by
-  classical
-  simp [driftDerivative, pderiv_X, Pi.single_apply, mul_ite]
 
 theorem fderiv_driftFirstVariation_three_degree_one (b z : Fin 3 → ℝ)
     (j : Fin 3) (hz : ∑ i : Fin 3, z i ^ 2 = 1) :

@@ -338,60 +338,8 @@ lemma hasCompactSupport_referenceAllModeLowering (hF : SphereFischerInner)
   HasCompactSupport.intro hK
     (fun x hx => referenceAllModeLowering_eq_zero hF hO hD g hg L lam f G hG K hK hz x hx)
 
-lemma integrable_referenceAllModeRaising_norm_sq (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ) (hf : ContDiff ℝ ∞ f)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    Integrable (fun x => ReferenceDensityBounds.referenceDensityFamily g L (lam,x) *
-      ‖referenceAllModeRaising hF hO hD g hg L lam f G hG x‖^2) :=
-  integrable_referenceBase_norm_sq g hg L lam _
-    (contDiff_referenceAllModeRaising hF hO hD g hg L lam f hf G hG).continuous
-    (hasCompactSupport_referenceAllModeRaising hF hO hD g hg L lam f G hG K hK hz)
 
-lemma integrable_referenceAllModeLowering_norm_sq (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ) (hf : ContDiff ℝ ∞ f)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    Integrable (fun x => ReferenceDensityBounds.referenceDensityFamily g L (lam,x) *
-      ‖referenceAllModeLowering hF hO hD g hg L lam f G hG x‖^2) :=
-  integrable_referenceBase_norm_sq g hg L lam _
-    (contDiff_referenceAllModeLowering hF hO hD g hg L lam f hf G hG).continuous
-    (hasCompactSupport_referenceAllModeLowering hF hO hD g hg L lam f G hG K hK hz)
 
-theorem tendsto_referenceBaseLift_referenceAllModeRaising
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ)
-    (hf : ContDiff ℝ ∞ f) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    let V := referenceAllModeRaising hF hO hD g hg L lam f G hG
-    let hV := (contDiff_referenceAllModeRaising hF hO hD g hg L lam f hf G hG).continuous
-    let hc := hasCompactSupport_referenceAllModeRaising hF hO hD g hg L lam f G hG K hK hz
-    Tendsto (fun n : ℕ => referenceBaseLift g hg L lam
-      (fun x => sphereHarmonicPartialSum hO hD n (V x))
-      ((sphereHarmonicPartialSum hO hD n).continuous.comp hV)
-      (hc.comp_left (map_zero _))) atTop (𝓝 (referenceBaseLift g hg L lam V hV hc)) :=
-  tendsto_referenceBaseLift_sphereHarmonicPartialSum g hg L lam hO hD _
-    (contDiff_referenceAllModeRaising hF hO hD g hg L lam f hf G hG).continuous
-    (hasCompactSupport_referenceAllModeRaising hF hO hD g hg L lam f G hG K hK hz)
 
-theorem tendsto_referenceBaseLift_referenceAllModeLowering
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ)
-    (hf : ContDiff ℝ ∞ f) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    let V := referenceAllModeLowering hF hO hD g hg L lam f G hG
-    let hV := (contDiff_referenceAllModeLowering hF hO hD g hg L lam f hf G hG).continuous
-    let hc := hasCompactSupport_referenceAllModeLowering hF hO hD g hg L lam f G hG K hK hz
-    Tendsto (fun n : ℕ => referenceBaseLift g hg L lam
-      (fun x => sphereHarmonicPartialSum hO hD n (V x))
-      ((sphereHarmonicPartialSum hO hD n).continuous.comp hV)
-      (hc.comp_left (map_zero _))) atTop (𝓝 (referenceBaseLift g hg L lam V hV hc)) :=
-  tendsto_referenceBaseLift_sphereHarmonicPartialSum g hg L lam hO hD _
-    (contDiff_referenceAllModeLowering hF hO hD g hg L lam f hf G hG).continuous
-    (hasCompactSupport_referenceAllModeLowering hF hO hD g hg L lam f G hG K hK hz)
 
 end OAI.AnisotropicCalderon.AmbientReferenceRaising

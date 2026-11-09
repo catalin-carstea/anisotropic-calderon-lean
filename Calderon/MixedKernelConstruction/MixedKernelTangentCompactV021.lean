@@ -1,4 +1,4 @@
-import Calderon.MixedKernelConstruction.MixedKernelPhaseStrictnessV021
+import Calderon.MixedKernelConstruction.MixedKernelPhaseCompositionV021
 set_option autoImplicit false
 set_option maxHeartbeats 200000
 noncomputable section

@@ -45,38 +45,6 @@ theorem contDiff_nativeMixedKernelPullbackHkDatum
   contDiff_smoothBallSobolev_of_joint hcalc k (nativeMixedKernelPullbackJoint S L P Gext)
     (contDiff_nativeMixedKernelPullbackJoint S L P Gext hG)
 
-theorem exists_native_mixed_kernel_smooth_pullback_Hk_datum
-    (hcalc : FixedSobolevCalculus) (S : KnownSideSourceData)
-    (L lam delta Rstar bound separation : ℝ) (p : ℕ) (cover : NativeNormalCover S L)
-    (K : ConstructedMixedKernel S L lam delta Rstar bound separation p cover)
-    (hdelta : 0 < delta) (hRstar : 0 < Rstar)
-    (i : Fin cover.count) (y : R3) (hy : y ∈ cylinder ∩ (cover.packet i).centers) :
-    ∃ (Gext : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ Gext), HasCompactSupport Gext ∧
-      (∀ k : ℕ, ContDiff ℝ ∞ (nativeMixedKernelPullbackHkDatum S L (cover.packet i) Gext hG k)) ∧
-      ∃ Y : Set R3, IsOpen Y ∧ y ∈ Y ∧ ∀ y' ∈ Y, ∀ z ∈ sphere (0 : R3) 1,
-        (nativeMixedKernelPullbackDatum S L (cover.packet i) Gext hG
-          (lam,(y',referenceRadius delta Rstar p L y'))).1 =ᶠ[𝓝 z]
-        (fun w => K.kernel
-          (packetEndpoint S L (cover.packet i) lam y' (referenceRadius delta Rstar p L y') w,y')) := by
-  obtain ⟨Gext,Y,hG,hGc,hY,hyY,hRoom⟩ :=
-    exists_smooth_mixed_kernel_eq_near_native_surface_homotopy S L lam delta Rstar bound separation
-      p cover K hdelta hRstar i y hy
-  refine ⟨Gext,hG,hGc,fun k => contDiff_nativeMixedKernelPullbackHkDatum hcalc S L (cover.packet i) Gext hG k,
-    Y,hY,hyY,?_⟩
-  intro y' hy' z hz
-  let v : ℝ × (R3 × ℝ) := (lam,(y',referenceRadius delta Rstar p L y'))
-  let X : R3 → R3 := packetEndpoint S L (cover.packet i) lam y' (referenceRadius delta Rstar p L y')
-  have hEq : Gext =ᶠ[𝓝 (X z,y')] K.kernel := by
-    have h := (hRoom y' hy' 1 ⟨zero_le_one,le_rfl⟩ z hz).2
-    simpa only [sub_self,zero_smul,one_smul,zero_add,zero_mul,one_mul] using h
-  have hTheta : ContDiff ℝ ∞ (fun t : ℝ × (R3 × R3) => ((cover.packet i).Phi t.1 t.2 1).1) :=
-    (cover.packet i).native_data.1.1.1.2.2.2.2.2.2.2.1
-  have hX : Continuous X :=
-    ((contDiff_referenceFramedPhysicalEndpoint S.g1 S.g1_admissible L (cover.packet i).Phi hTheta).comp
-      (contDiff_const.prodMk (contDiff_const.prodMk contDiff_id))).continuous
-  have hT : Tendsto (fun w : R3 => (X w,y')) (𝓝 z) (𝓝 (X z,y')) :=
-    (hX.prodMk continuous_const).tendsto z
-  exact hEq.comp_tendsto hT
 
 
 /-- The actual high density for the SAME smooth kernel pullback datum. -/

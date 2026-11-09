@@ -54,16 +54,6 @@ theorem nativeConstantForcingUniformHalfBound_of_rho_center_room
     (hCenter i y hy.2) hPrincipal hRadius
   exact ⟨v,hv.trans ((hcMax ⟨i,rfl⟩).trans (le_max_left _ _)),hEq⟩
 
-theorem exists_nativeNormalCover_with_uniform_constant_forcing
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (S : KnownSideSourceData) (L : ℝ) (hL : 0 < L) :
-    ∃ cover : NativeNormalCover S L,
-      (∀ i, ∀ y ∈ (cover.packet i).centers, ‖y-(cover.packet i).y0‖ < (cover.packet i).rho) ∧
-      NativeConstantForcingUniformHalfBound hcalc hF hO hD τ0 S L cover := by
-  obtain ⟨cover,hCenter⟩ := NativeCenteredCover.exists_nativeNormalCover_with_rho_center_room S L
-  exact ⟨cover,hCenter,nativeConstantForcingUniformHalfBound_of_rho_center_room
-    hcalc hreg hF hO hD τ0 S L hL cover hCenter⟩
 
 theorem nativeConstantForcingUniformHalfBound_currentBootstrap
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)

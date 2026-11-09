@@ -32,19 +32,6 @@ lemma coefficientDerivative_coreCoefficientAction (v : R3) (A : R3 → SphereL2 
   rw [directionalFDeriv_clm_apply v A (F : R3 → SphereL2) hA F.property.1 x]
   abel
 
-lemma coefficientDerivative_second_coreCoefficientAction (v w : R3) (A : R3 → SphereL2 →L[ℝ] SphereL2)
-    (hA : ContDiff ℝ ∞ A)
-    (hgraph : ∀ x, PreservesSphereSpectralGraphs hO hD (A x)) :
-    coefficientDerivative (coreDirectionalDerivative hO hD v)
-      (coefficientDerivative (coreDirectionalDerivative hO hD w)
-        (coreCoefficientAction hO hD A hA hgraph)) =
-    coreCoefficientAction hO hD (directionalFDeriv v (directionalFDeriv w A))
-      (contDiff_directionalFDeriv v _ (contDiff_directionalFDeriv w A hA))
-      (fun x => preservesSphereSpectralGraphs_directionalFDeriv hO hD _
-        (contDiff_directionalFDeriv w A hA)
-        (fun y => preservesSphereSpectralGraphs_directionalFDeriv hO hD A hA hgraph y w) x v) := by
-  rw [coefficientDerivative_coreCoefficientAction,
-    coefficientDerivative_coreCoefficientAction]
 
 lemma coreDirectionalDerivative_normalizedDerivative_commute (v : R3) (hF : SphereFischerInner) (i : Fin 3) :
     Commute (coreDirectionalDerivative hO hD v) (coreNormalizedDerivative hO hD hF i) := by

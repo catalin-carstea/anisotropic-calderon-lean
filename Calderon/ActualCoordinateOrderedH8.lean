@@ -36,12 +36,6 @@ def coordinateWordPartial : List (Fin 3) → (R3 → ℝ) → R3 → ℝ
   | [],f => f
   | k::w,f => coordinateDerivative k (coordinateWordPartial w f)
 
-lemma contDiff_coordinateWordPartial (w : List (Fin 3))
-    (f : R3 → ℝ) (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (coordinateWordPartial w f) := by
-  induction w with
-  | nil => exact hf
-  | cons k w ih =>
-    exact contDiff_directionalFDeriv (coordinateDirection k) (coordinateWordPartial w f) ih
 
 lemma smoothCoordinateWord_coe (w : List (Fin 3)) (F : SmoothScalarField) :
     (w.foldr smoothCoordinateDerivative F).1 = coordinateWordPartial w F.1 := by

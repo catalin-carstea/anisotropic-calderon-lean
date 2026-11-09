@@ -32,34 +32,6 @@ lemma finite_quadratic_zero_commutator_split
   simp only [Module.End.mul_apply]
   ring
 
-/-- Both finite orientations of the actual first-generator/Q bound suffice.
-Only the genuine finite pretests Astar F and B G occur. -/
-lemma finite_quadratic_zero_commutator_bound
-    (Q : FC → SphereL2) (A Astar B Bstar : Module.End ℝ FC)
-    (CA CB M : ℝ) (x : R3) (hM : 0 ≤ M)
-    (hA : HasCoreAngularFirstOrderBounds hO hD A Astar CA x)
-    (hB : HasCoreAngularFirstOrderBounds hO hD B Bstar CB x)
-    (hBComm : ∀ U V : FC,
-      |⟪(Bstar U).val x,Q V⟫_ℝ - ⟪U.val x,Q (B V)⟫_ℝ| ≤
-        M*‖W (1/2 : ℝ) U x‖*‖W (3/2 : ℝ) V x‖)
-    (hAComm : ∀ U V : FC,
-      |⟪(Astar U).val x,Q V⟫_ℝ - ⟪U.val x,Q (A V)⟫_ℝ| ≤
-        M*‖W (3/2 : ℝ) U x‖*‖W (1/2 : ℝ) V x‖)
-    (F G : FC) :
-    |⟪((Bstar*Astar) F).val x,Q G⟫_ℝ - ⟪F.val x,Q ((A*B) G)⟫_ℝ| ≤
-      ((CA+CB)*M)*‖W (3/2 : ℝ) F x‖*‖W (3/2 : ℝ) G x‖ := by
-  have h1 := (hBComm (Astar F) G).trans
-    (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (hA.2.2.2.2 F) hM) (norm_nonneg _))
-  have h2 := (hAComm F (B G)).trans
-    (mul_le_mul_of_nonneg_left (hB.2.2.2.1 G) (mul_nonneg hM (norm_nonneg _)))
-  rw [finite_quadratic_zero_commutator_split hO hD]
-  calc
-    _ ≤ |⟪(Bstar (Astar F)).val x,Q G⟫_ℝ - ⟪(Astar F).val x,Q (B G)⟫_ℝ| +
-        |⟪(Astar F).val x,Q (B G)⟫_ℝ - ⟪F.val x,Q (A (B G))⟫_ℝ| := abs_add_le _ _
-    _ ≤ M*(CA*‖W (3/2 : ℝ) F x‖)*‖W (3/2 : ℝ) G x‖ +
-        M*‖W (3/2 : ℝ) F x‖*(CB*‖W (3/2 : ℝ) G x‖) := add_le_add h1 h2
-    _ = _ := by ring
 end FiniteReduction
 
 variable (g : MatrixField) (L : ℝ) (y0 : R3)

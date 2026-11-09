@@ -1,6 +1,7 @@
 import Calderon.SupportedWeightedL2NullCalculus
 import Calderon.ActualHighDensityFirstGlobalSupport
-import Calderon.ActualFiniteGaugePhysicalDensityHalfSectionSmoothness
+import Calderon.ActualDensityPrincipalFrameSmoothness
+import Calderon.ActualFiniteGaugePhysicalDensityHalfSection
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10

@@ -130,28 +130,7 @@ lemma referenceAllModeProfileEnergyDensity_eq_zero (hO : OrthogonalSphereHarmoni
       (1/2:ℝ) (by norm_num) i G hG K hK hz x hx)
     (ambientBesselField_eq_zero hO hD (3/2:ℝ) (by norm_num) G hG K hz x hx)
 
-theorem integrable_referenceAllModeProfileEnergyDensity (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (lam δ R L : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R) (hL : 0 < L) (hp : 1 ≤ p)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      referenceAllModeProfileEnergyDensity hO hD g hg lam δ R L p G hG x) :=
-  ((continuous_referenceBaseDensity g hg L lam).mul
-    (continuous_referenceAllModeProfileEnergyDensity hO hD g hg lam δ R L p hδ hR hL hp G hG)).integrable_of_hasCompactSupport
-    ((HasCompactSupport.intro hK (fun x hx =>
-      referenceAllModeProfileEnergyDensity_eq_zero hO hD g hg lam δ R L p G hG K hK hz x hx)).mul_left)
 
-lemma referenceAllModeProfileEnergy_nonneg (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (lam δ R L : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R) (hL : 0 < L) (hp : 1 ≤ p)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    0 ≤ referenceAllModeProfileEnergy hO hD g hg lam δ R L p G hG := by
-  apply integral_nonneg
-  intro x
-  exact mul_nonneg (referenceDensityFamily_pos g hg L (lam,x)).le
-    (fourTermEnergyDensity_nonneg _ _ _ _ _ x
-      (referenceProfileNorm_pos g hg lam δ R L p hδ hR hL hp x).le)
 
 lemma referenceAllModeProfileCutDensity_eq_sum_modes (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (g : MatrixField) (hg : IsAdmissibleMetric g)

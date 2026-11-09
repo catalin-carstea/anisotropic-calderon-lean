@@ -119,21 +119,6 @@ theorem canonicalZeroCoefficientJetTarget_actual
       (canonicalZeroFactorisation_actual g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
         hreg δ0 W δ Cm g2 hg2)
 
-/-- One retained common room before g2, profiles, inputs and angular degree. -/
-theorem exists_retained_canonical_zero_coefficient_uniform_two_jet_bound
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, ActualCommonQuadraticFormationConsumer.actualJacobianGuard g L Φ z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 →
-        ActualHigherSZeroCoefficientJets.CanonicalZeroCoefficientJetTarget
-          g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 δ g2 := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact canonicalZeroCoefficientJetTarget_actual g L y0 Φ B ε C ρ H a w hData hg hcalc
-    hF hO hD τ0 hreg δ0 W δ Cm hL g2 hg2
 
 end Native
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSZeroCoefficientFactorisation

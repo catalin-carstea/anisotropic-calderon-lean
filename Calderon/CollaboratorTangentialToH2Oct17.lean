@@ -182,8 +182,6 @@ lemma mulF_sum_coef {ι : Type*} (s : Finset ι) {c : ι → R3 → ℝ}
     simp only [Finset.sum_insert ha]
     rw [mulF_add_coef (hc a) (ContDiff.sum fun i _ => hc i), ih]
 
-lemma mulF_add (c : R3 → ℝ) (Λ₁ Λ₂ : 𝓓(ballOpens, ℝ) →ₗ[ℝ] ℝ) :
-    mulF c (Λ₁ + Λ₂) = mulF c Λ₁ + mulF c Λ₂ := LinearMap.add_comp _ _ _
 
 lemma mulF_sub (c : R3 → ℝ) (Λ₁ Λ₂ : 𝓓(ballOpens, ℝ) →ₗ[ℝ] ℝ) :
     mulF c (Λ₁ - Λ₂) = mulF c Λ₁ - mulF c Λ₂ := LinearMap.sub_comp _ _ _

@@ -57,14 +57,6 @@ theorem contDiffOn_invFunOn_of_actual_derivative_isInvertible
     exact (Function.invFunOn_eq hImage).trans (hRight b hb).symm
   exact (hGat.congr_of_eventuallyEq hEq).contDiffWithinAt
 
-/-- The earlier global formulation follows without imposing global hypotheses on native maps. -/
-theorem contDiffOn_invFunOn_of_actual_local_inverses
-    (F : (R3 × R3) → R3 × R3) (hF : ContDiff ℝ ∞ F)
-    (A : Set (R3 × R3)) (hA : IsOpen A) (hInj : InjOn F A)
-    (hD : ∀ a∈A, (fderiv ℝ F a).IsInvertible) :
-    IsOpen (F '' A) ∧ ContDiffOn ℝ ∞ (Function.invFunOn F A) (F '' A) :=
-  ⟨isOpen_image_of_actual_invertible_derivative F hF A hA hD,
-    contDiffOn_invFunOn_of_actual_derivative_isInvertible F A hA hF.contDiffOn hInj hD⟩
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

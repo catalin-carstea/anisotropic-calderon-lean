@@ -1,4 +1,6 @@
-import Calderon.ActualWeightedNativeFiveSourceMomentHelpers
+import Calderon.ActualCoveredNativeSourceMomentL2
+import Calderon.ActualUniformNativeFiveSourceMoments
+import Calderon.CoordinateH8FrechetRecovery
 import Mathlib.Analysis.Normed.Group.Bounded
 
 set_option autoImplicit false

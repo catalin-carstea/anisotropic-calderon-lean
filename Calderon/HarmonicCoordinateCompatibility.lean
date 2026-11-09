@@ -26,24 +26,6 @@ lemma coordinateHarmonicRaising_eq_harmonicRaising (k : ℕ) (hk : 1 ≤ k) (i :
   rw [harmonicRaising,hcoef,hdiv]
   simp [coordinateHarmonicRaising,polynomialRaising,Pi.single_apply]
 
-theorem coordinateHarmonicRaising_harmonicHomogeneous (k : ℕ) (hk : 1 ≤ k) (i : Fin 3)
-    (p : MvPolynomial (Fin 3) ℝ) (hp : p ∈ harmonicHomogeneous k) :
-    coordinateHarmonicRaising k i p ∈ harmonicHomogeneous (k+1) := by
-  have hh : ∀ j : Fin 3, ((Pi.single i p : Fin 3 → MvPolynomial (Fin 3) ℝ) j).IsHomogeneous k := by
-    intro j
-    by_cases hj : j=i
-    · subst j;simpa using hp.1
-    · have hz : (0 : MvPolynomial (Fin 3) ℝ).IsHomogeneous k :=
-        (MvPolynomial.homogeneousSubmodule (Fin 3) ℝ k).zero_mem
-      simpa only [Pi.single_apply,if_neg hj] using hz
-  have hl : ∀ j : Fin 3, laplacian ((Pi.single i p : Fin 3 → MvPolynomial (Fin 3) ℝ) j) = 0 := by
-    intro j
-    by_cases hj : j=i
-    · subst j;simpa using hp.2
-    · simp [Pi.single_apply,hj,laplacian]
-  rw [coordinateHarmonicRaising_eq_harmonicRaising k hk]
-  exact ⟨harmonicRaising_isHomogeneous hk _ hh,
-    laplacian_harmonicRaising _ hh hl (ne_of_gt (radiusSq_laplacian_coefficient_pos (k-1)))⟩
 
 lemma polynomialMatrixVectorField_radiusSq_mul (c : Fin 3 → Fin 3 → ℝ)
     (hc : ∀ a b,c a b = -c b a) (p : MvPolynomial (Fin 3) ℝ) :
@@ -109,16 +91,5 @@ lemma finitePolynomialFieldDerivative_coordinateHarmonicRaising (k : ℕ) (i : F
       coordinateHarmonicRaising k i (finitePolynomialFieldDerivative b c x V) :=
   finitePolynomialField_coordinateHarmonicRaising k i b (fun _=>fderiv ℝ c x V) x
 
-theorem referenceCovectorPolynomialDerivative_coordinateHarmonicRaising (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (k : ℕ)
-    (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (x V : R3) (i : Fin 3) :
-    referenceCovectorPolynomialDerivative g L lam (fun j a=>coordinateHarmonicRaising k a (b j)) c x V i =
-      coordinateHarmonicRaising k i (referenceCovariantPolynomialDerivative g L lam b c x V) := by
-  have h:=referenceFrameAngularPolynomial_coordinateHarmonicRaising_commutator g hg L lam x V k i
-    (finitePolynomialField b c x)
-  simp only [referenceCovectorPolynomialDerivative,referenceCovariantPolynomialDerivative,
-    finitePolynomialField_coordinateHarmonicRaising,finitePolynomialFieldDerivative_coordinateHarmonicRaising]
-  simp only [coordinateHarmonicRaising,map_add,mul_add,pderiv_C_mul] at h ⊢
-  linear_combination h
 
 end OAI.AnisotropicCalderon.HarmonicCoordinateCompatibility

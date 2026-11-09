@@ -70,25 +70,5 @@ theorem exists_dilated_referenceRadius_uniform_amplitude_bounds
   have hr := radius_gradient_power_uniform_scale_bound δ _ T R C _ p 2 hδ hδ1 ht hR.le hC.le hb hp hbound
   exact hr.trans (by dsimp [A2, M]; nlinarith)
 
-theorem exists_dilated_referenceRadius_uniform_small_amplitude
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K)
-    (p : ℕ) (hp : 2 ≤ p) (ε : ℝ) (hε : 0 < ε) :
-    ∃ L R : ℝ, 0 < L ∧ 0 < R ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ x ∈ K,
-        ‖fderiv ℝ (referenceRadius δ R p L) x‖ ≤ ε ∧
-        referenceRadius δ R p L x *
-          metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-            (fun y => Real.log (referenceRadius δ R p L y)) x ^ 2 ≤ ε := by
-  obtain ⟨L, hL, hb⟩ := exists_dilated_referenceRadius_uniform_amplitude_bounds g hg K hK
-  obtain ⟨A1, A2, hA1, hA2, hbounds⟩ := hb p hp
-  let R := ε / (A1 + A2 + 1)
-  have hden : 0 < A1 + A2 + 1 := by positivity
-  have hR : 0 < R := div_pos hε hden
-  have he : R * (A1 + A2 + 1) = ε := by dsimp [R]; field_simp
-  have h1 : R * A1 ≤ ε := by nlinarith
-  have h2 : R * A2 ≤ ε := by nlinarith
-  exact ⟨L, R, hL, hR, fun lam hlam δ hδ hδ1 x hx =>
-    ⟨((hbounds lam hlam δ hδ hδ1 R hR x hx).1).trans h1,
-      ((hbounds lam hlam δ hδ hδ1 R hR x hx).2).trans h2⟩⟩
 
 end OAI.AnisotropicCalderon.ConformalDepth

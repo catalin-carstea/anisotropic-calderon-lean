@@ -58,22 +58,6 @@ theorem signed_taylor_integral_remainder (F : ℝ → V) (r : ℝ)
   rw [hIBP]
   abel
 
-theorem norm_secondTaylorRemainder_le (F : ℝ → V) (r C : ℝ)
-    (hC : 0 ≤ C) (hb : ∀ t ∈ Icc (0 : ℝ) 1, ‖deriv (deriv F) (t*r)‖ ≤ C) :
-    ‖secondTaylorRemainder F r‖ ≤ C/2 := by
-  have hBound : ‖secondTaylorRemainder F r‖ ≤ ∫ t : ℝ in (0 : ℝ)..1, (1-t)*C := by
-    apply intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
-    · filter_upwards [] with t ht
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht.2)]
-      exact mul_le_mul_of_nonneg_left (hb t ⟨ht.1.le,ht.2⟩) (sub_nonneg.mpr ht.2)
-    · exact Continuous.intervalIntegrable (by fun_prop) _ _
-  have hInt : (∫ t : ℝ in (0 : ℝ)..1, (1-t)*C) = C/2 := by
-    rw [intervalIntegral.integral_mul_const,
-      intervalIntegral.integral_sub
-        (f := fun _ : ℝ => (1 : ℝ)) (g := fun t : ℝ => t)
-        (intervalIntegrable_const) (Continuous.intervalIntegrable continuous_id _ _), integral_one, integral_id]
-    ring
-  exact hBound.trans_eq hInt
 
 theorem secondTaylorRemainder_zero (F : ℝ → V) :
     secondTaylorRemainder F 0 = (1/2 : ℝ) • deriv (deriv F) 0 := by

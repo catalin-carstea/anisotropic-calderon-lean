@@ -76,18 +76,6 @@ theorem referenceJacobiDirectionalSphere_apply (q : ℝ) (y : R3) (r : ℝ) (i :
   exact (MetricVolume.covector_coordinate_sum (fderiv ℝ v.1 x.val)
     (referenceFramedJacobiVelocityRemainder g L Φ i (q,((y,r),x.val)))).symm
 
-theorem norm_referenceNativeJacobiTraceCorrection_le
-    (hcalc : FixedSobolevCalculus) (τ0 : UnitBallValueTrace) (q : ℝ) (y : R3) (r : ℝ) (i : Fin 3)
-    (hInv : ∀ x : UnitSphere,
-      (referenceFramedNormalizedJacobian g L Φ (q,((y,r),x.val))).IsInvertible) :
-    ‖referenceNativeJacobiTraceCorrection g hg L y0 Φ B ε C ρ H a w hData hcalc τ0 q y r i hInv‖ ≤
-      ∑ j : Fin 3,
-        ‖referenceJacobiSphereCoefficient g hg L y0 Φ B ε C ρ H a w hData q y r i j hInv‖ *
-        ‖referenceNativeCoordinateTraceOperatorFamily g L y0 Φ B ε C ρ H a w hData hcalc τ0 q j (y,r)‖ := by
-  unfold referenceNativeJacobiTraceCorrection
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
-  exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-    (mul_le_mul_of_nonneg_right (norm_sphereContinuousScalarMulL_le _) (norm_nonneg _))
 
 theorem referenceNativeJacobiTraceCorrection_smooth
     (hcalc : FixedSobolevCalculus) (τ0 : UnitBallValueTrace) (q : ℝ) (y : R3) (r : ℝ) (i : Fin 3)
@@ -157,41 +145,5 @@ theorem referenceNativeCenterTraceOperator_physical_smooth
     g hg L y0 Φ B hData.1.1.1 q y x.val r i v] at hCenter
   exact hCenter.symm
 
-theorem exists_referenceNativeCenterTrace_of_near_ball_harmonic
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) (τ0 : UnitBallValueTrace)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ < 4*ρ)
-    (r : ℝ) (hr : |r| < 4*ρ) (hr0 : r ≠ 0)
-    (hi : (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 q (y,r)).IsInvertible)
-    (S : Set R3) (hS : IsOpen S) (u : R3 → ℝ) (hu : ContDiffOn ℝ ∞ u S)
-    (hCover : (fun z => referenceFramedPhysicalEndpoint g L Φ (q,((y,r),z))) ''
-      closedBall (0 : R3) 1 ⊆ S)
-    (hphysical : ∀ x ∈ S,
-      coordinateFluxDivergence (metricDivergenceFlux (fun x => g (q • x)) u) x = 0) :
-    ∃ (v : SmoothData) (U : Set (R3 × ℝ)), HasCompactSupport v.1 ∧ IsOpen U ∧ (y,r) ∈ U ∧
-      ∀ p ∈ U, ∀ hpB : (p.1,0) ∈ B,
-        ∀ hInv : ∀ x : UnitSphere,
-          (referenceFramedNormalizedJacobian g L Φ (q,(p,x.val))).IsInvertible,
-        ∀ i : Fin 3,
-          referenceNativeCenterTraceOperator g hg L y0 Φ B ε C ρ H a w hData hcalc τ0 q p.1 p.2 i hInv
-            (smoothBallSobolev 2 (referencePhysicalPullbackData g hg L y0 Φ B hData.1.1.1 q p.1 p.2 v)) =
-              (ContinuousMap.toLp 2 sphereProbability ℝ)
-                (referencePhysicalCenterHorizontalSphere g hg L y0 Φ B ε C ρ H a w hData q p.1 p.2 i v) ∧
-          ∀ x : UnitSphere,
-            referencePhysicalCenterHorizontalSphere g hg L y0 Φ B ε C ρ H a w hData q p.1 p.2 i v x =
-              fderiv ℝ u (referenceFramedPhysicalEndpoint g L Φ (q,(p,x.val)))
-                (referenceFramedCenterHorizontalVelocity g L Φ i (q,(p,x.val))) := by
-  obtain ⟨v,U,hv,hU,hBase,hFamily⟩ := exists_referenceHarmonicLift_family_of_near_ball_harmonic
-    g hg L y0 Φ B ε C ρ H a w hData hcalc hreg 0 q hq y hy r hr hr0 hi S hS u hu hCover hphysical
-  refine ⟨v,U,hv,hU,hBase,?_⟩
-  intro p hp hpB hInv i
-  obtain ⟨hY,hR,hNZ,hI,hCoverP,hNearP,hLift,hValue,hRad⟩ := hFamily p hp
-  refine ⟨referenceNativeCenterTraceOperator_physical_smooth
-    g hg L y0 Φ B ε C ρ H a w hData hcalc τ0 q hq p.1 hpB p.2 hNZ i hInv v hLift,?_⟩
-  intro x
-  have hn : ‖x.val‖ = 1 := by simpa [UnitSphere,Metric.sphere,dist_eq_norm] using x.property
-  have hx : x.val ∈ closedBall (0 : R3) 1 := by
-    simpa only [mem_closedBall,dist_zero_right,hn] using (le_refl (1 : ℝ))
-  exact congrArg (fun F : R3 →L[ℝ] ℝ =>
-    F (referenceFramedCenterHorizontalVelocity g L Φ i (q,(p,x.val)))) (hNearP x.val hx).fderiv_eq
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

@@ -311,33 +311,6 @@ lemma referenceHorizontalField_eq_base_add_angularConnection
   rw [he]
   rfl
 
-lemma referenceHorizontalBesselField_eq_base_add_angularConnection
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (i : Fin 3)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    referenceHorizontalBesselField hO hD g hg L lam 1 (by norm_num) i G hG x =
-      directionalFDeriv (referenceMetricGramFrame g L (lam,x) i)
-        (ambientBesselField hO hD 1 (by norm_num) G hG) x +
-        ambientReferenceAngularConnectionBessel hO hD g L lam G hG x (referenceMetricGramFrame g L (lam,x) i) := by
-  rw [referenceHorizontalBesselField_expansion hO hD g hg L lam i G hG x]
-  have he : directionalFDeriv (referenceMetricGramFrame g L (lam,x) i)
-      (ambientBesselField hO hD 1 (by norm_num) G hG) x =
-      ∑ k : Fin 3, referenceMetricGramFrame g L (lam,x) i k •
-        directionalFDeriv (coordinateDirection k) (ambientBesselField hO hD 1 (by norm_num) G hG) x := by
-    simpa only [directionalFDeriv] using fderiv_apply_eq_coordinate_sum
-      (ambientBesselField hO hD 1 (by norm_num) G hG) x (referenceMetricGramFrame g L (lam,x) i)
-  rw [he]
-  rfl
 
-theorem referenceHorizontalField_raisingCovectorDerivative_graph
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (i a : Fin 3)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    (referenceHorizontalField g hg L lam i G hG x,
-      ambientRaisingCovectorDerivative hF hO hD g L lam a G hG x (referenceMetricGramFrame g L (lam,x) i)) ∈
-        sphereRaisingGraph hF hO hD a := by
-  rw [referenceHorizontalField_eq_base_add_angularConnection g hg L lam i G hG x]
-  exact ambientRaisingCovectorDerivative_graph hF hO hD g hg L lam a G hG x
-    (referenceMetricGramFrame g L (lam,x) i)
 
 end OAI.AnisotropicCalderon.ActualReferenceParallelRaising

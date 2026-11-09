@@ -146,21 +146,6 @@ theorem referenceHorizontalCurvaturePolynomial_eq_half_smul (g : MatrixField)
   rw [referenceCurvatureVectorFieldPolynomial_eq_neg_half_smul g hg]
   simp only [neg_smul, neg_neg]
 
-theorem reference_horizontal_metricFramePolynomial_commutator (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (x v : R3) (e : Fin 3 → R3)
-    (he : IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e)
-    (a b : Fin 3) (p : MvPolynomial (Fin 3) ℝ) :
-    vectorFieldDeriv (horizontalVectorField (fun y => referenceConnectionFamily g L (lam,y)) (e a))
-      (vectorFieldDeriv (horizontalVectorField (fun y => referenceConnectionFamily g L (lam,y)) (e b))
-        (metricFrameAmbientPolynomial (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e p)) (x,v) -
-    vectorFieldDeriv (horizontalVectorField (fun y => referenceConnectionFamily g L (lam,y)) (e b))
-      (vectorFieldDeriv (horizontalVectorField (fun y => referenceConnectionFamily g L (lam,y)) (e a))
-        (metricFrameAmbientPolynomial (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e p)) (x,v) =
-    eval (metricFrameCoordinates (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e v)
-      (referenceHorizontalCurvaturePolynomial g L lam x e a b p) := by
-  have hpair : ContDiff ℝ ∞ (fun y : R3 => (lam,y)) := contDiff_const.prodMk contDiff_id
-  exact horizontalVectorField_metricFramePolynomial_commutator _
-    ((contDiff_referenceConnectionFamily g hg L).comp hpair) _ e he a b p x v
 
 theorem referenceHorizontalCurvaturePolynomial_harmonicHomogeneous (g : MatrixField)
     (hg : IsAdmissibleMetric g) (L lam : ℝ) (x : R3) (e : Fin 3 → R3)
@@ -190,21 +175,5 @@ theorem exists_referenceHorizontalCurvaturePolynomial_uniform_sphere_norm_bound
   norm_num only [Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1/2)]
   convert hb using 1 <;> ring
 
-theorem exists_referenceHorizontalCurvaturePolynomial_uniform_degree_sphere_norm_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ hF : SphereFischerInner,
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ e : Fin 3 → R3,
-      IsMetricOrthonormalFrame (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x) e →
-      ∀ a b : Fin 3, ∀ k : ℕ, 1 ≤ k → ∀ p : MvPolynomial (Fin 3) ℝ,
-      p ∈ harmonicHomogeneous k →
-      ‖polynomialSphereL2 ((k : ℝ) • referenceHorizontalCurvaturePolynomial g L lam x e a b p)‖ ≤
-        C * (k : ℝ)^2 * ‖polynomialSphereL2 p‖ := by
-  obtain ⟨C,hC,hbound⟩ := exists_referenceHorizontalCurvaturePolynomial_uniform_sphere_norm_bound g hg L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro hF lam hlam x hx e he a b k hk p hp
-  rw [map_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg k)]
-  convert mul_le_mul_of_nonneg_left (hbound hF lam hlam x hx e he a b k hk p hp)
-    (Nat.cast_nonneg k) using 1 <;> ring
 
 end OAI.AnisotropicCalderon.FrameCurvaturePolynomial

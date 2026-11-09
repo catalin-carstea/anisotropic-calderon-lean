@@ -132,22 +132,5 @@ private lemma lift_zero_of_inclusion_graph {V W : Type*}
   apply hI
   exact h.trans ((congrArg A hv).trans ((A.map_zero).trans (I.map_zero).symm))
 
-lemma fixed_finite_lifts_eq_zero (F : smoothCompactFiniteSphereCore hO hD)
-    (i j : Fin 3) (x : R3) (hF0 : F.val x=0) :
-    rotationFiniteHi hO hD F i j x=0 ∧ raisingFiniteHi hF hO hD F i x=0 ∧
-      loweringFiniteHi hF hO hD F i x=0 := by
-  have hU0 : finiteCoreSobolevLift hO hD (3/2 : ℝ) F x=0 :=
-    ActualHigherSFormation.finiteCoreSobolevLift_eq_zero_of_eval hO hD (3/2 : ℝ) F x hF0
-  have hI : Function.Injective IH :=
-    sphereSobolevInclusionL_injective (3/2 : ℝ) (1/2 : ℝ) (by norm_num)
-  exact ⟨lift_zero_of_inclusion_graph IH (sphereSobolevRotationL (3/2 : ℝ) i j) hI
-      (rotationFiniteHi hO hD F i j x) (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x)
-      (rotationFiniteHi_inclusion hO hD F i j x) hU0,
-    lift_zero_of_inclusion_graph IH (raisingHigh hF hO hD i) hI
-      (raisingFiniteHi hF hO hD F i x) (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x)
-      (raisingFiniteHi_inclusion hF hO hD F i x) hU0,
-    lift_zero_of_inclusion_graph IH (loweringHigh hF hO hD i) hI
-      (loweringFiniteHi hF hO hD F i x) (finiteCoreSobolevLift hO hD (3/2 : ℝ) F x)
-      (loweringFiniteHi_inclusion hF hO hD F i x) hU0⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualFixedAtomFiniteLifts

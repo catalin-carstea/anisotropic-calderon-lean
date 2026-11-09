@@ -1,5 +1,6 @@
 import Calderon.ActualFiniteHarmonicModelSecondAngularReversedForms
-import Calderon.ActualFiniteHarmonicModelZeroAngularBounds
+import Calderon.ActualFiniteHarmonicModelMixedZeroScalarJets
+import Calderon.ActualFiniteHarmonicModelZeroAngularJets
 
 set_option autoImplicit false
 noncomputable section

@@ -72,28 +72,6 @@ private lemma lowerWeightedTranspose_ring {R : Type*} [Ring R]
   simp only [Finset.sum_sub_distrib, ← mul_assoc]
   abel
 
-/-- The new operator remains on the original smooth compact finite core. -/
-theorem finiteCoreSupportPreserving_nativeULowerAdjointZeroWeightedTranspose :
-    FiniteCoreSupportPreserving hO hD JX := by
-  unfold nativeULowerAdjointZeroWeightedTranspose
-  apply finiteCoreSupportPreserving_sub hO hD
-  · exact finiteCoreSupportPreserving_nativeC hO hD hF g g2 hg hg2 L q dr Ar p hdr hAr
-  · apply finiteCoreSupportPreserving_mul hO hD
-    · exact finiteCoreSupportPreserving_coreScalar hO hD _ _
-    · apply finiteCoreSupportPreserving_sum
-      intro i _hi
-      unfold ActualModelCommutatorWords.coefficientDerivative ActualModelCommutatorWords.commutator
-      apply finiteCoreSupportPreserving_sub hO hD
-      · apply finiteCoreSupportPreserving_mul hO hD
-        · exact finiteCoreSupportPreserving_coreDirectionalDerivative hO hD _
-        · exact finiteCoreSupportPreserving_mul hO hD _ _
-            (finiteCoreSupportPreserving_coreScalar hO hD _ _)
-            (finiteCoreSupportPreserving_nativeB hO hD hF g g2 hg hg2 L q dr Ar p hdr hAr i)
-      · apply finiteCoreSupportPreserving_mul hO hD
-        · exact finiteCoreSupportPreserving_mul hO hD _ _
-            (finiteCoreSupportPreserving_coreScalar hO hD _ _)
-            (finiteCoreSupportPreserving_nativeB hO hD hF g g2 hg hg2 L q dr Ar p hdr hAr i)
-        · exact finiteCoreSupportPreserving_coreDirectionalDerivative hO hD _
 
 /-- Exact finite test-vector identity. Its pairing is valid against ANY
 SphereL2 value; it asserts no finite or classical LA output for that value. -/

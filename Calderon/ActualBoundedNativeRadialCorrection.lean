@@ -19,22 +19,6 @@ variable (g : MatrixField) (L : ℝ) (y0 : R3)
   (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
   (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
 
-theorem hasDerivAt_referenceOutwardRadialHarmonicLiftFamily_bounded_firstCorrection
-    (hzero : SmoothBoundaryZeroClosure) (hcalc : FixedSobolevCalculus)
-    (hreg : FixedDirichletRegularity) (τ0 : UnitBallValueTrace)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ ρ)
-    (m : ℕ) (p : harmonicHomogeneous (m+1)) :
-    HasDerivAt
-      (fun r : ℝ => outwardRadialTraceL hcalc τ0
-        (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 q (y,r)
-          (polynomialBallSobolev 2 p)))
-      (radialDriftTraceL hF hO hD (referenceCenterDrift g L q y) (polynomialSphereL2 p)) 0 := by
-  have hd := hasDerivAt_referenceOutwardRadialHarmonicLiftFamily_zero
-    g L y0 Φ B ε C ρ H a w hData hzero hcalc hreg τ0
-    q hq y hy (m+1) (by omega) p p.property.1 p.property.2
-  rw [radialDriftTraceL_polynomial hF hO hD (referenceCenterDrift g L q y) m p]
-  exact hd
 
 theorem hasDerivAt_referenceOutwardRadialHarmonicLiftFamily_constant_firstCorrection
     (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) (τ0 : UnitBallValueTrace)

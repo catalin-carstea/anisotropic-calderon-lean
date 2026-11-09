@@ -1,4 +1,4 @@
-import Calderon.ActualLowerUSWeakAngularWords
+import Calderon.ActualPiMixedWeakEndpointCore
 
 /-!
 One narrowly typed weak two-word telescoping identity. The concrete producer
@@ -17,20 +17,6 @@ local notation "IH" => sphereSobolevInclusionL (3/2 : ℝ) (1/2 : ℝ) (by norm_
 local notation "JL" => sphereSobolevInclusionL (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
 local notation "PP" => sphereSobolevDualPairing (1/2 : ℝ)
 
-/-- An adjunction identity on genuine high tests extends to all Half tests by
-the canonical dense inclusion. No inverse Sobolev inclusion is used. -/
-lemma low_adjunction_of_high_test (A Asharp : Half →L[ℝ] Neg)
-    (h : ∀ u : Hi, ∀ z : Half, PP (IH u) (A z) = PP z (Asharp (IH u))) :
-    ∀ u z : Half, PP u (A z) = PP z (Asharp u) := by
-  intro u z
-  let Left : Half → ℝ := fun a => PP a (A z)
-  let Right : Half → ℝ := fun a => PP z (Asharp a)
-  have hL : Continuous Left := continuous_id.inner continuous_const
-  have hR : Continuous Right := continuous_const.inner Asharp.continuous
-  have he : Left = Right :=
-    (denseRange_sphereSobolevInclusionL (3/2 : ℝ) (1/2 : ℝ) (by norm_num)).equalizer
-      hL hR (funext (fun a => h a z))
-  exact congrFun he u
 
 /-- G against an ordered E1 E2 word, expressed entirely on the actual high/low
 levels. The left gain's true adjoint high map is explicit as C1sharp. -/
@@ -84,10 +70,5 @@ lemma weak_quadratic_word_leibniz
   linarith only [hLeft,hRight,hGain1,hGain2,hResult]
 
 
-lemma norm_weak_quadratic_word_le (E2 C2 : Hi →L[ℝ] Half)
-    (C1l E1l : Half →L[ℝ] Neg) :
-    ‖C1l.comp E2 + E1l.comp C2‖ ≤ ‖C1l‖*‖E2‖+‖E1l‖*‖C2‖ :=
-  (norm_add_le (C1l.comp E2) (E1l.comp C2)).trans (add_le_add
-    (ContinuousLinearMap.opNorm_comp_le C1l E2) (ContinuousLinearMap.opNorm_comp_le E1l C2))
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerUSWeakAngularWords

@@ -253,30 +253,6 @@ theorem nativeGlobalEnergy_pos_iff_nativeEnergyRadialChart_height_pos
     have hs := (sq_lt_sq₀ hr.le hn).mpr hh
     linarith
 
-/-- The literal original zero phase is EXACTLY height zero in the same actual chart. -/
-theorem nativeGlobalEnergy_eq_zero_iff_nativeEnergyRadialChart_height_eq_zero
-    (S : KnownSideSourceData) (L : ℝ) (C : NativeNormalCover S L)
-    (lam : ℝ) (hlam : lam ∈ Icc (0 : ℝ) C.dilationCeiling)
-    (R : ℝ) (hR : 0 < R) (hRoom : R < C.radiusCeiling)
-    (delta Rstar : ℝ) (p : ℕ) (hd : 0 < delta) (hRs : 0 < Rstar)
-    (q : R3 × R3) (hq : q ∈ nativeNormalImage S L C lam R)
-    (hv : (nativeVelocityInverse S L C lam R q).2 ≠ 0) :
-    nativeGlobalEnergy S L C lam R delta Rstar p q = 0 ↔
-      (nativeEnergyRadialChart S L C lam hlam R hR hRoom delta Rstar p hd hRs q).2 = 0 := by
-  rw [nativeEnergyRadialChart_height S L C lam hlam R hR hRoom delta Rstar p hd hRs q hq hv]
-  have hr := referenceRadius_pos delta Rstar p L q.2 hd hRs
-  have hn := norm_nonneg (nativeVelocityInverse S L C lam R q).2
-  unfold nativeGlobalEnergy
-  rw [real_inner_self_eq_norm_sq]
-  constructor
-  · intro h
-    have hs : (referenceRadius delta Rstar p L q.2)^2 = ‖(nativeVelocityInverse S L C lam R q).2‖^2 := by linarith
-    have hh := (sq_eq_sq₀ hr.le hn).mp hs
-    linarith
-  · intro h
-    have hh : ‖(nativeVelocityInverse S L C lam R q).2‖ = referenceRadius delta Rstar p L q.2 := by linarith
-    rw [hh]
-    ring
 
 /-- Increasing ACTUAL chart height keeps the center fixed and increases the SAME inverse-velocity norm. -/
 theorem nativeEnergyRadialChart_upward_data

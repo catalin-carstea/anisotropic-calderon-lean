@@ -1,5 +1,4 @@
 import Calderon.SphereSobolevLocalRotationDistributionDerivative
-import Calderon.ActualUpperRotationInputOrderDiagnostic
 
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +30,6 @@ lemma sphereSobolevInclusionL_upper_fixed_output_order :
   change besselWeight (((1/2:ℝ)-1)-(1/2:ℝ)) k • u k =
     besselWeight ((-(1/2:ℝ))-(1/2:ℝ)) k • u k
   rw [show ((1/2:ℝ)-1)-(1/2:ℝ) = (-(1/2:ℝ))-(1/2:ℝ) from by norm_num]
-
 
 
 #eval (show IO Unit from do

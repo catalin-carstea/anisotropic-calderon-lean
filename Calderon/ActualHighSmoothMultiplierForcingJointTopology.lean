@@ -1,6 +1,7 @@
 import Calderon.NativeHighBulkMultiplierCommutatorForcingTopology
 import Calderon.ActualHighSmoothMultiplierStrongDefect
-import Calderon.ActualReferenceCoordinateCorrectionTopology
+import Calderon.ActualReferenceInvertibleWeakLiftTopology
+import Calderon.ActualReferenceRadialEndpointOpenLocus
 
 /-! Joint topology in independent actual geometry and multiplier parameters. -/
 set_option autoImplicit false

@@ -1,14 +1,8 @@
 import Mathlib.Tactic.ApplyWith
-import Calderon.SubmoduleRealNaturalStructureData
-import Calderon.RealHarmonicInheritedStructureData
-import Calderon.RealNormedGroupProjectionData
 import Calderon.NativeStrongDirichletInverseForcingComposition
 import Calderon.NativeStrongDirichletInverseForcingCompositionLaws
 import Calderon.NativeSobolevStageStructure
-import Calderon.SequenceLpInheritedStructureData
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
 import Calderon.NativeHighSmoothMultiplierForcing
 import Calderon.ActualReferenceInverseOneLowerCoherence
 import Calderon.ActualReferenceSmoothMultiplierStrongDefect
@@ -153,46 +147,12 @@ lemma referenceHighSmoothMultiplierStrongDefectFunction_map_add
   change nativeFun (f+g') = nativeFun f+nativeFun g'
   set_option backward.dsimp.proofs true in
     try simp (config := { instances := true }) only
-      [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-      lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-      real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-      real_seminormedRing_pseudoMetricSpace_eq_natural,
-      real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-      nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-      strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-      hActualHarmonicModule,hHarmonicModule,
-      sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-      sequenceLp_normedSpace_module_eq_natural,
-      strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-      strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-      highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at ⊢
+      [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at ⊢
   dbg_trace "STRONG_ADD_TARGET_NORMALIZATION_RETURNED"
   all_goals
     set_option backward.dsimp.proofs true in
       try simp (config := { instances := true }) only
-        [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-        lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-        submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-        submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-        submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-        real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-        real_seminormedRing_pseudoMetricSpace_eq_natural,
-        real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-        nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-        strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-        hActualHarmonicModule,hHarmonicModule,
-        sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-        sequenceLp_normedSpace_module_eq_natural,
-        strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-        strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-        strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-        strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-        highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at hNative
+        [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at hNative
     dbg_trace "STRONG_ADD_NATIVE_NORMALIZATION_RETURNED"
     dbg_trace "STRONG_ADD_OPERATION_CHAIN_ENTERED"
     refine Eq.trans ?_ (Eq.trans hNative ?_)
@@ -259,45 +219,11 @@ lemma referenceHighSmoothMultiplierStrongDefectFunction_map_smul
   simp only [hActualGraph] at hNative
   change nativeFun (c • f) = c • nativeFun f
   try simp (config := { instances := true }) only
-    [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-    lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-    real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-    real_seminormedRing_pseudoMetricSpace_eq_natural,
-    real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-    nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-    strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-    hActualHarmonicModule,hHarmonicModule,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-    sequenceLp_normedSpace_module_eq_natural,
-    strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-    strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-    highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at ⊢
+    [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at ⊢
   dbg_trace "STRONG_SMUL_TARGET_NORMALIZATION_RETURNED"
   all_goals
     try simp (config := { instances := true }) only
-      [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-      lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-      real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-      real_seminormedRing_pseudoMetricSpace_eq_natural,
-      real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-      nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-      strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-      hActualHarmonicModule,hHarmonicModule,
-      sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-      sequenceLp_normedSpace_module_eq_natural,
-      strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-      strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-      highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at hNative
+      [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at hNative
     dbg_trace "STRONG_SMUL_NATIVE_NORMALIZATION_RETURNED"
     refine Eq.trans ?_ (Eq.trans hNative ?_)
     · dbg_trace "STRONG_INPUT_SMUL_BRIDGE_ENTERED"
@@ -359,85 +285,18 @@ lemma continuous_referenceHighSmoothMultiplierStrongDefectFunction
   have hNative := continuous_nativeStrongDirichletInverseForcingCompositionL 1 A N U
   change Continuous nativeFun
   try simp (config := { instances := true }) only
-    [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-    lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-    real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-    real_seminormedRing_pseudoMetricSpace_eq_natural,
-    real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-    nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-    strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-    hActualHarmonicModule,hHarmonicModule,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-    sequenceLp_normedSpace_module_eq_natural,
-    strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-    strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-    highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at ⊢
+    [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at ⊢
   dbg_trace "STRONG_CONT_TARGET_NORMALIZATION_RETURNED"
   all_goals
     try simp (config := { instances := true }) only
-      [real_seminormedRing_seminormedAddCommGroup_eq,real_ring_semiring_eq,real_normedCommRing_semiring_eq_natural,
-      lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-      real_semifield_semiring_eq_natural,real_seminormedRing_addCommGroup_eq_natural,
-      real_seminormedRing_pseudoMetricSpace_eq_natural,
-      real_normedAddCommGroup_addGroup_eq_natural,real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-      nativeSobolevSucc_normedAddCommGroup_eq_stage,nativeSobolevSucc_normedSpace_eq_stage,
-      strong_real_nontriviallyNormedField_normedField_eq,harmonicSphereSubspace_normedSpace_module_eq_projected,
-      hActualHarmonicModule,hHarmonicModule,
-      sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-      sequenceLp_normedSpace_module_eq_natural,
-      strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,strong_submodule_normedSpace_module_eq,
-      strong_lp_normedAddCommGroup_addCommMonoid_eq,strong_lp_normedSpace_module_eq,
-      highStrongNativeH3Group,highStrongNativeH3Space,Nat.reduceAdd,SphereSobolev] at hNative
+      [real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] at hNative
     dbg_trace "STRONG_CONT_NATIVE_NORMALIZATION_RETURNED"
     have hCanonicalNative :
         @Continuous (SphereSobolev (3/2 : ℝ)) (BallSobolev 3)
           nativeHighStrongInputTopology nativeHighStrongOutputTopology originalNativeFun := by
       dbg_trace "STRONG_ADAPTER_CANONICAL_NATIVE_MATCH_ENTER"
       simpa (config := { instances := true }) only
-        [nativeHighStrongInputTopology,
-          nativeHighStrongOutputTopology,
-          inferInstance,
-          originalNativeFun,
-          real_seminormedRing_seminormedAddCommGroup_eq,
-          real_ring_semiring_eq,
-          real_normedCommRing_semiring_eq_natural,
-          lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-          submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-          submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-          submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-          real_semifield_semiring_eq_natural,
-          real_seminormedRing_addCommGroup_eq_natural,
-          real_seminormedRing_pseudoMetricSpace_eq_natural,
-          real_normedAddCommGroup_addGroup_eq_natural,
-          real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-          nativeSobolevSucc_normedAddCommGroup_eq_stage,
-          nativeSobolevSucc_normedSpace_eq_stage,
-          strong_real_nontriviallyNormedField_normedField_eq,
-          harmonicSphereSubspace_normedSpace_module_eq_projected,
-          hActualHarmonicModule,
-          hHarmonicModule,
-          sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-          sequenceLp_normedSpace_module_eq_natural,
-          strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-          strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-          strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,
-          strong_submodule_normedSpace_module_eq,
-          strong_lp_normedAddCommGroup_addCommMonoid_eq,
-          strong_lp_normedSpace_module_eq,
-          highStrongNativeH3Group,
-          highStrongNativeH3Space,
-          Nat.reduceAdd,
-          SphereSobolev] using hNative
+        [nativeHighStrongInputTopology, nativeHighStrongOutputTopology, inferInstance, originalNativeFun, real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] using hNative
     dbg_trace "STRONG_ADAPTER_CANONICAL_NATIVE_MATCH_RETURNED"
     have hOriginalH3 :=
       continuous_highStrongNativeH3_of_continuous_native originalNativeFun hCanonicalNative
@@ -460,38 +319,7 @@ lemma continuous_referenceHighSmoothMultiplierStrongDefectFunction
     dbg_trace "STRONG_ADAPTER_PROVED_GRAPH_TRANSPORT_RETURNED"
     dbg_trace "STRONG_ADAPTER_ORIGINAL_NATIVE_TARGET_MATCH_ENTER"
     simpa (config := { instances := true }) only
-      [nativeHighStrongInputTopology,
-        inferInstance,
-        real_seminormedRing_seminormedAddCommGroup_eq,
-        real_ring_semiring_eq,
-        real_normedCommRing_semiring_eq_natural,
-        lp_two_normedAddCommGroup_addCommMonoid_eq_natural,
-        submodule_normedAddCommGroup_seminormedAddCommGroup_eq_independent,
-        submodule_seminormedAddCommGroup_topologicalSpace_eq_subtype,
-        submodule_seminormedAddCommGroup_addCommMonoid_eq_natural,
-        real_semifield_semiring_eq_natural,
-        real_seminormedRing_addCommGroup_eq_natural,
-        real_seminormedRing_pseudoMetricSpace_eq_natural,
-        real_normedAddCommGroup_addGroup_eq_natural,
-        real_normedAddCommGroup_pseudoMetricSpace_eq_natural,
-        nativeSobolevSucc_normedAddCommGroup_eq_stage,
-        nativeSobolevSucc_normedSpace_eq_stage,
-        strong_real_nontriviallyNormedField_normedField_eq,
-        harmonicSphereSubspace_normedSpace_module_eq_projected,
-        hActualHarmonicModule,
-        hHarmonicModule,
-        sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,
-        sequenceLp_normedSpace_module_eq_natural,
-        strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-        strong_submodule_seminormedAddCommGroup_topologicalSpace_eq,
-        strong_submodule_seminormedAddCommGroup_addCommMonoid_eq,
-        strong_submodule_normedSpace_module_eq,
-        strong_lp_normedAddCommGroup_addCommMonoid_eq,
-        strong_lp_normedSpace_module_eq,
-        highStrongNativeH3Group,
-        highStrongNativeH3Space,
-        Nat.reduceAdd,
-        SphereSobolev] using hNormalizedH3
+      [nativeHighStrongInputTopology, inferInstance, real_normedCommRing_semiring_eq_natural, nativeSobolevSucc_normedAddCommGroup_eq_stage, nativeSobolevSucc_normedSpace_eq_stage, strong_real_nontriviallyNormedField_normedField_eq, hActualHarmonicModule, hHarmonicModule, sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural, strong_submodule_normedAddCommGroup_seminormedAddCommGroup_eq, strong_submodule_seminormedAddCommGroup_topologicalSpace_eq, strong_submodule_seminormedAddCommGroup_addCommMonoid_eq, strong_submodule_normedSpace_module_eq, strong_lp_normedAddCommGroup_addCommMonoid_eq, strong_lp_normedSpace_module_eq, highStrongNativeH3Group, highStrongNativeH3Space, Nat.reduceAdd, SphereSobolev] using hNormalizedH3
     dbg_trace "STRONG_ADAPTER_ORIGINAL_NATIVE_TARGET_MATCH_RETURNED"
 
 
@@ -601,4 +429,3 @@ end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierCommutatorForcingFamily
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceHighSmoothMultiplierStrongDefectFamily
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.lowerOrder_referenceHighSmoothMultiplierStrongDefectFamily
-

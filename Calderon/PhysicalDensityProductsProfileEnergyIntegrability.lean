@@ -1,16 +1,8 @@
-import Calderon.PhysicalDensityProductsConcreteSectionsModular
 import Calderon.ActualFiniteHarmonicModelHorizontalProfileComparison
-import Calderon.PhysicalDensityProductsFiniteCoreProjection
 import Calderon.PhysicalDensityProductsConcreteWeightedSums
 import Calderon.PhysicalDensityProductsPredicateTransport
 import Calderon.PhysicalDensityProductsOperatorSmoothness
 import Calderon.SupportedOperatorSection
-import Calderon.PhysicalDensityProductsProfileOpenRoom
-import Calderon.PhysicalDensityProductsFiniteCorePairing
-import Calderon.PhysicalDensityProductsNegativeGraph
-import Calderon.SphereSobolevHalfToL2
-import Calderon.WeightedIntegralCongruence
-import Calderon.SupportedOperatorSectionsOfPairing
 import Calderon.PhysicalDensityProductsWeightedSumsSmoothness
 import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import Mathlib.Analysis.Normed.Operator.Basic
@@ -48,12 +40,6 @@ theorem contDiff_referenceRadius (δ A : ℝ) (p : ℕ) (L : ℝ) :
   with_unfolding_all exact
     contDiff_const.mul ((contDiff_const.mul hlog).pow p)
 
-theorem referenceRadius_smooth_pos (δ A : ℝ) (p : ℕ) (L : ℝ)
-    (hδ : 0 < δ) (hA : 0 < A) :
-    ContDiff ℝ ∞ (referenceRadius δ A p L) ∧
-      ∀ y : R3, 0 < referenceRadius δ A p L y := by
-  exact ⟨contDiff_referenceRadius δ A p L,
-    fun y => referenceRadius_pos δ A p L y hδ hA⟩
 
 variable (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
 
@@ -158,16 +144,6 @@ theorem continuous_hasCompactSupport_referenceProfileEnergyIntegrand
       g hg L q (actualReferenceBeta g L q δ A p) hb hb0 F
   exact ⟨(continuous_referenceBaseDensity g hg L q).mul hcE, hsE.mul_left⟩
 
-theorem integrable_referenceProfileEnergyIntegrand
-    (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L q δ A : ℝ) (p : ℕ) (hL : 0 < L) (hδ : 0 < δ) (hA : 0 < A)
-    (hp : 1 ≤ p) (F : smoothCompactFiniteSphereCore hO hD) :
-    Integrable (fun y : R3 => referenceDensityFamily g L (q,y) *
-      finiteCoreReferenceProfileEnergy hO hD g hg L q
-        (actualReferenceBeta g L q δ A p y) F y) (volume : Measure R3) := by
-  obtain ⟨hc, hs⟩ := continuous_hasCompactSupport_referenceProfileEnergyIntegrand
-    hO hD g hg L q δ A p hL hδ hA hp F
-  exact hc.integrable_of_hasCompactSupport hs
 
 theorem integrable_const_mul_referenceProfileEnergyIntegrand
     (g : MatrixField) (hg : IsAdmissibleMetric g)

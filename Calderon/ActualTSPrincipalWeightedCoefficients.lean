@@ -1,5 +1,4 @@
 import Calderon.ActualTSPrincipalCoefficients
-import Calderon.ActualMixedAngularFullOutputForm
 import Calderon.ActualHigherSScalarCommutatorNativeForm
 import Calderon.ActualHigherSIntegratedPairing
 
@@ -65,30 +64,7 @@ section WeightedAlgebra
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-lemma weighted_symmetric_sum (R : R3 → ℝ) (a b : Fin 3 → R3 → ℝ)
-    (G Gt C Ct : Fin 3 → Fin 3 → R3 → E →L[ℝ] F) (x : R3)
-    (h : ∀ i j, G i j x+Gt i j x=C i j x+Ct i j x) :
-    weightedMixedSecondCoefficient R a b G x+weightedMixedSecondCoefficient R a b Gt x =
-      weightedMixedSecondCoefficient R a b C x+weightedMixedSecondCoefficient R a b Ct x := by
-  have he := congrArg (fun f : Fin 3 → Fin 3 → E →L[ℝ] F =>
-    (R x)^2 • ∑ i : Fin 3, ∑ j : Fin 3, (a i x*b j x) • f i j)
-    (funext (fun i => funext (fun j => h i j)))
-  simpa only [weightedMixedSecondCoefficient,smul_add,Finset.sum_add_distrib] using he
 
-lemma weighted_paired (P0 : E →L[ℝ] F →L[ℝ] ℝ)
-    (R : R3 → ℝ) (a b : Fin 3 → R3 → ℝ)
-    (G Gt : Fin 3 → Fin 3 → R3 → E →L[ℝ] F) (x : R3)
-    (h : ∀ i j u v, P0 v (G i j x u)=P0 u (Gt i j x v)) (u v : E) :
-    P0 v (weightedMixedSecondCoefficient R a b G x u)=
-      P0 u (weightedMixedSecondCoefficient R a b Gt x v) := by
-  simp only [weightedMixedSecondCoefficient,ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.sum_apply,map_smul,map_sum,smul_eq_mul]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [h i j u v]
 end WeightedAlgebra
 
 open ActualHigherSCoordinateWeightBounds ActualHigherSLeadingBracketGain SmoothMetricFrame MovingFrameConnection

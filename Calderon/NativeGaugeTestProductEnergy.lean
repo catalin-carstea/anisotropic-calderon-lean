@@ -67,18 +67,6 @@ theorem energyFormH1_nativeCoefficient_test_product
   rw [hB]
   ring
 
-theorem bilinearForm_isInvertible_of_isCoercive
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
-    (E : V →L[ℝ] StrongDual ℝ V) (hE : IsCoercive E) : E.IsInvertible := by
-  apply ContinuousLinearMap.IsInvertible.of_inverse (g := functionalInverse E)
-  · apply ContinuousLinearMap.ext
-    intro ell
-    apply ContinuousLinearMap.ext
-    intro v
-    exact apply_functionalInverse E hE ell v
-  · apply ContinuousLinearMap.ext
-    intro u
-    exact (eq_functionalInverse E hE (E u) u (fun _ => rfl)).symm
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

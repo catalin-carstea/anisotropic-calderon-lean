@@ -113,57 +113,6 @@ lemma fderiv_referenceMetricOperator (g : MatrixField) (hg : IsAdmissibleMetric 
     (contDiff_referenceCoordinateDepth.differentiable (by simp) x).hasFDerivAt
     ((contDiff_metricOperatorField g hg).differentiable (by simp) x).hasFDerivAt).fderiv
 
-lemma referenceMetric_connection (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L : ℝ) (x X Y : R3) :
-    coordinateConnectionField (inverseMetricOperator (referenceMetric g L))
-        (metricOperatorField (referenceMetric g L)) x X Y =
-      conformalConnection L (inverseMetricOperator g x) (metricOperatorField g x)
-        (fderiv ℝ (metricOperatorField g) x) (fderiv ℝ referenceCoordinateDepth x) X Y := by
-  have hi : inverseMetricOperator (referenceMetric g L) x =
-      (Real.exp (-2 * L * referenceCoordinateDepth x))⁻¹ • inverseMetricOperator g x := by
-    rw [referenceMetric, inverseMetricOperator_conformalMatrix g _ hg.posDef]
-    congr 1
-    rw [← Real.exp_neg]
-    congr 1
-    ring
-  rw [coordinateConnectionField_apply, hi, fderiv_referenceMetricOperator g hg]
-  exact coordinateConnection_conformal _ L _ _ _ _ (Real.exp_ne_zero _)
-    (fun V => inverseMetricField_apply_metric _ (isUnit_metricOperatorField g hg) x V)
-    (fun V => metric_apply_inverseMetricField _ (isUnit_metricOperatorField g hg) x V)
-    (metricOperatorField_symmetric g hg x) X Y
 
-lemma referenceDepth_coordinateHessian (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L : ℝ) (hL : L ≠ 0) (x X Y : R3) :
-    coordinateHessian (referenceDepth L)
-        (fun V W => coordinateConnectionField (inverseMetricOperator (referenceMetric g L))
-          (metricOperatorField (referenceMetric g L)) x V W) x X Y =
-      Real.exp (-2 * L * referenceCoordinateDepth x) *
-        (coordinateHessian referenceCoordinateDepth
-          (fun V W => coordinateConnectionField (inverseMetricOperator g) (metricOperatorField g)
-            x V W) x X Y -
-            L * (fderiv ℝ referenceCoordinateDepth x
-              (metricGradient (inverseMetricOperator g x) (fderiv ℝ referenceCoordinateDepth x))) *
-                ⟪metricOperatorField g x X, Y⟫_ℝ) := by
-  have hi : inverseMetricOperator (referenceMetric g L) x =
-      (Real.exp (-2 * L * referenceCoordinateDepth x))⁻¹ • inverseMetricOperator g x := by
-    rw [referenceMetric, inverseMetricOperator_conformalMatrix g _ hg.posDef]
-    congr 1
-    rw [← Real.exp_neg]
-    congr 1
-    ring
-  have hsecond := (contDiff_infty_iff_fderiv.mp contDiff_referenceCoordinateDepth).2
-  have ht := (contDiff_referenceCoordinateDepth.differentiable (by simp) x).hasFDerivAt
-  have hH := (hsecond.differentiable (by simp) x).hasFDerivAt
-  have hn : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ referenceCoordinateDepth y :=
-    Filter.Eventually.of_forall (contDiff_referenceCoordinateDepth.differentiable (by simp))
-  simp only [coordinateConnectionField_apply]
-  change coordinateHessian (depthFunction L (1 / 8) referenceCoordinateDepth)
-    (coordinateConnection (inverseMetricOperator (referenceMetric g L) x)
-      (fderiv ℝ (metricOperatorField (referenceMetric g L)) x)) x X Y = _
-  rw [hi, fderiv_referenceMetricOperator g hg]
-  exact coordinateHessian_depthFunction L (1 / 8) referenceCoordinateDepth x _ _ _ _ _ hL ht hH hn
-    (fun V => inverseMetricField_apply_metric _ (isUnit_metricOperatorField g hg) x V)
-    (fun V => metric_apply_inverseMetricField _ (isUnit_metricOperatorField g hg) x V)
-    (metricOperatorField_symmetric g hg x) X Y
 
 end OAI.AnisotropicCalderon.ConformalDepth

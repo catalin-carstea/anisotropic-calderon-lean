@@ -512,55 +512,7 @@ theorem tendsto_regularizedNormalCoefficientRemainder
     exact regularizedNormalCoefficientRemainder_eq_profile a ha p h0 h1 c0 t ht z
   exact (tendsto_regularizedNormalCoefficientResidualProfile a c0 p z hz).congr' hEq.symm
 
-theorem referenceNativePrincipalCoefficient_regularized_remainder_eq_profile
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) (c0 t : ℝ) (ht : 0 < t) (z : R3) :
-    regularizedNormalCoefficientRemainder a c0 t (q,(y,r)) z =
-      regularizedNormalCoefficientResidualProfile a c0 t ((q,(y,r)),z) := by
-  have hJet := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact regularizedNormalCoefficientRemainder_eq_profile a hData.1.2.2.2.2.2.2.2.2.1
-    (q,(y,r)) hJet.1 hJet.2.fderiv c0 t ht z
 
-theorem exists_compact_uniform_referenceNativePrincipalCoefficient_regularized_remainder_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) (c0 R : ℝ) :
-    ∃ M : ℝ, 1 ≤ M ∧ ∀ q ∈ Icc (0 : ℝ) 1, ∀ y : R3, ‖y-y0‖ ≤ 4*ρ →
-      ∀ r : ℝ, |r| ≤ 4*ρ → (q,(y,r)) ∈ K →
-      ∀ t : ℝ, 0 < t → ∀ z ∈ closedBall (0 : R3) R, z ≠ 0 →
-        |regularizedNormalCoefficientRemainder a c0 t (q,(y,r)) z| ≤ |c0| * M / ‖z‖ := by
-  obtain ⟨M,hM,hBound⟩ := exists_compact_uniform_normalCoefficientResidualAbsoluteCoefficient_bound
-    a hData.1.2.2.2.2.2.2.2.2.1 K hK R
-  refine ⟨M,hM,?_⟩
-  intro q hq y hy r hr hp t ht z hz hne
-  have hJet := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact (abs_regularizedNormalCoefficientRemainder_le a hData.1.2.2.2.2.2.2.2.2.1
-    (q,(y,r)) hJet.1 hJet.2.fderiv c0 t ht z hne).trans
-    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hBound _ hp z hz) (abs_nonneg c0)) (norm_nonneg z))
 
-theorem tendsto_referenceNativePrincipalCoefficient_regularized_remainder
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) (c0 : ℝ) (z : R3) (hz : z ≠ 0) :
-    Tendsto (fun t : ℝ => regularizedNormalCoefficientRemainder a c0 t (q,(y,r)) z)
-      (𝓝[>] 0) (𝓝 (normalCoefficientResidualProfile a c0 ((q,(y,r)),z))) := by
-  have hJet := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact tendsto_regularizedNormalCoefficientRemainder a hData.1.2.2.2.2.2.2.2.2.1
-    (q,(y,r)) hJet.1 hJet.2.fderiv c0 z hz
 
 end OAI.AnisotropicCalderon.ConnectionError

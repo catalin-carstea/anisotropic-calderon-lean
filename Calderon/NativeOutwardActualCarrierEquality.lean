@@ -2,7 +2,7 @@ import Mathlib.Data.Sigma.Basic
 import Calderon.NativeH3ThreeHalfRadialTrace
 import Calderon.NativeHighStrongSobolevTopology
 import Calderon.NativeHighStrongH3StructureEquality
-import Calderon.InnerProductMeasureSpaceProjectionData
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-! The exact inferred native carrier and its equality with the original Stage carrier. -/
 set_option autoImplicit false

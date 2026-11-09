@@ -10,20 +10,6 @@ open Set
 open scoped ContDiff Topology InnerProductSpace
 namespace OAI.AnisotropicCalderon.ConnectionError
 
-/-- From the exact framed normalized endpoint definitions and inner identity. -/
-theorem framedNormalizedEndpointMetric_eq_gram
-    (Θ : R3 × R3 → R3) (M F : R3 → R3 →L[ℝ] R3) (p : (R3 × ℝ) × R3) :
-    framedNormalizedEndpointMetric Θ M F p =
-      (framedNormalizedEndpointDerivative Θ F p).adjoint.comp
-        ((M (framedScaledEndpoint Θ F p)).comp (framedNormalizedEndpointDerivative Θ F p)) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  apply ext_inner_right ℝ
-  intro v
-  change inner ℝ (framedNormalizedEndpointMetric Θ M F p u) v =
-    inner ℝ ((framedNormalizedEndpointDerivative Θ F p).adjoint
-      (M (framedScaledEndpoint Θ F p) (framedNormalizedEndpointDerivative Θ F p u))) v
-  rw [framedNormalizedEndpointMetric_inner,ContinuousLinearMap.adjoint_inner_left]
 
 /-- Elementary kernel argument; no premise on invertibility of J. -/
 theorem injective_of_positive_gram_lower_bound
@@ -106,34 +92,5 @@ theorem exists_smooth_local_chart_of_isInvertible_fderiv (f : R3 → R3)
       e.contDiffAt_symm hq hdq hf.contDiffAt
     exact hsq.contDiffWithinAt
 
-/-- From the framed metric lower bound, the exact physical slice derivative and the implicit
-function theorem. -/
-theorem exists_framedScaledEndpoint_local_chart_of_lower_bound
-    (Θ : R3 × R3 → R3) (M F : R3 → R3 →L[ℝ] R3)
-    (hΘ : ContDiff ℝ ∞ Θ) (y z : R3) (r c : ℝ) (hr : r ≠ 0) (hc : 0 < c)
-    (hbound : ∀ u : R3, c * ‖u‖ ^ 2 ≤
-      inner ℝ (framedNormalizedEndpointMetric Θ M F ((y,r),z) u) u) :
-    Function.Injective (framedNormalizedEndpointDerivative Θ F ((y,r),z)) ∧
-    (framedNormalizedEndpointDerivative Θ F ((y,r),z)).IsInvertible ∧
-    HasFDerivAt (fun w => Θ (y,r • F y w))
-      (r • framedNormalizedEndpointDerivative Θ F ((y,r),z)) z ∧
-    (r • framedNormalizedEndpointDerivative Θ F ((y,r),z)).IsInvertible ∧
-    ∃ e : OpenPartialHomeomorph R3 R3,
-      (e : R3 → R3) = (fun w => Θ (y,r • F y w)) ∧
-      z ∈ e.source ∧ Θ (y,r • F y z) ∈ e.target ∧
-      ContDiffOn ℝ ∞ (fun w => Θ (y,r • F y w)) e.source ∧
-      ContDiffOn ℝ ∞ e.symm e.target := by
-  have hJ := framedNormalizedEndpointDerivative_injective_of_lower_bound Θ M F ((y,r),z) c hc hbound
-  have hJI := isInvertible_of_injective_endomorphism _ hJ
-  have hphys := smul_isInvertible_of_injective_endomorphism _ hJ r hr
-  have hfd := hasFDerivAt_framedScaledEndpoint_slice Θ F hΘ y z r
-  refine ⟨hJ,hJI,hfd,hphys,?_⟩
-  have hs : ContDiff ℝ ∞ (fun w : R3 => r • F y w) :=
-    (F y).contDiff.const_smul r
-  have hf : ContDiff ℝ ∞ (fun w : R3 => Θ (y,r • F y w)) :=
-    hΘ.comp (contDiff_const.prodMk hs)
-  apply exists_smooth_local_chart_of_isInvertible_fderiv _ hf z
-  rw [hfd.fderiv]
-  exact hphys
 
 end OAI.AnisotropicCalderon.ConnectionError

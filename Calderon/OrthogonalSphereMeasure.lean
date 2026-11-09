@@ -15,11 +15,7 @@ def orthogonalSphereHomeomorph (T : R3 ≃ₗᵢ[ℝ] R3) : UnitSphere ≃ₜ Un
   continuous_toFun := (T.continuous.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (T.symm.continuous.comp continuous_subtype_val).subtype_mk _
 
-lemma orthogonalSphereHomeomorph_apply_val (T : R3 ≃ₗᵢ[ℝ] R3) (u : UnitSphere) :
-    (orthogonalSphereHomeomorph T u).val = T u.val := rfl
 
-lemma orthogonalSphereHomeomorph_symm_apply_val (T : R3 ≃ₗᵢ[ℝ] R3) (u : UnitSphere) :
-    ((orthogonalSphereHomeomorph T).symm u).val = T.symm u.val := rfl
 
 theorem orthogonal_unitCone_preimage (T : R3 ≃ₗᵢ[ℝ] R3) (s : Set UnitSphere) :
     T ⁻¹' (Ioo (0 : ℝ) 1 • (Subtype.val '' s)) =

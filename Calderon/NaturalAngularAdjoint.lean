@@ -90,15 +90,6 @@ def weightedAngularAdjointDerivative (v : R3) (mu : R3 → ℝ)
     (B : R3 → E →L[ℝ] E) : R3 → E →L[ℝ] E :=
   directionalFDeriv v (fun y => mu y • angularAdjoint B y)
 
-lemma weightedAngularAdjointDerivative_apply (v : R3) (mu : R3 → ℝ)
-    (B : R3 → E →L[ℝ] E) (hm : ContDiff ℝ ∞ mu) (hB : ContDiff ℝ ∞ B)
-    (x : R3) (z : E) :
-    weightedAngularAdjointDerivative v mu B x z =
-      directionalFDeriv v mu x • angularAdjoint B x z +
-        mu x • directionalFDeriv v (angularAdjoint B) x z := by
-  rw [weightedAngularAdjointDerivative,
-    directionalFDeriv_smul v mu (angularAdjoint B) hm (contDiff_angularAdjoint B hB)]
-  rfl
 
 lemma angular_first_adjoint_term (v : R3) (mu : R3 → ℝ)
     (B : R3 → E →L[ℝ] E) (w : R3 → E)
@@ -173,37 +164,5 @@ theorem naturalFormalAdjoint_sub (v : Fin 3 → R3) (mu : R3 → ℝ) (a : Matri
     Finset.smul_sum, Finset.sum_neg_distrib]
   module
 
-/-- The complete angular-coefficient defect with the actual reference density,
- actual shrinking radius and real symmetric perturbed principal matrix.
- B,C are explicit bounded Hilbert coefficient families. -/
-theorem actual_naturalFormalAdjoint_sub (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (B : Fin 3 → R3 → E →L[ℝ] E) (C : R3 → E →L[ℝ] E) (w : R3 → E)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (hB : ∀ i, ContDiff ℝ ∞ (B i)) (hw : ContDiff ℝ ∞ w)
-    (x : R3) (hs : ∀ᶠ y in 𝓝 x, (h y).IsHermitian) :
-    naturalFormalAdjoint ReferenceDensityBounds.coordinateDirection
-      (fun y => ReferenceDensityBounds.referenceDensityFamily g L (lam,y))
-      (actualPrincipalMatrix g L lam δ R p h) B C w x -
-      naturalOperator ReferenceDensityBounds.coordinateDirection
-        (actualPrincipalMatrix g L lam δ R p h) B C w x =
-    defectZeroCoefficient ReferenceDensityBounds.coordinateDirection
-      (fun y => ReferenceDensityBounds.referenceDensityFamily g L (lam,y))
-      (actualPrincipalMatrix g L lam δ R p h) B C x (w x) +
-    ∑ i, defectFirstCoefficient ReferenceDensityBounds.coordinateDirection
-      (fun y => ReferenceDensityBounds.referenceDensityFamily g L (lam,y))
-      (actualPrincipalMatrix g L lam δ R p h) B x i
-      (directionalFDeriv (ReferenceDensityBounds.coordinateDirection i) w x) := by
-  apply naturalFormalAdjoint_sub
-  · exact (ReferenceDensityBounds.contDiff_referenceDensityFamily g hg L).comp
-      (contDiff_const.prodMk contDiff_id : ContDiff ℝ ∞ (fun y : R3 => (lam,y)))
-  · exact ActualPerturbedDefect.contDiff_actualPrincipalMatrix_entry
-      g hg L lam δ R p h hδ hR hh
-  · exact hB
-  · exact hw
-  · exact ne_of_gt (ReferenceDensityBounds.referenceDensityFamily_pos g hg L (lam,x))
-  · filter_upwards [hs] with y hy
-    exact ActualPerturbedDefect.actualPrincipalMatrix_isHermitian g hg L lam δ R p h y hy
 
 end OAI.AnisotropicCalderon.NaturalAngularAdjoint

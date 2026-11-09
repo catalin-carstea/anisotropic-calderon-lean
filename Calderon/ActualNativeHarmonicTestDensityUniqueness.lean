@@ -78,29 +78,6 @@ theorem eq_of_nativeMixedKernelDensityFunctional_eq_on_actual_physical_harmonic_
   exact sphereSobolevInclusionL_injective (3/2 : ℝ) (1/2 : ℝ) (by norm_num) hI
 
 
-theorem eq_of_nativeMixedKernelDensityFunctional_const_eq_on_actual_physical_harmonic_tests
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (S : KnownSideSourceData)
-    (L lam delta Rstar : ℝ) (p : ℕ) (cover : NativeNormalCover S L)
-    (i : Fin cover.count) (hLam : lam ∈ Icc (0 : ℝ) cover.dilationCeiling)
-    (y : R3) (hy : y ∈ (cover.packet i).centers)
-    (hrpos : 0 < referenceRadius delta Rstar p L y)
-    (hrceil : referenceRadius delta Rstar p L y < cover.radiusCeiling)
-    (psi₁ psi₂ : SphereSobolev (3/2 : ℝ))
-    (hEq : ∀ (V : Set R3), IsOpen V → ∀ u : SmoothData,
-      packetEndpoint S L (cover.packet i) lam y (referenceRadius delta Rstar p L y) ''
-        closedBall (0 : R3) 1 ⊆ V →
-      (∀ x ∈ V, coordinateFluxDivergence
-        (metricDivergenceFlux (fun z => S.g1 (lam • z)) u.1) x = 0) →
-      nativeMixedKernelDensityFunctional hO hD τ0 S L (cover.packet i)
-        lam delta Rstar p (fun _ => psi₁) u y =
-      nativeMixedKernelDensityFunctional hO hD τ0 S L (cover.packet i)
-        lam delta Rstar p (fun _ => psi₂) u y) :
-    psi₁ = psi₂ := by
-  exact eq_of_nativeMixedKernelDensityFunctional_eq_on_actual_physical_harmonic_tests
-    hcalc hreg hF hO hD τ0 S L lam delta Rstar p cover i hLam y hy hrpos hrceil
-    (fun _ => psi₁) (fun _ => psi₂) hEq
 
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

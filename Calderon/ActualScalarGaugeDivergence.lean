@@ -87,39 +87,5 @@ theorem coordinateFluxDivergence_scalar_gauge
   rw [hDiv, hW']
   ring
 
-theorem coordinateFluxDivergence_exponential_gauge
-    (O : Set R3) (hO : IsOpen O) (a : MatrixField) (G b : R3 → ℝ)
-    (ha : ∀ i j : Fin 3, ContDiffOn ℝ ∞ (fun z => a z i j) O)
-    (hSym : ∀ z ∈ O, ∀ i j : Fin 3, a z i j = a z j i)
-    (hG : ContDiffOn ℝ ∞ G O) (hb : ContDiffOn ℝ ∞ b O)
-    (x : R3) (hx : x ∈ O) :
-    -coordinateFluxDivergence
-        (fun z => matrixOperatorMap (Real.exp (b z) • a z)
-          (gradient (fun w => G w * Real.exp (-b w / 2)) z)) x =
-      -Real.exp (b x / 2) *
-        coordinateFluxDivergence (fun z => matrixOperatorMap (a z) (gradient G z)) x +
-      G x * coordinateFluxDivergence
-        (fun z => matrixOperatorMap (a z) (gradient (fun w => Real.exp (b w / 2)) z)) x := by
-  let s : R3 → ℝ := fun z => Real.exp (b z / 2)
-  have hs : ContDiffOn ℝ ∞ s O := (hb.div_const 2).exp
-  have hs0 : ∀ z ∈ O, s z ≠ 0 := fun z _ => Real.exp_ne_zero _
-  have h := coordinateFluxDivergence_scalar_gauge O hO a G s ha hSym hG hs hs0 x hx
-  have hCoeff : (fun z => (s z)^2 • a z) = (fun z => Real.exp (b z) • a z) := by
-    funext z
-    dsimp only [s]
-    rw [pow_two, ← Real.exp_add]
-    congr 2
-    ring
-  have hQuotient : (fun z => G z / s z) = (fun z => G z * Real.exp (-b z / 2)) := by
-    funext z
-    dsimp only [s]
-    rw [div_eq_mul_inv, ← Real.exp_neg]
-    congr 2
-    ring
-  rw [hQuotient] at h
-  change -coordinateFluxDivergence (fun z => matrixOperatorMap
-    ((fun z => (s z)^2 • a z) z) (gradient (fun w => G w * Real.exp (-b w / 2)) z)) x = _ at h
-  rw [hCoeff] at h
-  exact h
 
 end OAI.AnisotropicCalderon.ConnectionError

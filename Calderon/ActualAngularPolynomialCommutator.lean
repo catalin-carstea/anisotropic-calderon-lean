@@ -65,19 +65,7 @@ lemma pderiv_sphereDerivativeAdjoint_zero (i j : Fin 3) (c : ℝ) :
     simp [pderiv_mul,pderiv_X]
   · simp [pderiv_mul,pderiv_X,h,Ne.symm h]
 
-lemma harmonicDerivative_apply_polynomial (hF : SphereFischerInner) (m : ℕ)
-    (i : Fin 3) (q : MvPolynomial (Fin 3) ℝ) (hq : q ∈ harmonicHomogeneous (m+1)) :
-    (harmonicDerivative hF m i
-      ⟨polynomialSphereL2 q,polynomialSphereL2_mem (m+1) q hq⟩ : SphereL2) =
-      polynomialSphereL2 (pderiv i q) := by
-  exact congrArg Subtype.val (harmonicDerivative_apply_image hF m i ⟨q,hq⟩)
 
-lemma harmonicDerivativeAdjoint_apply_polynomial (hF : SphereFischerInner) (m : ℕ)
-    (i : Fin 3) (q : MvPolynomial (Fin 3) ℝ) (hq : q ∈ harmonicHomogeneous m) :
-    (harmonicDerivativeAdjoint hF m i
-      ⟨polynomialSphereL2 q,polynomialSphereL2_mem m q hq⟩ : SphereL2) =
-      polynomialSphereL2 (sphereDerivativeAdjoint m i q) := by
-  exact congrArg Subtype.val (harmonicDerivativeAdjoint_apply_image hF m i ⟨q,hq⟩)
 
 theorem harmonicDerivativeAdjoint_commutator (hF : SphereFischerInner) (m : ℕ)
     (i j : Fin 3) (u : harmonicSphereSubspace (m+1)) :

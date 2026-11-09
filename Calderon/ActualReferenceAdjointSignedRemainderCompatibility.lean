@@ -2,8 +2,6 @@ import Calderon.ActualReferenceAdjointRadialSignedRemainder
 import Calderon.ActualReferenceAdjointRadialEndpointFamilies
 import Calderon.SignedTaylorOperatorIntertwining
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 
 /-! Genuine adjoint endpoints, with fixed I/J Taylor transport on Omega. -/
 set_option autoImplicit false
@@ -79,11 +77,7 @@ lemma referenceAdjointRadialSecondRemainder_high_half_compatibility
   have hLaw := secondTaylorRemainder_operator_intertwining
     (X := SphereSobolev (3/2 : ℝ)) (Y := SphereSobolev (1/2 : ℝ))
     (Z := SphereSobolev (-(1/2 : ℝ)))
-  simp (config := { instances := true }) only [real_nontriviallyNormedField_normedField_eq,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,sequenceLp_normedSpace_module_eq_natural,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hLaw
+  simp (config := { instances := true }) only [sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural] at hLaw
   exact hLaw U A I J r hUS hAS hEq
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

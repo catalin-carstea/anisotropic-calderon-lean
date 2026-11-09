@@ -256,15 +256,6 @@ lemma nativeUField_representative
   rw [modelError_representative hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F r x]
   exact congrFun (nativeUField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F).symm x
 
-lemma nativeUdagField_representative
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (F : smoothCompactFiniteSphereCore hO hD) (r : FiniteHarmonicAmbientRepresentative hO hD F) (x : R3) :
-    normalizedSecondModelErrorAdjoint hF hO hD g1 g2 hg1 L lam δ R p (representativeAmbient hO hD r) (contDiff_representativeAmbient hO hD r) x = nativeUdagField hO hD hF g1 g2 hg1 L lam δ R p F x := by
-  rw [modelErrorAdjoint_representative hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F r x]
-  exact congrFun (nativeUdagField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F).symm x
 
 theorem compact_nativeU_adjoint
     (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
@@ -319,41 +310,6 @@ theorem compact_nativeUZ_adjoint
   exact compact_nativeZ_adjoint hO hD hF g1 hg1 L lam δ R p hδ hR F
     (nativeUdag hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR G)
 
-lemma nativeU_coefficient_action
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    nativeU hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x =
-      ScalarBaseAdjoint.scalarSecondBase coordinateDirection
-        (fun y => referenceRadius δ R p L y • referenceNormalizedPrincipalMatrix g1 g2 L lam y)
-        (F : R3 → SphereL2) x +
-      (∑ j : Fin 3, nativeB hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR
-        (coreDirectionalDerivative hO hD (coordinateDirection j) F) x) +
-      nativeC hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x := by
-  change nativeUField hO hD hF g1 g2 hg1 L lam δ R p F x = _
-  rw [congrFun (nativeUField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F) x]
-  simp only [coreModelErrorAction, LinearMap.add_apply, LinearMap.sum_apply,
-    Module.End.mul_apply, Submodule.coe_add, Submodule.coe_sum,
-    Finset.sum_apply, Pi.add_apply,
-    coreModelPrincipal_apply hO hD g1 g2 hg1 L lam δ R p hg2 hδ hR F x]
 
-lemma nativeUdag_sub_coefficient_action
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    nativeUdag hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x -
-      nativeU hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x =
-      (∑ j : Fin 3, nativeV hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR
-        (coreDirectionalDerivative hO hD (coordinateDirection j) F) x) +
-      nativeW hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x := by
-  change nativeUdagField hO hD hF g1 g2 hg1 L lam δ R p F x -
-    nativeUField hO hD hF g1 g2 hg1 L lam δ R p F x = _
-  rw [congrFun (nativeUdagField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F) x,
-    congrFun (nativeUField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F) x]
-  simp only [coreModelErrorAdjointAction, LinearMap.add_apply, LinearMap.sum_apply,
-    Module.End.mul_apply, Submodule.coe_add, Submodule.coe_sum, Finset.sum_apply, Pi.add_apply]
-  abel
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

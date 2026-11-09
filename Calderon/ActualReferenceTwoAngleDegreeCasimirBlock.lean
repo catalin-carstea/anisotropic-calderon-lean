@@ -1,5 +1,6 @@
 import Calderon.ActualReferenceTwoAngleFirstMidpointRotationBlock
-import Calderon.ActualReferenceUpperRotationCommutatorCasimirBlock
+import Calderon.ActualReferenceUpperRotationCommutatorHarmonicBlock
+import Calderon.HarmonicSphereRotationCasimirVector
 
 set_option autoImplicit false
 noncomputable section

@@ -125,15 +125,6 @@ theorem exists_actual_normalized_second_connection_error_bound
     _ ≤ (3/2 : ℝ)*(d*(4*K^2*(K+1))+K*((6*K^4+4*K^3+2*K^2)*d)) := by gcongr
     _ = (q*CH)*(eps*referenceRadius delta Rstar p L y) := by dsimp [q,d];ring
 
-/-- The original radius bootstrap discharges the local smallness condition. -/
-theorem eps_mul_radius_small_of_original_bootstrap
-    (r beta eps t : ℝ) (hr : 0 ≤ r) (hb : 1 ≤ beta)
-    (hBoot : r*beta^2 ≤ eps) (heps : eps ≤ min 1 t) : eps*r ≤ t := by
-  have hb2 : 1 ≤ beta^2 := by nlinarith
-  have hre : r ≤ eps := (by nlinarith [mul_le_mul_of_nonneg_left hb2 hr] : r ≤ r*beta^2).trans hBoot
-  have he0 : 0 ≤ eps := hr.trans hre
-  have hr1 : r ≤ 1 := hre.trans (heps.trans (min_le_left _ _))
-  exact (mul_le_mul_of_nonneg_left hr1 he0).trans (by simpa only [mul_one] using heps.trans (min_le_right _ _))
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

@@ -1,4 +1,4 @@
-import Calderon.ActualFiniteHarmonicModelBLinearExpansion
+import Calderon.ActualFiniteHarmonicModelReferenceConnectionExpansion
 
 set_option autoImplicit false
 noncomputable section

@@ -24,16 +24,6 @@ theorem hasFDerivAt_referenceFramedNormalizedEndpointIntegral_slice (g : MatrixF
   exact hasFDerivAt_referenceFramedNormalizedEndpoint_slice g L Φ q y z r
     (hΘ.comp (contDiff_const.prodMk contDiff_id)) hfirst
 
-theorem fderiv_referenceFramedNormalizedEndpointIntegral_slice (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3)
-    (hΘ : ContDiff ℝ ∞ (fun a : ℝ × (R3 × R3) => (Φ a.1 a.2 1).1))
-    (q : ℝ) (y z : R3) (r : ℝ) (hzero : (Φ q (y,0) 1).1 = y)
-    (hfirst : HasFDerivAt (fun a => (Φ q a 1).1)
-      (ContinuousLinearMap.fst ℝ R3 R3 + ContinuousLinearMap.snd ℝ R3 R3) (y,0)) :
-    fderiv ℝ (fun w => referenceFramedNormalizedEndpointIntegral g L Φ (q,((y,r),w))) z =
-      referenceFramedNormalizedJacobian g L Φ (q,((y,r),z)) :=
-  (hasFDerivAt_referenceFramedNormalizedEndpointIntegral_slice g hg L Φ hΘ q y z r
-    hzero hfirst).fderiv
 
 theorem hasFDerivAt_referenceFramedNormalizedEndpointIntegral_on_domain (g : MatrixField)
     (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)

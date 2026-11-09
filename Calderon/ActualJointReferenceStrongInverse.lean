@@ -58,43 +58,5 @@ theorem contDiff_joint_referenceStrongDriftFamily
     (closedBall (0 : R3) 3) (isCompact_closedBall _ _) h.2.2.2.2
   exact hA.add ((contDiff_const.mul contDiff_snd.snd).smul hD)
 
-theorem exists_reference_commonRadius_allOrder_jointInverse_bounds
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity) :
-    ∃ delta : ℝ, 0 < delta ∧ delta ≤ ρ ∧ ∀ s : ℕ,
-      (∀ p ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-delta) delta),
-        (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s p.1 p.2).IsInvertible) ∧
-      ContDiffOn ℝ ∞ (fun p : ℝ × (R3 × ℝ) =>
-        (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s p.1 p.2).inverse)
-        (Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-delta) delta)) ∧
-      (∃ D : ℝ, 0 ≤ D ∧
-        ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-delta) delta),
-          ‖(referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s p.1 p.2).inverse‖ ≤ D) ∧
-      ∀ N : ℕ, ∃ D : ℝ, 0 ≤ D ∧ ∀ j : ℕ, j ≤ N →
-        ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-delta) delta),
-          ‖iteratedFDeriv ℝ j (fun t : ℝ × (R3 × ℝ) =>
-            (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s t.1 t.2).inverse) p‖ ≤ D := by
-  obtain ⟨lam,Lam,delta,hlam,hd,hdρ,hRoom⟩ :=
-    exists_reference_commonRadius_allOrder_strongDrift
-      g L y0 Φ B ε C ρ H a w hData hcalc hreg
-  refine ⟨delta,hd,hdρ,?_⟩
-  intro s
-  letI : CompleteSpace (StrongDirichletSpace s) := instCompleteSpaceStrongDirichletSpace s
-  let A : ℝ × (R3 × ℝ) → StrongDirichletSpace s →L[ℝ] BallSobolev s :=
-    fun p => referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s p.1 p.2
-  let S : Set (ℝ × (R3 × ℝ)) :=
-    Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-delta) delta)
-  have hS : IsCompact S :=
-    isCompact_Icc.prod ((isCompact_closedBall _ _).prod isCompact_Icc)
-  have hA : ContDiff ℝ ∞ A :=
-    contDiff_joint_referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s
-  have hi : ∀ p ∈ S, (A p).IsInvertible := by
-    intro p hp
-    have hy : ‖p.2.1-y0‖ ≤ ρ := by
-      simpa only [mem_closedBall,dist_eq_norm] using hp.2.1
-    exact (hRoom p.1 hp.1 p.2.1 hy p.2.2 (abs_le.mpr hp.2.2)).2 s
-  refine ⟨hi,contDiffOn_banachInverseFamily A S hA.contDiffOn hi,
-    uniform_norm_banachInverseFamily A S hS hA.continuous.continuousOn hi,?_⟩
-  intro N
-  exact exists_compact_banachInverse_derivative_bound A hA S hS hi N
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

@@ -1,6 +1,6 @@
-import Calderon.NaturalAdjointNormalForm
+import Calderon.BalancedAngularShift
+import Calderon.NaturalAngularAdjointIntegration
 import Calderon.ActualPerturbedDefect
-import Calderon.BalancedFrameAngularShift
 import Calderon.FixedProfileBounds
 import Calderon.SectionFiveNormalizedSecondForm
 
@@ -9,7 +9,7 @@ open MeasureTheory
 open scoped ContDiff Topology InnerProductSpace ENNReal
 namespace OAI.AnisotropicCalderon.ActualBalancedFirstPrincipalError
 open SphereHarmonic SpectralCoreRegularity SpectralWeightedGraph AngularShiftGraph
-  BalancedAngularShift BalancedFrameAngularShift SmoothMetricFrame
+  BalancedAngularShift SmoothMetricFrame
   ReferenceDensityBounds PrincipalCommutator ActualScalarPrincipalAdjoint
   ActualPerturbedDefect PerturbedDensityAdjoint ConformalDepth RadiusProfile
   AmbientAngularShift SmoothSphereFields SmoothAngularApplication SectionFiveErrorForms
@@ -155,23 +155,7 @@ lemma contDiff_normalizedPrincipalDerivative (g : MatrixField) (hg : IsAdmissibl
     (contDiff_directionalFDeriv (coordinateDirection k) _
       (contDiff_actualPrincipalMatrix_entry g hg L lam δ R p h hδ hR hh i j))
 
-lemma contDiff_normalizedFirstPrincipalLowering (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (k i j : Fin 3) (hL : 0 < L) (hδ : 0 < δ) (hR : 0 < R)
-    (hh : ∀ a b, ContDiff ℝ ∞ (fun x => h x a b)) :
-    ContDiff ℝ ∞ (normalizedFirstPrincipalLowering hF hO hD g L lam δ R p h k i j) := by
-  exact (contDiff_normalizedPrincipalDerivative g hg L lam δ R p h k i j hL hδ hR hh).smul
-    (contDiff_frameContraction (balancedDerivative hF hO hD) g hg L lam k).neg
 
-lemma contDiff_normalizedFirstPrincipalRaising (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (k i j : Fin 3) (hL : 0 < L) (hδ : 0 < δ) (hR : 0 < R)
-    (hh : ∀ a b, ContDiff ℝ ∞ (fun x => h x a b)) :
-    ContDiff ℝ ∞ (normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j) := by
-  exact (contDiff_normalizedPrincipalDerivative g hg L lam δ R p h k i j hL hδ hR hh).smul
-    (contDiff_frameContraction (balancedRaising hF hO hD) g hg L lam k).neg
 
 theorem exists_actual_principal_first_second_bounds (g : MatrixField)
     (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
@@ -321,125 +305,8 @@ lemma norm_scalar_frame_contraction_bounds
         have ha := mul_le_mul_of_nonneg_left hbeta (show 0 ≤ 3 * B * M * A * eps by positivity)
         nlinarith
 
-theorem exists_normalizedFirstPrincipal_uniform_bounds (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) :
-    ∃ Cw Cdw : ℝ, 0 < Cw ∧ 0 < Cdw ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-      ∀ R : ℝ, 0 < R → ∀ p : ℕ, 1 ≤ p → ∀ x ∈ K,
-      ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 → ∀ h : MatrixField,
-      (∀ i j, ContDiff ℝ ∞ (fun y => h y i j)) →
-      (∀ i j k l, TwoJetBound (coordinateDirection k) (coordinateDirection l)
-        (fun y => h y i j) x (eps * referenceRadius δ R p L x)) →
-      1 ≤ actualBeta g L lam δ R p x →
-      referenceRadius δ R p L x * (actualBeta g L lam δ R p x)^2 ≤ eps →
-      ∀ k i j l,
-        ‖normalizedFirstPrincipalLowering hF hO hD g L lam δ R p h k i j x‖ ≤ Cw * eps ∧
-        ‖normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x‖ ≤ Cw * eps ∧
-        ‖fderiv ℝ (normalizedFirstPrincipalLowering hF hO hD g L lam δ R p h k i j)
-          x (coordinateDirection l)‖ ≤ Cdw * eps * actualBeta g L lam δ R p x ∧
-        ‖fderiv ℝ (normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j)
-          x (coordinateDirection l)‖ ≤ Cdw * eps * actualBeta g L lam δ R p x := by
-  obtain ⟨M,hM,hframe⟩ := exists_frameEntry_uniform_two_jet_bound g hg L K hK
-  obtain ⟨C1,C2,hC1,hC2,hprincipal⟩ := exists_actual_principal_first_second_bounds g hg L hL K hK
-  obtain ⟨D,hDpos,hbetaDer⟩ := exists_dilated_referenceRadius_uniform_beta_derivative_bounds_at g hg K hK L hL
-  refine ⟨12*M*C1,12*M*((D+1)*C1+C2),by positivity,by positivity,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh hhjet hb hsmall k i j l
-  have ha := contDiff_actualPrincipalMatrix_entry g hg L lam δ R p h hδ hR hh i j
-  have hbeta := contDiff_actualBeta g hg L lam δ R p hL hδ hR
-  have hentry := hprincipal lam hlam δ hδ hδ1 R hR p hp x hx eps heps heps1 h hh hhjet hb hsmall i j k l
-  have hnormDb := (hbetaDer lam hlam δ hδ hδ1 R hR p hp x hx).1
-  have hdb : |directionalFDeriv (coordinateDirection l) (actualBeta g L lam δ R p) x| ≤
-      D * (actualBeta g L lam δ R p x)^2 := by
-    have ht := (fderiv ℝ (actualBeta g L lam δ R p) x).le_opNorm (coordinateDirection l)
-    have hn : ‖fderiv ℝ (actualBeta g L lam δ R p) x‖ ≤ D * (actualBeta g L lam δ R p x)^2 := hnormDb
-    simpa only [directionalFDeriv,Real.norm_eq_abs,norm_coordinateDirection,mul_one] using
-      ht.trans (mul_le_mul_of_nonneg_right hn (norm_nonneg _))
-  have hcjet := normalized_scalar_jet_bound (actualBeta g L lam δ R p)
-    (fun y => actualPrincipalMatrix g L lam δ R p h y i j) k l hbeta ha x
-    C1 C2 D eps hC1.le hC2.le hDpos.le heps hb hentry.1 hentry.2 hdb
-  have hc := contDiff_normalizedPrincipalDerivative g hg L lam δ R p h k i j hL hδ hR hh
-  have hf (b : Fin 3) : |frameEntry g L b k (lam,x)| ≤ M := hframe lam hlam x hx b k (.inl ())
-  have hdf (b : Fin 3) : |familyDirectionalDeriv l (frameEntry g L b k) (lam,x)| ≤ M :=
-    hframe lam hlam x hx b k (.inr (.inl l))
-  have hLower := norm_scalar_frame_contraction_bounds (balancedDerivative hF hO hD) g hg L lam k l
-    (normalizedPrincipalDerivative g L lam δ R p h k i j) hc x 4 M C1 (D*C1+C2)
-    (actualBeta g L lam δ R p x) eps (by norm_num) (by linarith) hC1.le (by positivity) heps hb
-    (norm_balancedDerivative_le hF hO hD) hf hdf hcjet.1 hcjet.2
-  have hRaise := norm_scalar_frame_contraction_bounds (balancedRaising hF hO hD) g hg L lam k l
-    (normalizedPrincipalDerivative g L lam δ R p h k i j) hc x 4 M C1 (D*C1+C2)
-    (actualBeta g L lam δ R p x) eps (by norm_num) (by linarith) hC1.le (by positivity) heps hb
-    (fun b => (norm_balancedRaising_le hF hO hD b).trans (by norm_num)) hf hdf hcjet.1 hcjet.2
-  refine ⟨?_,?_,?_,?_⟩
-  · simpa only [normalizedFirstPrincipalLowering,show (3 : ℝ)*4=12 by norm_num] using hLower.1
-  · simpa only [normalizedFirstPrincipalRaising,show (3 : ℝ)*4=12 by norm_num] using hRaise.1
-  · change ‖directionalFDeriv (coordinateDirection l)
-      (normalizedFirstPrincipalLowering hF hO hD g L lam δ R p h k i j) x‖ ≤ _
-    calc
-      _ ≤ 3 * 4 * M * ((D*C1+C2)+C1) * eps * actualBeta g L lam δ R p x := hLower.2
-      _ = _ := by ring
-  · change ‖directionalFDeriv (coordinateDirection l)
-      (normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j) x‖ ≤ _
-    calc
-      _ ≤ 3 * 4 * M * ((D*C1+C2)+C1) * eps * actualBeta g L lam δ R p x := hRaise.2
-      _ = _ := by ring
 
-lemma frame_shift_inner_adjoint (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (c : Fin 3 → ℝ) (u v : SphereL2) (du rv : Fin 3 → SphereL2)
-    (hdu : ∀ i, (u,du i) ∈ sphereDerivativeGraph hF hO hD i)
-    (hrv : ∀ i, (v,rv i) ∈ sphereRaisingGraph hF hO hD i) :
-    ⟪∑ i, c i • du i,v⟫_ℝ = ⟪u,∑ i, c i • rv i⟫_ℝ := by
-  rw [sum_inner,inner_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [real_inner_smul_left,real_inner_smul_right]
-  rw [sphereDerivativeGraph_inner_adjoint hF hO hD i u (du i) v (rv i) (hdu i) (hrv i)]
 
-lemma normalizedFirstPrincipalLowering_graph (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (k i j : Fin 3) (x : R3) (u U : SphereL2) (v : Fin 3 → SphereL2)
-    (hU : (u,U) ∈ sphereBesselGraph hO hD (1/2 : ℝ))
-    (hv : ∀ b, (u,v b) ∈ sphereDerivativeGraph hF hO hD b) :
-    (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-        (-(∑ b, frameEntry g L b k (lam,x) • v b)),
-      normalizedFirstPrincipalLowering hF hO hD g L lam δ R p h k i j x U) ∈
-        sphereBesselGraph hO hD (-(1/2 : ℝ)) := by
-  have he := balancedDerivativeCombination_of_graph hF hO hD
-    (fun b => frameEntry g L b k (lam,x)) u U v hU hv
-  have hq := halfDegreeMultiplier_graph hO hD
-    (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-(∑ b, frameEntry g L b k (lam,x) • v b)))
-  change (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-(∑ b, frameEntry g L b k (lam,x) • v b)),
-    normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-balancedDerivativeCombination hF hO hD (fun b => frameEntry g L b k (lam,x)) U)) ∈ _
-  rw [he]
-  simpa only [map_smul,map_neg] using hq
-
-lemma normalizedFirstPrincipalRaising_graph (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (k i j : Fin 3) (x : R3) (u U : SphereL2) (v : Fin 3 → SphereL2)
-    (hU : (u,U) ∈ sphereBesselGraph hO hD (1/2 : ℝ))
-    (hv : ∀ b, (u,v b) ∈ sphereRaisingGraph hF hO hD b) :
-    (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-        (-(∑ b, frameEntry g L b k (lam,x) • v b)),
-      normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x U) ∈
-        sphereBesselGraph hO hD (-(1/2 : ℝ)) := by
-  have he := balancedRaisingCombination_of_graph hF hO hD
-    (fun b => frameEntry g L b k (lam,x)) u U v hU hv
-  have hq := halfDegreeMultiplier_graph hO hD
-    (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-(∑ b, frameEntry g L b k (lam,x) • v b)))
-  change (normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-(∑ b, frameEntry g L b k (lam,x) • v b)),
-    normalizedPrincipalDerivative g L lam δ R p h k i j x •
-      (-balancedRaisingCombination hF hO hD (fun b => frameEntry g L b k (lam,x)) U)) ∈ _
-  rw [he]
-  simpa only [map_smul,map_neg] using hq
 
 lemma directional_const_clm_apply {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -466,82 +333,6 @@ lemma directional_sphereDerivativeGraph (hF : SphereFischerInner)
       ((sphereHarmonicCoordinate hO hD (m+1)).contDiff.comp hu) x,
     directional_const_clm_apply _ X u hu x] at hd
   exact hd
-
-theorem actual_first_principal_ambient_pair (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (k i j : Fin 3) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3)
-    (hb : 0 < actualBeta g L lam δ R p x) :
-    let a := fun y => actualPrincipalMatrix g L lam δ R p h y i j
-    let phi := ambientSphereL2 G hG
-    let phiHalf := ambientBesselField hO hD (1/2 : ℝ) (by norm_num) G hG
-    let du := fun b => directionalFDeriv (coordinateDirection i)
-      (directionalFDeriv (coordinateDirection j) (ambientDerivativeField hF hO hD b G hG)) x
-    ⟪directionalFDeriv (coordinateDirection k) a x •
-        (-(∑ b, frameEntry g L b k (lam,x) • du b)),phi x⟫_ℝ =
-      (actualBeta g L lam δ R p x)⁻¹ *
-        ⟪directionalFDeriv (coordinateDirection i) (directionalFDeriv (coordinateDirection j) phiHalf) x,
-          normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x (phiHalf x)⟫_ℝ := by
-  dsimp only
-  let a : R3 → ℝ := fun y => actualPrincipalMatrix g L lam δ R p h y i j
-  let phi : R3 → SphereL2 := ambientSphereL2 G hG
-  let phiHalf : R3 → SphereL2 := ambientBesselField hO hD (1/2 : ℝ) (by norm_num) G hG
-  let u : SphereL2 := directionalFDeriv (coordinateDirection i)
-    (directionalFDeriv (coordinateDirection j) phi) x
-  let U : SphereL2 := directionalFDeriv (coordinateDirection i)
-    (directionalFDeriv (coordinateDirection j) phiHalf) x
-  let du : Fin 3 → SphereL2 := fun b => directionalFDeriv (coordinateDirection i)
-    (directionalFDeriv (coordinateDirection j) (ambientDerivativeField hF hO hD b G hG)) x
-  let rv : Fin 3 → SphereL2 := fun b => ambientRaisingField hF hO hD b G hG x
-  let raw : SphereL2 := -(∑ b, frameEntry g L b k (lam,x) • rv b)
-  let c : ℝ := normalizedPrincipalDerivative g L lam δ R p h k i j x
-  have hphi := contDiff_ambientSphereL2 G hG
-  have hhalf := contDiff_ambientBesselField hO hD (1/2 : ℝ) (by norm_num) G hG
-  have hdu (b : Fin 3) : (u,du b) ∈ sphereDerivativeGraph hF hO hD b := by
-    apply directional_sphereDerivativeGraph hF hO hD b (coordinateDirection i)
-      (directionalFDeriv (coordinateDirection j) phi)
-      (directionalFDeriv (coordinateDirection j) (ambientDerivativeField hF hO hD b G hG))
-      (contDiff_directionalFDeriv _ _ hphi)
-      (contDiff_directionalFDeriv _ _ (contDiff_ambientDerivativeField hF hO hD b G hG))
-    intro y
-    exact directional_sphereDerivativeGraph hF hO hD b (coordinateDirection j) phi
-      (ambientDerivativeField hF hO hD b G hG) hphi
-      (contDiff_ambientDerivativeField hF hO hD b G hG)
-      (ambientDerivativeField_graph hF hO hD b G hG) y
-  have hU : (u,U) ∈ sphereBesselGraph hO hD (1/2 : ℝ) := by
-    exact directionalDeriv_besselGraph hO hD (1/2 : ℝ) (coordinateDirection i)
-      (directionalFDeriv (coordinateDirection j) phi)
-      (directionalFDeriv (coordinateDirection j) phiHalf)
-      (contDiff_directionalFDeriv _ _ hphi) (contDiff_directionalFDeriv _ _ hhalf)
-      (fun y => directionalDeriv_besselGraph hO hD (1/2 : ℝ) (coordinateDirection j)
-        phi phiHalf hphi hhalf (ambientBesselField_graph hO hD (1/2 : ℝ) (by norm_num) G hG) y) x
-  have hrv (b : Fin 3) : (phi x,rv b) ∈ sphereRaisingGraph hF hO hD b :=
-    ambientRaisingField_graph hF hO hD b G hG x
-  have hadj : ⟪-(∑ b, frameEntry g L b k (lam,x) • du b),phi x⟫_ℝ = ⟪u,raw⟫_ℝ := by
-    rw [inner_neg_left]
-    rw [frame_shift_inner_adjoint hF hO hD _ u (phi x) du rv hdu hrv]
-    exact (inner_neg_right _ _).symm
-  have hK := normalizedFirstPrincipalRaising_graph hF hO hD g L lam δ R p h k i j x
-    (phi x) (phiHalf x) rv (ambientBesselField_graph hO hD (1/2 : ℝ) (by norm_num) G hG x) hrv
-  have he : halfDegreeMultiplier hO hD (c • raw) =
-      normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x (phiHalf x) :=
-    spectralGraph_output_unique hO hD (besselWeight (-(1/2 : ℝ))) (c • raw) _ _
-      (halfDegreeMultiplier_graph hO hD (c • raw)) hK
-  have hpair : ⟪u,c • raw⟫_ℝ =
-      ⟪U,normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x (phiHalf x)⟫_ℝ := by
-    calc
-      ⟪u,c • raw⟫_ℝ = ⟪c • raw,u⟫_ℝ := real_inner_comm (c • raw) u
-      _ = ⟪halfDegreeMultiplier hO hD (c • raw),U⟫_ℝ :=
-        inner_eq_halfDegreeMultiplier hO hD (c • raw) u U hU
-      _ = ⟪normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x (phiHalf x),U⟫_ℝ := by rw [he]
-      _ = ⟪U,normalizedFirstPrincipalRaising hF hO hD g L lam δ R p h k i j x (phiHalf x)⟫_ℝ :=
-        real_inner_comm U _
-  change ⟪directionalFDeriv (coordinateDirection k) a x •
-    (-(∑ b, frameEntry g L b k (lam,x) • du b)),phi x⟫_ℝ = _
-  rw [real_inner_smul_left,hadj]
-  rw [← hpair,real_inner_smul_right]
-  dsimp only [c,normalizedPrincipalDerivative,a]
-  field_simp [hb.ne'] <;> ring
 
 
 end OAI.AnisotropicCalderon.ActualBalancedFirstPrincipalError

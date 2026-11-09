@@ -125,10 +125,6 @@ def compactCoefficientJet (r : ℕ) (phi : R3 → ℝ)
         _ ≤ M + M := add_le_add (hM.2 j.val hj x) (hM.2 j.val hj y)
         _ = 2 * M := by ring)
 
-theorem compactCoefficientJet_apply (r : ℕ) (phi : R3 → ℝ)
-    (hp : ContDiff ℝ ∞ phi) (hc : HasCompactSupport phi)
-    (j : Fin (r + 1)) (x : R3) :
-    compactCoefficientJet r phi hp hc j x = iteratedFDeriv ℝ j.val phi x := rfl
 
 theorem compactCoefficientJet_mem (r : ℕ) (phi : R3 → ℝ)
     (hp : ContDiff ℝ ∞ phi) (hc : HasCompactSupport phi) :

@@ -1,9 +1,6 @@
 import Calderon.BilinearRotationInvertibility
 import Calderon.NativeH1ZeroOrthogonalPullback
 import Calderon.NativeH1OrthogonalEnergyCovariance
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -41,16 +38,6 @@ lemma isInvertible_nativeZero_of_bilinear_rotation_covariance
     (hcov : ∀ u v, B (T u) (T v) = A u v) (hi : A.IsInvertible) :
     B.IsInvertible := by
   have hg := isInvertible_of_bilinear_rotation_covariance (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hg
   exact hg A B T S hST hTS hcov hi
 
 def nativeZeroCoefficientEnergyL
@@ -60,16 +47,6 @@ def nativeZeroCoefficientEnergyL
     BallH1Zero →L[ℝ] BallH1Zero →L[ℝ] ℝ := by
   have h := TauCeti.PDE.energyFormH1L0 (mu := (volume : Measure R3)) (Omega := ballOpens)
     (a := a) (b := b) (c := c) hcoeff
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at h
   exact h
 
 lemma nativeZeroCoefficientEnergyL_apply

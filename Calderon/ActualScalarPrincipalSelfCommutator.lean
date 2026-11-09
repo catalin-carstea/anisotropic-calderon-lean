@@ -1,4 +1,4 @@
-import Calderon.ActualPrincipalAdjointHigherJets
+import Calderon.ActualPrincipalErrorCoefficient
 import Calderon.NaturalAngularAdjointIntegration
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -9,8 +9,8 @@ open scoped ContDiff Topology InnerProductSpace
 namespace OAI.AnisotropicCalderon.ActualScalarPrincipalSelfCommutator
 open PrincipalCommutator ScalarBaseAdjoint ReferenceDensityBounds PerturbedDensityAdjoint
   ConformalDepth ActualScalarPrincipalAdjoint ActualPerturbedDefect
-  ActualPrincipalErrorCoefficient ActualPrincipalAdjointDerivative
-  ActualPrincipalAdjointHigherJets NaturalAngularAdjoint
+  ActualPrincipalErrorCoefficient
+   NaturalAngularAdjoint
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
@@ -92,26 +92,6 @@ lemma scalarSecondBaseAdjoint_eq_add_defect (v : Fin 3 → R3) (mu : R3 → ℝ)
     scalarPrincipalAdjointDefect v mu a u x at h
   exact (sub_eq_iff_eq_add.mp h).trans (add_comm _ _)
 
-/-- The genuine self-commutator equals the commutator of the computed first/zero defect. -/
-lemma scalarPrincipalSelfCommutator_eq_defect_commutator (v : Fin 3 → R3) (mu : R3 → ℝ)
-    (a : MatrixField) (u : R3 → E) (hm : ContDiff ℝ ∞ mu)
-    (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j)) (hu : ContDiff ℝ ∞ u)
-    (hp : ∀ x, mu x ≠ 0) (hs : ∀ x, (a x).IsHermitian) (x : R3) :
-    scalarPrincipalSelfCommutator v mu a u x =
-      scalarPrincipalAdjointDefect v mu a (scalarSecondBase v a u) x -
-        scalarSecondBase v a (scalarPrincipalAdjointDefect v mu a u) x := by
-  have hd : ContDiff ℝ ∞ (scalarPrincipalAdjointDefect v mu a u) :=
-    contDiff_scalarFirstZeroBase v _ _ u
-      (contDiff_adjointFirstCoefficient v mu a hm ha hp)
-      (contDiff_adjointZeroCoefficient v mu a hm ha hp) hu
-  have he : scalarSecondBaseAdjoint v mu a u =
-      fun y => scalarSecondBase v a u y+scalarPrincipalAdjointDefect v mu a u y :=
-    funext (scalarSecondBaseAdjoint_eq_add_defect v mu a u hm ha hu hp hs)
-  unfold scalarPrincipalSelfCommutator
-  rw [scalarSecondBaseAdjoint_eq_add_defect v mu a _ hm ha
-    (contDiff_scalarSecondBase v a u ha hu) hp hs x,he,
-    scalarSecondBase_add v a _ _ (contDiff_scalarSecondBase v a u ha hu) hd x]
-  module
 
 /-- Each scalar first/second term cancels its literal third section derivatives. -/
 lemma scalar_first_second_commutator (i j l : R3) (a b : R3 → ℝ) (u : R3 → E)
@@ -131,16 +111,6 @@ lemma scalar_first_second_commutator (i j l : R3) (a b : R3 → ℝ) (u : R3 →
   simp only [smul_add,smul_smul]
   module
 
-lemma scalar_zero_second_commutator (i j : R3) (a c : R3 → ℝ) (u : R3 → E)
-    (hc : ContDiff ℝ ∞ c) (hu : ContDiff ℝ ∞ u) (x : R3) :
-    c x • (a x • directionalFDeriv i (directionalFDeriv j u) x) -
-      a x • directionalFDeriv i (directionalFDeriv j (fun y => c y • u y)) x =
-      -(a x*directionalFDeriv i (directionalFDeriv j c) x) • u x -
-      (a x*directionalFDeriv j c x) • directionalFDeriv i u x -
-      (a x*directionalFDeriv i c x) • directionalFDeriv j u x := by
-  rw [directionalFDeriv_second_smul j i c u hc hu]
-  simp only [smul_add,smul_smul,neg_smul]
-  module
 
 lemma hasCompactSupport_scalarSecondBaseAdjoint (v : Fin 3 → R3) (mu : R3 → ℝ)
     (a : MatrixField) (u : R3 → E) (hc : HasCompactSupport u) :
@@ -426,17 +396,5 @@ theorem compact_scalar_defect_cross_reduced_form (v : Fin 3 → R3) (mu : R3 →
   simp only [Finset.mul_sum,hz',hf']
   ring
 
-/-- The actual scalar-principal self-commutator is exactly the first-jet reduced form. -/
-theorem compact_scalarPrincipalSelfCommutator_reduced_form (v : Fin 3 → R3)
-    (mu : R3 → ℝ) (a : MatrixField) (u : R3 → E) (hm : ContDiff ℝ ∞ mu)
-    (ha : ∀ i j, ContDiff ℝ ∞ (fun y => a y i j)) (hu : ContDiff ℝ ∞ u)
-    (hc : HasCompactSupport u) (hp : ∀ x, 0 < mu x) (hs : ∀ x, (a x).IsHermitian) :
-    (∫ x, mu x*⟪scalarPrincipalSelfCommutator v mu a u x,u x⟫_ℝ) =
-      scalarReducedSelfForm v mu a (fun l y => adjointFirstCoefficient v mu a y l)
-        (adjointZeroCoefficient v mu a) u := by
-  rw [compact_scalarPrincipalSelfCommutator_defect_form v mu a u hm ha hu hc hp hs]
-  exact compact_scalar_defect_cross_reduced_form v mu a _ _ u hm ha
-    (contDiff_adjointFirstCoefficient v mu a hm ha (fun x => ne_of_gt (hp x)))
-    (contDiff_adjointZeroCoefficient v mu a hm ha (fun x => ne_of_gt (hp x))) hu hc
 
 end OAI.AnisotropicCalderon.ActualScalarPrincipalSelfCommutator

@@ -86,8 +86,5 @@ def unitBallWeakSolutionL :=
   (unitBallWeakSolutionLinearMap ha hm hcoeff).mkContinuous (5 / lam)
     (norm_unitBallWeakSolution_le ha hm hcoeff)
 
-theorem unitBallWeakSolutionL_apply
-    (f : Lp ℝ 2 ((volume : Measure R3).restrict ballOpens)) :
-    unitBallWeakSolutionL ha hm hcoeff f = unitBallWeakSolution ha hm hcoeff f := rfl
 
 end OAI.AnisotropicCalderon.DirichletFamily

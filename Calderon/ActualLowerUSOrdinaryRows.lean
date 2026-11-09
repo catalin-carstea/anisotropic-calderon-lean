@@ -677,18 +677,8 @@ private theorem ordinary_product_caps
         (mul_nonneg (mul_nonneg (mul_nonneg heta hb0) hwU) hwHi)
       _ = (1+CB*CP+CS*CD+CB*CQ+CS*CJ)*eta*beta*wU*wHi := by dsimp only [C]; ring
 
-private lemma abs_sub_le_add_abs (a b : ℝ) : |a-b| ≤ |a|+|b| := by
-  simpa only [Real.norm_eq_abs] using (norm_sub_le a b)
 
-private lemma abs_pair_operator (u : Half) (A : Half →L[ℝ] Neg) (v : Half) :
-    |PP u (A v)| ≤ ‖u‖*‖A‖*‖v‖ := by
-  exact (abs_sphereSobolevDualPairing_le _ _ _).trans
-    ((mul_le_mul_of_nonneg_left (A.le_opNorm v) (norm_nonneg u)).trans_eq (by ring))
 
-private lemma abs_pair_operator_high (u : Half) (A : Hi →L[ℝ] Neg) (v : Hi) :
-    |PP u (A v)| ≤ ‖u‖*‖A‖*‖v‖ := by
-  exact (abs_sphereSobolevDualPairing_le _ _ _).trans
-    ((mul_le_mul_of_nonneg_left (A.le_opNorm v) (norm_nonneg u)).trans_eq (by ring))
 
 private lemma norm_coordinate_derivative_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (f : R3 → E) (x : R3) (i : Fin 3) :

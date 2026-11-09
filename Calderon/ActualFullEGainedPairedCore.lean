@@ -140,58 +140,6 @@ private theorem fullBalancedLow_exists (Ch Dh : Hi →L[ℝ] Half)
   have hNT := norm_v016TransposeL_apply_le Dh
   exact ⟨B,hUp,hLo,hN.trans (by linarith)⟩
 
-/-- Actual full high/low E/E weak endpoint family, using the actual paired/balanced
-construction on the same W. -/
-theorem exists_commonRoom_fullGained_paired_endpoints
-    (hreg : FixedDirichletRegularity) (hKernel : UnitBallValueTraceKernel τ0)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-    ∃ Gcoord : Fin 3 → Pphys → Half →L[ℝ] Half,
-    ∃ GN : Fin 3 → Fin 3 → Pphys → Half →L[ℝ] Half,
-    ∃ Cl : Fin 3 → Fin 3 → Tpar → Half →L[ℝ] Neg,
-      ∀ i j : Fin 3, ∀ t ∈ ParamRoom δ,
-        (∀ u : Hi,
-          JL (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W i j t u) =
-            orderedReverseLow g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t (EH j t u)-
-              EL j t (orderedReverseHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 i t u)) ∧
-        (Cl i j t).comp IH=(JL).comp
-          (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W i j t) ∧
-        (sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)).comp (Cl i j t)=
-          (v016TransposeL (fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W j i t)).comp JL ∧
-        ‖Cl i j t‖ ≤
-          (‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W j i t‖+
-           ‖fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W i j t‖)/2 := by
-  classical
-  let highWitnesses := exists_commonRoom_fullGainedHigh_graph
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg hKernel δ0 hδ0 W
-  let δ : ℝ := Classical.choose highWitnesses
-  have highFacts := Classical.choose_spec highWitnesses
-  have hδ : 0 < δ := highFacts.1
-  have hδ0le : δ ≤ δ0 := highFacts.2.1
-  have hδρ : δ ≤ ρ := highFacts.2.2.1
-  have hRoom : commonRoom y0 ρ δ ⊆ Ω := highFacts.2.2.2.1
-  let Gcoord := Classical.choose highFacts.2.2.2.2
-  have coordFacts := Classical.choose_spec highFacts.2.2.2.2
-  let GN := Classical.choose coordFacts
-  have hGraph := Classical.choose_spec coordFacts
-  let Ch := fullGainedHigh g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg Gcoord GN δ0 W
-  have hSub := commonRoom_mono y0 ρ hδ0le
-  have hLow (i j : Fin 3) (t : Tpar) (ht : t ∈ ParamRoom δ) :
-      ∃ B : Half →L[ℝ] Neg, B.comp IH=(JL).comp (Ch i j t) ∧
-        (sphereSobolevInclusionL (-(1/2 : ℝ)) (-(3/2 : ℝ)) (by norm_num)).comp B=
-          (v016TransposeL (Ch j i t)).comp JL ∧ ‖B‖ ≤ (‖Ch j i t‖+‖Ch i j t‖)/2 := by
-    have hSeg := segment_of_mem_commonRoom hcalc hF hO hD τ0 g L y0 Φ B ε C ρ H a w hData hRoom t.1 ht.1
-    have hAdj : ∀ u v : Hi, PP (IH v) (JL (Ch i j t u))=PP (IH u) (JL (Ch j i t v)) :=
-      full_gained_swapped_pairing g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room
-        hreg Gcoord GN δ0 W i j t ⟨hSub ht.1,ht.2⟩ hSeg (fun k l => hGraph k l t ht)
-    exact fullBalancedLow_exists (Ch i j t) (Ch j i t) hAdj
-  let Cl (i j : Fin 3) (t : Tpar) : Half →L[ℝ] Neg :=
-    if ht : t ∈ ParamRoom δ then Classical.choose (hLow i j t ht) else 0
-  refine ⟨δ,hδ,hδ0le,hδρ,Gcoord,GN,Cl,?_⟩
-  intro i j t ht
-  have hAt := Classical.choose_spec (hLow i j t ht)
-  have hCl : Cl i j t=Classical.choose (hLow i j t ht) := dif_pos ht
-  exact ⟨hGraph i j t ht,by simpa only [hCl] using hAt⟩
 
 
 /- The ordinary K/Z smoothness proof belongs to the importing final assembly module. -/

@@ -143,19 +143,5 @@ theorem referenceFramedNormalizedEndpoint_smooth_on_same_room (g : MatrixField)
   exact isCompact_Icc.prod
     (((isCompact_closedBall _ _).prod isCompact_Icc).prod (isCompact_closedBall _ _))
 
-theorem exists_conformalReference_framedMetricData_smoothNormalization
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3) :
-    ∃ (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C : ℝ),
-      ConformalReferenceFramedMetricData g L y0 Φ B ε C ∧
-      ContDiff ℝ ∞ (referenceFramedNormalizedEndpointIntegral g L Φ) ∧
-      EqOn (referenceFramedNormalizedEndpoint g L Φ)
-        (referenceFramedNormalizedEndpointIntegral g L Φ) (conformalReferenceFramedMetricRoom y0 ε) ∧
-      ContDiffOn ℝ ∞ (referenceFramedNormalizedEndpoint g L Φ) (conformalReferenceFramedMetricRoom y0 ε) ∧
-      ∀ N : ℕ, ∃ D : ℝ, 0 ≤ D ∧ ∀ j : ℕ, j ≤ N →
-        ∀ a ∈ conformalReferenceFramedMetricRoom y0 ε,
-          ‖iteratedFDeriv ℝ j (referenceFramedNormalizedEndpointIntegral g L Φ) a‖ ≤ D := by
-  obtain ⟨Φ,B,ε,C,hData⟩ := exists_conformalReference_framedMetricData g hg L y0
-  exact ⟨Φ,B,ε,C,hData,
-    referenceFramedNormalizedEndpoint_smooth_on_same_room g hg L y0 Φ B ε C hData⟩
 
 end OAI.AnisotropicCalderon.ConnectionError

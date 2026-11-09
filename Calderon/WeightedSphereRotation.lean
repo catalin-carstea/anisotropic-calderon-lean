@@ -1,7 +1,6 @@
 import Calderon.AngularWeightedCore
 import Calderon.SmoothSphereRotationBounds
 import Calderon.SmoothMovingFrameFields
-import Calderon.AmbientSmoothWeightedCore
 import Calderon.SmoothAngularApplication
 
 set_option autoImplicit false
@@ -10,7 +9,7 @@ open scoped InnerProductSpace ContDiff Topology
 namespace OAI.AnisotropicCalderon.WeightedSphereRotation
 open SphereHarmonic SpectralCoreRegularity SpectralWeightedGraph AngularWeightedCore
   SmoothSphereRotationBounds SmoothSphereRotationProjection SmoothMovingFrameFields
-  SmoothSphereFields SmoothAmbientAngularCasimir AmbientSmoothWeightedCore SmoothAngularApplication
+  SmoothSphereFields SmoothAmbientAngularCasimir SmoothAngularApplication
 
 lemma besselWeight_add_one (s : ℝ) (k : ℕ) :
     besselWeight (s+1) k = besselWeight s k * (1+(k:ℝ)) := by

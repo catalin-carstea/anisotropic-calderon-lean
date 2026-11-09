@@ -5,11 +5,7 @@ import Calderon.ParametricWeightedForcing
 import Calderon.ActualReferenceWeakEnergyConstruction
 import Calderon.FiniteForcingEnergy
 import Calderon.NativeFiniteForcingEnergyTopology
-import Calderon.ActualReferenceWeakEnergyDecomposition
 import Calderon.ActualReferenceFiniteForcingFamily
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
-import Calderon.ClmInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -61,15 +57,6 @@ theorem contDiff_referenceDriftMultiplierFamily (hcalc : FixedSobolevCalculus)
     (fun t => conformalReferenceWeightedFramedDrift g L Φ H w t i)
     ((EuclideanSpace.proj i : R3 →L[ℝ] ℝ).contDiff.comp hc.1) K hK
     (fun t z hz => by rw [hc.2 t z hz]; rfl)
-  simpa only [referenceDriftMultiplierFamily, real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] using hMc
+  simpa only [referenceDriftMultiplierFamily] using hMc
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

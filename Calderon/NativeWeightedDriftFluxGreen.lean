@@ -1,7 +1,5 @@
 import Calderon.NativeH2CoefficientFluxGreen
 import Calderon.SupportedDriftConsistency
-import Calderon.ClmInheritedStructureData
-import Calderon.InheritedNormedStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -34,11 +32,7 @@ lemma memLp_coefficientMatrixEnergyIntegrand_of_smooth (F : SmoothCoefficientMat
         ((volume : Measure R3).restrict ballOpens) := by
     have ht := memLp_unitBall_of_continuous_normed
       (fun x : R3 => TauCeti.PDE.energyIntegrand (coefficientMatrixField 2 F x) 0 0)
-    simpa only [real_nontriviallyNormedField_normedField_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] using ht
+    simpa only [] using ht
   exact hbridge hc
 
 lemma coefficient_energyFormH1_eq_principal_add_supportedDrift_inner

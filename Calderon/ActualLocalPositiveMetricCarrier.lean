@@ -99,44 +99,5 @@ theorem exists_admissible_metric_eq_on_local_closed_ball
   · intro x hx
     rw [hGdef x, hφOne x hx, one_smul, sub_self, zero_smul, add_zero]
 
-theorem exists_admissible_harmonic_coordinate_carrier_near_origin
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (Xi : R3 → R3)
-    (U : Set R3) (hU : IsOpen U) (h0 : (0 : R3) ∈ U)
-    (hXi : ContDiffOn ℝ ∞ Xi U)
-    (hInjective : ∀ x ∈ U, Function.Injective (fderiv ℝ Xi x))
-    (hNormalized : pullbackMetric g Xi 0 = 1)
-    (hHarmonic : ∀ i : Fin 3, ∀ x ∈ U,
-      coordinateFluxDivergence (metricDivergenceFlux (pullbackMetric g Xi) (fun z => z i)) x = 0) :
-    ∃ a : ℝ, 0 < a ∧ a ≤ (1/4 : ℝ) ∧ closedBall (0 : R3) a ⊆ U ∧
-      ∃ G : MatrixField, IsAdmissibleMetric G ∧
-        EqOn G (pullbackMetric g Xi) (closedBall (0 : R3) a) ∧ G 0 = 1 ∧
-        ∀ i : Fin 3, ∀ x ∈ ball (0 : R3) a,
-          coordinateFluxDivergence (metricDivergenceFlux G (fun z => z i)) x = 0 := by
-  have hSmooth : ContDiffOn ℝ ∞ (pullbackMetric g Xi) U :=
-    contDiffOn_native_source_chart_pullbackMetric g hg Xi U hU hXi
-  have hEntries : ∀ i j : Fin 3, ContDiffOn ℝ ∞ (fun x => pullbackMetric g Xi x i j) U := by
-    intro i j
-    first
-    | exact contDiffOn_pi.mp (contDiffOn_pi.mp hSmooth i) j
-    | exact (LinearMap.toContinuousLinearMap
-        (Matrix.entryLinearMap ℝ ℝ i j : Matrix (Fin 3) (Fin 3) ℝ →ₗ[ℝ] ℝ)).contDiff.comp_contDiffOn
-          hSmooth
-    | exact (contDiff_apply_apply i j).comp_contDiffOn hSmooth
-    | exact ((ContinuousLinearMap.proj (R := ℝ) j).comp
-        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => Fin 3 → ℝ) i)).contDiff.comp_contDiffOn
-          hSmooth
-  have hPos : ∀ x ∈ U, (pullbackMetric g Xi x).PosDef := fun x hx =>
-    pullbackMetric_posDef_of_injective_fderiv g hg Xi x (hInjective x hx)
-  obtain ⟨a, ha, ha4, haU, G, hG, hGeq⟩ :=
-    exists_admissible_metric_eq_on_local_closed_ball (pullbackMetric g Xi) U hU h0 hEntries hPos
-  refine ⟨a, ha, ha4, haU, G, hG, hGeq, ?_, ?_⟩
-  · exact (hGeq (mem_closedBall_self ha.le)).trans hNormalized
-  · intro i x hx
-    have hMetric : G =ᶠ[𝓝 x] pullbackMetric g Xi := by
-      filter_upwards [isOpen_ball.mem_nhds hx] with z hz
-      exact hGeq (ball_subset_closedBall hz)
-    rw [coordinateFluxDivergence_metricDivergenceFlux_congr_metric_of_eventuallyEq
-      G (pullbackMetric g Xi) (fun z => z i) x hMetric]
-    exact hHarmonic i x (haU (ball_subset_closedBall hx))
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

@@ -91,8 +91,6 @@ theorem sub_weak_zero (c : R3) (ρ : ℝ) {A : R3 → Matrix (Fin 3) (Fin 3) ℝ
     _ = 0 := by rw [integral_sub (hi w₁) (hi w₂), h₁ φ, h₂ φ, sub_zero]
 
 
-theorem nativeMetricDifferential_eq (g : MatrixField) (u : R3 → ℝ) (x : R3) :
-    nativeMetricDifferential g u x = -divCoeffGrad (principalCoefficient g) u x := rfl
 
 /-- The source response as a `W^{1,2}(ball 0 2)` element. -/
 @[inline, reducible]

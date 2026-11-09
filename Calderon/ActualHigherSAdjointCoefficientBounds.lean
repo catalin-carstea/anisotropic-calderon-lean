@@ -468,18 +468,6 @@ private lemma radius_le_one_of_small (r β : ℝ) (hr0 : 0 ≤ r) (hβ : 1 ≤ �
   have hrb := (mul_le_mul_of_nonneg_left hbb hr0).trans hsmall
   exact (le_mul_of_one_le_right hr0 hβ).trans hrb
 
-private lemma six_mul_sq_le_big_pow (M : ℝ) (hM : 1 ≤ M) : 6*M*M ≤ 256*M^4 := by
-  have hM0 : 0 ≤ M := le_trans zero_le_one hM
-  have h23 : M^2 ≤ M^3 := by
-    calc
-      M^2 ≤ M^2*M := le_mul_of_one_le_right (sq_nonneg M) hM
-      _ = M^3 := by ring
-  have h34 : M^3 ≤ M^4 := by
-    calc
-      M^3 ≤ M^3*M := le_mul_of_one_le_right (pow_nonneg hM0 3) hM
-      _ = M^4 := by ring
-  have h24 := h23.trans h34
-  nlinarith [pow_nonneg hM0 4]
 
 /-- A finite family of real constants has one positive dominating constant. -/
 private lemma exists_dominating_real_family {ι : Type*} [Fintype ι] (a : ι → ℝ) :
@@ -837,28 +825,6 @@ theorem exists_actual_adjoint_coefficient_uniform_bounds (hreg : FixedDirichletR
   · exact (hZero δr Ar p hδr hδr1 hAr hp q hq x hx hβ hsmall).trans
       (mul_le_mul_of_nonneg_right hKZsum (le_of_lt (referenceRadius_pos δr Ar p L x hδr hAr)))
 
-/-- Actual retained radius before g2, with both first/zero coefficient bounds and
-constants before every profile. Original guard and witness are preserved. -/
-theorem exists_retained_actual_adjoint_coefficient_bounds (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ Cm : CRoom hreg δ0 W δ,
-      (∀ z ∈ commonRoom y0 ρ δ, Jac z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → ∃ K : ℝ, 0 ≤ K ∧
-      ∀ δr Ar : ℝ, ∀ p : ℕ, 0 < δr → δr ≤ 1 → 0 < Ar → 1 ≤ p →
-      ∀ q : ℝ, q ∈ Icc (0 : ℝ) 1 → ∀ x : R3, (Tq δr Ar p q) x ∈ ParamRoom δ →
-      1 ≤ actualReferenceBeta g L q δr Ar p x →
-      referenceRadius δr Ar p L x * (actualReferenceBeta g L q δr Ar p x)^2 ≤ 1 →
-      (∀ m : Fin 3, ‖ActualHigherSAdjointCoefficientExtraction.higherSAdjointFirstFrameCoefficient
-        g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 g2 δr Ar p q x m‖ ≤
-          K * (referenceRadius δr Ar p L x)^2) ∧
-      ‖CZ g2 δr Ar p q x‖ ≤ K * referenceRadius δr Ar p L x := by
-  have hFull := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  rcases hFull with ⟨δ,Cm,hJac⟩
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_adjoint_coefficient_uniform_bounds g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hL g2 hg2
 
 end Actual
 

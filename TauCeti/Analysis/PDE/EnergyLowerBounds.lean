@@ -5,7 +5,7 @@ Authors: The Tau Ceti contributors
 -/
 module
 
-public import TauCeti.Analysis.Normed.Group.Prod
+public import Mathlib.Analysis.Normed.Group.Constructions
 public import TauCeti.Analysis.PDE.EnergyForm.Basic
 
 /-!
@@ -91,35 +91,6 @@ lemma garding_energyIntegrand_self_of_mass_lower_bound_of_bounds (hlam : 0 < lam
     (half_pos hlam) hA hb hc U using 1
   ring
 
-/-- The mass-floor Gårding lower bound implies the explicit diagonal estimate with constant
-`min (λ / 2) (μ - β² / (2λ))`, allowing the second coefficient to have either sign. -/
-lemma min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self (hlam : 0 < lam)
-    {A : Matrix n n ℝ} {b₀ : EuclideanSpace ℝ n} {c₀ : ℝ}
-    (hA : ∀ ξ : EuclideanSpace ℝ n, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
-    (hb : ‖b₀‖ ≤ beta) (hc : mu ≤ c₀)
-    (U : ℝ × EuclideanSpace ℝ n) :
-    min (lam / 2) (mu - beta ^ 2 / (2 * lam)) * ‖U‖ ^ 2
-      ≤ energyIntegrand A b₀ c₀ U U := by
-  have hnorm := U.min_mul_norm_sq_le_add
-    (a := mu - beta ^ 2 / (2 * lam)) (b := lam / 2)
-    ((half_pos hlam).le.trans (le_max_right _ _))
-  rw [min_comm, add_comm, Real.norm_eq_abs, sq_abs] at hnorm
-  exact hnorm.trans
-    (garding_energyIntegrand_self_of_mass_lower_bound_of_bounds hlam hA hb hc U)
-
-/-- Zero-drift diagonal lower bound from a nonnegative principal quadratic lower bound
-and an arbitrary mass coefficient. -/
-lemma min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self {A : Matrix n n ℝ}
-    {c₀ : ℝ} (hlam : 0 ≤ lam) (hA : ∀ ξ : EuclideanSpace ℝ n, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
-    (U : ℝ × EuclideanSpace ℝ n) :
-    min lam c₀ * ‖U‖ ^ 2 ≤ energyIntegrand A 0 c₀ U U := by
-  have hprod := U.min_mul_norm_sq_le_add (a := c₀) (b := lam)
-    (hlam.trans (le_max_right _ _))
-  have hA' := hA U.2
-  rw [energyIntegrand_self]
-  simp only [inner_zero_left, zero_mul, add_zero]
-  rw [min_comm, add_comm, Real.norm_eq_abs, sq_abs] at hprod
-  exact hprod.trans (add_le_add hA' le_rfl)
 
 /-- A zero-drift energy density dominates the squared gradient component when the principal
 quadratic form has lower bound `λ` and the mass coefficient is nonnegative. -/
@@ -131,12 +102,6 @@ lemma mul_norm_snd_sq_le_energyIntegrand_zero_drift_self {A : Matrix n n ℝ} {c
   simp only [inner_zero_left, zero_mul, add_zero]
   exact (hA U.2).trans (le_add_of_nonneg_right (mul_nonneg hc (sq_nonneg _)))
 
-/-- Explicit diagonal lower bound for the shifted Laplacian jet form with arbitrary mass. -/
-lemma min_one_mass_mul_norm_sq_le_energyIntegrand_one_zero_mass_self {c : ℝ}
-    (U : ℝ × EuclideanSpace ℝ n) :
-    min 1 c * ‖U‖ ^ 2 ≤ energyIntegrand (1 : Matrix n n ℝ) 0 c U U :=
-  min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self zero_le_one
-    (by intro ξ; simp) U
 
 end PDE
 

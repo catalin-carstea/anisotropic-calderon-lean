@@ -35,37 +35,5 @@ lemma comp_eq_id_of_same_chart_hasFDerivAt
     hComp.congr_of_eventuallyEq hNear
   exact hId.unique (hasFDerivAt_id y)
 
-lemma inverse_bounds_of_norm_sub_id_le_half
-    (A B : R3 →L[ℝ] R3)
-    (hApprox : ‖A - ContinuousLinearMap.id ℝ R3‖ ≤ (1/2 : ℝ))
-    (hInv : A.comp B = ContinuousLinearMap.id ℝ R3) :
-    ∀ v : R3, (2/3 : ℝ) * ‖v‖ ≤ ‖B v‖ ∧ ‖B v‖ ≤ 2 * ‖v‖ := by
-  have hNormA : ‖A‖ ≤ (3/2 : ℝ) := by
-    have h := norm_add_le (A-ContinuousLinearMap.id ℝ R3) (ContinuousLinearMap.id ℝ R3)
-    rw [sub_add_cancel] at h
-    have hId := ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := R3)
-    linarith
-  have hLowerA (w : R3) : (1/2 : ℝ) * ‖w‖ ≤ ‖A w‖ := by
-    have hErr : ‖(A-ContinuousLinearMap.id ℝ R3) w‖ ≤ (1/2 : ℝ) * ‖w‖ :=
-      ((A-ContinuousLinearMap.id ℝ R3).le_opNorm w).trans
-        (mul_le_mul_of_nonneg_right hApprox (norm_nonneg w))
-    have hDiff : A w - (A-ContinuousLinearMap.id ℝ R3) w = w := by
-      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply]
-      abel
-    have h := norm_sub_le (A w) ((A-ContinuousLinearMap.id ℝ R3) w)
-    rw [hDiff] at h
-    linarith
-  intro v
-  have hAB : A (B v) = v := by
-    have h := congrArg (fun T : R3 →L[ℝ] R3 => T v) hInv
-    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using h
-  have hUpper : ‖v‖ ≤ (3/2 : ℝ) * ‖B v‖ := by
-    calc
-      ‖v‖ = ‖A (B v)‖ := congrArg norm hAB.symm
-      _ ≤ ‖A‖ * ‖B v‖ := A.le_opNorm (B v)
-      _ ≤ (3/2 : ℝ) * ‖B v‖ := mul_le_mul_of_nonneg_right hNormA (norm_nonneg _)
-  have hLower := hLowerA (B v)
-  rw [hAB] at hLower
-  constructor <;> linarith
 
 end OAI.AnisotropicCalderon.NativeSourceChartCalculus

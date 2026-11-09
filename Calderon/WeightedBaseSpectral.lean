@@ -232,27 +232,6 @@ lemma hasCompactSupport_pureDerivative (U : R3 → SphereL2)
     (hcomp : HasCompactSupport U) (X : R3) :
     HasCompactSupport (fun x => fderiv ℝ U x X) := hcomp.fderiv_apply ℝ X
 
-theorem tendsto_referenceBaseLift_pureDerivative_spectral
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (U : R3 → SphereL2) (hU : ContDiff ℝ ∞ U) (hcomp : HasCompactSupport U)
-    (hmean : ∀ x, sphereMean (U x) = 0) (X : R3) :
-    Tendsto (fun n : ℕ => referenceBaseLift g hg L lam
-      (fun x => spherePositivePartialSum hO hD n (fderiv ℝ U x X))
-      ((spherePositivePartialSum hO hD n).continuous.comp (continuous_pureDerivative U hU X))
-      ((hasCompactSupport_pureDerivative U hcomp X).comp_left (map_zero _))) atTop
-      (𝓝 (referenceBaseLift g hg L lam (fun x => fderiv ℝ U x X)
-        (continuous_pureDerivative U hU X) (hasCompactSupport_pureDerivative U hcomp X))) := by
-  apply tendsto_referenceBaseLift_spherePositivePartialSum_of_meanZero
-  intro x
-  exact sphereMean_fderiv_eq_zero U x X (hU.differentiable (by simp) x) hmean
 
-lemma pureDerivative_positivePartialSum_eq (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (U : R3 → SphereL2) (hU : ContDiff ℝ ∞ U)
-    (n : ℕ) (x X : R3) :
-    fderiv ℝ (fun y => spherePositivePartialSum hO hD n (U y)) x X =
-      spherePositivePartialSum hO hD n (fderiv ℝ U x X) := by
-  rw [fderiv_spherePositivePartialSum hO hD n U x (hU.differentiable (by simp) x)]
-  rfl
 
 end OAI.AnisotropicCalderon.WeightedBaseSpectral

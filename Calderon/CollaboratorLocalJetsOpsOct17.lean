@@ -192,10 +192,6 @@ theorem norm_sum_comp_le (a : Fin 3 → (H →L[ℝ] F)) (T : Fin 3 → Fin 3 �
           refine Finset.sum_congr rfl fun k _ => ?_
           ring
 
-theorem apply_sum_comp (L : F →L[ℝ] V) (a : Fin 3 → (H →L[ℝ] F))
-    (T : Fin 3 → Fin 3 → (G →L[ℝ] H)) (b : Fin 3 → (E →L[ℝ] G)) (W : E) :
-    L (sumComp a T b W) = ∑ i : Fin 3, ∑ k : Fin 3, L (a i (T i k (b k W))) := by
-  simp [sumComp, map_sum]
 
 end Generic
 

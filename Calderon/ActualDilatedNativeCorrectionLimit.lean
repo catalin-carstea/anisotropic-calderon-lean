@@ -44,16 +44,6 @@ theorem tendsto_positiveCoefficientDirichletCorrection_dilation_one_scalar
       (E R) (isCoercive_dilatedCoefficientNativeEnergy_positive A hA hPos R) (ell R) v)
   run_tac Lean.logInfo m!"ActualDilatedNativeCorrectionLimit: all actual scalar equations done"
   have hg := tendsto_solution_of_scalar_energy_rhs_limits (V := BallH1Zero) (I := ℝ)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   have hLimit : Tendsto Z (𝓝 (1 : ℝ)) (𝓝 (Z 1)) :=
     hg (𝓝 (1 : ℝ)) E (E 1) hE1 ell (ell 1) Z (Z 1) hE hEll hEquation (hEquation 1)
   run_tac Lean.logInfo m!"ActualDilatedNativeCorrectionLimit: generic native scalar limit done"

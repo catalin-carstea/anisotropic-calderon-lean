@@ -7,12 +7,6 @@ namespace OAI.AnisotropicCalderon.MixedKernelConstructionTask
 open SphereHarmonic WeightedBaseSpectral
 attribute [local irreducible] nativeDensitySphereL2L referenceBaseLift
 
-theorem nativeDensitySphereL2L_apply_eq_original_zero_equiv
-    (hO:OrthogonalSphereHarmonics) (hD:DenseSphereHarmonics) (u:SphereSobolev (3/2:ℝ)):
-    nativeDensitySphereL2L hO hD u=(sphereSobolevZeroEquiv hO hD).symm
-      (sphereSobolevInclusionL (3/2:ℝ) 0 (by norm_num) u) := by
-  unfold nativeDensitySphereL2L
-  rfl
 
 theorem referenceBaseLift_original_cutoff_density_enorm_le_of_norm_le
     (g:MatrixField) (hg:IsAdmissibleMetric g) (L lambda D:ℝ)

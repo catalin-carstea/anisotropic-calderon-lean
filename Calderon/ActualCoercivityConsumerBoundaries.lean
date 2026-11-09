@@ -10,31 +10,6 @@ namespace OAI.AnisotropicCalderon.MixedKernelConstructionTask.TransferPhysicalCo
 open DirichletFamily DirichletFamily.DriftBootstrap SphereHarmonic
 open MainPhysicalCoercivityAssembly
 
-/-- Gather the exact seven positive packet thresholds before choosing profiles.
-The finite packet index type need not be inhabited. -/
-theorem exists_packet_eta_target
-    {ι : Type*} [Fintype ι] (epsMax : ℝ) (hepsMax : 0 < epsMax)
-    (dP etaI etaF etaTS etaUS etaGraph etaAbs : ι → ℝ)
-    (hP : ∀ i, 0 < dP i) (hI : ∀ i, 0 < etaI i)
-    (hF : ∀ i, 0 < etaF i) (hTS : ∀ i, 0 < etaTS i)
-    (hUS : ∀ i, 0 < etaUS i) (hGraph : ∀ i, 0 < etaGraph i)
-    (hAbs : ∀ i, 0 < etaAbs i) :
-    ∃ etaTarget : ℝ, 0 < etaTarget ∧ etaTarget ≤ 1 ∧ etaTarget ≤ epsMax ∧
-      ∀ i, etaTarget ≤ dP i / 2 ∧ etaTarget ≤ etaI i ∧ etaTarget ≤ etaF i ∧
-        etaTarget ≤ etaTS i ∧ etaTarget ≤ etaUS i ∧ etaTarget ≤ etaGraph i ∧
-        etaTarget ≤ etaAbs i := by
-  let packet : ι → ℝ := fun i => min (dP i / 2)
-    (min (etaI i) (min (etaF i) (min (etaTS i) (min (etaUS i) (min (etaGraph i) (etaAbs i))))))
-  have hp (i : ι) : 0 < packet i :=
-    lt_min (div_pos (hP i) (by norm_num))
-      (lt_min (hI i) (lt_min (hF i)
-        (lt_min (hTS i) (lt_min (hUS i) (lt_min (hGraph i) (hAbs i))))))
-  obtain ⟨etaAll, hAllPos, hAllOne, hAll⟩ := exists_pos_le_one_and_forall_le packet hp
-  refine ⟨min epsMax etaAll, lt_min hepsMax hAllPos,
-    (min_le_right _ _).trans hAllOne, min_le_left _ _, ?_⟩
-  intro i
-  have hi : min epsMax etaAll ≤ packet i := (min_le_right _ _).trans (hAll i)
-  simpa only [packet, le_min_iff] using hi
 
 /-- Two full physical fields with the same forward negative graph on a set
 containing both supports agree everywhere. No finite output is required. -/

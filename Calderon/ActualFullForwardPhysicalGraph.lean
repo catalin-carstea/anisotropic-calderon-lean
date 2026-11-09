@@ -41,19 +41,6 @@ private theorem assemble_full_physical_graph_at
 
 -- Reuses the proof of the existing private half-postmap lemma in
 -- ActualFinitePhysicalAdjointOutput. No new public assumption or map is introduced.
-private lemma physicalL2Inclusion_literal_half_postmap
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (v : SphereSobolev (1/2 : ℝ)) :
-  physicalL2Inclusion hO hD ((sphereSobolevZeroEquiv hO hD).symm
-    (sphereSobolevInclusionL (1/2 : ℝ) 0 (by norm_num) v)) =
-  sphereSobolevInclusionL (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num) v := by
-  have hCancel := congrArg (sphereSobolevInclusionL 0 (-(1/2 : ℝ)) (by norm_num))
-    ((sphereSobolevZeroEquiv hO hD).apply_symm_apply
-      (sphereSobolevInclusionL (1/2 : ℝ) 0 (by norm_num) v))
-  have hTrans := congrArg
-    (fun T : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) => T v)
-    (sphereSobolevInclusionL_trans (1/2 : ℝ) 0 (-(1/2 : ℝ)) (by norm_num) (by norm_num))
-  exact hCancel.trans hTrans
 
 /-- Pointwise cut of the existing actual physical calculation.
 The sole SO graph proof is the already-derived original component fact;

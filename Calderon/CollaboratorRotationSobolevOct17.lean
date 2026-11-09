@@ -351,9 +351,6 @@ theorem gradient_rotate_ae (j k : Fin 3) (hjk : j ≠ k) (θ : ℝ)
   rw [rotate_apply, gradient_rotateFun]
   exact rotGradL_ae j k hjk θ _
 
-theorem norm_rotate (j k : Fin 3) (hjk : j ≠ k) (θ : ℝ)
-    (u : W1p (volume : Measure R3) ballOpens 2) : ‖rotate j k hjk θ u‖ = ‖u‖ :=
-  norm_rotateFun j k hjk θ u
 
 
 /-! ### The rotational difference estimate -/

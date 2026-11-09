@@ -64,30 +64,7 @@ lemma contDiff_referenceNormalizedPrincipalDifference
   exact contDiff_pi.mpr fun i => contDiff_pi.mpr fun j =>
     contDiff_referenceNormalizedPrincipalDifference_entry g1 g2 hg1 hg2 L lam i j
 
-lemma referenceNormalizedPrincipalDifference_symm
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam : ℝ) (x : R3) (i j : Fin 3) :
-    referenceNormalizedPrincipalDifference g1 g2 L lam x i j =
-      referenceNormalizedPrincipalDifference g1 g2 L lam x j i := by
-  have hs := referenceNormalizedPrincipalDifference_isHermitian g1 g2 hg1 hg2 L lam x
-  simpa only [Matrix.conjTranspose_apply,star_trivial] using
-    congrArg (fun A : Matrix (Fin 3) (Fin 3) ℝ => A j i) hs.eq
 
-theorem normalizedSecondReferenceModelOperator_decomposition
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    normalizedSecondReferenceModelOperator hF hO hD g1 g2 hg1 L lam δ R p G hG x =
-      (2 : ℝ) • referenceAllModeRaising hF hO hD g1 hg1 L lam
-        (fun y => Real.log (referenceRadius δ R p L y)) G hG x +
-      normalizedSecondModelError hF hO hD g1 g2 hg1 L lam δ R p G hG x +
-      normalizedSecondRaisingDriftField hF hO hD g1 g2 hg1 L lam δ R p G hG x := by
-  unfold normalizedSecondReferenceModelOperator normalizedSecondModelError
-  rw [referenceModelTrace_decomposition hF hO hD g1 hg1 L lam δ R p hδ hR _ x
-    (referenceNormalizedPrincipalDifference_symm g1 g2 hg1 hg2 L lam x) G hG,
-    normalizedSecondModelDriftField_split hF hO hD g1 g2 hg1 L lam δ R p G hG hδ hR x]
-  abel
 
 theorem normalizedSecondModelError_ordinary_decomposition
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -151,22 +128,6 @@ theorem normalizedSecondModelErrorDefect_decomposition
       exact this.trans (add_comm _ _)]
   abel
 
-lemma contDiff_normalizedSecondModelError_and_adjoint
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (normalizedSecondModelError hF hO hD g1 g2 hg1 L lam δ R p G hG) ∧
-    ContDiff ℝ ∞ (normalizedSecondModelErrorAdjoint hF hO hD g1 g2 hg1 L lam δ R p G hG) := by
-  have hh := contDiff_referenceNormalizedPrincipalDifference g1 g2 hg1 hg2 L lam
-  have he := fun i j => contDiff_referenceNormalizedPrincipalDifference_entry g1 g2 hg1 hg2 L lam i j
-  have hDD := contDiff_referenceWeightedCovectorTrace hO hD g1 hg1 L lam δ R p hδ hR _ hh G hG
-  have hDDA := contDiff_referenceWeightedCovectorTraceAdjoint hO hD g1 hg1 L lam δ R p hδ hR _ hh G hG
-  have hM := contDiff_physicalMixedNativeFields hF hO hD g1 hg1 L lam δ R p _ hδ hR he G hG
-  have hP := contDiff_physicalPureAngularFields hF hO hD g1 L lam δ R p _ hg1 hδ hR he G hG
-  have hDrift := contDiff_normalizedSecondWeightedDriftField hO hD g1 g2 hg1 L lam δ R p G hG hg2 hδ hR
-  have hDA := contDiff_normalizedSecondWeightedDriftAdjointField hO hD g1 g2 hg1 L lam δ R p G hG hg2 hδ hR
-  exact ⟨((hDD.add hM.1).add hP.1).add hDrift,((hDDA.add hM.2.1).add hP.2.1).add hDA⟩
 
 theorem compact_normalizedSecondModelError_adjoint
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)

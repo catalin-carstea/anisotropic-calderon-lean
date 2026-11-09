@@ -88,13 +88,6 @@ theorem referenceGaugeScalarMultiplier_isInvertible
     (referenceGaugeScalarJets g hg L y0 Φ B ε C ρ H a w hData (k+1) (-c) p)
   exact referenceGaugeScalarJets_reciprocal g hg L y0 Φ B ε C ρ H a w hData (k+1) c p
 
-theorem referenceGaugeZeroMultiplier_isInvertible
-    (hcalc : FixedSobolevCalculus) (c : ℝ) (p : ℝ × (R3 × ℝ)) :
-    (nativeCoefficientZeroProductL hcalc
-      (referenceGaugeScalarJets g hg L y0 Φ B ε C ρ H a w hData 2 c p)).IsInvertible := by
-  apply nativeCoefficientZeroProductL_isInvertible_of_reciprocal hcalc _
-    (referenceGaugeScalarJets g hg L y0 Φ B ε C ρ H a w hData 2 (-c) p)
-  exact referenceGaugeScalarJets_reciprocal g hg L y0 Φ B ε C ρ H a w hData 2 c p
 
 
 end OAI.AnisotropicCalderon.ConnectionError

@@ -42,18 +42,7 @@ def nativeReducedErrorExpression
   commutator (2*(Tdag-T)+(Udag-U)) U +
     2*commutator (Udag-U) T - 2*(U*Z+Zdag*Udag)
 
-lemma nativeEndProduct_apply
-    (A B : Module.End ℝ (smoothCompactFiniteSphereCore hO hD))
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    (A*B) F x = A (B F) x := by
-  rfl
 
-lemma nativeEndCommutator_apply
-    (A B : Module.End ℝ (smoothCompactFiniteSphereCore hO hD))
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    commutator A B F x = A (B F) x - B (A F) x := by
-  simp only [ActualModelCommutatorWords.commutator, LinearMap.sub_apply, Module.End.mul_apply,
-    Submodule.coe_sub, Pi.sub_apply]
 
 theorem nativeFullErrorExpression_eq_reduced
     (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
@@ -70,15 +59,5 @@ theorem nativeFullErrorExpression_eq_reduced
     (nativeZ hO hD hF g1 hg1 L lam δ R p hδ hR)
     (nativeZdag hO hD hF g1 hg1 L lam δ R p hδ hR)
 
-lemma nativeFullErrorExpression_apply_eq_reduced
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    nativeFullErrorExpression hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x =
-      nativeReducedErrorExpression hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x := by
-  exact congrArg
-    (fun A : Module.End ℝ (smoothCompactFiniteSphereCore hO hD) => A F x)
-    (nativeFullErrorExpression_eq_reduced hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

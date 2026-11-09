@@ -2,8 +2,7 @@ import Calderon.ActualReferenceGaugeNormalCommutatorFirstJet
 import Calderon.ActualReferenceSmoothMultiplierLowerCommutator
 import Calderon.ActualReferenceSmoothMultiplierJointTopology
 import Calderon.NativeSmoothMultiplierCommonSupportJets
-import Calderon.SequenceLpInheritedStructureData
-import Calderon.ClmInheritedStructureData
+import Calderon.NativeSobolevStageStructure
 
 /-! Native B has sign [Lambda,alpha].
 The half gain is constructed before transporting the lower first jet. -/
@@ -179,72 +178,6 @@ lemma contDiffAt_referenceGaugeNormalHalfCommutatorFamily
   unfold referenceGaugeNormalHalfCommutatorFamily
   exact (hB.clm_comp hW).neg
 
-lemma referenceGaugeNormalHalfCommutatorFamily_zero_radial_jet
-    (hKernel : UnitBallValueTraceKernel τ0) (hreg : FixedDirichletRegularity)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ ρ) :
-    referenceGaugeNormalHalfCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,0)) = 0 ∧
-    HasDerivAt (fun r : ℝ => referenceGaugeNormalHalfCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,r)))
-      (sphereSobolevRadialDriftAdjointL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y) -
-        sphereSobolevRadialDriftL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y)) 0 := by
-  let I : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) := sphereSobolevInclusionL (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
-  let A : ℝ → SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) := fun r =>
-    referenceGaugeNormalHalfCommutatorFamily g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,r))
-  let K : ℝ → SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) := fun r =>
-    referenceGaugeNormalCommutatorFamily g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,r))
-  let F : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) := sphereSobolevRadialDriftAdjointL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y) -
-    sphereSobolevRadialDriftL hF hO hD (1/2 : ℝ) (referenceCenterDrift g L q y)
-  have hp := referenceRadialEndpointInvertibleLocus_zero_mem
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 hreg q hq y hy
-  have hSmooth : ContDiffAt ℝ ∞ A 0 :=
-    (contDiffAt_referenceGaugeNormalHalfCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 (q,(y,0)) hp).comp
-        (f := fun r : ℝ => (q,(y,r))) 0
-        (contDiffAt_const.prodMk (contDiffAt_const.prodMk contDiffAt_id))
-  have hA : DifferentiableAt ℝ A 0 := hSmooth.differentiableAt (by simp)
-  have hKJet : K 0 = 0 ∧ HasDerivAt K (I.comp F) 0 :=
-    referenceGaugeNormalCommutatorFamily_zero_radial_jet
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg q hq y hy
-  have hK0 : K 0 = 0 := hKJet.1
-  have hK : HasDerivAt K (I.comp F) 0 := hKJet.2
-  have hNear : ∀ᶠ r : ℝ in 𝓝 0, (q,(y,r)) ∈ referenceRadialEndpointInvertibleLocus
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 :=
-    (continuousAt_const.prodMk (continuousAt_const.prodMk continuousAt_id)).eventually
-      ((isOpen_referenceRadialEndpointInvertibleLocus
-        g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0).mem_nhds hp)
-  have hZero : A 0 = 0 := by
-    apply ContinuousLinearMap.ext
-    intro u
-    apply sphereSobolevInclusionL_injective (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
-    have h := referenceGaugeNormalHalfCommutatorFamily_lower_agreement
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hKernel (q,(y,0)) hp u
-    change I (A 0 u) = K 0 u at h
-    have hKValue : K 0 u = 0 := congrArg
-      (fun T : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (-(1/2 : ℝ)) => T u) hK0
-    exact h.trans (hKValue.trans I.map_zero.symm)
-  have hDerivative : deriv A 0 = F := by
-    apply ContinuousLinearMap.ext
-    intro u
-    apply sphereSobolevInclusionL_injective (1/2 : ℝ) (-(1/2 : ℝ)) (by norm_num)
-    have hLeft := I.hasFDerivAt.comp_hasDerivAt 0
-      (hasDerivAt_clm_fixed_argument_of_differentiableAt A 0 hA u)
-    have hRight : HasDerivAt (fun r => K r u) (I (F u)) 0 := by
-      simpa only [map_zero,add_zero,ContinuousLinearMap.comp_apply] using
-        hK.clm_apply (hasDerivAt_const (0 : ℝ) u)
-    have hEq : (fun r => I (A r u)) =ᶠ[𝓝 (0 : ℝ)] (fun r => K r u) := by
-      filter_upwards [hNear] with r hr
-      exact referenceGaugeNormalHalfCommutatorFamily_lower_agreement
-        g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hKernel (q,(y,r)) hr u
-    exact hLeft.unique (hRight.congr_of_eventuallyEq hEq)
-  constructor
-  · exact hZero
-  · have h := hA.hasFDerivAt.hasDerivAt
-    change HasDerivAt A (deriv A 0) 0 at h
-    have hSlope : HasDerivAt A F 0 :=
-      Eq.mp (congrArg (fun M : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>
-        HasDerivAt A M 0) hDerivative) h
-    exact hSlope
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 
@@ -252,4 +185,3 @@ end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceGaugeNormalHalfCommutatorFamily
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceGaugeNormalHalfCommutatorFamily_lower_agreement
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.contDiffAt_referenceGaugeNormalHalfCommutatorFamily
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceGaugeNormalHalfCommutatorFamily_zero_radial_jet

@@ -508,25 +508,6 @@ theorem actual_higherS_coordinate_coefficient (hreg : FixedDirichletRegularity)
   have hc := frame_to_coordinate (BF g2 δr Ar p q x) (referenceMetricGramFrame g L (q,x)) (Uin F0) x
   exact hf.trans (congrArg (fun v : Neg => v+CZ g2 δr Ar p q x (Uin F0 x)) hc)
 
-/-- One original room/radius before metrics, profiles and inputs; every
-coefficient identity is derived, with all dependencies still explicit. -/
-theorem exists_retained_higherS_coefficients (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-      ∃ Cm : CRoom hreg δ0 W δ, ∃ hJac : ∀ z ∈ commonRoom y0 ρ δ, Jac z,
-      ∀ g2 : MatrixField, ∀ δr Ar : ℝ, ∀ p : ℕ, ∀ hδr : 0 < δr, ∀ hAr : 0 < Ar,
-      ∀ q : ℝ, q ∈ Icc (0 : ℝ) 1 → ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-      (∀ x ∈ TS F0, (Tq δr Ar p q) x ∈ ParamRoom δ) →
-      ∀ x : R3, NEG g2 q (referenceRadius δr Ar p L) (Uin F0) x =
-        (∑ l : Fin 3, BC g2 δr Ar p q x l
-          (IH (fderiv ℝ (Uin F0) x (ReferenceDensityBounds.coordinateDirection l)))) +
-        CZ g2 δr Ar p q x (Uin F0 x) := by
-  obtain ⟨δ,Cm,hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 δr Ar p hδr hAr q hq F0 hT x
-  exact actual_higherS_coordinate_coefficient g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac g2 δr Ar p hδr hAr q hq F0 hT x
 
 end Actual
 

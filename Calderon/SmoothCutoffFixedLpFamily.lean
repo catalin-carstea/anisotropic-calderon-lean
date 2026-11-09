@@ -102,16 +102,5 @@ theorem exists_compact_uniform_cutoffCoefficientLpFamily_bound
   exact (norm_cutoffCoefficientLpFamily_le μ f h hh χ hχ hCompact p).trans
     (mul_le_mul_of_nonneg_right (hBound p hp) (norm_nonneg f))
 
-theorem exists_compact_uniform_cutoffCoefficientLpFamily_norm_bound
-    (μ : Measure R3) (f : Lp ℝ 2 μ)
-    (h : P × R3 → ℝ) (hh : ContDiff ℝ ∞ h)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (K : Set P) (hK : IsCompact K) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ p ∈ K,
-      ‖cutoffCoefficientLpFamily μ f h hh χ hχ hCompact p‖ ≤ C := by
-  obtain ⟨C,hC,hBound⟩ := exists_compact_uniform_cutoffCoefficientLpFamily_bound
-    μ f h hh χ hχ hCompact K hK
-  refine ⟨max (C*‖f‖) 1, le_max_right _ _, ?_⟩
-  intro p hp
-  exact (hBound p hp).trans (le_max_left _ _)
 
 end OAI.AnisotropicCalderon.ConnectionError

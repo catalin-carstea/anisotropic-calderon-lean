@@ -201,31 +201,5 @@ theorem normalizedSecondModelErrorAdjoint_full_coefficient_form
   simp only [modelFirstBaseField,modelDefectFirstBaseField,ContinuousLinearMap.add_apply,Finset.sum_add_distrib]
   abel
 
-/-- Genuine compact-domain weak adjunction with the explicit actual adjoint
-coefficient action. No unbounded angular coefficient is made an L2 map. -/
-theorem compact_normalizedSecondModelError_adjoint_coefficient_form
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H)
-    (K : Set R3) (hK : IsCompact K)
-    (hzG : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0)
-    (hzH : ∀ x ∉ K, ∀ theta : UnitSphere, H (x,theta.val)=0) :
-    (∫ x, referenceDensityFamily g1 L (lam,x) *
-      ⟪normalizedSecondModelError hF hO hD g1 g2 hg1 L lam δ R p G hG x,ambientSphereL2 H hH x⟫_ℝ) =
-    ∫ x, referenceDensityFamily g1 L (lam,x) * ⟪ambientSphereL2 G hG x,
-      scalarSecondBase coordinateDirection
-        (fun y => ConformalDepth.referenceRadius δ R p L y • referenceNormalizedPrincipalMatrix g1 g2 L lam y)
-        (ambientSphereL2 H hH) x +
-      (∑ j : Fin 3, (modelFirstNormalizedCoefficient hF hO hD g1 g2 hg1 L lam δ R p j x +
-        modelDefectFirstNormalizedCoefficient hF hO hD g1 g2 hg1 L lam δ R p j x)
-        (directionalFDeriv (coordinateDirection j) (ambientBesselField hO hD 1 (by norm_num) H hH) x)) +
-      (modelZeroBaseField hF hO hD g1 g2 hg1 L lam δ R p H hH x +
-        modelDefectZeroBaseField hF hO hD g1 g2 hg1 L lam δ R p H hH x)⟫_ℝ := by
-  rw [compact_normalizedSecondModelError_adjoint hF hO hD g1 g2 hg1 hg2 L lam δ R p hδ hR G H hG hH K hK hzG hzH]
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall (fun x => by
-    dsimp only
-    rw [normalizedSecondModelErrorAdjoint_full_coefficient_form hF hO hD g1 g2 hg1 hg2 L lam δ R p hδ hR H hH x])
 
 end OAI.AnisotropicCalderon.ActualNormalizedSecondModelDefectCoefficients

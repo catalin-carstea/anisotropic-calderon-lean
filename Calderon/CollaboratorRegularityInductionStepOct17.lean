@@ -71,7 +71,6 @@ theorem aeIn_mulc (m : ℕ) {c : R3 → ℝ} (hc : ContDiff ℝ ∞ c) {f : R3 �
     simpa [χ] using this.le)
   rw [h1, hx1, one_mul]
 
-theorem aeIn_of_mem_Hs {m : ℕ} {g : L2B} (hg : g ∈ Hs m) : AEIn (Hs m) g := aeIn_of_mem hg
 
 theorem aeIn_mono {m n : ℕ} (h : m ≤ n) {f : R3 → ℝ} (hf : AEIn (Hs n) f) : AEIn (Hs m) f := by
   obtain ⟨g, hg, hgf⟩ := hf

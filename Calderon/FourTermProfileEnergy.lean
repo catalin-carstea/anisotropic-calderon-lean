@@ -69,14 +69,6 @@ lemma fourTermEnergyDensity_eq_zero (beta : R3 → ℝ)
   simp only [fourTermEnergyDensity,hH,h1,hh,h3,norm_zero,zero_pow (by omega : 2≠0),
     Finset.sum_const_zero,mul_zero,add_zero]
 
-lemma fourTermCutDensity_eq_zero (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (n : ℕ) (beta : R3 → ℝ) (H : Fin 3 → R3 → SphereL2) (U1 : R3 → SphereL2)
-    (Hhalf : Fin 3 → R3 → SphereL2) (Uthree : R3 → SphereL2) (x : R3)
-    (hH : ∀ i, H i x=0) (h1 : U1 x=0) (hh : ∀ i, Hhalf i x=0) (h3 : Uthree x=0) :
-    fourTermCutDensity hO hD n beta H U1 Hhalf Uthree x=0 := by
-  unfold fourTermCutDensity
-  apply fourTermEnergyDensity_eq_zero
-  all_goals simp [sphereShiftPartialSum,hH,h1,hh,h3]
 
 lemma tendsto_fourTermCutDensity (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
     (beta : R3 → ℝ) (H : Fin 3 → R3 → SphereL2) (U1 : R3 → SphereL2)

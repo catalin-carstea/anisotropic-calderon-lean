@@ -100,59 +100,8 @@ theorem raisingE_assembly (I : E →L[ℝ] F) (J : F →L[ℝ] N)
   simp only [Finset.sum_sub_distrib]
   abel
 
-/-- Algebraic first-word transport: injectivity only, no inverse norm. -/
-theorem angular_first_word_transport (I : E →L[ℝ] F) (J : F →L[ℝ] N)
-    (hJ : Function.Injective J)
-    (AH : E →L[ℝ] F) (AL : F →L[ℝ] N) (EHj : E →L[ℝ] F) (ELj : F →L[ℝ] N) (Cij : E →L[ℝ] F)
-    (hA : ∀ x, J (AH x) = AL (I x)) (hE : ∀ x, J (EHj x) = ELj (I x))
-    (hC : ∀ x, J (Cij x) = AL (EHj x) - ELj (AH x))
-    (u ua z : E) (hz : I z = EHj u) (ha : I ua = AH u) :
-    AH z = EHj ua + Cij u := by
-  apply hJ
-  rw [map_add, hA, hz, hE, ha, hC]
-  abel
 
-/-- Literal angular-S rewrite; both Q orders kept, no symmetry of Q. -/
-theorem angularS_rewrite {H : Type*} [AddCommGroup H] [Module ℝ H] (r : ℝ)
-    (Q : Fin 3 → Fin 3 → ℝ) (AV EUA CU : Fin 3 → Fin 3 → H)
-    (h : ∀ i j, AV i j = EUA j i + CU i j) :
-    r • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • (AV i j + EUA i j)) =
-      r • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • (EUA i j + EUA j i)) +
-        r • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • CU i j) := by
-  rw [← smul_add, ← Finset.sum_add_distrib]
-  congr 1
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [h, ← smul_add]
-  congr 1
-  abel
 
-/-- Correction bound `9 CQ CC r ‖U‖`; no norm of the lifts is used. -/
-theorem norm_angularS_correction_le {X H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup H] [NormedSpace ℝ H]
-    (r : ℝ) (hr : 0 < r) (Q : Fin 3 → Fin 3 → ℝ) (Cop : Fin 3 → Fin 3 → X →L[ℝ] H) (U : X)
-    (CQ CC : ℝ) (hQ : ∀ i j, |Q i j| ≤ CQ) (hC : ∀ i j, ‖Cop i j‖ ≤ CC) :
-    ‖r • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • Cop i j U)‖ ≤ 9 * CQ * CC * r * ‖U‖ := by
-  have hCQ : 0 ≤ CQ := (abs_nonneg _).trans (hQ 0 0)
-  have hterm : ∀ i j, ‖Q i j • Cop i j U‖ ≤ CQ * (CC * ‖U‖) := fun i j => by
-    rw [norm_smul, Real.norm_eq_abs]
-    exact mul_le_mul (hQ i j) ((Cop i j).le_of_opNorm_le (hC i j) U) (norm_nonneg _) hCQ
-  have hsum : ‖∑ i : Fin 3, ∑ j : Fin 3, Q i j • Cop i j U‖ ≤ 9 * (CQ * (CC * ‖U‖)) := by
-    calc
-      _ ≤ ∑ i : Fin 3, ‖∑ j : Fin 3, Q i j • Cop i j U‖ := norm_sum_le _ _
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3, ‖Q i j • Cop i j U‖ :=
-        Finset.sum_le_sum (fun i _ => norm_sum_le _ _)
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3, CQ * (CC * ‖U‖) :=
-        Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hterm i j))
-      _ = 9 * (CQ * (CC * ‖U‖)) := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        push_cast
-        ring
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr]
-  calc
-    r * _ ≤ r * (9 * (CQ * (CC * ‖U‖))) := mul_le_mul_of_nonneg_left hsum hr.le
-    _ = _ := by ring
 end Algebra
 
 /-! ## 2. Actual objects -/
@@ -198,9 +147,6 @@ local notation "TS" F0:max => tsupport (F0 : R3 → SphereL2)
 
 /-! ### 2a. Raising representation (definitional) and raising symmetry (native singles) -/
 
-/-- The literal angular transpose at `3/2` IS `raisingHigh` (identical definition bodies). -/
-lemma angularTranspose_threeHalf_eq_raisingHigh (i : Fin 3) :
-    (sphereSobolevAngularCoordinateTransposeL hF hO hD (3/2 : ℝ) i : Hi →L[ℝ] Half) = AH i := rfl
 
 private lemma v079_raisingHigh_single (i : Fin 3) (k : ℕ) (u : harmonicSphereSubspace k) :
     AH i (sphereSobolevSingleL (3/2 : ℝ) k u) =
@@ -278,31 +224,6 @@ theorem coordinateAdjointHighGain_contDiffAt_of_high_segment (k : Fin 3) (p : Pp
   simpa only [F,T,σ,Function.comp_def] using
     hTaylor.comp (f := σ) p hσ.contDiffAt
 
-/-- Fixed genuine high-invertibility room, before all g2/profiles/finite inputs. -/
-theorem exists_coordinateAdjointHighGain_germs (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (hδ0 : 0 < δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧
-      ∀ k : Fin 3, ∀ p ∈ commonRoom y0 ρ δ, ContDiffAt ℝ ∞ (XG k) p := by
-  have hRoomFull := exists_reference_commonRadius_finitePhysicalDomain_room
-    g L y0 Φ B ε C ρ H a w hData hcalc hreg hF hO hD τ0
-  rcases hRoomFull with ⟨lam,Lam,d,_hlam,hd,hdρ,hRoom⟩
-  let δ := min δ0 (d/2)
-  have hδ : 0 < δ := lt_min hδ0 (by positivity)
-  have hδd : δ ≤ d := (min_le_right _ _).trans (by linarith)
-  refine ⟨δ,hδ,min_le_left _ _,hδd.trans hdρ,?_⟩
-  intro k p hp
-  apply coordinateAdjointHighGain_contDiffAt_of_high_segment
-    hF hO hD g L y0 Φ B ε C ρ H a w hData hg hcalc τ0 k p
-  intro θ hθ
-  have hr : |θ*p.2.2| ≤ d := by
-    calc
-      _ = θ*|p.2.2| := by rw [abs_mul,abs_of_nonneg hθ.1]
-      _ ≤ 1*|p.2.2| := mul_le_mul_of_nonneg_right hθ.2 (abs_nonneg _)
-      _ ≤ d := by simpa only [one_mul] using (abs_le.mpr hp.2.2).trans hδd
-  have hz := hRoom (p.1,(p.2.1,θ*p.2.2)) ⟨hp.1,hp.2.1,abs_le.mp hr⟩
-  change (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc 1 p.1 (p.2.1,θ*p.2.2)).IsInvertible ∧
-    (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 (p.2.1,θ*p.2.2)).IsInvertible
-  exact hz.2.2.2.1
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualRaisingEHighGainedEndpoints

@@ -15,12 +15,6 @@ theorem principalCoefficient_posDef (g : MatrixField) (hg : IsAdmissibleMetric g
     (x : R3) : (principalCoefficient g x).PosDef :=
   (hg.posDef x).inv.smul (vol_pos g hg x)
 
-/-- The coefficient quadratic density is pointwise nonnegative, including the zero vector. -/
-theorem principalCoefficient_quadratic_nonneg (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (x : R3) (ξ : R3) :
-    0 ≤ ξ ⬝ᵥ (principalCoefficient g x *ᵥ ξ) := by
-  simpa using (principalCoefficient_posDef g hg x).posSemidef.dotProduct_mulVec_nonneg
-    (ξ : Fin 3 → ℝ)
 
 /-- Entrywise frozen smoothness gives continuity in the actual finite matrix topology. -/
 theorem continuous_metric (g : MatrixField) (hg : IsAdmissibleMetric g) : Continuous g :=
@@ -46,20 +40,6 @@ theorem continuous_principalCoefficient (g : MatrixField) (hg : IsAdmissibleMetr
     Continuous (principalCoefficient g) :=
   (continuous_vol g hg).smul (continuous_metric_inverse g hg)
 
-/-- Nonnegativity of the frozen total integral, with no competitor regularity premise. -/
-theorem energy_nonneg (g : MatrixField) (hg : IsAdmissibleMetric g) (u : R3 → ℝ) :
-    0 ≤ energy g u := by
-  rw [energy_eq_energyFormIntegral]
-  apply TauCeti.PDE.energyFormIntegral_zero_drift_self_nonneg
-  · exact Filter.Eventually.of_forall fun x ξ => principalCoefficient_quadratic_nonneg g hg x ξ
-  · exact Filter.Eventually.of_forall fun _ => le_rfl
-
-/-- Nonnegative total infimum, including any empty frozen competitor set. -/
-theorem minimalEnergy_nonneg (g : MatrixField) (hg : IsAdmissibleMetric g) (f : R3 → ℝ) :
-    0 ≤ minimalEnergy g f := by
-  apply Real.sInf_nonneg
-  rintro y ⟨u, hu, rfl⟩
-  exact energy_nonneg g hg u
 
 /-- A concrete uniform bilinear upper bound on the exact compact closed unit ball. -/
 theorem exists_principalCoefficient_upper_bound (g : MatrixField)
@@ -86,7 +66,5 @@ end OAI.AnisotropicCalderon.EnergyBridge
 
 #print axioms OAI.AnisotropicCalderon.EnergyBridge.principalCoefficient_posDef
 #print axioms OAI.AnisotropicCalderon.EnergyBridge.continuous_principalCoefficient
-#print axioms OAI.AnisotropicCalderon.EnergyBridge.energy_nonneg
-#print axioms OAI.AnisotropicCalderon.EnergyBridge.minimalEnergy_nonneg
 
 #print axioms OAI.AnisotropicCalderon.EnergyBridge.exists_principalCoefficient_upper_bound

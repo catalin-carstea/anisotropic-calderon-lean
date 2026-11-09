@@ -25,10 +25,6 @@ attribute [local instance] v017PiHighComplete v017PiHalfComplete v017PiNegativeC
   norm P := ContinuousLinearMap.opNorm
     (E := Half) (F := Neg →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ) P
 
-lemma halfNegativePairingOperatorNorm_norm_def (P : Half →L[ℝ] Neg →L[ℝ] ℝ) :
-    @Norm.norm _ halfNegativePairingOperatorNorm P=
-      ContinuousLinearMap.opNorm
-        (E := Half) (F := Neg →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ) P := rfl
 
 private lemma halfNegativePairingOperatorNorm_nonneg (P : Half →L[ℝ] Neg →L[ℝ] ℝ) :
     0 ≤ ‖P‖ := by

@@ -248,14 +248,6 @@ lemma matrixBilinearForm_opNorm_le_of_upper_bound (A : Matrix n n ℝ) {Lam : �
   intro η ξ
   exact norm_matrixBilinearForm_le_of_upper_bound A hA η ξ
 
-/-- A pointwise bilinear upper bound gives a radius-restricted estimate for the bundled
-matrix bilinear form. -/
-lemma matrixBilinearForm_apply_norm_le_of_upper_bound {A : Matrix n n ℝ} {Lam R S : ℝ}
-    (hLam_nonneg : 0 ≤ Lam) (hA : ∀ η ξ : EuclideanSpace ℝ n, |η ⬝ᵥ (A *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖)
-    {η ξ : EuclideanSpace ℝ n} (hη : ‖η‖ ≤ R) (hξ : ‖ξ‖ ≤ S) :
-    ‖matrixBilinearForm A η ξ‖ ≤ Lam * R * S :=
-  (matrixBilinearForm A).le_of_opNorm₂_le_of_le
-    (matrixBilinearForm_opNorm_le_of_upper_bound A hLam_nonneg hA) hη hξ
 
 /-- Adding two pointwise bilinear upper bounds adds the constants. -/
 lemma abs_dotProduct_add_mulVec_le {A B : Matrix n n ℝ} {Lam Mu : ℝ}
@@ -332,10 +324,6 @@ lemma toQuadraticForm'_transpose (A : Matrix n n ℝ) (ξ : EuclideanSpace ℝ n
   rw [Matrix.toQuadraticForm'_apply, Matrix.toQuadraticForm'_apply,
     Matrix.dotProduct_transpose_mulVec]
 
-/-- The matrix bilinear form associated to `c • 1` is `c` times the Euclidean dot product. -/
-lemma matrixBilinearForm_smul_one_apply (c : ℝ) (η ξ : EuclideanSpace ℝ n) :
-    matrixBilinearForm (c • (1 : Matrix n n ℝ)) η ξ = c * (η ⬝ᵥ ξ) := by
-  rw [matrixBilinearForm_smul_apply, matrixBilinearForm_one_apply]
 
 /-- The quadratic part of the matrix bilinear form is the matrix quadratic form. -/
 lemma matrixBilinearForm_self (A : Matrix n n ℝ) (ξ : EuclideanSpace ℝ n) :
@@ -406,13 +394,6 @@ lemma abs_dotProduct_smul_one_mulVec_le_of_abs_le {c Lam : ℝ} (hc : |c| ≤ La
       have hnorm : 0 ≤ ‖η‖ * ‖ξ‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
       simpa [mul_assoc] using mul_le_mul_of_nonneg_right hc hnorm
 
-/-- A scalar multiple of the identity has operator integrand bounded by any upper bound for
-the absolute value of the scalar. -/
-lemma norm_matrixBilinearForm_smul_one_le_of_abs_le {c Lam : ℝ} (hc : |c| ≤ Lam)
-    (η ξ : EuclideanSpace ℝ n) :
-    ‖matrixBilinearForm (c • (1 : Matrix n n ℝ)) η ξ‖ ≤ Lam * ‖η‖ * ‖ξ‖ :=
-  norm_matrixBilinearForm_le_of_upper_bound (c • (1 : Matrix n n ℝ))
-    (abs_dotProduct_smul_one_mulVec_le_of_abs_le hc) η ξ
 
 /-- Adding a nonnegative quadratic form preserves a lower quadratic bound. -/
 lemma lower_bound_toQuadraticForm'_add {A B : Matrix n n ℝ} {lam : ℝ}
@@ -451,19 +432,7 @@ lemma isCoercive_matrixBilinearForm_of_lower_bound (A : Matrix n n ℝ) {lam : �
   rw [matrixBilinearForm_self]
   simpa [sq, pow_two, mul_assoc] using hA ξ
 
-/-- The identity matrix bilinear form is coercive with constant `1`. -/
-lemma isCoercive_matrixBilinearForm_one :
-    IsCoercive (matrixBilinearForm (1 : Matrix n n ℝ)) := by
-  refine isCoercive_matrixBilinearForm_of_lower_bound (1 : Matrix n n ℝ) zero_lt_one ?_
-  intro ξ
-  simp
 
-/-- A positive scalar multiple of the identity matrix gives a coercive bilinear form. -/
-lemma isCoercive_matrixBilinearForm_smul_one {c : ℝ} (hc : 0 < c) :
-    IsCoercive (matrixBilinearForm (c • (1 : Matrix n n ℝ))) := by
-  refine isCoercive_matrixBilinearForm_of_lower_bound (c • (1 : Matrix n n ℝ)) hc ?_
-  intro ξ
-  simp
 
 /-- Uniform ellipticity and boundedness with explicit constants on a domain.
 
@@ -478,15 +447,6 @@ def UniformlyEllipticOn (Ω : Set X) (a : X → Matrix n n ℝ) (lam Lam : ℝ) 
         lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ) ∧
         ∀ η ξ : EuclideanSpace ℝ n, |η ⬝ᵥ (a x *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖
 
-/-- Characteristic restatement of uniform ellipticity and boundedness on a domain. -/
-lemma uniformlyEllipticOn_iff :
-    UniformlyEllipticOn Ω a lam Lam ↔
-      0 < lam ∧ lam ≤ Lam ∧
-        ∀ ⦃x⦄, x ∈ Ω →
-          (∀ ξ : EuclideanSpace ℝ n,
-            lam * ‖ξ‖ ^ 2 ≤ (a x).toQuadraticForm' ξ) ∧
-            ∀ η ξ : EuclideanSpace ℝ n, |η ⬝ᵥ (a x *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖ :=
-  Iff.rfl
 
 namespace UniformlyEllipticOn
 
@@ -521,18 +481,7 @@ lemma upper_bound (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω)
     |η ⬝ᵥ (a x *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖ :=
   (h.2.2 hx).2 η ξ
 
-/-- Uniform ellipticity implies pointwise nonnegativity of the coefficient quadratic form. -/
-lemma quadraticForm_nonneg (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω)
-    (ξ : EuclideanSpace ℝ n) :
-    0 ≤ (a x).toQuadraticForm' ξ := by
-  exact (mul_nonneg h.pos.le (sq_nonneg ‖ξ‖)).trans (h.lower_bound hx ξ)
 
-/-- Uniform ellipticity gives a positive quadratic form on every nonzero vector. -/
-lemma quadraticForm_pos (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω)
-    {ξ : EuclideanSpace ℝ n} (hξ : ξ ≠ 0) :
-    0 < (a x).toQuadraticForm' ξ := by
-  exact (mul_pos h.pos (sq_pos_of_ne_zero (by simpa using hξ))).trans_le
-    (h.lower_bound hx ξ)
 
 /-- Restricting the domain preserves uniform ellipticity with the same constants. -/
 lemma mono_set (h : UniformlyEllipticOn Ω a lam Lam) (hΩ : Ω' ⊆ Ω) :
@@ -682,13 +631,6 @@ lemma add_smul_one_bounded (h : UniformlyEllipticOn Ω a lam Lam) {c : X → ℝ
   h.add_bounded hMu_nonneg hMu_lt
     (fun {_} hx η ξ => abs_dotProduct_smul_one_mulVec_le_of_abs_le (hc_abs hx) η ξ)
 
-/-- Adding a constant bounded scalar multiple of the identity preserves uniform ellipticity
-after reducing the lower ellipticity constant by the absolute value bound. -/
-lemma add_const_smul_one_bounded (h : UniformlyEllipticOn Ω a lam Lam) {c Mu : ℝ}
-    (hMu_lt : Mu < lam) (hc_abs : |c| ≤ Mu) :
-    UniformlyEllipticOn Ω (fun y => a y + c • (1 : Matrix n n ℝ)) (lam - Mu)
-      (Lam + Mu) :=
-  h.add_smul_one_bounded ((abs_nonneg c).trans hc_abs) hMu_lt (fun {_} _ => hc_abs)
 
 /-- Adding a bounded nonnegative scalar multiple of the identity preserves uniform
 ellipticity, with the upper constant increased by the scalar bound. -/
@@ -702,25 +644,12 @@ lemma add_smul_one (h : UniformlyEllipticOn Ω a lam Lam) {c : X → ℝ} {Mu : 
       simpa [abs_of_nonneg (hc_nonneg hx)] using hc_upper hx
     exact abs_dotProduct_smul_one_mulVec_le_of_abs_le hcx_abs η ξ
 
-/-- Adding a constant nonnegative scalar multiple of the identity preserves uniform
-ellipticity, with the upper constant increased by that scalar. -/
-lemma add_const_smul_one (h : UniformlyEllipticOn Ω a lam Lam) {c : ℝ} (hc : 0 ≤ c) :
-    UniformlyEllipticOn Ω (fun x => a x + c • (1 : Matrix n n ℝ)) lam (Lam + c) :=
-  h.add_smul_one hc (fun {_} _ => hc) (fun {_} _ => le_rfl)
 
 end UniformlyEllipticOn
 
 variable {Ω : Set X} {a b : X → Matrix n n ℝ}
   {lam Lam : ℝ}
 
-/-- Equal coefficient fields on the domain give equivalent uniform-ellipticity hypotheses. -/
-lemma uniformlyEllipticOn_congr (hab : Set.EqOn a b Ω) :
-    UniformlyEllipticOn Ω a lam Lam ↔ UniformlyEllipticOn Ω b lam Lam := by
-  constructor
-  · intro h
-    exact h.congr (fun x hx => (hab hx).symm)
-  · intro h
-    exact h.congr hab
 
 /-- The constant identity coefficient field is uniformly elliptic with any constants
 `λ ≤ 1 ≤ Λ` and `0 < λ`. This is the coefficient field of the Laplacian model problem. -/
@@ -763,19 +692,7 @@ lemma uniformlyEllipticOn_smul_one (Ω : Set X) (c : X → ℝ) {lam Lam : ℝ}
     have hcx_abs : |c x| ≤ Lam := by simpa [abs_of_nonneg hcx_nonneg] using (hbound hx).2
     exact abs_dotProduct_smul_one_mulVec_le_of_abs_le hcx_abs η ξ
 
-/-- A constant positive isotropic coefficient field is uniformly elliptic with matching
-lower and upper constants. -/
-lemma uniformlyEllipticOn_const_smul_one_self (Ω : Set X) {c : ℝ} (hc : 0 < c) :
-    UniformlyEllipticOn Ω (fun _ => c • (1 : Matrix n n ℝ)) c c :=
-  uniformlyEllipticOn_smul_one Ω (fun _ => c) hc le_rfl (fun {_} _ => ⟨le_rfl, le_rfl⟩)
 
-/-- A constant isotropic coefficient field is uniformly elliptic for any explicit constants
-`λ ≤ c ≤ Λ` with `0 < λ`. -/
-lemma uniformlyEllipticOn_const_smul_one (Ω : Set X) {c lam Lam : ℝ} (hlam : 0 < lam)
-    (hlamc : lam ≤ c) (hcLam : c ≤ Lam) :
-    UniformlyEllipticOn Ω (fun _ => c • (1 : Matrix n n ℝ)) lam Lam :=
-  uniformlyEllipticOn_smul_one Ω (fun _ => c) hlam (hlamc.trans hcLam)
-    (fun {_} _ => ⟨hlamc, hcLam⟩)
 
 /-! ### Gradient calculus and orthonormal expansion -/
 

@@ -1,8 +1,5 @@
 import Calderon.InvertibleFunctionalInverseEquality
 import Calderon.ActualReferenceWeakDirichletEvaluation
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 
 set_option autoImplicit false
 noncomputable section
@@ -63,16 +60,6 @@ theorem nativeFunctionalInverse_eq_inverse
     (A : BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero) :
     functionalInverse A = A.inverse := by
   have hg := functionalInverse_eq_inverse (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hg
   exact hg A
 
 theorem nativeWeakRestriction_correction_eq_functionalInverse

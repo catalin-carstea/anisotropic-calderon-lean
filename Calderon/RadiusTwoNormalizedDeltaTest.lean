@@ -61,27 +61,6 @@ theorem exists_radiusTwoNormalizedDeltaTest
     exact ⟨show dist ((1/2 : ℝ) • z) (0 : R3) ≤ a by
       simpa only [dist_zero_right] using h.1.le,h.2⟩
 
-theorem exists_radiusTwoNormalizedDeltaDensity
-    (a : ℝ) (ha : 0 < a) (ha1 : a < 1) (q : R3) (hq : q ∈ ball (0 : R3) a)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ ρ : RadiusTwoL2,
-      (∀ᵐ z ∂(volume : Measure R3).restrict radiusTwoOpens, 0 ≤ ρ z) ∧
-      (∫ z in radiusTwoOpens, ρ z ∂(volume : Measure R3)) = 1 ∧
-      (∀ᵐ z ∂(volume : Measure R3).restrict radiusTwoOpens, ρ z ≠ 0 →
-        (1/2 : ℝ) • z ∈ closedBall (0 : R3) a ∧ dist ((1/2 : ℝ) • z) q ≤ ε) := by
-  obtain ⟨ψ,hPos,hMass,hSupport⟩ := exists_radiusTwoNormalizedDeltaTest a ha ha1 q hq ε hε
-  let f : SmoothData := ⟨ψ,ψ.contDiff⟩
-  let ρ : RadiusTwoL2 := smoothRadiusTwoForcing f
-  have hAE : (ρ : R3 → ℝ) =ᵐ[(volume : Measure R3).restrict radiusTwoOpens] (ψ : R3 → ℝ) :=
-    smoothRadiusTwoForcing_ae f
-  refine ⟨ρ,?_,?_,?_⟩
-  · filter_upwards [hAE] with z hz
-    rw [hz]
-    exact hPos z
-  · exact (integral_congr_ae hAE).trans hMass
-  · filter_upwards [hAE] with z hz hρ
-    have hψ : ψ z ≠ 0 := fun hzero => hρ (hz.trans hzero)
-    exact hSupport z (subset_tsupport _ hψ)
 
 theorem radiusTwoDeltaTest_tsupport_subset_exterior
     (ψ : 𝓓(radiusTwoOpens, ℝ)) (q : R3) (ε : ℝ)

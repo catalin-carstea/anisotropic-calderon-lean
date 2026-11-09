@@ -1,9 +1,7 @@
 import Calderon.ActualReferenceAdjointHighAngleDerivativeFamily
 import Calderon.SignedTaylorFixedLinearTransport
-import Calderon.LocalUniformTaylorRemainder
+import Calderon.LocalRadialDerivative
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 import Calderon.ActualReferenceAdjointSignedRemainderCompatibility
 import Calderon.SphereSobolevConormalRotationDerivative
 import Mathlib.Topology.DenseEmbedding
@@ -94,50 +92,6 @@ lemma referenceAdjointHighAngleSecondRemainder_rotation_graph
       Cf A = J (A (I f)) := rfl
   exact (hEf _).symm.trans (hGraph.trans (hCf _))
 
-theorem exists_reference_commonRadius_adjointHighAngleSecondRemainder_bound
-    (hreg : FixedDirichletRegularity) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ ρ ∧ ∃ C0 : ℝ, 0 ≤ C0 ∧
-      ∀ q ∈ Icc (0:ℝ) 1, ∀ y ∈ closedBall y0 ρ, ∀ r : ℝ, |r| ≤ δ →
-        ∀ i j : Fin 3,
-          ‖secondTaylorRemainder (fun z : ℝ => referenceAdjointHighAngleDerivativeFamily
-            g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 i j (q,(y,z))) r‖ ≤ C0/2 := by
-  classical
-  obtain ⟨δ,hδ,hδρ,hRoom⟩ := exists_reference_commonRadius_subset_radialEndpointInvertibleLocus
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 hreg
-  let K : Set (ℝ × R3) := Icc (0:ℝ) 1 ×ˢ closedBall y0 ρ
-  let F : Fin 3 → Fin 3 → ((ℝ × R3) × ℝ) →
-      SphereSobolev (3/2:ℝ) →L[ℝ] SphereSobolev (1/2:ℝ) :=
-    fun i j z => referenceAdjointHighAngleDerivativeFamily
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 i j (z.1.1,(z.1.2,z.2))
-  have hK : IsCompact K := isCompact_Icc.prod (isCompact_closedBall y0 ρ)
-  have hSmooth (i j : Fin 3) : ∀ z ∈ K ×ˢ Icc (-δ) δ, ContDiffAt ℝ ∞ (F i j) z := by
-    intro z hz
-    have hi : (z.1.1,(z.1.2,z.2)) ∈ referenceRadialEndpointInvertibleLocus
-        g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 :=
-      hRoom ⟨hz.1.1,hz.1.2,hz.2⟩
-    have hD := (contDiffOn_referenceAdjointHighAngleDerivativeFamily_invertibleLocus
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 i j hreg).contDiffAt
-        ((isOpen_referenceRadialEndpointInvertibleLocus
-          g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0).mem_nhds hi)
-    exact hD.comp z (contDiffAt_fst.fst.prodMk (contDiffAt_fst.snd.prodMk contDiffAt_snd))
-  have hBound (i j : Fin 3) := exists_compact_local_uniform_secondTaylorRemainder
-    (F i j) K hK δ hδ.le (hSmooth i j)
-  let Cij : Fin 3 → Fin 3 → ℝ := fun i j => Classical.choose (hBound i j)
-  have hCij (i j : Fin 3) := Classical.choose_spec (hBound i j)
-  have hNonneg (i j : Fin 3) : 0 ≤ Cij i j := (hCij i j).1
-  have hRow (i : Fin 3) : 0 ≤ ∑ j : Fin 3, Cij i j :=
-    Finset.sum_nonneg (fun j _ => hNonneg i j)
-  refine ⟨δ,hδ,hδρ,∑ i : Fin 3, ∑ j : Fin 3, Cij i j,
-    Finset.sum_nonneg (fun i _ => hRow i),?_⟩
-  intro q hq y hy r hr i j
-  have hOne : ‖secondTaylorRemainder (fun z : ℝ => referenceAdjointHighAngleDerivativeFamily
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 i j (q,(y,z))) r‖ ≤ Cij i j/2 :=
-    ((hCij i j).2 (q,y) ⟨hq,hy⟩ r hr).2
-  have hSum : Cij i j ≤ ∑ i' : Fin 3, ∑ j' : Fin 3, Cij i' j' :=
-    (Finset.single_le_sum (fun j' _ => hNonneg i j') (Finset.mem_univ j)).trans
-      (Finset.single_le_sum (fun i' _ => hRow i') (Finset.mem_univ i))
-  exact hOne.trans (div_le_div_of_nonneg_right hSum (by norm_num : (0:ℝ) ≤ 2))
-
 
 lemma referenceAdjointHighAngleSecondRemainder_completed_rotation_graph
     (hreg : FixedDirichletRegularity) (i j : Fin 3) (q : ℝ) (y : R3) (r : ℝ)
@@ -196,6 +150,5 @@ lemma referenceAdjointHighAngleSecondRemainder_completed_rotation_graph
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceAdjointHighAngleSecondRemainder_rotation_graph
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.exists_reference_commonRadius_adjointHighAngleSecondRemainder_bound
 
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceAdjointHighAngleSecondRemainder_completed_rotation_graph

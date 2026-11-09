@@ -252,32 +252,6 @@ theorem exists_actual_higherS_sum_physical_reduction (hreg : FixedDirichletRegul
         abs_sphereSobolevDualPairing_le (1/2 : ℝ) _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left hn (norm_nonneg _)
 
-/-- Same original room on ANY W before g2/profiles/input, carrying both quantitative
-negative sum and exact physical reduction with one profile-independent constant. -/
-theorem exists_retained_actual_higherS_sum_control (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ Cm : CRoom hreg δ0 W δ,
-      ∃ hJac : ∀ z ∈ commonRoom y0 ρ δ, Jac z,
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 → ∃ K : ℝ, 0 ≤ K ∧
-      ∀ δr Ar : ℝ, ∀ p : ℕ, ∀ hδr : 0 < δr, δr ≤ 1 → ∀ hAr : 0 < Ar, 1 ≤ p →
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-      (∀ x ∈ TS F0, (Tq δr Ar p q) x ∈ ParamRoom δ) →
-      (∀ x ∈ TS F0, 1 ≤ actualReferenceBeta g L q δr Ar p x) →
-      (∀ x ∈ TS F0, referenceRadius δr Ar p L x*(actualReferenceBeta g L q δr Ar p x)^2 ≤ 1) →
-      ∀ x : R3,
-      (‖NEG g2 q (referenceRadius δr Ar p L) (Uin F0) x+
-        JL (ADJ hreg δ0 W g2 δr Ar p hδr hAr q F0 x)‖ ≤ K*E1 δr Ar p q F0 x) ∧
-      |‖SO δr Ar p hδr hAr q hreg δ0 W g2 F0 x‖^2 -
-        ‖AO hreg δ0 W g2 δr Ar p hδr hAr q F0 x‖^2| ≤
-      ‖SH δr Ar p hδr hAr q hreg δ0 W g2 F0 x-ADJ hreg δ0 W g2 δr Ar p hδr hAr q F0 x‖ *
-        (K*E1 δr Ar p q F0 x) := by
-  have hFull := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  rcases hFull with ⟨δ,Cm,hJac⟩
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_higherS_sum_physical_reduction g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac hL g2 hg2
 
 end Actual
 

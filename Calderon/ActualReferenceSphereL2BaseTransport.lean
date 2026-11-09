@@ -38,28 +38,6 @@ theorem exists_uniform_Euclidean_sphereL2_eLpNorm_le_referenceMetric_volume
   simpa only [C, smul_eq_mul] using
     (eLpNorm_le_of_measure_le_smul (hMeasure lam hLam) (f := U) (p := (2 : ℝ≥0∞)))
 
-/-- The source-matched cutoff times the *same* H⁰ density field used by the
-five-source H8 consumer obeys the preceding fixed-frame base comparison. -/
-theorem exists_uniform_Euclidean_cutoff_density_eLpNorm_le_referenceMetric_volume
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) :
-    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
-      ∀ lam ∈ Icc (0 : ℝ) 1, ∀ chi : R3 → ℝ,
-        ∀ Psi : R3 → SphereSobolev (3/2 : ℝ),
-        eLpNorm (fun y : R3 => chi y •
-          (sphereSobolevZeroEquiv hO hD).symm
-            (sphereSobolevInclusionL (3/2 : ℝ) 0 (by norm_num) (Psi y)))
-          2 ((volume : Measure R3).restrict cylinder) ≤
-          C * eLpNorm (fun y : R3 => chi y •
-            (sphereSobolevZeroEquiv hO hD).symm
-              (sphereSobolevInclusionL (3/2 : ℝ) 0 (by norm_num) (Psi y)))
-            2 ((radiusTwoMetricVolumeMeasure
-              (referenceMetric (dilatedMetric g lam) L)).restrict cylinder) := by
-  obtain ⟨C, hC, hAll⟩ :=
-    exists_uniform_Euclidean_sphereL2_eLpNorm_le_referenceMetric_volume g hg L
-  refine ⟨C, hC, ?_⟩
-  intro lam hLam chi Psi
-  exact hAll lam hLam _
 
 /-- For the actual smooth compact density and the same source-matched cutoff,
 the reference base seminorm is the norm of the already selected weighted-base

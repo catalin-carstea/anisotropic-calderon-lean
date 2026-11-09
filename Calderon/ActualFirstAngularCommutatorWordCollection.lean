@@ -1,4 +1,7 @@
-import Calderon.ActualFiniteHarmonicCore
+import Calderon.ActualFiniteHarmonicCoreDerivative
+import Calderon.ActualFiniteHarmonicCoreLeibniz
+import Calderon.ActualFiniteHarmonicCoreRaising
+import Calderon.ActualFiniteHarmonicCoreRotation
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Abel
 

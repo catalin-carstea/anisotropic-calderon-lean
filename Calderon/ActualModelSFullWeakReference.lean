@@ -142,17 +142,5 @@ theorem actual_model_S_full_weak_uniform_reference (hL : 0 < L)
     g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
     Room hreg data g2 hg2 dr Ar p hdr hAr q δ Cm hJac hq F hTF
 
-/-- Actual Main selects one room/trace/germ before the common full weak comparison. -/
-theorem exists_actual_model_S_full_weak_uniform_reference (hL : 0 < L)
-    (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ selectedRoom : ReferenceGaugeNormalReciprocalRoom g L Φ a
-      (Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-ρ) ρ)),
-    ∃ selectedData : FullEPhysicalEndpointRoom g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg,
-      ActualModelSFullWeakUniformReference g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        selectedRoom hreg selectedData := by
-  obtain ⟨selectedRoom,⟨selectedData⟩⟩ := exists_actual_fullE_physical_endpoint_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hL hreg hKernel
-  exact ⟨selectedRoom,selectedData,actual_model_S_full_weak_uniform_reference
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 selectedRoom hreg selectedData hL hKernel⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualModelSMixedComparison

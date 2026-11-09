@@ -10,8 +10,6 @@ def coordinateVector (i : Fin 3) : R3 := EuclideanSpace.single i 1
 def matrixOperatorMapOp : Mat →L[ℝ] R3 →L[ℝ] R3 :=
   MetricOperator.matrixOperatorAlgEquiv.toLinearEquiv.toContinuousLinearEquiv.toContinuousLinearMap
 
-lemma matrixOperatorMapOp_apply (M : Mat) (V : R3) :
-    matrixOperatorMapOp M V = M.toEuclideanLin V := rfl
 
 lemma matrixOperator_coordinate (M : Mat) (V : R3) (i : Fin 3) :
     (MetricOperator.matrixOperatorMap M V) i = ∑ j : Fin 3, M i j * V j := rfl

@@ -30,9 +30,6 @@ def composeWeightedForcingL (F : H →L[ℝ] StrongDual ℝ V)
     (M : W →L[ℝ] H →L[ℝ] H) : W →L[ℝ] H →L[ℝ] StrongDual ℝ V :=
   (ContinuousLinearMap.compL ℝ H H (StrongDual ℝ V) F).comp M
 
-theorem composeWeightedForcingL_apply (F : H →L[ℝ] StrongDual ℝ V)
-    (M : W →L[ℝ] H →L[ℝ] H) (w : W) (f : H) :
-    composeWeightedForcingL F M w f = F (M w f) := rfl
 end GeneralForcing
 
 /-- Tau's actual Dirichlet value pairing, with its carrier inferred from valueL. -/
@@ -54,13 +51,6 @@ theorem unitBallWeightedLpL_ae
       fun x => w x * f x :=
   (ContinuousLinearMap.mul ℝ ℝ).coeFn_holder w f
 
-theorem norm_unitBallWeightedLpL_apply_le
-    (w : Lp ℝ ⊤ ((volume : Measure R3).restrict ballOpens))
-    (f : Lp ℝ 2 ((volume : Measure R3).restrict ballOpens)) :
-    ‖unitBallWeightedLpL w f‖ ≤ ‖w‖ * ‖f‖ := by
-  change ‖(ContinuousLinearMap.mul ℝ ℝ).holder 2 w f‖ ≤ ‖w‖ * ‖f‖
-  simpa only [ContinuousLinearMap.opNorm_mul, one_mul] using
-    (ContinuousLinearMap.mul ℝ ℝ).norm_holder_apply_apply_le w f
 
 /-- The density-weighted forcing retains the factor w on the right-hand side. -/
 def unitBallWeightedForcingL :=
@@ -71,11 +61,6 @@ def unitBallWeightedForcingL :=
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem contDiffOn_unitBallWeightedForcing {n : WithTop ℕ∞}
-    (w : E → Lp ℝ ⊤ ((volume : Measure R3).restrict ballOpens)) (s : Set E)
-    (hw : ContDiffOn ℝ n w s) :
-    ContDiffOn ℝ n (fun x => unitBallWeightedForcingL (w x)) s :=
-  unitBallWeightedForcingL.contDiff.comp_contDiffOn hw
 
 
 end OAI.AnisotropicCalderon.DirichletFamily

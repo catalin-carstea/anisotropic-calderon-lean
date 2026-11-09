@@ -2,7 +2,6 @@ import Calderon.ActualTSPrincipalWeightedCaps
 import Calderon.ActualTSPrincipalSymmetricFirstForm
 import Calderon.ActualHigherSZeroScalarNativeForm
 import Calderon.ActualTSPrincipalWeightedCoefficients
-import Calderon.ActualMixedAngularFullOutputForm
 import Calderon.ActualHigherSScalarCommutatorNativeForm
 import Calderon.ActualHigherSIntegratedPairing
 

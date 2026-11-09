@@ -14,16 +14,6 @@ theorem eq_nativeZeroFunctionalInverse_of_coercive
     (hz : ∀ v : BallH1Zero, B z v = ell v) :
     z = nativeZeroFunctionalInverse B ell := by
   have hg := eq_functionalInverse (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact (hg B hB ell z hz).trans (nativeZeroFunctionalInverse_apply B ell).symm
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

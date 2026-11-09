@@ -1,5 +1,7 @@
 import Calderon.ActualReferenceBoundaryCoefficientFamilies
-import Calderon.ActualReferenceWeakConormalEndpointTopology
+import Calderon.ActualReferenceFullWeakEnergyTopology
+import Calderon.ActualReferenceWeakConormalEndpoint
+import Calderon.ActualReferenceWeakHalfLiftTopology
 import Calderon.SphereSobolevTangentialDerivative
 
 set_option autoImplicit false
@@ -41,31 +43,8 @@ lemma norm_referenceLowerRadialEndpointFamily_le
   intro j hj
   exact ContinuousLinearMap.opNorm_comp_le _ _
 
-lemma contDiffAt_referenceLowerRadialEndpointFamily
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace) (p : ℝ × (R3 × ℝ)) (lam Lam : ℝ)
-    (hUE : TauCeti.PDE.UniformlyEllipticOn (ballOpens : Set R3) (fun x => a (p,x)) lam Lam)
-    (hs : UnitBallSmallDriftData (fun x => a (p,x))
-      (fun x => conformalReferenceWeightedFramedDrift g L Φ H w (p,x)) lam) :
-    ContDiffAt ℝ ∞ (referenceLowerRadialEndpointFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0) p := by
-  have hNormal := contDiff_referenceNormalBoundaryMultiplierFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0
-  have hInv := referenceNormalBoundaryMultiplierFamily_isInvertible
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p lam Lam hUE
-  have hInvDiff : ContDiffAt ℝ ∞ (fun t : ℝ × (R3 × ℝ) =>
-      (referenceNormalBoundaryMultiplierFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 t).inverse) p :=
-    hInv.contDiffAt_map_inverse.comp p hNormal.contDiffAt
-  have hWeak := contDiffAt_referenceWeakConormalEndpointFamily
-    g L y0 Φ B ε C ρ H a w hData hcalc hF p lam hs
-  have hTan : ContDiffAt ℝ ∞ (fun t : ℝ × (R3 × ℝ) =>
-      ∑ j : Fin 3, (referenceTangentBoundaryMultiplierFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 j t).comp (sphereTangentialDerivativeL hF hO hD j)) p := by
-    apply ContDiffAt.sum
-    intro j hj
-    exact (contDiff_referenceTangentBoundaryMultiplierFamily
-      g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 j).contDiffAt.clm_comp contDiffAt_const
-  exact hInvDiff.clm_comp (hWeak.sub hTan)
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.referenceLowerRadialEndpointFamily
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.norm_referenceLowerRadialEndpointFamily_le
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.contDiffAt_referenceLowerRadialEndpointFamily

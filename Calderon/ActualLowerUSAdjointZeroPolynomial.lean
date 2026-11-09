@@ -117,13 +117,6 @@ private lemma traceConnectionExp
   simpa only [nativeReferenceConnectionAction,nativeReferenceConnectionCoefficientMass,G,c,
     abs_of_pos (by norm_num : 0 < (1/2 : ℝ))] using ht
 
-private lemma traceProfileExp
-    (hF : SphereFischerInner) (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R) (a : Fin 3) (x : R3) :
-    HasCoreScalarExpansionBound hO hD (traceCoreAngularGenerator hO hD)
-      (nativeReferenceProfileScalar hO hD g hg L lam δ R p hδ hR a) x
-      |referenceFrameDerivative g L lam a (fun y => Real.log (referenceRadius δ R p L y)) x| := by
-  exact traceScalar hO hD hF _ _ x
 
 private lemma traceConnectionDerivativeExp
     (hF : SphereFischerInner) (g : MatrixField) (hg : IsAdmissibleMetric g)

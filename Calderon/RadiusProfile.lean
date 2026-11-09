@@ -88,11 +88,6 @@ lemma logSlope_mul_softplus (δ t : ℝ) (hδ : 0 < δ) :
   unfold logSlope softplus
   field_simp
 
-lemma logSlope_le_inv_softplus (δ t : ℝ) (hδ : 0 < δ) :
-    logSlope δ t ≤ 1 / softplus δ t := by
-  apply (le_div_iff₀ (softplus_pos δ t hδ)).2
-  rw [logSlope_mul_softplus δ t hδ]
-  exact le_of_lt (softplus_derivative_lt_one δ t)
 
 lemma le_softplus (δ t : ℝ) (hδ : 0 < δ) : t ≤ softplus δ t := by
   have h := Real.log_le_log (Real.exp_pos (t/δ))

@@ -255,50 +255,6 @@ theorem norm_actual_nativeMixedKernelDensity_le_of_annular_seed_germs
   rw [hEq]
   exact hB i y hy.1 r hr
 
-/-- Quantifier order for the uniform upper estimate: choose the single smooth
-extension and its constant from the fixed seed, cover and annulus before any
-moving-radius parameters, constructed kernel, or original density profile. -/
-theorem exists_uniform_actual_nativeMixedKernelDensity_annular_seed_bound
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (S : KnownSideSourceData) (L lam R tail a b : ℝ) (C : NativeNormalCover S L)
-    (hLam : lam ∈ Icc (0 : ℝ) C.dilationCeiling)
-    (hR : 0 < R) (hRoom : R < C.radiusCeiling)
-    (hTail : tail < a) (ha : 0 < a) (hb : b < R)
-    (Hseed : R3 × R3 → ℝ)
-    (hSeed : ContDiffOn ℝ ∞ Hseed (nativeRadialSeedRoom S L C lam R tail)) :
-    ∃ Hext : R3 × R3 → ℝ, ContDiff ℝ ∞ Hext ∧ HasCompactSupport Hext ∧
-      ∃ B : ℝ, 0 ≤ B ∧
-        (∀ (delta Rstar bound separation : ℝ) (p : ℕ)
-          (K : ConstructedMixedKernel S L lam delta Rstar bound separation p C)
-          (Psi : R3 → SphereSobolev (3/2 : ℝ))
-          (i : Fin C.count) (y : R3),
-          EqOn K.kernel Hseed (nativeRadialSeedRoom S L C lam R tail) →
-          y ∈ cylinder ∩ (C.packet i).centers →
-          referenceRadius delta Rstar p L y ∈ Icc a b →
-          (∀ u : SmoothData,
-            (∀ z ∈ (ballOpens : Set R3), coordinateFluxDivergence
-              (metricDivergenceFlux (fun x => S.g1 (lam • x)) u.1)
-                (packetEndpoint S L (C.packet i) lam y
-                  (referenceRadius delta Rstar p L y) z) = 0) →
-            nativeMixedKernelDensityFunctional hO hD τ0 S L (C.packet i)
-              lam delta Rstar p Psi u y =
-              nativeMixedKernelWronskianFlux S L (C.packet i) lam K.kernel u.1 y
-                (referenceRadius delta Rstar p L y) y) →
-          ‖Psi y‖ ≤ B) := by
-  obtain ⟨Hext,hHext,hCompact,hGerm⟩ :=
-    exists_smooth_annular_seed_extension S L lam R tail a b C
-      hLam hR hRoom hTail ha hb Hseed hSeed
-  obtain ⟨B,hBnonneg,hB⟩ :=
-    exists_uniform_nativeMixedKernelHighDensity_annular_bound
-      hcalc hreg hF hO hD τ0 S L lam a b C Hext hHext
-  refine ⟨Hext,hHext,hCompact,B,hBnonneg,?_⟩
-  intro delta Rstar bound separation p K Psi i y hKSeed hy hr hRep
-  exact norm_actual_nativeMixedKernelDensity_le_of_annular_seed_germs
-    hcalc hreg hF hO hD τ0 S L lam R tail a b C hLam hR hRoom
-    hTail ha hb Hseed Hext hHext hGerm B hB delta Rstar bound separation
-    p K hKSeed Psi i y hy hr hRep
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end

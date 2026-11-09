@@ -3,8 +3,6 @@ import Calderon.ActualReferenceRadialRotationCommutatorJointJets
 import Calderon.SignedTaylorFixedLinearTransport
 import Calderon.SignedTaylorOperatorIntertwining
 import Calderon.SequenceLpNaturalStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
 
 /-! Literal paired signed remainders; genuine normalized rotation graph on the existing
 smooth domain. -/
@@ -100,11 +98,7 @@ lemma referenceSharpRadialTraceSecondRemainder_lower_compatibility
   have hLaw := secondTaylorRemainder_operator_intertwining
     (X := SphereSobolev (3/2 : ℝ)) (Y := SphereSobolev (1/2 : ℝ))
     (Z := SphereSobolev (-(1/2 : ℝ)))
-  simp (config := { instances := true }) only [real_nontriviallyNormedField_normedField_eq,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,sequenceLp_normedSpace_module_eq_natural,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hLaw
+  simp (config := { instances := true }) only [sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural] at hLaw
   run_tac do
     let out ← IO.getStdout
     out.putStrLn "actual rotation abstract certificate-1-ready"
@@ -177,11 +171,7 @@ lemma referenceLowerRadialRotationSecondRemainder_upper_compatibility
   have hLaw := secondTaylorRemainder_operator_intertwining
     (X := SphereSobolev (3/2 : ℝ)) (Y := SphereSobolev (1/2 : ℝ))
     (Z := SphereSobolev (-(1/2 : ℝ)))
-  simp (config := { instances := true }) only [real_nontriviallyNormedField_normedField_eq,
-    sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural,sequenceLp_normedSpace_module_eq_natural,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hLaw
+  simp (config := { instances := true }) only [sequenceLp_normedAddCommGroup_addCommMonoid_eq_natural, sequenceLp_normedSpace_module_eq_natural] at hLaw
   run_tac do
     let out ← IO.getStdout
     out.putStrLn "actual rotation abstract certificate-2-ready"

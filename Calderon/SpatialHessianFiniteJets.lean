@@ -86,16 +86,5 @@ theorem norm_iteratedFDeriv_coordinateHessian_le_of_isOpen
       ‖iteratedFDeriv ℝ (n + 2) f x‖ := by
   exact norm_iteratedFDeriv_coordinateHessian_le f x (hf.contDiffAt (hU.mem_nhds hx)) n
 
-/-- A scalar derivative bound of order `n + 2` controls the genuine nth spatial
-matrix-Hessian derivative on the same open domain. -/
-theorem norm_iteratedFDeriv_coordinateHessian_le_of_bound
-    (f : R3 → ℝ) (U : Set R3) (hU : IsOpen U)
-    (hf : ContDiffOn ℝ ∞ f U) (x : R3) (hx : x ∈ U) (n : ℕ) (C : ℝ)
-    (hC : ‖iteratedFDeriv ℝ (n + 2) f x‖ ≤ C) :
-    ‖iteratedFDeriv ℝ n
-      (fun y : R3 => (fun i j : Fin 3 =>
-        fderiv ℝ (fderiv ℝ f) y (EuclideanSpace.single i 1)
-          (EuclideanSpace.single j 1) : Mat)) x‖ ≤ C := by
-  exact (norm_iteratedFDeriv_coordinateHessian_le_of_isOpen f U hU hf x hx n).trans hC
 
 end OAI.AnisotropicCalderon.ExteriorSource.MetricCompatibleSourceJetAlgebra

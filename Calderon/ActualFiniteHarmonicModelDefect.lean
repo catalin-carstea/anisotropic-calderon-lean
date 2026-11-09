@@ -1,8 +1,7 @@
 import Calderon.ActualFiniteHarmonicAmbient
 import Calderon.ActualNormalizedSecondModelDefectCoefficients
-import Calderon.ActualReferenceConnectionAngular
+import Calderon.ActualReferenceFullAdjunction
 import Calderon.ActualReferenceDecomposition
-import Calderon.ActualReferenceAdjointDecomposition
 import Calderon.ActualReferenceParallelRaising
 
 set_option autoImplicit false
@@ -12,7 +11,7 @@ open scoped InnerProductSpace ContDiff Topology
 namespace OAI.AnisotropicCalderon.ActualFiniteHarmonicModel
 open SphereHarmonic ActualFiniteHarmonicCore ActualFiniteHarmonicAmbient
   SpectralWeightedGraph SmoothSphereFields AmbientAngularShift AmbientReferenceRaising
-  ActualReferenceDecomposition ActualReferenceConnectionAngular ActualPhysicalMixedProfile
+  ActualReferenceDecomposition ActualPhysicalMixedProfile
   ActualNormalizedSecondModelErrorAssembly ActualNormalizedSecondModelCoefficients
   ActualNormalizedSecondModelDefectCoefficients ReferenceDensityBounds PrincipalCommutator
   NormalizedPrincipalMetric ConformalDepth

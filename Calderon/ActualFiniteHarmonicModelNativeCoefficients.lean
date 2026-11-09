@@ -49,17 +49,6 @@ lemma nativeUdag_eq_coreModelErrorAdjointAction (hF : SphereFischerInner) (g1 g2
   change nativeUdagField hO hD hF g1 g2 hg1 L lam δ R p F = _
   exact nativeUdagField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F
 
-lemma nativeV_eq_coreModelDefectFirst (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R) (j : Fin 3) :
-    nativeV hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR =
-      coreModelDefectFirstCoefficientAction hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR *
-        coreWeightOperator hO hD (besselWeight 1) := by
-  apply LinearMap.ext
-  intro F
-  apply Subtype.ext
-  change nativeVField hO hD hF g1 g2 hg1 L lam δ R p j F = _
-  exact nativeVField_eq_coreAction hO hD hF g1 g2 hg1 L lam δ R p j hg2 hδ hR F
 
 lemma nativeW_eq_coreModelDefectZero (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
     (L lam δ R : ℝ) (p : ℕ)

@@ -93,15 +93,5 @@ lemma nativeW_pure_basis_inner_adjoint
   simpa only [real_inner_comm] using ht.symm
 
 
-lemma nativeW_angular_connection_weight_inner_skew
-    (g : MatrixField) (L lam : ℝ) (y X : R3)
-    (F G : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    ⟪normalizedReferenceAngularConnection hO hD g L lam y X (coreWeightOperator hO hD (besselWeight 1) F x),G x⟫_ℝ =
-      -⟪F x,normalizedReferenceAngularConnection hO hD g L lam y X (coreWeightOperator hO hD (besselWeight 1) G x)⟫_ℝ := by
-  exact ActualNormalizedSecondDriftNativeAdjunction.normalizedReferenceAngularConnection_bessel_inner_skew hO hD g L lam y X
-    (F x) (coreWeightOperator hO hD (besselWeight 1) F x)
-    (G x) (coreWeightOperator hO hD (besselWeight 1) G x)
-    (coreWeightOperator_graph hO hD (besselWeight 1) F x)
-    (coreWeightOperator_graph hO hD (besselWeight 1) G x)
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

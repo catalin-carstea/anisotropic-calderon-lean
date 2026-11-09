@@ -1,4 +1,4 @@
-import Calderon.ActualNormalizedGeodesicEllipticity
+import Calderon.CommonRadiusEllipticity
 
 set_option autoImplicit false
 noncomputable section
@@ -46,10 +46,6 @@ def normalizedEndpointMetricMatrix (Θ : R3 × R3 → R3) (M : R3 → R3 →L[�
     (p : (R3 × ℝ) × R3) : Matrix (Fin 3) (Fin 3) ℝ :=
   operatorMatrixMap (normalizedEndpointMetric Θ M p)
 
-theorem contDiff_normalizedEndpointMetricMatrix (Θ : R3 × R3 → R3)
-    (M : R3 → R3 →L[ℝ] R3) (hΘ : ContDiff ℝ ∞ Θ) (hM : ContDiff ℝ ∞ M) :
-    ContDiff ℝ ∞ (normalizedEndpointMetricMatrix Θ M) :=
-  operatorMatrixMap.contDiff.comp (contDiff_normalizedEndpointMetric Θ M hΘ hM)
 
 theorem normalizedEndpointMetric_symmetric (Θ : R3 × R3 → R3)
     (M : R3 → R3 →L[ℝ] R3)
@@ -60,25 +56,6 @@ theorem normalizedEndpointMetric_symmetric (Θ : R3 × R3 → R3)
   rw [normalizedEndpointMetric_inner,normalizedEndpointMetric_inner]
   exact hsym _ _ _
 
-theorem normalizedEndpointMetricMatrix_isHermitian (Θ : R3 × R3 → R3)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (p : (R3 × ℝ) × R3) :
-    (normalizedEndpointMetricMatrix Θ (metricOperatorField g) p).IsHermitian :=
-  operatorMatrixMap_isHermitian _
-    (normalizedEndpointMetric_symmetric Θ _ (metricOperatorField_symmetric g hg) p)
 
-theorem normalizedEndpointMetricMatrix_posDef (Θ : R3 × R3 → R3)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (p : (R3 × ℝ) × R3)
-    (hJ : Function.Injective (normalizedEndpointDerivative Θ p)) :
-    (normalizedEndpointMetricMatrix Θ (metricOperatorField g) p).PosDef :=
-  operatorMatrixMap_posDef _
-    (normalizedEndpointMetric_symmetric Θ _ (metricOperatorField_symmetric g hg) p)
-    (normalizedEndpointMetric_pos Θ _ p (metricOperatorField_pos g hg) hJ)
 
-theorem normalizedEndpointMetricMatrix_zero (Θ : R3 × R3 → R3) (g : MatrixField)
-    (y z : R3) (hzero : Θ (y,0) = y)
-    (hD : HasFDerivAt Θ
-      (ContinuousLinearMap.fst ℝ R3 R3 + ContinuousLinearMap.snd ℝ R3 R3) (y,0)) :
-    normalizedEndpointMetricMatrix Θ (metricOperatorField g) ((y,0),z) = g y := by
-  rw [normalizedEndpointMetricMatrix,normalizedEndpointMetric_zero Θ _ y z hzero hD,
-    operatorMatrixMap_metricOperatorField]
 end OAI.AnisotropicCalderon.MetricOperator

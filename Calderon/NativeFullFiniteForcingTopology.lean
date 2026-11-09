@@ -1,8 +1,5 @@
 import Calderon.FiniteForcingEnergy
 import Calderon.CoordinateFluxEnergy
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
-import Calderon.ClmInheritedStructureData
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
@@ -29,16 +26,6 @@ lemma contDiff_nativeFullFiniteForcingEnergy
         ((Mc i p).comp (unitBallCoordinateGradientL i))) := by
   have hg := contDiff_finiteForcingEnergy (X := P) (U := BallH1) (V := BallH1)
     (H := Lp ℝ 2 ((volume : Measure R3).restrict ballOpens)) (ι := Fin 3)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   have h := hg (ContinuousLinearMap.id ℝ BallH1) unitBallCoordinateGradientL
     (TauCeti.W1p.valueL (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2)) M Mc hM hMc
   simpa only [ContinuousLinearMap.comp_id] using h

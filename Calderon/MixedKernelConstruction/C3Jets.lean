@@ -295,12 +295,6 @@ def harmonicJetCLM (D : Set R3) (hD : IsOpen D) (A : R3 → Matrix (Fin 3) (Fin 
         isCompact_singleton (singleton_subset_iff.mpr hx) n
       exact ⟨C, fun u => hC u x rfl⟩)
 
-theorem harmonicJetCLM_apply (D : Set R3) (hD : IsOpen D)
-    (A : R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (hA : ContDiffOn ℝ ∞ A D) (hpos : ∀ x ∈ D, (A x).PosDef)
-    (n : ℕ) (x : R3) (hx : x ∈ D) (u : harmonicSub D hD A hA) :
-    harmonicJetCLM D hD A hA hpos n x hx u =
-      iteratedFDeriv ℝ n (harmonicRep D hD A hA hpos u) x := rfl
 
 /-- C3-D2 (pointwise): the native multivariate Taylor remainder of the SAME representative
 along a segment inside a compact `K ⊆ D`; the constant `L` is chosen before `u`. -/

@@ -38,21 +38,5 @@ theorem contDiff_referenceRadius_mul_referenceNormalizedPrincipalMatrix_entry
     δ R p L hδ hR).mul
       (contDiff_referenceNormalizedPrincipalMatrix_entry_slice g1 g2 hg1 hg2 L lam i j)
 
-theorem contDiff_physicalMixedDensityCorrection_second_actual
-    (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L lam : ℝ) (i j a : Fin 3) :
-    ContDiff ℝ ∞ (directionalFDeriv (coordinateDirection i)
-      (directionalFDeriv (coordinateDirection j)
-        (physicalMixedDensityCorrection g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a))) := by
-  have hd : ContDiff ℝ ∞
-      (physicalMixedDensityCorrection g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a) :=
-    contDiff_physicalMixedDensityCorrection_actual g1 g2 hg1 hg2 L lam a
-  have hdj : ContDiff ℝ ∞ (directionalFDeriv (coordinateDirection j)
-      (physicalMixedDensityCorrection g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a)) :=
-    contDiff_directionalFDeriv (E := ℝ) (coordinateDirection j)
-      (physicalMixedDensityCorrection g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a) hd
-  exact contDiff_directionalFDeriv (E := ℝ) (coordinateDirection i)
-    (directionalFDeriv (coordinateDirection j)
-      (physicalMixedDensityCorrection g1 L lam (referenceNormalizedPrincipalDifference g1 g2 L lam) a)) hdj
 
 end OAI.AnisotropicCalderon.ActualMixedDensityScalarZeroForm

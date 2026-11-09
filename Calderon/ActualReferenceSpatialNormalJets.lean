@@ -160,19 +160,5 @@ theorem referenceNativePrincipalCoefficient_spatial_zero_jet
     g L y0 Φ B ε C ρ H a w hData q hq y hy r hr 0 (by simp)]
   exact hPrincipal.1
 
-theorem referenceNormalPrincipalCoefficients_spatial_fderiv_zero
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) :
-    fderiv ℝ (fun z : R3 => matrixPrincipalCoefficient H ((q,(y,r)),z)) 0 = 0 ∧
-    fderiv ℝ (fun z : R3 => a ((q,(y,r)),z)) 0 = 0 := by
-  exact ⟨(referenceNormalPrincipalCoefficient_spatial_zero_jet
-      g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr).2.fderiv,
-    (referenceNativePrincipalCoefficient_spatial_zero_jet
-      g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr).2.fderiv⟩
 
 end OAI.AnisotropicCalderon.ConnectionError

@@ -92,46 +92,5 @@ theorem exists_fixed_referenceRadius_spatial_derivative_small_on_cylinder
     exact h.trans_eq hOne
   exact hActual.trans hSmall
 
-theorem exists_uniform_knownSide_firstJet_bound_any_eligible_native_density_small_radius
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (S : KnownSideSourceData) (L : ℝ) (hL : 0 < L)
-    (cover : NativeNormalCover S L) :
-    ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ p : ℕ, 2 ≤ p →
-      ∃ R0 : ℝ, 0 < R0 ∧ ∀ (lam delta Rstar bound separation : ℝ)
-    (K : ConstructedMixedKernel S L lam delta Rstar bound separation p cover)
-    (hdelta : 0 < delta) (hdelta1 : delta ≤ 1)
-    (hRstar : 0 < Rstar) (hRstar0 : Rstar ≤ R0)
-    (hlam : 0 < lam) (hlamRoom : lam ≤ cover.dilationCeiling)
-    (hRadius : ∀ y ∈ cylinder, referenceRadius delta Rstar p L y < cover.radiusCeiling)
-    (Psi : R3 → SphereSobolev (3/2 : ℝ))
-    (hPsiSmooth : ContDiff ℝ ∞ Psi) (hPsiCompact : HasCompactSupport Psi)
-    (hFlux : ∀ i : Fin cover.count, ∀ y ∈ cylinder ∩ (cover.packet i).centers,
-      ∀ u : SmoothData,
-      (∀ z ∈ (ballOpens : Set R3), coordinateFluxDivergence
-        (metricDivergenceFlux (fun x => S.g1 (lam • x)) u.1)
-        (packetEndpoint S L (cover.packet i) lam y
-          (referenceRadius delta Rstar p L y) z) = 0) →
-      nativeMixedKernelDensityFunctional hO hD τ0 S L (cover.packet i)
-        lam delta Rstar p Psi u y =
-      nativeMixedKernelWronskianFlux S L (cover.packet i) lam K.kernel u.1
-        y (referenceRadius delta Rstar p L y) y),
-      ∀ (i : Fin cover.count) (U : Set R3), IsOpen U →
-      U ⊆ interior cylinder ∩ (cover.packet i).centers →
-      (∀ z ∈ U, lam • z ∈ S.W) → ∀ y ∈ U,
-      ‖Psi y‖ ≤ C0 ∧ ‖fderiv ℝ Psi y‖ ≤ C0 := by
-  obtain ⟨C0,hC0,hFirst⟩ := exists_uniform_knownSide_firstJet_bound_any_eligible_native_density
-    hcalc hreg hF hO hD τ0 S L cover
-  refine ⟨C0,hC0,?_⟩
-  intro p hp
-  obtain ⟨R0,hR0,hDR⟩ := exists_fixed_referenceRadius_spatial_derivative_small_on_cylinder
-    S.g1 S.g1_admissible L hL p hp
-  refine ⟨R0,hR0,?_⟩
-  intro lam delta Rstar bound separation K hdelta hdelta1 hRstar hRstar0 hlam hlamRoom hRadius
-    Psi hPsiSmooth hPsiCompact hFlux i U hU hRoom hKnown y hy
-  have h := hFirst lam delta Rstar bound separation p K hdelta hRstar hlam hlamRoom hRadius
-    Psi hPsiSmooth hPsiCompact hFlux i U hU hRoom hKnown y hy
-  exact ⟨h.1,h.2 (hDR Rstar hRstar hRstar0 delta hdelta hdelta1 y
-    (interior_subset (hRoom hy).1))⟩
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

@@ -57,13 +57,6 @@ def referenceFramedNormalMatrixForCoefficients (g : MatrixField) (L : ℝ)
     (p : (ℝ × (R3 × ℝ)) × R3) : Matrix (Fin 3) (Fin 3) ℝ :=
   operatorMatrixMap (referenceFramedNormalOperatorForCoefficients g L Φ p)
 
-theorem referenceFramedNormalMatrixForCoefficients_eq (g : MatrixField) (L : ℝ)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (q : ℝ) (y z : R3) (r : ℝ) :
-    referenceFramedNormalMatrixForCoefficients g L Φ ((q,(y,r)),z) =
-      framedNormalizedEndpointMetricMatrix (fun a => (Φ q a 1).1)
-        (metricOperatorField (conformalReferenceMatrix g L q))
-        (fun a => frameOperator (metricGramFrame
-          (metricOperatorField (conformalReferenceMatrix g L q) a))) ((y,r),z) := rfl
 
 theorem referenceFramedNormalOperatorForCoefficients_symmetric (g : MatrixField)
     (hg : IsAdmissibleMetric g) (L : ℝ)

@@ -104,25 +104,6 @@ theorem horizontalVectorField_metricFiberEnergy_zero
   have h := hcomp z.1 X z.2 z.2
   linarith
 
-theorem reference_horizontalVectorField_commutator (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (X Y : R3) (u : R3 × R3 → E)
-    (hu : ContDiff ℝ ∞ u) (z : R3 × R3) :
-    vectorFieldDeriv (horizontalVectorField (fun x => referenceConnectionFamily g L (lam,x)) X)
-      (vectorFieldDeriv (horizontalVectorField (fun x => referenceConnectionFamily g L (lam,x)) Y) u) z -
-    vectorFieldDeriv (horizontalVectorField (fun x => referenceConnectionFamily g L (lam,x)) Y)
-      (vectorFieldDeriv (horizontalVectorField (fun x => referenceConnectionFamily g L (lam,x)) X) u) z =
-      fderiv ℝ u z (0,-referenceCurvatureAction g L lam z.1 X Y z.2) := by
-  have hpair : ContDiff ℝ ∞ (fun x : R3 => (lam,x)) := contDiff_const.prodMk contDiff_id
-  exact horizontalVectorField_commutator _ ((contDiff_referenceConnectionFamily g hg L).comp hpair)
-    X Y u hu z
 
-theorem reference_horizontalVectorField_metricFiberEnergy_zero (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (X : R3) (z : R3 × R3) :
-    vectorFieldDeriv (horizontalVectorField (fun x => referenceConnectionFamily g L (lam,x)) X)
-      (metricFiberEnergy (metricOperatorField (referenceMetric (dilatedMetric g lam) L))) z = 0 := by
-  have hpair : ContDiff ℝ ∞ (fun x : R3 => (lam,x)) := contDiff_const.prodMk contDiff_id
-  exact horizontalVectorField_metricFiberEnergy_zero _ _
-    ((contDiff_referenceMetricOperator_joint g hg L).comp hpair)
-    (fun x U V W => referenceConnectionFamily_metric_compatible g hg L lam x U V W) X z
 
 end OAI.AnisotropicCalderon.HorizontalCurvature

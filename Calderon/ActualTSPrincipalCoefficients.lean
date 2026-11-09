@@ -1,5 +1,6 @@
 import Calderon.ActualTSPrincipalGreen
-import Calderon.ActualMixedAngularFullOutputForm
+import Calderon.ActualLeadingFullOutputReferenceForm
+import Calderon.ActualMixedAngularWeightedSecondCaps
 import Calderon.ActualHigherSScalarCommutatorNativeForm
 import Calderon.ActualHigherSIntegratedPairing
 
@@ -145,7 +146,6 @@ theorem angularGainHigh_paired (hreg : FixedDirichletRegularity)
   exact mixed_high_pairing_of_graphs hF hO hD hcalc τ0 g L y0 Φ B ε C ρ H a w hData hg
     hreg δ0 W i j t ht0 hSeg (CH hreg data.G δ0 W i j t) (HH hreg δ0 W i j t)
     (data.graphs i j t ht).1 (data.graphs i j t ht).2.1 u v
-
 
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualTSPrincipalCoefficients

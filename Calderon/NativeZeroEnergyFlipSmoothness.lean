@@ -22,16 +22,6 @@ lemma contDiff_nativeZeroEnergyFlipFamily {P : Type*}
     (A : P → BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero) (hA : ContDiff ℝ ∞ A) :
     ContDiff ℝ ∞ (fun p => (A p).flip) := by
   have hg := contDiff_bilinearFlipFamily (P := P) (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg A hA
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

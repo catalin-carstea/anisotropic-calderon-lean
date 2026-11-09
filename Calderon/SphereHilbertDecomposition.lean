@@ -53,10 +53,6 @@ theorem hasSum_sphereHarmonicDecomposition (hO : OrthogonalSphereHarmonics)
     (isHilbertSum_harmonicSphereSubspaces hO hD).hasSum_linearIsometryEquiv_symm
       (sphereHarmonicDecomposition hO hD u)
 
-theorem tsum_sphereHarmonicDecomposition (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (u : SphereL2) :
-    (∑' k : ℕ, ((sphereHarmonicDecomposition hO hD u) k : SphereL2)) = u :=
-  (hasSum_sphereHarmonicDecomposition hO hD u).tsum_eq
 
 theorem norm_sq_sphereHarmonicDecomposition (hO : OrthogonalSphereHarmonics)
     (hD : DenseSphereHarmonics) (u : SphereL2) :
@@ -88,14 +84,5 @@ theorem sphereHarmonicDecomposition_zero_mem_constants (hO : OrthogonalSphereHar
   rw [← harmonicSphereSubspace_zero_eq]
   exact ((sphereHarmonicDecomposition hO hD u) 0).property
 
-theorem sphereHarmonicDecomposition_polynomial_norm_sq (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (k : ℕ)
-    (p : MvPolynomial (Fin 3) ℝ) (hp : p ∈ harmonicHomogeneous k) :
-    ‖(sphereHarmonicDecomposition hO hD (polynomialSphereL2 p)) k‖ ^ 2 =
-      normalizedFischerSquare k p := by
-  have h := sphereHarmonicDecomposition_subtype hO hD k
-    ⟨polynomialSphereL2 p, polynomialSphereL2_mem k p hp⟩
-  rw [h]
-  simpa using polynomialSphereL2_norm_sq hF k p hp
 
 end OAI.AnisotropicCalderon.SphereHilbertDecomposition

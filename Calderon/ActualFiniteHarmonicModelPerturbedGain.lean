@@ -65,33 +65,5 @@ lemma nativePerturbedGain_density_pair_eq
   simp only [LinearMap.add_apply,map_add]
   ring
 
-theorem exists_nativePerturbedGain_uniform_error_lower_bound
-    (hF : SphereFischerInner) (g1 g2 : MatrixField)
-    (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ δ : ℝ, ∀ hδ : 0 < δ, δ ≤ 1 → ∀ R : ℝ, ∀ hR : 0 < R,
-      ∀ p : ℕ, 1 ≤ p → ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 →
-      (∀ x ∈ K, 1 ≤ actualReferenceBeta g1 L lam δ R p x) →
-      (∀ x ∈ K, coordinateH8 (referenceNormalizedPrincipalDifference g1 g2 L lam) x ≤
-        eps * referenceRadius δ R p L x) →
-      (∀ x ∈ K, referenceRadius δ R p L x * (actualReferenceBeta g1 L lam δ R p x)^2 ≤ eps) →
-      ∀ F : smoothCompactFiniteSphereCore hO hD, tsupport (F : R3 → SphereL2) ⊆ K →
-      4*((∫ x : R3, referenceDensityFamily g1 L (lam,x)*‖nativeT hO hD hF g1 hg1 L lam δ R p hδ hR F x‖^2)-
-        (∫ x : R3, referenceDensityFamily g1 L (lam,x)*
-          ‖nativeTdag hO hD hF g1 hg1 L lam δ R p hδ hR F x+nativeZ hO hD hF g1 hg1 L lam δ R p hδ hR F x‖^2))-
-        C*eps*(∫ x : R3, referenceDensityFamily g1 L (lam,x)*
-          finiteCoreReferenceProfileEnergy hO hD g1 hg1 L lam (actualReferenceBeta g1 L lam δ R p x) F x) ≤
-        ∫ x : R3, referenceDensityFamily g1 L (lam,x)*
-          ⟪nativePerturbedGain hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x,F x⟫_ℝ := by
-  obtain ⟨C,hC,herror⟩ := exists_nativeFullErrorExpression_uniform_horizontal_energy_bound hO hD hF g1 g2 hg1 hg2 L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp eps heps heps1 hb hH8 hsmall F hsupp
-  have hE := herror lam hlam δ hδ hδ1 R hR p hp eps heps heps1 hb hH8 hsmall F hsupp
-  have hG := nativeReference_energy_difference_le_gain_pair hO hD hF g1 hg1 L lam δ R p hδ hR F
-  rw [nativePerturbedGain_density_pair_eq hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F]
-  have hn := neg_abs_le (∫ x : R3, referenceDensityFamily g1 L (lam,x)*
-    ⟪nativeFullErrorExpression hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x,F x⟫_ℝ)
-  linarith
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

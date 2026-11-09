@@ -259,11 +259,5 @@ lemma nativeH_commute_principal (hF : SphereFischerInner) (g1 g2 : MatrixField) 
       (nativePrincipalCoefficient hO hD g1 g2 hg1 L lam δ R p hg2 hδ hR i j) := by
   exact nativeH_scalarCentral hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR l _ _
 
-lemma nativeH0_commute_principal (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (L lam δ R : ℝ) (p : ℕ)
-    (hg2 : IsAdmissibleMetric g2) (hδ : 0 < δ) (hR : 0 < R) (i j : Fin 3) :
-    Commute (nativeH0 hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR)
-      (nativePrincipalCoefficient hO hD g1 g2 hg1 L lam δ R p hg2 hδ hR i j) := by
-  exact nativeH0_scalarCentral hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR _ _
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

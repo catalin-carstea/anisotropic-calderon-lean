@@ -41,14 +41,6 @@ theorem sphereSobolevInclusionL_constantOneFirstRaisingThreeHalf
     eq_of_heq (single_index_heq _ _ (by norm_num) 1 v1)
   exact hI.trans (hA.trans hIndex).symm
 
-theorem sphereSobolevShiftedDegreeL_constantOneFirstRaisingThreeHalf
-    (hF : SphereFischerInner) (j : Fin 3) :
-    sphereSobolevShiftedDegreeL (3/2:ℝ) (constantOneFirstRaisingThreeHalf hF j) =
-      sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num) (constantOneFirstRaisingThreeHalf hF j) := by
-  unfold constantOneFirstRaisingThreeHalf
-  rw [sphereSobolevShiftedDegreeL_single,sphereSobolevInclusionL_single]
-  simp only [Nat.cast_one,one_smul]
-  exact eq_of_heq (single_index_heq _ _ (by norm_num) 1 _)
 
 theorem sphereSobolevAngularCoordinateTransposeL_constantOneFirstRaisingThreeHalf
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)

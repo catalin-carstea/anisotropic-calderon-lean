@@ -3,7 +3,7 @@ import Calderon.ActualGeneratorEPairedGainedEndpoints
 import Calderon.ActualCanonicalGeneratorAngularGainedRows
 import Calderon.ActualCanonicalAngularGainedBracket
 import Calderon.ActualLoweringEPairedEndpoints
-import Calderon.ActualFixedGeneratorPairedGains
+import Calderon.ActualFixedGeneratorHighGraphs
 import Calderon.ActualAllAngularAtomPairedLow
 import Calderon.ActualAllAngularAtomNativeBudgets
 

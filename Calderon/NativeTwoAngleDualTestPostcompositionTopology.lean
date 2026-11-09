@@ -19,16 +19,6 @@ lemma contDiff_nativeTwoAngle_dual_test_postcomposition
   have hGeneric := contDiff_fixed_postcomposition
     (P := ℝ × (ℝ × (ℝ × (R3 × ℝ)))) (U := BallH1)
     (V := StrongDual ℝ BallH1) (W := StrongDual ℝ BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hGeneric
   exact hGeneric Q E hE
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

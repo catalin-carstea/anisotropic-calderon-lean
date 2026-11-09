@@ -1,4 +1,5 @@
-import Calderon.ReferenceDepthConcavity
+import Calderon.MetricGeodesicEnergy
+import Calderon.ReferenceConformalDepth
 import Calderon.ProfileUniform
 
 set_option maxSynthPendingDepth 10
@@ -117,40 +118,5 @@ lemma exists_referenceDepth_metricNorm_bounds_on_compact
   have h := (le_abs_self _).trans (hmax x hx)
   exact h.trans (by linarith [le_max_left A 0])
 
-theorem exists_referenceProfile_metric_bounds_on_compact
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L c0 c1 : ℝ, 0 < L ∧ 0 < c0 ∧ 0 < c1 ∧
-      ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ c : ℝ, ∀ p : ℕ, ∀ x ∈ K,
-        c0 * (p : ℝ) ≤ metricDifferentialNorm (referenceMetric g L)
-          (logProfile δ c p (referenceDepth L)) x ∧
-        ∀ X : R3, coordinateHessian (logProfile δ c p (referenceDepth L))
-          (fun V W => coordinateConnectionField (inverseMetricOperator (referenceMetric g L))
-            (metricOperatorField (referenceMetric g L)) x V W) x X X ≤
-          -c1 * metricDifferentialNorm (referenceMetric g L)
-            (logProfile δ c p (referenceDepth L)) x *
-              ⟪metricOperatorField (referenceMetric g L) x X, X⟫_ℝ := by
-  obtain ⟨L, hL, hdepth⟩ := exists_referenceDepth_strict_hessian_bound_on_compact g hg K hK
-  obtain ⟨m, C, T, hm, hC, hbounds⟩ :=
-    exists_referenceDepth_metricNorm_bounds_on_compact g hg L hL K hK
-  let a : ℝ := 1 / (1 + Real.log (1 + Real.exp T))
-  have ha : 0 < a := by
-    dsimp [a]
-    apply one_div_pos.mpr
-    have hl : 0 < Real.log (1 + Real.exp T) := Real.log_pos (by linarith [Real.exp_pos T])
-    linarith
-  refine ⟨L, a * m, 1 / C, hL, mul_pos ha hm, one_div_pos.mpr hC, ?_⟩
-  intro δ hδ hδ1 c p x hx
-  obtain ⟨hmin, hmax, ht⟩ := hbounds x hx
-  constructor
-  · rw [metricDifferentialNorm_logProfile _ δ c p _ x hδ
-      ((contDiff_referenceDepth L).differentiable (by simp) x)]
-    have hs : a ≤ logSlope δ (referenceDepth L x) := logSlope_uniform_lower_bound δ _ T hδ hδ1 ht
-    have h1 := mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg p)
-    have h2 := mul_le_mul h1 hmin hm.le
-      (mul_nonneg (Nat.cast_nonneg p) (logSlope_pos δ _ hδ).le)
-    convert h2 using 1 <;> ring
-  · intro X
-    exact coordinateHessian_logProfile_metric_le _ (referenceMetric_posDef g hg L) δ c C p _
-      (contDiff_referenceDepth L) x X hδ hC hmax (hdepth x hx X)
 
 end OAI.AnisotropicCalderon.ConformalDepth

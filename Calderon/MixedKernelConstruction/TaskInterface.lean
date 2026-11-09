@@ -5,7 +5,8 @@ import Calderon.JointConformalReferenceFramedDriftData
 import Calderon.ActualNormalizedSecondMetricDrift
 import Calderon.ActualHigherRadiusProfile
 import Calderon.ActualNormalizedPrincipalH8InitialSmallness
-import Calderon.CrossSummability
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Analysis.PSeries
 
 /-!
 These definitions describe the mixed-kernel construction. No extension, series

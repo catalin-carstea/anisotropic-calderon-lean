@@ -9,7 +9,7 @@ open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity SpectralWe
   AngularShiftGraph BoundedAngularShift BoundedSpectralMultiplier SmoothSphereFields SmoothAngularApplication
   SmoothAmbientAngularCasimir AmbientAngularShift SmoothMetricFrame MovingFrameConnection
   AmbientReferenceRaising AmbientReferenceCovariantCore ActualReferenceParallelRaising
-  ActualReferenceScaledRaisingTransport ActualReferenceModelTrace ActualReferenceDecomposition
+   ActualReferenceModelTrace ActualReferenceDecomposition
   ActualReferenceOrdinaryPrincipal ActualPhysicalPureAngular ActualPhysicalPureReferenceCancellation
   ActualPhysicalMixedReferenceCancellation ActualPhysicalMixedNative ActualPhysicalMixedFirst
   ActualPhysicalMixedProfile ActualPhysicalMixedConnection ActualHorizontalNormBridge
@@ -221,28 +221,7 @@ theorem referenceWeightedZeroBaseTrace_eq_normalizedCoefficient
   simp_rw [referenceCovectorZeroBaseNormalizedCoefficient_apply_two hO hD g hg L lam δ R p _ _ G hG x]
   rfl
 
-lemma norm_referenceWeightedFirstBaseTrace_le
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ‖referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG x‖ ≤
-      ∑ j : Fin 3, ‖referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j x‖ *
-        ‖directionalFDeriv (coordinateDirection j) (ambientBesselField hO hD 1 (by norm_num) G hG) x‖ := by
-  rw [referenceWeightedFirstBaseTrace_eq_normalizedCoefficient hO hD g hg L lam δ R p h G hG x]
-  exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ =>
-    (referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j x).le_opNorm _)
 
-lemma norm_referenceWeightedZeroBaseTrace_le
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ‖referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG x‖ ≤
-      ‖referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h x‖ *
-        ‖ambientBesselField hO hD 2 (by norm_num) G hG x‖ := by
-  rw [referenceWeightedZeroBaseTrace_eq_normalizedCoefficient hO hD g hg L lam δ R p h G hG x]
-  exact (referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h x).le_opNorm _
 
 lemma ambientSphereL2_directionalFDeriv_eq_zero_outside
     (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
@@ -339,18 +318,6 @@ lemma hasCompactSupport_referenceWeightedFirstBaseTrace
   exact HasCompactSupport.intro hK
     (fun x hx => referenceWeightedFirstBaseTrace_eq_zero_outside hO hD g hg L lam δ R p h G hG K hK hz x hx)
 
-lemma memLp_referenceWeightedFirstBaseTrace
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    MemLp (referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG) 2 (referenceBaseMeasure g L lam) := by
-  exact memLp_referenceBase g hg L lam _
-    (contDiff_referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p hδ hR h hh G hG).continuous
-    (hasCompactSupport_referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG K hK hz)
 
 lemma referenceWeightedZeroBaseTrace_eq_zero_outside
     (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -373,17 +340,5 @@ lemma hasCompactSupport_referenceWeightedZeroBaseTrace
   exact HasCompactSupport.intro hK
     (fun x hx => referenceWeightedZeroBaseTrace_eq_zero_outside hO hD g hg L lam δ R p h G hG K hK hz x hx)
 
-lemma memLp_referenceWeightedZeroBaseTrace
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    MemLp (referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG) 2 (referenceBaseMeasure g L lam) := by
-  exact memLp_referenceBase g hg L lam _
-    (contDiff_referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p hδ hR h hh G hG).continuous
-    (hasCompactSupport_referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG K hK hz)
 
 end OAI.AnisotropicCalderon.ActualReferenceDDNormalizedCoefficient

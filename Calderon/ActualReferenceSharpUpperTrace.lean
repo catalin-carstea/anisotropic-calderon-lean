@@ -26,14 +26,6 @@ def referenceSharpRadialTraceFamily
     ((referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 p.2).comp
       (harmonicLiftCompletion hF))
 
-lemma referenceSharpRadialTraceFamily_apply
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (p : ℝ × (R3 × ℝ)) (f : SphereSobolev (3/2 : ℝ)) :
-    referenceSharpRadialTraceFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p f =
-      nativeHalfOutwardTraceL hF hO hD hcalc τ0
-        (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 p.2
-          (harmonicLiftCompletion hF f)) := rfl
 
 lemma sphereSobolevInclusionL_referenceSharpRadialTraceFamily
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
@@ -48,20 +40,6 @@ lemma sphereSobolevInclusionL_referenceSharpRadialTraceFamily
     (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 p.2
       (harmonicLiftCompletion hF f))
 
-lemma norm_referenceSharpRadialTraceFamily_le
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (p : ℝ × (R3 × ℝ)) :
-    ‖referenceSharpRadialTraceFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p‖ ≤
-      ‖nativeHalfOutwardTraceL hF hO hD hcalc τ0‖ *
-        (‖referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 p.2‖ *
-          ‖harmonicLiftCompletion hF‖) := by
-  let T := nativeHalfOutwardTraceL hF hO hD hcalc τ0
-  let V := referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 p.1 p.2
-  let P := harmonicLiftCompletion hF
-  change ‖T.comp (V.comp P)‖ ≤ ‖T‖ * (‖V‖ * ‖P‖)
-  exact (ContinuousLinearMap.opNorm_comp_le T (V.comp P)).trans
-    (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le V P) (norm_nonneg T))
 
 lemma contDiffAt_referenceSharpRadialTraceFamily
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)

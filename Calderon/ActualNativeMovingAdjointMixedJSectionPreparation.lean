@@ -1,6 +1,5 @@
 import Calderon.ActualNativeMovingAdjointFiniteJ
 import Calderon.SphereSobolevZeroSectionSupport
-import Calderon.RealNormedGroupProjectionData
 
 /-! Preparation of the original native mixed J section. -/
 set_option autoImplicit false

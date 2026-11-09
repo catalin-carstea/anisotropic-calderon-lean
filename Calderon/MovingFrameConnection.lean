@@ -172,21 +172,6 @@ lemma fderiv_movingFramePolynomial_horizontal (M : R3 → R3 →L[ℝ] R3)
     hsym he hcomp, neg_mul, Finset.sum_mul, Finset.sum_neg_distrib,
     polynomialMatrixVectorField, map_neg, map_sum, map_mul, eval_C, eval_X]
 
-lemma fderiv_movingFramePolynomial_horizontal_rotation (M : R3 → R3 →L[ℝ] R3)
-    (Γ : R3 → R3 →L[ℝ] R3 →L[ℝ] R3) (e : R3 → Fin 3 → R3)
-    (hM : ContDiff ℝ ∞ M) (hE : ∀ j, ContDiff ℝ ∞ (fun y => e y j))
-    (hsym : ∀ y U V, ⟪M y U,V⟫_ℝ = ⟪M y V,U⟫_ℝ)
-    (he : ∀ y, IsMetricOrthonormalFrame (M y) (e y))
-    (hcomp : ∀ y X U V, ⟪M y (Γ y X U),V⟫_ℝ + ⟪M y U,Γ y X V⟫_ℝ =
-      ⟪fderiv ℝ M y X U,V⟫_ℝ)
-    (p : MvPolynomial (Fin 3) ℝ) (x v X : R3) :
-    fderiv ℝ (movingFramePolynomial M e p) (x,v) (X,-Γ x X v) =
-      eval (fun i => movingFrameCoordinate M e i (x,v))
-        ((1/2:ℝ) • polynomialRotationCombination (frameConnectionCoefficient M Γ e x X) p) := by
-  rw [fderiv_movingFramePolynomial_horizontal M Γ e hM hE hsym he hcomp,
-    polynomialMatrixVectorField_eq_neg_half_smul _
-      (fun i j => frameConnectionCoefficient_skew M Γ e hM hE hsym he hcomp x X i j)]
-  simp
 
 def referenceFrameConnectionCoefficient (g : MatrixField) (L lam : ℝ)
     (x X : R3) : Fin 3 → Fin 3 → ℝ :=

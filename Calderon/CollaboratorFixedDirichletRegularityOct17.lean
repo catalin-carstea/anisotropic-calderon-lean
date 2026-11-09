@@ -209,11 +209,6 @@ theorem integral_eq_of_qualReg_hyp {a : R3 → Matrix (Fin 3) (Fin 3) ℝ}
   rw [Regularity.energyFormH1L0_eq_integral, TauCeti.PDE.dirichletForcing_apply_eq_setIntegral] at h
   exact h
 
-theorem qualReg_zero : QualReg 0 := by
-  intro a lam Lam hsmooth hell hcoeff f u hu
-  obtain ⟨U, hU⟩ := Regularity.exists_H2 hsmooth hell u.2
-    (integral_eq_of_qualReg_hyp hcoeff (f := Wkp.value 0 f) hu)
-  exact ⟨U, hU⟩
 
 theorem qualReg (s : ℕ) : QualReg s := by
   intro a lam Lam hsmooth hell hcoeff f u hu

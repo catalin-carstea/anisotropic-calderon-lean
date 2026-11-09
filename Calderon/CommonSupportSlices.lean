@@ -33,18 +33,11 @@ def commonSupportSlice (g : H × V → E) (hg : Continuous g)
     (Classical.choose (slice_norm_bounded g hg K hK hz t))
     (Classical.choose_spec (slice_norm_bounded g hg K hK hz t))
 
-lemma commonSupportSlice_apply (g : H × V → E) (hg : Continuous g)
-    (K : Set V) (hK : IsCompact K)
-    (hz : ∀ t x, x ∉ K → g (t,x) = 0) (t : H) (x : V) :
-    commonSupportSlice g hg K hK hz t x = g (t,x) := rfl
 
 def compactSupportRestriction (g : H × V → E) (hg : Continuous g)
     (K : Set V) (t : H) : C(K,E) :=
   ⟨fun x => g (t,x.val),hg.comp (continuous_const.prodMk continuous_subtype_val)⟩
 
-lemma compactSupportRestriction_apply (g : H × V → E) (hg : Continuous g)
-    (K : Set V) (t : H) (x : K) :
-    compactSupportRestriction g hg K t x = g (t,x.val) := rfl
 
 lemma norm_slice_sub_le_restriction_sub (g : H × V → E) (hg : Continuous g)
     (K : Set V) (hK : IsCompact K)

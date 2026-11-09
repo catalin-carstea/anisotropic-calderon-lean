@@ -2,7 +2,6 @@ import Calderon.ActualFiniteHarmonicModelFullPrincipalEnergyBound
 import Calderon.ActualFiniteHarmonicModelFirstFirstSectorEnergy
 import Calderon.ActualFiniteHarmonicModelFirstZeroSectorEnergy
 import Calderon.ActualFiniteHarmonicModelZeroFirstSectorEnergy
-import Calderon.ActualFiniteHarmonicModelNativeWords
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
@@ -90,26 +89,5 @@ theorem exists_nativeFirstDefect_commutator_uniform_energy_bound
       exact add_le_add (add_le_add (add_le_add (add_le_add hp0 hff) hzf) hfz) hzz
     _ = _ := by ring
 
-theorem exists_nativeFirstDefectCommutatorWords_uniform_energy_bound
-    (hF : SphereFischerInner) (g1 g2 : MatrixField)
-    (hg1 : IsAdmissibleMetric g1) (hg2 : IsAdmissibleMetric g2)
-    (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ δ : ℝ, ∀ hδ : 0 < δ, δ ≤ 1 → ∀ R : ℝ, ∀ hR : 0 < R,
-      ∀ p : ℕ, 1 ≤ p → ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 →
-      (∀ x ∈ K, 1 ≤ actualReferenceBeta g1 L lam δ R p x) →
-      (∀ x ∈ K, coordinateH8 (referenceNormalizedPrincipalDifference g1 g2 L lam) x ≤
-        eps * referenceRadius δ R p L x) →
-      (∀ x ∈ K, referenceRadius δ R p L x * (actualReferenceBeta g1 L lam δ R p x)^2 ≤ eps) →
-      ∀ F : smoothCompactFiniteSphereCore hO hD, tsupport (F : R3 → SphereL2) ⊆ K →
-      |∫ x : R3, referenceDensityFamily g1 L (lam,x) *
-        ⟪nativeFirstDefectCommutatorWords hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR F x,F x⟫_ℝ| ≤
-        C*eps * ∫ x : R3, referenceDensityFamily g1 L (lam,x) *
-          finiteCoreSourceEnergy hO hD (actualReferenceBeta g1 L lam δ R p x) F x := by
-  obtain ⟨C,hC,hbound⟩ := exists_nativeFirstDefect_commutator_uniform_energy_bound hO hD hF g1 g2 hg1 hg2 L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp eps heps heps1 hb hH8 hsmall F hsupp
-  rw [← nativeFirstDefect_commutator_words hO hD hF g1 g2 hg1 L lam δ R p hg2 hδ hR]
-  exact hbound lam hlam δ hδ hδ1 R hR p hp eps heps heps1 hb hH8 hsmall F hsupp
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

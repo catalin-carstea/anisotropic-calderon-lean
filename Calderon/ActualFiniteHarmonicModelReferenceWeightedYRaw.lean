@@ -46,60 +46,6 @@ def nativeReferenceWeightedAdjointDerivativeRawAction
           (contDiff_directionalFDeriv (coordinateDirection j) _ (hmu.mul (htau j s t))) *
           coreRotation hO hD s t))))
 
-lemma nativeReferenceWeightedAdjointDerivativeRawAction_scalarCentral
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (hh : ContDiff ℝ ∞ h) (hδ : 0 < δ) (hR : 0 < R) :
-    ScalarCentral hO hD (nativeReferenceWeightedAdjointDerivativeRawAction hO hD g hg L lam δ R p h hh hδ hR) := by
-  unfold nativeReferenceWeightedAdjointDerivativeRawAction
-  dsimp only
-  apply scalarCentral_smul hO hD
-  apply scalarCentral_mul hO hD
-  · exact scalarCentral_coreScalar hO hD _ _
-  · apply scalarCentral_sum hO hD Finset.univ
-    intro j hj
-    apply scalarCentral_sub hO hD
-    · apply scalarCentral_add hO hD
-      · exact scalarCentral_coreScalar hO hD _ _
-      · exact scalarCentral_mul hO hD _ _
-          (scalarCentral_coreScalar hO hD _ _)
-          (scalarCentral_coreWeightOperator hO hD (fun k => (k : ℝ)))
-    · apply scalarCentral_sum hO hD Finset.univ
-      intro s hs
-      apply scalarCentral_sum hO hD Finset.univ
-      intro t ht
-      exact scalarCentral_mul hO hD _ _
-        (scalarCentral_coreScalar hO hD _ _)
-        (scalarCentral_coreRotation hO hD s t)
 
-lemma weightedAngularAdjointDerivative_referenceWeightedFirst_coreWeight_two_apply
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (hh : ContDiff ℝ ∞ h) (hδ : 0 < δ) (hR : 0 < R)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    let mu := fun y : R3 => referenceDensityFamily g L (lam,y)
-    ((-(mu x)⁻¹) • (∑ j : Fin 3,
-      (weightedAngularAdjointDerivative (coordinateDirection j) mu
-        (referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j) x).comp
-        (inverseDegreeMultiplier hO hD)))
-      (coreWeightOperator hO hD (besselWeight 2) F x) =
-      nativeReferenceWeightedAdjointDerivativeRawAction hO hD g hg L lam δ R p h hh hδ hR F x := by
-  dsimp only
-  have hi : inverseDegreeMultiplier hO hD (coreWeightOperator hO hD (besselWeight 2) F x) =
-      coreWeightOperator hO hD (besselWeight 1) F x := by
-    have hUV : (coreWeightOperator hO hD (besselWeight 1) F x,
-        coreWeightOperator hO hD (besselWeight 2) F x) ∈ sphereBesselGraph hO hD 1 := by
-      rw [← coreWeight_one_twice_apply hO hD F x]
-      exact coreWeightOperator_graph hO hD (besselWeight 1)
-        (coreWeightOperator hO hD (besselWeight 1) F) x
-    exact inverseDegreeMultiplier_of_besselGraph hO hD _ _ hUV
-  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.comp_apply]
-  rw [hi]
-  simp_rw [weightedAngularAdjointDerivative_referenceWeightedFirst_coreWeight_one_apply
-    hO hD g hg L lam δ R p h hh hδ hR]
-  unfold nativeReferenceWeightedAdjointDerivativeRawAction
-  dsimp only
-  simp only [LinearMap.smul_apply,LinearMap.sum_apply,LinearMap.add_apply,LinearMap.sub_apply,
-    Module.End.mul_apply,coreScalar,LinearMap.coe_mk,AddHom.coe_mk,Submodule.coe_mk,
-    Submodule.coe_smul,Submodule.coe_sum,Submodule.coe_add,Submodule.coe_sub,
-    Pi.smul_apply,Pi.add_apply,Pi.sub_apply,Finset.sum_apply,smul_smul,neg_one_mul]
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

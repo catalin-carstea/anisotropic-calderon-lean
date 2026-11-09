@@ -1,4 +1,4 @@
-import Calderon.SequenceLpInheritedStructureData
+import Calderon.NativeSobolevStageStructure
 
 /-! Explicit existing natural constructors, no replacement structures. -/
 set_option autoImplicit false

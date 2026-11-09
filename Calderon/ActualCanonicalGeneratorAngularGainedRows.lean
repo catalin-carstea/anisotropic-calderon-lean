@@ -207,18 +207,7 @@ theorem rotationLowering_endpoint_compatibility (i j a : Fin 3) :
     JL (((if a=j then aH i else 0) u) - ((if a=i then aH j else 0) u))
   exact (congrArg₂ (fun x y : Neg => x-y) h1 h2).trans (map_sub JL _ _).symm
 
-theorem degreeRaising_endpoint_compatibility (a : Fin 3) :
-    (AL a).comp IH=(JL).comp (AH a) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  exact (v017_inclusion_raisingHigh hF hO hD a u).symm
 
-theorem degreeLowering_endpoint_compatibility (a : Fin 3) :
-    (-aL a).comp IH=(JL).comp (-aH a) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  simpa only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.neg_apply,map_neg] using
-    congrArg (fun z : Neg => -z) (v017_inclusion_loweringHigh hF hO hD a u).symm
 
 private lemma norm_conditional_le {E : Type*} [NormedAddCommGroup E]
     (P : Prop) [Decidable P] (u : E) : ‖(if P then u else 0)‖ ≤ ‖u‖ := by
@@ -226,56 +215,9 @@ private lemma norm_conditional_le {E : Type*} [NormedAddCommGroup E]
   · simp only [hP,ite_true,le_refl]
   · simpa only [hP,ite_false,norm_zero] using norm_nonneg u
 
-/-- Literal full endpoint norm bounds for the two independently defined rotation rows. -/
-theorem rotationRaising_norm_bounds (i j a : Fin 3) :
-    ‖rotationRaisingHigh hF hO hD i j a‖ ≤ ‖AH i‖+‖AH j‖ ∧
-    ‖rotationRaisingLow hF hO hD i j a‖ ≤ ‖AL i‖+‖AL j‖ := by
-  constructor
-  · change ‖((if a=j then AH i else 0) - (if a=i then AH j else 0) : Hi →L[ℝ] Half)‖ ≤ _
-    have h1 : ‖(if a=j then AH i else 0)‖ ≤ ‖AH i‖ := norm_conditional_le (a=j) (AH i)
-    have h2 : ‖(if a=i then AH j else 0)‖ ≤ ‖AH j‖ := norm_conditional_le (a=i) (AH j)
-    have hsub : ‖((if a=j then AH i else 0) - (if a=i then AH j else 0) : Hi →L[ℝ] Half)‖ ≤
-        ‖(if a=j then AH i else 0)‖ + ‖(if a=i then AH j else 0)‖ := norm_sub_le (if a=j then AH i else 0) (if a=i then AH j else 0)
-    exact hsub.trans (add_le_add h1 h2)
-  · change ‖((if a=j then AL i else 0) - (if a=i then AL j else 0) : Half →L[ℝ] Neg)‖ ≤ _
-    have h1 : ‖(if a=j then AL i else 0)‖ ≤ ‖AL i‖ := norm_conditional_le (a=j) (AL i)
-    have h2 : ‖(if a=i then AL j else 0)‖ ≤ ‖AL j‖ := norm_conditional_le (a=i) (AL j)
-    have hsub : ‖((if a=j then AL i else 0) - (if a=i then AL j else 0) : Half →L[ℝ] Neg)‖ ≤
-        ‖(if a=j then AL i else 0)‖ + ‖(if a=i then AL j else 0)‖ := norm_sub_le (if a=j then AL i else 0) (if a=i then AL j else 0)
-    exact hsub.trans (add_le_add h1 h2)
 
-theorem rotationLowering_norm_bounds (i j a : Fin 3) :
-    ‖rotationLoweringHigh hF hO hD i j a‖ ≤ ‖aH i‖+‖aH j‖ ∧
-    ‖rotationLoweringLow hF hO hD i j a‖ ≤ ‖aL i‖+‖aL j‖ := by
-  constructor
-  · change ‖((if a=j then aH i else 0) - (if a=i then aH j else 0) : Hi →L[ℝ] Half)‖ ≤ _
-    have h1 : ‖(if a=j then aH i else 0)‖ ≤ ‖aH i‖ := norm_conditional_le (a=j) (aH i)
-    have h2 : ‖(if a=i then aH j else 0)‖ ≤ ‖aH j‖ := norm_conditional_le (a=i) (aH j)
-    have hsub : ‖((if a=j then aH i else 0) - (if a=i then aH j else 0) : Hi →L[ℝ] Half)‖ ≤
-        ‖(if a=j then aH i else 0)‖ + ‖(if a=i then aH j else 0)‖ := norm_sub_le (if a=j then aH i else 0) (if a=i then aH j else 0)
-    exact hsub.trans (add_le_add h1 h2)
-  · change ‖((if a=j then aL i else 0) - (if a=i then aL j else 0) : Half →L[ℝ] Neg)‖ ≤ _
-    have h1 : ‖(if a=j then aL i else 0)‖ ≤ ‖aL i‖ := norm_conditional_le (a=j) (aL i)
-    have h2 : ‖(if a=i then aL j else 0)‖ ≤ ‖aL j‖ := norm_conditional_le (a=i) (aL j)
-    have hsub : ‖((if a=j then aL i else 0) - (if a=i then aL j else 0) : Half →L[ℝ] Neg)‖ ≤
-        ‖(if a=j then aL i else 0)‖ + ‖(if a=i then aL j else 0)‖ := norm_sub_le (if a=j then aL i else 0) (if a=i then aL j else 0)
-    exact hsub.trans (add_le_add h1 h2)
 
-/-- The actual generator/angular gained maps are constant smooth parameter families. -/
-theorem contDiff_rotation_angular {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (i j a : Fin 3) :
-    ContDiff ℝ ∞ (fun _ : P => rotationRaisingHigh hF hO hD i j a) ∧
-    ContDiff ℝ ∞ (fun _ : P => rotationRaisingLow hF hO hD i j a) ∧
-    ContDiff ℝ ∞ (fun _ : P => rotationLoweringHigh hF hO hD i j a) ∧
-    ContDiff ℝ ∞ (fun _ : P => rotationLoweringLow hF hO hD i j a) :=
-  ⟨contDiff_const,contDiff_const,contDiff_const,contDiff_const⟩
 
-/-- Physical-degree angular gains are constant families at both actual endpoints. -/
-theorem contDiff_degree_angular {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (a : Fin 3) :
-    ContDiff ℝ ∞ (fun _ : P => AH a) ∧ ContDiff ℝ ∞ (fun _ : P => AL a) ∧
-    ContDiff ℝ ∞ (fun _ : P => -aH a) ∧ ContDiff ℝ ∞ (fun _ : P => -aL a) :=
-  ⟨contDiff_const,contDiff_const,contDiff_const,contDiff_const⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualCanonicalGeneratorAngularGainedRows
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualCanonicalGeneratorAngularGainedRows.rotationRaisingHigh_graph

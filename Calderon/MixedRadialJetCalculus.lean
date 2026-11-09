@@ -141,26 +141,6 @@ theorem radialFirstDerivative_parameterJetField (j : ℕ) (F : P × ℝ → V)
       (congrFun (parameterJetField_apply_eq_fixedJetEval j _
         (contDiff_radialFirstDerivative F hF) m) x).symm
 
-/-- Literal slice equalities yield jet equalities on the closure of an open parameter set. -/
-theorem parameterJetField_eq_on_closure (j : ℕ) (F G : P × ℝ → V)
-    (hF : ContDiff ℝ ∞ F) (hG : ContDiff ℝ ∞ G) (s : Set P) (hs : IsOpen s)
-    (r : ℝ) (heq : ∀ p ∈ s, F (p,r) = G (p,r)) :
-    ∀ p ∈ closure s, parameterJetField j F (p,r) = parameterJetField j G (p,r) := by
-  have he : EqOn (fun p => parameterJetField j F (p,r))
-      (fun p => parameterJetField j G (p,r)) s := by
-    intro p hp
-    change parameterJetField j F (p,r) = parameterJetField j G (p,r)
-    rw [parameterJetField_eq_iteratedFDeriv j F hF p r,
-      parameterJetField_eq_iteratedFDeriv j G hG p r]
-    have hlocal : (fun q : P => F (q,r)) =ᶠ[𝓝 p] (fun q : P => G (q,r)) := by
-      filter_upwards [hs.mem_nhds hp] with q hq
-      exact heq q hq
-    exact (hlocal.iteratedFDeriv ℝ j).eq_of_nhds
-  exact he.closure
-    ((contDiff_parameterJetField j F hF).continuous.comp
-      (continuous_id.prodMk continuous_const))
-    ((contDiff_parameterJetField j G hG).continuous.comp
-      (continuous_id.prodMk continuous_const))
 
 /-- Differentiate a locally zero radial-zero slice, then extend by continuity to closure. -/
 theorem parameterJetField_zero_on_closure (j : ℕ) (F : P × ℝ → V)

@@ -1,4 +1,4 @@
-import Calderon.StrongSolutionLift
+import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Group.Bounded
 
@@ -11,22 +11,6 @@ variable {X H V : Type*}
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem isInvertible_of_strongLift (i : X →L[ℝ] V) (S : H →L[ℝ] V)
-    (hi : Function.Injective i) (hS : Function.Injective S) (C : ℝ)
-    (h : ∀ f, ∃ x, i x = S f ∧ ‖x‖ ≤ C * ‖f‖)
-    (L : X →L[ℝ] H) (hL : ∀ x, S (L x) = i x) : L.IsInvertible :=
-  ContinuousLinearMap.IsInvertible.of_inverse
-    (operator_comp_strongLift i S hi hS C h L hL)
-    (strongLift_comp_operator i S hi C h L hL)
-
-theorem inverse_eq_strongLift (i : X →L[ℝ] V) (S : H →L[ℝ] V)
-    (hi : Function.Injective i) (hS : Function.Injective S) (C : ℝ)
-    (h : ∀ f, ∃ x, i x = S f ∧ ‖x‖ ≤ C * ‖f‖)
-    (L : X →L[ℝ] H) (hL : ∀ x, S (L x) = i x) :
-    L.inverse = strongLift i S hi C h :=
-  ContinuousLinearMap.inverse_eq
-    (operator_comp_strongLift i S hi hS C h L hL)
-    (strongLift_comp_operator i S hi C h L hL)
 
 variable [CompleteSpace X]
 

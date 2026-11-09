@@ -18,13 +18,5 @@ theorem nativeHalfTraceL_harmonicFirstOrderLiftCompletion
   exact sphereHarmonicCoordinate_valueTraceL_harmonicFirstOrderLiftCompletion
     hF hO hD τ0 k f
 
-theorem nativeHalfTraceL_comp_harmonicFirstOrderLiftCompletion
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace) :
-    (nativeHalfTraceL hF hO hD τ0).comp (harmonicFirstOrderLiftCompletion hF) =
-      ContinuousLinearMap.id ℝ (SphereSobolev (1/2 : ℝ)) := by
-  apply ContinuousLinearMap.ext
-  intro f
-  exact nativeHalfTraceL_harmonicFirstOrderLiftCompletion hF hO hD τ0 f
 
 end OAI.AnisotropicCalderon.NativeHalfTraceRightInverse

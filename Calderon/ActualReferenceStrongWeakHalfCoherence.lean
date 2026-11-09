@@ -49,29 +49,6 @@ lemma referenceOrdinaryStrongDriftFamily_energy_of_elliptic
   rw [weightedDriftSlice_reference_eq g L y0 Φ B ε C ρ H a w hData q p] at he
   exact he
 
-lemma referenceHarmonicLiftFamily_weak_energy
-    (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) (p : R3 × ℝ) (lam Lam : ℝ)
-    (hUE : TauCeti.PDE.UniformlyEllipticOn (ballOpens : Set R3)
-      (fun z => a ((q,p),z)) lam Lam)
-    (hi : (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q p).IsInvertible)
-    (E : BallSobolev (s+2)) (v : BallH1Zero) :
-    TauCeti.PDE.energyFormH1 (mu := (volume : Measure R3)) (Omega := ballOpens)
-      (fun z => a ((q,p),z))
-      (fun z => conformalReferenceWeightedFramedDrift g L Φ H w ((q,p),z)) 0
-      (TauCeti.Wkp.firstOrder (s+1)
-        (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q p E)) (v : BallH1) = 0 := by
-  have he := referenceOrdinaryStrongDriftFamily_energy_of_elliptic
-    g L y0 Φ B ε C ρ H a w hData hcalc s q p lam Lam hUE
-    (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q p E) v
-  have hk : referenceOrdinaryStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q p
-      (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc s q p E) = 0 :=
-    guardedHarmonicLiftFamily_kernel _ _ _ p hi rfl E
-  rw [hk] at he
-  have hz : TauCeti.Wkp.value (mu := (volume : Measure R3))
-      (Omega := ballOpens) (p := 2) s 0 = 0 :=
-    (TauCeti.Wkp.valueL (mu := (volume : Measure R3)) (Omega := ballOpens) (p := 2) s).map_zero
-  rw [hz,TauCeti.PDE.dirichletForcing_apply,inner_zero_left] at he
-  exact he.symm
 
 lemma referenceHarmonicLiftFamily_boundary_difference
     (hcalc : FixedSobolevCalculus) (s : ℕ) (q : ℝ) (p : R3 × ℝ)
@@ -95,37 +72,5 @@ lemma referenceHarmonicLiftFamily_boundary_difference
     exact (strongDirichletSubmodule s).neg_mem c.property
   exact (mem_strongDirichletSubmodule s _).mp hm
 
-lemma firstOrder_referenceHarmonicLiftFamily_eq_weakHalfLift
-    (hcalc : FixedSobolevCalculus) (hreg : FixedDirichletRegularity)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (q : ℝ) (p : R3 × ℝ) (lam Lam : ℝ)
-    (hUE : TauCeti.PDE.UniformlyEllipticOn (ballOpens : Set R3)
-      (fun z => a ((q,p),z)) lam Lam)
-    (hs : UnitBallSmallDriftData (fun z => a ((q,p),z))
-      (fun z => conformalReferenceWeightedFramedDrift g L Φ H w ((q,p),z)) lam)
-    (f : SphereSobolev (3/2:ℝ)) :
-    TauCeti.Wkp.firstOrderL 1
-      (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 q p
-        (harmonicLiftCompletion hF f)) =
-      referenceWeakHalfLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc hF (q,p)
-        (sphereSobolevInclusionL (3/2:ℝ) (1/2:ℝ) (by norm_num) f) := by
-  have hi := referenceStrongDriftFamily_isInvertible_of_smallDrift
-    g L y0 Φ B ε C ρ H a w hData hcalc hreg 0 q p lam Lam hUE hs.1
-  apply eq_referenceWeakHalfLiftFamily_of_weak_energy
-    g L y0 Φ B ε C ρ H a w hData hcalc hF (q,p) lam hs
-  · have hd := referenceHarmonicLiftFamily_boundary_difference
-      g L y0 Φ B ε C ρ H a w hData hcalc 0 q p hi (harmonicLiftCompletion hF f)
-    have hd' : TauCeti.Wkp.firstOrderL 1
-        (referenceHarmonicLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 q p
-          (harmonicLiftCompletion hF f)) - TauCeti.Wkp.firstOrderL 1 (harmonicLiftCompletion hF f) ∈
-          TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2 := by
-      rw [← map_sub]
-      exact hd
-    have hn := (TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2).neg_mem hd'
-    rw [neg_sub,firstOrder_harmonicLiftCompletion hF hO] at hn
-    exact hn
-  · intro v
-    exact referenceHarmonicLiftFamily_weak_energy
-      g L y0 Φ B ε C ρ H a w hData hcalc 0 q p lam Lam hUE hi (harmonicLiftCompletion hF f) v
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

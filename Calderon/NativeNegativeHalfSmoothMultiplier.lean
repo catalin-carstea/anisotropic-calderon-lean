@@ -111,22 +111,5 @@ theorem nativeNegativeHalfSmoothMulL_inclusion
   exact (sphereSobolevDualPairing_inclusion_nativeHalfSmoothMulL
     hF hO hD τ0 m hM hm hg u v).symm
 
-theorem nativeNegativeHalfSmoothMulL_eq_of_sphereValue_eq
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (m n : SmoothData) {M N : ℝ} (hM : 0 ≤ M) (hN : 0 ≤ N)
-    (hm : ∀ x ∈ (ballOpens : Set R3), |m.1 x| ≤ M)
-    (hgm : ∀ x ∈ (ballOpens : Set R3), ‖gradient m.1 x‖ ≤ M)
-    (hn : ∀ x ∈ (ballOpens : Set R3), |n.1 x| ≤ N)
-    (hgn : ∀ x ∈ (ballOpens : Set R3), ‖gradient n.1 x‖ ≤ N)
-    (hSphere : smoothSphereValue m = smoothSphereValue n) :
-    nativeNegativeHalfSmoothMulL hF hO hD τ0 m hM hm hgm =
-      nativeNegativeHalfSmoothMulL hF hO hD τ0 n hN hn hgn := by
-  have hPositive : nativeHalfSmoothMulL hF hO hD τ0 m hM hm hgm =
-      nativeHalfSmoothMulL hF hO hD τ0 n hN hn hgn :=
-    nativeHalfSmoothMulL_eq_of_sphereValue_eq hF hO hD τ0 m n hM hN hm hgm hn hgn hSphere
-  exact congrArg
-    (fun A : SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ) =>
-      ContinuousLinearMap.adjoint A) hPositive
 
 end OAI.AnisotropicCalderon.NativeNegativeHalfSmoothMultiplier

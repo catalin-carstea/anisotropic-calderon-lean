@@ -6,9 +6,7 @@ import Calderon.MixedKernelConstruction.MixedKernelCurrentCommonPair
 import Calderon.MixedKernelConstruction.MixedKernelProductOpenUCP
 import Calderon.MixedKernelConstruction.MixedKernelCenteredRooms
 import Calderon.MixedKernelConstruction.MixedKernelFiniteInterpolation
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideNearOne
 import Calderon.MixedKernelConstruction.MixedKernelAnnulusGeometry
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideCompactBuffer
 import Calderon.MixedKernelConstruction.MixedKernelActualSeparatorAnchors
 import Calderon.MixedKernelConstruction.MixedKernelKnownSideNeighborhood
 import Calderon.MixedKernelConstruction.MixedKernelCompatibleGluing
@@ -182,15 +180,6 @@ theorem tube_amax_level_seeded {c0 t σ a : ℝ} (hc0 : 0 < c0) (ht1 : 1 ≤ t) 
     _ ≤ (c0 * a) * t ^ (1 + σ) := mul_le_mul h2 h1 (by linarith) (by linarith)
     _ = c0 * (a * t ^ (1 + σ)) := by ring
 
-/-- T9: `T0 > (1/(c0 amin))^(1/σ)` puts the top base face in the coarse seed scale. -/
-theorem tube_top_face_seeded {c0 amin σ T0 : ℝ} (hc0 : 0 < c0) (ham : 0 < amin) (hσ : 0 < σ)
-    (hT : (1 / (c0 * amin)) ^ (1 / σ) < T0) : 1 < c0 * amin * T0 ^ σ := by
-  have hK : 0 < 1 / (c0 * amin) := by positivity
-  have h1 := Real.rpow_lt_rpow (Real.rpow_nonneg hK.le _) hT hσ
-  rw [← Real.rpow_mul hK.le, one_div_mul_cancel hσ.ne', Real.rpow_one] at h1
-  have h2 : c0 * amin * (1 / (c0 * amin)) = 1 := by field_simp
-  calc (1 : ℝ) = c0 * amin * (1 / (c0 * amin)) := h2.symm
-    _ < c0 * amin * T0 ^ σ := mul_lt_mul_of_pos_left h1 (by positivity)
 
 /-- T10: along a tube ray the lower height is `y₂ + r min(ω₂, 0)`. -/
 theorem tube_min_height {y ω : R3} {r : ℝ} (hr : 0 ≤ r) :
@@ -283,11 +272,6 @@ theorem tube_flat_form_compact_min {amin Bb ε : ℝ} (ham : 0 < amin) (hε : 0 
     rw [hFK _ hmem] at h
     exact h
 
-/-- T13: the horizontal gradient deviation `2 e0 |y'|` is at most `2 √(e0 T0)`. -/
-theorem tube_grad_dev_le {e0 s T0 : ℝ} (he0 : 0 < e0) (hs : 0 ≤ s) (hT : e0 * s ^ 2 ≤ T0) :
-    2 * e0 * s ≤ 2 * Real.sqrt (e0 * T0) := by
-  have h : e0 * s ≤ Real.sqrt (e0 * T0) := Real.le_sqrt_of_sq_le (by nlinarith)
-  linarith
 
 /-- T14: scalar coefficients of `r D²r` for `r = a t^(1+σ)`. -/
 theorem tube_radius_hessian_coeffs {a σ t : ℝ} (ht : 0 < t) (hσ : 0 ≤ σ) :
@@ -518,22 +502,6 @@ theorem tube_height_deriv_hasFDerivAt (e0 : ℝ) (Y : R3) :
   simp
   ring
 
-/-- J5: on `t > 0`, the true derivative of `Y ↦ Dr_Y = a(1+σ) t^σ dt_Y` is
-`D²r(V)(U) = a(1+σ) σ t^(σ-1) dt(V) dt(U) + a(1+σ) t^σ D²t(V)(U)`. -/
-theorem tube_radius_deriv_hasFDerivAt (M e0 a σ : ℝ) {Y : R3} (ht : 0 < tubeHeight M e0 Y) :
-    ∃ D : R3 →L[ℝ] R3 →L[ℝ] ℝ,
-      HasFDerivAt (fun Y' : R3 => (a * (1 + σ) * tubeHeight M e0 Y' ^ σ) • tubeHeightDeriv e0 Y')
-        D Y ∧
-      ∀ V U : R3, D V U = a * (1 + σ) * σ * tubeHeight M e0 Y ^ (σ - 1) *
-          tubeHeightDeriv e0 Y V * tubeHeightDeriv e0 Y U +
-        a * (1 + σ) * tubeHeight M e0 Y ^ σ * (2 * e0 * (V 0 * U 0 + V 1 * U 1)) := by
-  obtain ⟨D2, hD2, hD2e⟩ := tube_height_deriv_hasFDerivAt e0 Y
-  have hk := ((tube_height_hasFDerivAt M e0 Y).rpow_const (p := σ) (Or.inl ht.ne')).const_mul
-    (a * (1 + σ))
-  refine ⟨_, hk.smul hD2, fun V U => ?_⟩
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.smulRight_apply, smul_eq_mul, hD2e]
-  ring
 
 open scoped Topology in
 /-- J6(a,b): on a neighborhood of `(X,Y)` with `t(Y) > 0`, the pair phase has the explicit first jet
@@ -704,11 +672,6 @@ theorem tube_horizontal_sq_le (Q : R3) : Q 0 ^ 2 + Q 1 ^ 2 ≤ 2 * ‖Q‖ ^ 2 :
     nlinarith [abs_nonneg (Q 1)]
   linarith
 
-/-- H3: `|dt_Y(U)| ≤ ‖g_Y‖ ‖U‖`. -/
-theorem tube_height_deriv_abs_le (e0 : ℝ) (Y U : R3) :
-    |tubeHeightDeriv e0 Y U| ≤ ‖tubeHeightGrad e0 Y‖ * ‖U‖ := by
-  rw [tubeHeightDeriv_eq_inner]
-  exact abs_real_inner_le_norm _ _
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end
@@ -1209,82 +1172,6 @@ theorem tube_radius_le_sweep {M e0 a σ c0 U : ℝ} {Y : R3} (hc0 : 0 < c0) (ht1
   rw [tubeRadius]
   exact mul_le_mul ha (h1.trans h2) (Real.rpow_nonneg (by linarith) _) hc
 
-/-- N17: capped-sweep assembly. After the fixed `c0, η, d, U`, choose `σ`, then `T0`, then `e0`; every
-unseeded capped-sweep point gives the literal identity-metric `ProductHessianStrictAt` for the SAME `tubePhase`. -/
-theorem tube_native_strict_sweep {c0 η d U : ℝ} (hc0 : 0 < c0) (hη : 0 < η) (hη10 : η ≤ 1 / 10)
-    (hc0η : 13 * η ≤ c0) (hd : 0 < d) (hU : 1 ≤ U) :
-    ∃ σ T0 e0 : ℝ, 0 < σ ∧ σ ≤ η ∧ σ ≤ 1 ∧ 1 < c0 * min 1 (d / (2 * U ^ 2)) * T0 ^ σ ∧
-      0 < e0 ∧ e0 ≤ 1 / ((4 / c0) ^ 2 + 1) ∧
-      ∀ (M a : ℝ) (Y ω : R3), 0 < M → ‖ω‖ = 1 → 1 ≤ tubeHeight M e0 Y →
-        tubeHeight M e0 Y ≤ U → e0 * (Y 0 ^ 2 + Y 1 ^ 2) ≤ T0 →
-        min 1 (d / (2 * U ^ 2)) ≤ a → a ≤ 2 / c0 + 1 →
-        ¬ (min ((Y + tubeRadius M e0 a σ Y • ω) 2) (Y 2) <
-          c0 * ‖(Y + tubeRadius M e0 a σ Y • ω) - Y‖) →
-        ProductHessianStrictAt (fun _ : R3 => (1 : Matrix (Fin 3) (Fin 3) ℝ))
-          (fun _ : R3 => (1 : Matrix (Fin 3) (Fin 3) ℝ)) (Y + tubeRadius M e0 a σ Y • ω) Y
-          (tubePhase M e0 a σ) := by
-  have hU2 : 0 < 2 * U ^ 2 := by positivity
-  have ham : 0 < min 1 (d / (2 * U ^ 2)) := lt_min one_pos (div_pos hd hU2)
-  have hB : 0 ≤ 4 / c0 := div_nonneg (by norm_num) hc0.le
-  have hc2 : 0 ≤ 2 / c0 + 1 := by
-    have := div_pos (two_pos : (0 : ℝ) < 2) hc0
-    linarith
-  have hR : 0 ≤ (2 / c0 + 1) * U ^ 2 := mul_nonneg hc2 (sq_nonneg U)
-  obtain ⟨m0, σ0, e00, _hm0, hσ0, he00, hP⟩ :=
-    tube_native_strict_placement (Bb := 4 / c0) (R := (2 / c0 + 1) * U ^ 2) ham hη hB hR
-  obtain ⟨σ, hσpos, hσσ0, hση, hσ1⟩ : ∃ σ : ℝ, 0 < σ ∧ σ ≤ σ0 ∧ σ ≤ η ∧ σ ≤ 1 := by
-    have hm : 0 < min (min σ0 η) 1 := lt_min (lt_min hσ0 hη) one_pos
-    have h1 : min (min σ0 η) 1 ≤ σ0 := (min_le_left _ _).trans (min_le_left _ _)
-    have h2 : min (min σ0 η) 1 ≤ η := (min_le_left _ _).trans (min_le_right _ _)
-    have h3 : min (min σ0 η) 1 ≤ 1 := min_le_right _ _
-    exact ⟨min (min σ0 η) 1 / 2, by linarith, by linarith, by linarith, by linarith⟩
-  obtain ⟨T0, hT0pos, hT0⟩ : ∃ T0 : ℝ, 0 < T0 ∧ 1 < c0 * min 1 (d / (2 * U ^ 2)) * T0 ^ σ := by
-    have hca : 0 < c0 * min 1 (d / (2 * U ^ 2)) := mul_pos hc0 ham
-    have hBp : 0 < 1 / (c0 * min 1 (d / (2 * U ^ 2))) := one_div_pos.mpr hca
-    have hp : 0 ≤ (1 / (c0 * min 1 (d / (2 * U ^ 2)))) ^ (1 / σ) := Real.rpow_nonneg hBp.le _
-    refine ⟨(1 / (c0 * min 1 (d / (2 * U ^ 2)))) ^ (1 / σ) + 1, by linarith, ?_⟩
-    have hlt := Real.rpow_lt_rpow hp (lt_add_one ((1 / (c0 * min 1 (d / (2 * U ^ 2)))) ^ (1 / σ)))
-      hσpos
-    rw [← Real.rpow_mul hBp.le, one_div_mul_cancel hσpos.ne', Real.rpow_one] at hlt
-    have h1 : c0 * min 1 (d / (2 * U ^ 2)) * (1 / (c0 * min 1 (d / (2 * U ^ 2)))) = 1 :=
-      mul_one_div_cancel hca.ne'
-    have h2 := mul_lt_mul_of_pos_left hlt hca
-    linarith
-  obtain ⟨e0, he0pos, he0e00, he0T, he0η, he0B⟩ : ∃ e0 : ℝ, 0 < e0 ∧ e0 ≤ e00 ∧ e0 * T0 ≤ 3 / 4 ∧
-      4 * (e0 * T0) ≤ η ^ 2 ∧ e0 ≤ 1 / ((4 / c0) ^ 2 + 1) := by
-    have hq1 : 0 < 3 / (4 * T0) := div_pos (by norm_num) (by linarith)
-    have hq2 : 0 < η ^ 2 / (4 * T0) := div_pos (by positivity) (by linarith)
-    have hq3 : 0 < 1 / ((4 / c0) ^ 2 + 1) := by positivity
-    have hm0 : 0 < min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) :=
-      lt_min (lt_min he00 hq1) (lt_min hq2 hq3)
-    have h1 : min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) ≤ e00 :=
-      (min_le_left _ _).trans (min_le_left _ _)
-    have h2 : min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) ≤
-        3 / (4 * T0) := (min_le_left _ _).trans (min_le_right _ _)
-    have h3 : min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) ≤
-        η ^ 2 / (4 * T0) := (min_le_right _ _).trans (min_le_left _ _)
-    have h4 : min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) ≤
-        1 / ((4 / c0) ^ 2 + 1) := (min_le_right _ _).trans (min_le_right _ _)
-    have h2' := (le_div_iff₀ (by linarith : (0 : ℝ) < 4 * T0)).mp h2
-    have h3' := (le_div_iff₀ (by linarith : (0 : ℝ) < 4 * T0)).mp h3
-    refine ⟨min (min e00 (3 / (4 * T0))) (min (η ^ 2 / (4 * T0)) (1 / ((4 / c0) ^ 2 + 1))) / 2,
-      by linarith, by linarith, ?_, ?_, by linarith⟩
-    · nlinarith
-    · nlinarith
-  refine ⟨σ, T0, e0, hσpos, hση, hσ1, hT0, he0pos, he0B, ?_⟩
-  intro M a Y ω hM hω ht1 htU hYT ha1 ha2 hout
-  have ht : 0 < tubeHeight M e0 Y := by linarith
-  have ha0 : 0 < a := ham.trans_le ha1
-  have hr : 0 < tubeRadius M e0 a σ Y := by
-    rw [tubeRadius]
-    exact mul_pos ha0 (Real.rpow_pos_of_pos ht _)
-  have hge := tube_grad_near_e2 he0pos.le hη.le hYT he0η
-  have hg2 := tube_grad_norm_le_two he0pos.le hYT he0T
-  have hsep := tube_sep_of_unseeded hM he0pos.le ht hr hω hσpos.le hση le_rfl hη hη10 hc0η hge hout
-  have hlow := tube_b_norm_lower_actual (M := M) (e0 := e0) (Y := Y) hσpos.le ht1 ham.le ha1
-  have hup := tube_b_norm_upper_unseeded hM.le he0pos.le ha0.le hσpos.le hσ1 hc0 ht hω hg2 hout
-  have hrR := tube_radius_le_sweep hc0 ht1 htU ha0.le ha2 hσpos.le hσ1
-  exact hP M e0 a σ Y ω hσpos.le hσσ0 he0pos.le he0e00 ht hr hrR hω hlow hup hsep.1.le hsep.2.le
 
 /-- N18: N10 with the N8/N9 choices exposed: `m0, σ0` are chosen without `R`; only `e00` depends on `R`. -/
 theorem tube_native_strict_placement_uniform {amin Bb ε : ℝ} (ham : 0 < amin) (hε : 0 < ε)
@@ -1662,16 +1549,6 @@ theorem exists_uniform_lambda0 {S : Type*} [TopologicalSpace S] {Q : Set S} (hQ 
     linarith
   exact hball hd q hq
 
-/-- N34: the compact-fiber openness (N32) at every `(0, q)` combined with N33: one `λ0` after which
-no vector is bad, uniformly on the compact sweep. -/
-theorem exists_uniform_lambda0_of_fiber {S V : Type*} [TopologicalSpace S] [TopologicalSpace V]
-    {Q : Set S} (hQ : IsCompact Q) {bad : ℝ × S → V → Prop}
-    (hbad : IsClosed {z : (ℝ × S) × V | bad z.1 z.2}) (K : S → Set V)
-    (hK : ∀ q ∈ Q, IsCompact (K q)) (h0 : ∀ q ∈ Q, ∀ v ∈ K q, ¬ bad ((0 : ℝ), q) v)
-    (hfib : ∀ q ∈ Q, ∀ᶠ p in 𝓝 ((0 : ℝ), q), ∀ v, bad p v → v ∈ K q) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 → ∀ q ∈ Q, ∀ v, ¬ bad (lam, q) v :=
-  exists_uniform_lambda0 hQ (good := fun lam s => ∀ v, ¬ bad (lam, s) v) fun q hq =>
-    eventually_forall_not_bad_of_fiber (hK q hq) hbad (h0 q hq) (hfib q hq)
 
 /-- N35: near the identity, with `β ≤ ‖b‖`, every actual characteristic vector lies in the closed
 ball of radius `4/β`. -/
@@ -1739,35 +1616,6 @@ theorem eventually_fiber_of_continuousAt {D : Type*} [TopologicalSpace D] {p0 : 
   obtain ⟨l1, l2⟩ := hlen p v hv
   exact char_pair_mem_fiber h1 h2 (by linarith) h3.le h4.le rfl rfl l1 l2
 
-/-- N39: for continuous metric, normal and quadratic-form fields, the set of violating
-characteristic pairs of the product test is closed. -/
-theorem productStrict_bad_isClosed {D : Type*} [TopologicalSpace D]
-    {M1 M2 : D → R3 →L[ℝ] R3} {a1 a2 : D → R3}
-    {Hf : D → (R3 × R3) →L[ℝ] (R3 × R3) →L[ℝ] ℝ} (hM1 : Continuous M1) (hM2 : Continuous M2)
-    (ha1 : Continuous a1) (ha2 : Continuous a2) (hH : Continuous Hf) :
-    IsClosed {z : D × (R3 × R3) |
-      ⟪M1 z.1 z.2.1, a1 z.1⟫_ℝ = 0 ∧ ⟪M1 z.1 z.2.1, z.2.1⟫_ℝ = ⟪M1 z.1 (a1 z.1), a1 z.1⟫_ℝ ∧
-      ⟪M2 z.1 z.2.2, a2 z.1⟫_ℝ = 0 ∧ ⟪M2 z.1 z.2.2, z.2.2⟫_ℝ = ⟪M2 z.1 (a2 z.1), a2 z.1⟫_ℝ ∧
-      Hf z.1 (a1 z.1, -a2 z.1) (a1 z.1, -a2 z.1) + Hf z.1 z.2 z.2 ≤ 0} := by
-  have cM1 : Continuous fun z : D × (R3 × R3) => M1 z.1 := hM1.comp continuous_fst
-  have cM2 : Continuous fun z : D × (R3 × R3) => M2 z.1 := hM2.comp continuous_fst
-  have ca1 : Continuous fun z : D × (R3 × R3) => a1 z.1 := ha1.comp continuous_fst
-  have ca2 : Continuous fun z : D × (R3 × R3) => a2 z.1 := ha2.comp continuous_fst
-  have cH : Continuous fun z : D × (R3 × R3) => Hf z.1 := hH.comp continuous_fst
-  have cv1 : Continuous fun z : D × (R3 × R3) => z.2.1 := continuous_snd.fst
-  have cv2 : Continuous fun z : D × (R3 × R3) => z.2.2 := continuous_snd.snd
-  have cv : Continuous fun z : D × (R3 × R3) => z.2 := continuous_snd
-  have cA : Continuous fun z : D × (R3 × R3) => (a1 z.1, -a2 z.1) := ca1.prodMk ca2.neg
-  have c0 : Continuous fun _ : D × (R3 × R3) => (0 : ℝ) := continuous_const
-  have e1 := isClosed_eq ((cM1.clm_apply cv1).inner (𝕜 := ℝ) ca1) c0
-  have e2 := isClosed_eq ((cM1.clm_apply cv1).inner (𝕜 := ℝ) cv1)
-    ((cM1.clm_apply ca1).inner (𝕜 := ℝ) ca1)
-  have e3 := isClosed_eq ((cM2.clm_apply cv2).inner (𝕜 := ℝ) ca2) c0
-  have e4 := isClosed_eq ((cM2.clm_apply cv2).inner (𝕜 := ℝ) cv2)
-    ((cM2.clm_apply ca2).inner (𝕜 := ℝ) ca2)
-  have e5 := isClosed_le (((cH.clm_apply cA).clm_apply cA).add ((cH.clm_apply cv).clm_apply cv)) c0
-  simp only [Set.setOf_and]
-  exact e1.inter (e2.inter (e3.inter (e4.inter e5)))
 
 /-- N40: N31 with closedness of the bad set required only over a neighborhood `C` of `p0`. -/
 theorem eventually_forall_not_bad_of_isClosed_local {D V : Type*} [TopologicalSpace D]
@@ -1792,16 +1640,6 @@ theorem eventually_forall_not_bad_of_fiber_local {D V : Type*} [TopologicalSpace
   ((eventually_forall_not_bad_of_isClosed_local hK hC hbad h0).and hfib).mono
     fun _ h v hv => h.1 v (h.2 v hv) hv
 
-/-- N42: N34 with closedness of the bad set required only over neighborhoods of each `(0, q)`. -/
-theorem exists_uniform_lambda0_of_fiber_local {S V : Type*} [TopologicalSpace S]
-    [TopologicalSpace V] {Q : Set S} (hQ : IsCompact Q) {bad : ℝ × S → V → Prop}
-    (C : S → Set (ℝ × S)) (hC : ∀ q ∈ Q, C q ∈ 𝓝 ((0 : ℝ), q))
-    (hbad : ∀ q ∈ Q, IsClosed {z : (ℝ × S) × V | z.1 ∈ C q ∧ bad z.1 z.2}) (K : S → Set V)
-    (hK : ∀ q ∈ Q, IsCompact (K q)) (h0 : ∀ q ∈ Q, ∀ v ∈ K q, ¬ bad ((0 : ℝ), q) v)
-    (hfib : ∀ q ∈ Q, ∀ᶠ p in 𝓝 ((0 : ℝ), q), ∀ v, bad p v → v ∈ K q) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 → ∀ q ∈ Q, ∀ v, ¬ bad (lam, q) v :=
-  exists_uniform_lambda0 hQ (good := fun lam s => ∀ v, ¬ bad (lam, s) v) fun q hq =>
-    eventually_forall_not_bad_of_fiber_local (hK q hq) (hC q hq) (hbad q hq) (h0 q hq) (hfib q hq)
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end
@@ -1825,24 +1663,7 @@ theorem scaled_metricOperatorField_zero (g : MatrixField) (hg0 : g 0 = 1) (X : R
   rw [hg0]
   exact euclidean_matrixOperator_one Z
 
-/-- N45: for the actual source metrics, both scaled metric operators are continuous and equal the
-identity at every base point `(0, X)` (the metric hypotheses of N38). -/
-theorem actual_scaled_metric_base (S : KnownSideSourceData) :
-    Continuous (fun p : ℝ × R3 => MetricOperator.metricOperatorField S.g1 (p.1 • p.2)) ∧
-    Continuous (fun p : ℝ × R3 => MetricOperator.metricOperatorField S.g2 (p.1 • p.2)) ∧
-    ∀ X : R3, MetricOperator.metricOperatorField S.g1 ((0 : ℝ) • X) = ContinuousLinearMap.id ℝ R3 ∧
-      MetricOperator.metricOperatorField S.g2 ((0 : ℝ) • X) = ContinuousLinearMap.id ℝ R3 :=
-  ⟨(scaled_metricOperatorField_contDiff S.g1 S.g1_admissible).continuous,
-    (scaled_metricOperatorField_contDiff S.g2 S.g2_admissible).continuous,
-    fun X => ⟨scaled_metricOperatorField_zero S.g1 S.g1_origin X,
-      scaled_metricOperatorField_zero S.g2 S.g2_origin X⟩⟩
 
-/-- N46: the scaled inverse metric `(λ, X) ↦ (M_g(λ • X))⁻¹` is jointly smooth, including at `λ = 0`. -/
-theorem scaled_inverseMetricField_contDiff (g : MatrixField) (hg : IsAdmissibleMetric g) :
-    ContDiff ℝ ∞ fun p : ℝ × R3 =>
-      ConnectionError.inverseMetricField (MetricOperator.metricOperatorField g) (p.1 • p.2) :=
-  (ConnectionError.contDiff_inverseMetricField _ (MetricOperator.contDiff_metricOperatorField g hg)
-    (MetricOperator.isUnit_metricOperatorField g hg)).comp (contDiff_fst.smul contDiff_snd)
 
 /-- N47: if `g 0 = 1`, the scaled inverse metric is the identity at `λ = 0`. -/
 theorem scaled_inverseMetricField_zero (g : MatrixField) (hg0 : g 0 = 1) (X : R3) :
@@ -1979,16 +1800,6 @@ theorem tube_native_strict_sweep_set {c0 η d B M : ℝ} (hc0 : 0 < c0) (hη : 0
   rintro ⟨a, Y, w⟩ ⟨hw, hY2, hT, ha1, ha2, hsep⟩
   exact hS a Y w hw hY2 hT ha1 ha2 (not_lt.2 hsep)
 
-/-- N54: at every sweep point the positive-height set `{t > 0}` is a neighborhood. -/
-theorem tubeSweep_height_pos_nhds {M e0 B T0 : ℝ} (he0 : 0 ≤ e0) (hM : B + 3 < M)
-    {p : ℝ × R3 × R3} (hy : -B - 1 ≤ p.2.1 2) (htT : tubeHeight M e0 p.2.1 ≤ T0) :
-    {q : ℝ × R3 × R3 | 0 < tubeHeight M e0 q.2.1} ∈ 𝓝 p := by
-  have ht : Continuous (tubeHeight M e0) :=
-    continuous_iff_continuousAt.2 fun Y => (tube_height_hasFDerivAt M e0 Y).continuousAt
-  have h1 := (tube_base_height he0 hM hy htT).1
-  exact (isOpen_lt continuous_const (ht.comp continuous_snd.fst)).mem_nhds
-    (show 0 < tubeHeight M e0 p.2.1 by linarith)
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask
 end
-

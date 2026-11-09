@@ -110,24 +110,5 @@ theorem referenceIndexedCovariantHessian_antisymm (g : MatrixField) (hg : IsAdmi
     (referenceMetricGramFrame_isMetricOrthonormalFrame g hg L (lam,x))
     (fun X Y => referenceConnectionFamily_symmetric g hg L lam x X Y) u hu a b
 
-theorem referenceIndexedCovariantHessian_polynomial_antisymm (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (p : MvPolynomial (Fin 3) ℝ)
-    (x v : R3) (a b : Fin 3) :
-    referenceIndexedCovariantHessian g L lam (referenceMovingFramePolynomial g L lam p) a b (x,v) -
-      referenceIndexedCovariantHessian g L lam (referenceMovingFramePolynomial g L lam p) b a (x,v) =
-        referenceMovingFramePolynomial g L lam
-          (referenceHorizontalCurvaturePolynomial g L lam x
-            (referenceMetricGramFrame g L (lam,x)) a b p) (x,v) := by
-  rw [referenceIndexedCovariantHessian_antisymm g hg L lam _
-    (contDiff_referenceMovingFramePolynomial g hg L lam p) x v a b]
-  have h := fderiv_referenceMovingFramePolynomial_vertical_curvature g hg L lam x v a b p
-  have hc : (fun i => movingFrameCoordinate
-      (metricOperatorField (referenceMetric (dilatedMetric g lam) L))
-      (fun y => referenceMetricGramFrame g L (lam,y)) i (x,v)) =
-      metricFrameCoordinates (metricOperatorField (referenceMetric (dilatedMetric g lam) L) x)
-        (referenceMetricGramFrame g L (lam,x)) v := by
-    funext i
-    exact (metricFrameCoordinates_apply _ _ _ i).symm
-  simpa only [referenceMovingFramePolynomial,movingFramePolynomial,hc] using h
 
 end OAI.AnisotropicCalderon.IndexedCovariantCurvature

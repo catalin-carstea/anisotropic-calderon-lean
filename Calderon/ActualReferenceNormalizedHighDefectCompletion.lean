@@ -153,18 +153,10 @@ lemma exists_reference_commonRadius_normalizedAdjointHighNormalSecondRemainder_h
   have hHighGeneric := secondTaylorRemainder_fixed_linear_map
     (V := SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (3/2 : ℝ))
     (W := SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
-  simp (config := { instances := true }) only
-    [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hHighGeneric
   have hHighTaylor := hHighGeneric highCurve Post r hHS
   have hHalfGeneric := secondTaylorRemainder_fixed_linear_map
     (V := SphereSobolev (1/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
     (W := SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (1/2 : ℝ))
-  simp (config := { instances := true }) only
-    [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hHalfGeneric
   have hHalfTaylor := hHalfGeneric halfCurve Pre r hKS
   have hSame := secondTaylorRemainder_eq_of_locallyEq_on_segment
     (fun t => Post (highCurve t)) (fun t => Pre (halfCurve t)) r hEq

@@ -46,13 +46,5 @@ lemma lowerOrder_harmonicLiftCompletion (hF : SphereFischerInner)
       lowerOrder_harmonicNativeFiniteL]
   exact (nativeLowerOrderL_apply 2 _).symm.trans (congr_fun he u)
 
-lemma nativeFiveHalfValueTraceL_harmonicLiftCompletion (hcalc : FixedSobolevCalculus)
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (τ0 : UnitBallValueTrace) (u : SphereSobolev (5/2:ℝ)) :
-    nativeFiveHalfValueTraceL hcalc hF hO hD τ0 (harmonicLiftCompletion hF u) = u := by
-  apply sphereSobolevInclusionL_injective (5/2:ℝ) (3/2:ℝ) (by norm_num)
-  rw [sphereSobolevInclusionL_nativeFiveHalfValueTraceL,
-    lowerOrder_harmonicLiftCompletion hF hO,
-    nativeThreeHalfValueTraceL_harmonicLiftCompletion]
 
 end OAI.AnisotropicCalderon.NativeFiveHalfHarmonicLift

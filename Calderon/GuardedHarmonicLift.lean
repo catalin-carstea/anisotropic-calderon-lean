@@ -65,14 +65,6 @@ theorem contDiffAt_guardedHarmonicLiftFamily (J : Z →L[ℝ] X)
   rw [guardedHarmonicLiftFamily_eq J A B t ht]
   all_goals rfl
 
-theorem exists_compact_guardedHarmonicLiftFamily_jet_bound (J : Z →L[ℝ] X)
-    (A : P → Z →L[ℝ] Y) (hA : ContDiff ℝ ∞ A)
-    (B : P → X →L[ℝ] Y) (hB : ContDiff ℝ ∞ B)
-    (q : Set P) (hq : IsCompact q) (hi : ∀ p ∈ q, (A p).IsInvertible) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ, j ≤ N → ∀ p ∈ q,
-      ‖iteratedFDeriv ℝ j (guardedHarmonicLiftFamily J A B) p‖ ≤ C :=
-  exists_compact_iteratedFDeriv_bound _ q hq
-    (fun p hp => contDiffAt_guardedHarmonicLiftFamily J A hA B hB p (hi p hp)) N
 
 theorem contDiffAt_guardedHarmonicLiftFamily_apply (J : Z →L[ℝ] X)
     (A : P → Z →L[ℝ] Y) (hA : ContDiff ℝ ∞ A)
@@ -81,14 +73,5 @@ theorem contDiffAt_guardedHarmonicLiftFamily_apply (J : Z →L[ℝ] X)
     ContDiffAt ℝ ∞ (fun t => guardedHarmonicLiftFamily J A B t (e t)) p :=
   (contDiffAt_guardedHarmonicLiftFamily J A hA B hB p hi).clm_apply he.contDiffAt
 
-theorem exists_compact_guardedHarmonicLiftFamily_apply_jet_bound (J : Z →L[ℝ] X)
-    (A : P → Z →L[ℝ] Y) (hA : ContDiff ℝ ∞ A)
-    (B : P → X →L[ℝ] Y) (hB : ContDiff ℝ ∞ B)
-    (e : P → X) (he : ContDiff ℝ ∞ e)
-    (q : Set P) (hq : IsCompact q) (hi : ∀ p ∈ q, (A p).IsInvertible) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ, j ≤ N → ∀ p ∈ q,
-      ‖iteratedFDeriv ℝ j (fun t => guardedHarmonicLiftFamily J A B t (e t)) p‖ ≤ C :=
-  exists_compact_iteratedFDeriv_bound _ q hq
-    (fun p hp => contDiffAt_guardedHarmonicLiftFamily_apply J A hA B hB e he p (hi p hp)) N
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

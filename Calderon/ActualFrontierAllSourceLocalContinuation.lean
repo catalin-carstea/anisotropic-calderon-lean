@@ -131,50 +131,5 @@ theorem original_source_evaluation_family_eq_at_frontier_of_metric_eqOn
   exact original_source_responses_eqOn_ball_of_metric_eqOn S hFree hMatch r hr hRoom
     hMetric s (mem_ball_self hr)
 
-/-- The exact compact strict-improvement inputs already used by the native
-metric-rigidity theorem produce equality of every original source response on
-the resulting contact ball and the original source-family partner at its center. -/
-theorem exists_ball_original_source_responses_eq_of_compact_strict_improvement
-    (S : KnownSideSourceData)
-    (hFree : ∀ x ∈ S.coordinateRoom,
-      S.Xi1 x ∉ closure (fixedExteriorSourceOpens : Set R3) ∧
-      S.Xi2 x ∉ closure (fixedExteriorSourceOpens : Set R3))
-    (hMatch : ∀ s : 𝓓(fixedExteriorSourceOpens, ℝ), ∀ x ∈ S.W,
-      radiusTwoSmoothSourceResponse S.hreg S.hcalc S.original1 S.original1_admissible s
-        (S.Xi1 x) =
-      radiusTwoSmoothSourceResponse S.hreg S.hcalc S.original2 S.original2_admissible s
-        (S.Xi2 x))
-    (L lam R eps : ℝ) (p : ℕ) (K : Set R3) (hK : IsCompact K)
-    (hlam : 0 < lam) (hL : 0 < L) (hR : 0 < R) (heps : 0 < eps) (hp : 1 ≤ p)
-    (hInitial : ∀ x ∈ K,
-      coordinateH8 (referenceNormalizedPrincipalDifference S.g1 S.g2 L lam) x ≤
-        eps * referenceRadius 1 R p L x)
-    (hImprove : ∀ delta : ℝ, 0 < delta → delta ≤ 1 →
-      (∀ x ∈ K, coordinateH8 (referenceNormalizedPrincipalDifference S.g1 S.g2 L lam) x ≤
-        eps * referenceRadius delta R p L x) →
-      ∀ x ∈ K, coordinateH8 (referenceNormalizedPrincipalDifference S.g1 S.g2 L lam) x ≤
-        (eps/2) * referenceRadius delta R p L x)
-    (hOff : ∀ delta : ℝ, 0 < delta → delta ≤ 1 → ∀ x ∈ cylinder, x ∉ K →
-      coordinateH8 (referenceNormalizedPrincipalDifference S.g1 S.g2 L lam) x ≤
-        eps * referenceRadius delta R p L x) :
-    ∃ r : ℝ, 0 < r ∧ ball (0 : R3) r ⊆ S.coordinateRoom ∧
-      EqOn S.g1 S.g2 (ball (0 : R3) r) ∧
-      (∀ s : 𝓓(fixedExteriorSourceOpens, ℝ),
-        EqOn (fun z => radiusTwoSmoothSourceResponse S.hreg S.hcalc S.original1
-          S.original1_admissible s (S.Xi1 z))
-          (fun z => radiusTwoSmoothSourceResponse S.hreg S.hcalc S.original2
-            S.original2_admissible s (S.Xi2 z)) (ball (0 : R3) r)) ∧
-      radiusTwoSourceEvaluationFamily S.hreg S.hcalc S.original1
-        S.original1_admissible (S.Xi1 0) =
-      radiusTwoSourceEvaluationFamily S.hreg S.hcalc S.original2
-        S.original2_admissible (S.Xi2 0) := by
-  obtain ⟨r, hr, hRoom, hMetric⟩ :=
-    exists_ball_metric_eq_of_compact_strict_improvement S L lam R eps p K hK
-      hlam hL hR heps hp hInitial hImprove hOff
-  refine ⟨r, hr, hRoom, hMetric, ?_, ?_⟩
-  · exact original_source_responses_eqOn_ball_of_metric_eqOn S hFree hMatch r hr
-      hRoom hMetric
-  · exact original_source_evaluation_family_eq_at_frontier_of_metric_eqOn S hFree
-      hMatch r hr hRoom hMetric
 
 end OAI.AnisotropicCalderon.MixedKernelConstructionTask

@@ -129,7 +129,7 @@ responsibility for them.
 
 We thank the [Tau Ceti project](https://github.com/TauCetiProject/TauCeti) and
 its contributors for the analytic library used by this formalization. Their
-96 bundled source modules in `TauCeti/` are upstream work, with their original
+91 bundled source modules in `TauCeti/` are upstream work, with their original
 copyright and author notices intact. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the pinned revision and
 license. We also acknowledge the Lean and Mathlib developers and contributors.

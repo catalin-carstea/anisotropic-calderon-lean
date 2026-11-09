@@ -1,4 +1,5 @@
-import Calderon.ActualHighAdjointMovingTraceActualJets
+import Calderon.ActualHighAdjointMovingActualJetDecomposition
+import Calderon.ActualHighAdjointMovingActualJetOrderedWords
 import Calderon.ActualReferenceHighAdjointRadialNativeJets
 
 /-! The actual moving family, with the native B and first jet derived; no graph

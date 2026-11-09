@@ -59,62 +59,6 @@ lemma dilatedReferenceMetric_posDef (g : MatrixField) (hg : IsAdmissibleMetric g
     (lam L : ℝ) : ∀ x, (referenceMetric (dilatedMetric g lam) L x).PosDef :=
   EnergyBridge.conformalMatrix_posDef _ _ (dilatedMetric_posDef g hg lam)
 
-theorem exists_dilated_referenceRadius_uniform_divergence_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L c0 c1 C T : ℝ, 0 < L ∧ 0 < c0 ∧ 0 < c1 ∧ 0 < C ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R →
-      ∀ p j : ℕ, j ≤ p → ∀ x ∈ K,
-        c0 * (p : ℝ) ≤ metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-          (fun y => Real.log (referenceRadius δ R p L y)) x ∧
-        densityWeightedDivergence (EuclideanSpace.basisFun (Fin 3) ℝ)
-          (vol (referenceMetric (dilatedMetric g lam) L))
-          (fun y => inverseMetricOperator (referenceMetric (dilatedMetric g lam) L) y
-            (gradient (fun z => Real.log (referenceRadius δ R p L z)) y)) x ≤
-          -(3 * c1) * (vol (referenceMetric (dilatedMetric g lam) L) x *
-            metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-              (fun y => Real.log (referenceRadius δ R p L y)) x) ∧
-        referenceRadius δ R p L x *
-          metricDifferentialNorm (referenceMetric (dilatedMetric g lam) L)
-            (fun y => Real.log (referenceRadius δ R p L y)) x ^ j ≤
-          R * (p : ℝ) ^ j * C ^ j * (Real.log (1 + Real.exp T)) ^ (p - j) := by
-  obtain ⟨L, c0, c1, C, T, hL, hc0, hc1, hC, hbounds⟩ :=
-    exists_dilated_referenceRadius_uniform_metric_bounds g hg K hK
-  refine ⟨L, c0, c1, C, T, hL, hc0, hc1, hC, ?_⟩
-  intro lam hlam δ hδ hδ1 R hR p j hj x hx
-  obtain ⟨hb, hH, hr⟩ := hbounds lam hlam δ hδ hδ1 R hR p j hj x hx
-  refine ⟨hb, ?_, hr⟩
-  exact densityWeightedDivergence_le_of_profile_hessian _
-    (dilatedReferenceMetric_smooth_entries g hg lam L)
-    (dilatedReferenceMetric_posDef g hg lam L) _
-    (contDiff_log_referenceRadius δ R p L hδ hR) c1 x hH
 
-theorem exists_dilated_referenceRadius_uniform_base_square_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L c1 : ℝ, 0 < L ∧ 0 < c1 ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R →
-      ∀ p : ℕ, ∀ k : ℝ, 0 ≤ k → ∀ u : R3 → ℝ, ContDiff ℝ ∞ u →
-        HasCompactSupport u → Function.support u ⊆ K →
-        let γ := referenceMetric (dilatedMetric g lam) L
-        let f := fun y => Real.log (referenceRadius δ R p L y)
-        (∫ x : R3, vol γ x * coefficientQuadratic (inverseMetricOperator γ) x (gradient u x)) +
-          k ^ 2 * (∫ x : R3, vol γ x * coefficientQuadratic (inverseMetricOperator γ) x
-            (gradient f x) * u x ^ 2) +
-          k * (3 * c1) * (∫ x : R3, (vol γ x * metricDifferentialNorm γ f x) * u x ^ 2) ≤
-          (∫ x : R3, vol γ x * coefficientQuadratic (inverseMetricOperator γ) x
-            (gradient u x + (k * u x) • gradient f x)) := by
-  obtain ⟨L, c0, c1, C, T, hL, hc0, hc1, hC, hbounds⟩ :=
-    exists_dilated_referenceRadius_uniform_divergence_bound g hg K hK
-  refine ⟨L, c1, hL, hc1, ?_⟩
-  intro lam hlam δ hδ hδ1 R hR p k hk u hu hc hsupport
-  let γ := referenceMetric (dilatedMetric g lam) L
-  let f := fun y => Real.log (referenceRadius δ R p L y)
-  have hs := dilatedReferenceMetric_smooth_entries g hg lam L
-  have hp := dilatedReferenceMetric_posDef g hg lam L
-  have hf := contDiff_log_referenceRadius δ R p L hδ hR
-  apply compact_posDef_metric_density_gradient_profile_lower_bound
-    (EuclideanSpace.basisFun (Fin 3) ℝ) γ hs hp k (3 * c1) hk u f
-    (metricDifferentialNorm γ f) hu hf (continuous_metricDifferentialNorm γ hs hp f hf) hc
-  intro x hx
-  exact (hbounds lam hlam δ hδ hδ1 R hR p 0 (Nat.zero_le p) x (hsupport hx)).2.1
 
 end OAI.AnisotropicCalderon.ConformalDepth

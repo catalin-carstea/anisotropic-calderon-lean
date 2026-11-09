@@ -171,21 +171,5 @@ theorem compact_referenceAllModeRaising_adjointExpression (hF : SphereFischerInn
   rw [he] at hleft
   exact tendsto_nhds_unique hleft hright
 
-/-- Actual source specialization, with profile smoothness discharged. -/
-theorem compact_actual_referenceAllModeRaising_adjoint (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g1 : MatrixField)
-    (hg1 : IsAdmissibleMetric g1) (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (G H : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H)
-    (K J : Set R3) (hK : IsCompact K) (hJ : IsCompact J)
-    (hzG : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0)
-    (hzH : ∀ x ∉ J, ∀ theta : UnitSphere, H (x,theta.val)=0) :
-    (∫ x : R3, referenceDensityFamily g1 L (lam,x) *
-      ⟪referenceAllModeRaising hF hO hD g1 hg1 L lam (referenceLogRadius δ R p L) G hG x,
-        ambientSphereL2 H hH x⟫_ℝ) =
-      ∫ x : R3, referenceDensityFamily g1 L (lam,x) *
-        ⟪ambientSphereL2 G hG x,referenceAllModeAdjointExpression hF hO hD g1 hg1 L lam
-          (referenceLogRadius δ R p L) H hH x⟫_ℝ :=
-  compact_referenceAllModeRaising_adjointExpression hF hO hD g1 hg1 L lam _
-    (contDiff_referenceLogRadius_actual δ R L p hδ hR) G H hG hH K J hK hJ hzG hzH
 
 end OAI.AnisotropicCalderon.ActualReferenceFullAdjunction

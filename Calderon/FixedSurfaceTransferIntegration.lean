@@ -328,9 +328,6 @@ lemma flux_integrand_contDiffOn {μ : Measure R3} {K U V : Set R3} {A : Coeffici
   exact ContDiffOn.sum fun i _ => ((hGm.mul (ContDiffOn.sum fun j _ => (hA i j).mul (hdu j))).sub
     (hu.mul (ContDiffOn.sum fun j _ => (hA i j).mul (hdG j)))).mul (hn i)
 
-theorem fixedFlux_integrand_C2 : FluxIntegrandRegularityStatement := by
-  intro μ K U V A u n G D
-  exact flux_integrand_contDiffOn D 2
 
 /-! ### Step 5 helpers: parameter-integral regularity -/
 
@@ -459,49 +456,6 @@ end Linearity
 
 /-! ### Step 5: regularity and PDE of the complete fixed flux -/
 
-theorem fixedFlux_C2_and_harmonic : FixedFluxHarmonicityStatement := by
-  intro μ K U V A u n G D a b c hL
-  have := D.finite_measure
-  have hK := D.compact_support
-  have hKU := D.compact_in_domain
-  have hU := D.open_space_domain
-  have hV := D.open_parameter_domain
-  have hμ := D.mass_off_compact
-  have hW : IsOpen (U ×ˢ V) := hU.prod hV
-  have hG3 : ContDiffOn ℝ 3 (Function.uncurry G) (U ×ˢ V) :=
-    D.kernel_smooth.of_le (natCast_le_infty 3)
-  have FD : FixedSurfaceData μ K U V (fluxIntegrand A u n G) :=
-    ⟨D.finite_measure, hK, hKU, hU, hV, hμ, flux_integrand_contDiffOn D 2⟩
-  refine ⟨contDiffOn_parametric_integral hK hKU hU hV hμ 2 _ (flux_integrand_contDiffOn D (2 + 1)),
-    ?_⟩
-  have hsol : ∀ x ∈ U, SolvesOn a b c V (fluxIntegrand A u n G x) := by
-    intro x hx
-    have hGx : SolvesOn a b c V (G x) :=
-      ⟨(hG3.of_le (by norm_num)).comp (contDiff_const.prodMk contDiff_id).contDiffOn
-        (fun y hy => ⟨hx, hy⟩), fun y hy => hL x hx y hy⟩
-    have hSp : ∀ j, SolvesOn a b c V (spatialPartial G j x) := by
-      intro j
-      refine ⟨?_, fun y hy => secondOrder_spatialPartial_harmonic U V G hU hV hG3 a b c hL
-        x hx j y hy⟩
-      refine ((pd_contDiffOn hG3 hW (m := 2) (by norm_num) (coordinateVector j, 0)).comp
-        (contDiff_const.prodMk contDiff_id).contDiffOn (fun y hy => ⟨hx, hy⟩)).congr
-        fun y hy => ?_
-      exact fderiv_slice_left (dAt hG3 hW (by norm_num) ⟨hx, hy⟩) EventuallyEq.rfl _
-    show SolvesOn a b c V (fun y => ∑ i, (G x y * matrixFlux A u x i -
-      u x * ∑ j, A x i j * spatialPartial G j x y) * n x i)
-    refine solvesOn_sum hV Finset.univ (fun i y => (G x y * matrixFlux A u x i -
-      u x * ∑ j, A x i j * spatialPartial G j x y) * n x i) fun i _ => ?_
-    refine solvesOn_mul_const hV (n x i) (f := fun y => G x y * matrixFlux A u x i -
-      u x * ∑ j, A x i j * spatialPartial G j x y) ?_
-    refine solvesOn_sub hV (f := fun y => G x y * matrixFlux A u x i)
-      (g := fun y => u x * ∑ j, A x i j * spatialPartial G j x y) ?_ ?_
-    · exact solvesOn_mul_const hV _ hGx
-    · refine solvesOn_const_mul hV (u x) (f := fun y => ∑ j, A x i j * spatialPartial G j x y) ?_
-      exact solvesOn_sum hV Finset.univ (fun j y => A x i j * spatialPartial G j x y)
-        fun j _ => solvesOn_const_mul hV _ (hSp j)
-  intro y hy
-  exact integral_secondOrder_harmonic μ K U V _ FD a b c
-    (fun x hx z hz => (hsol x (hKU hx)).2 z hz) y hy
 
 
 end OAI.AnisotropicCalderon.FixedSurfaceTransfer

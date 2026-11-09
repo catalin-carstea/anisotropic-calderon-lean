@@ -71,12 +71,6 @@ noncomputable def iteratedGradientTestFunction (phi : 𝓓(Omega, ℝ)) (k : ℕ
     E → IteratedGradient E k :=
   iteratedGradientChain (phi : E → ℝ) k
 
-/-- The derivative fields of a test function are its classical iterated-gradient chain.
-This bridge is intentionally not a simp lemma: test-function fields are the normal form used
-by the zero, successor, and `Lᵖ` representative simp lemmas below. -/
-theorem iteratedGradientTestFunction_def (phi : 𝓓(Omega, ℝ)) (k : ℕ) :
-    iteratedGradientTestFunction phi k = iteratedGradientChain (phi : E → ℝ) k :=
-  (rfl)
 
 @[simp]
 theorem iteratedGradientTestFunction_zero (phi : 𝓓(Omega, ℝ)) :

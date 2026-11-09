@@ -1,8 +1,5 @@
 import Calderon.NativeCoefficientAdjointGreen
 import Calderon.NativeOrthogonalZeroEnergyInvertibility
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
@@ -73,16 +70,6 @@ end
 lemma isInvertible_nativeZeroEnergyFlip (A : BallH1Zero →L[ℝ] StrongDual ℝ BallH1Zero)
     (hA : A.IsInvertible) : A.flip.IsInvertible := by
   have hg := isInvertible_flip_of_isInvertible (V := BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hg
   exact hg A hA
 
 lemma nativeZeroEnergy_isInvertible_of_flip_eq

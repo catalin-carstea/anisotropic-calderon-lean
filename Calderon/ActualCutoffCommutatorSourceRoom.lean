@@ -1,5 +1,5 @@
 import Calderon.ActualDensityScalarCutoff
-import Calderon.ActualCutoffAllDerivativeRoom
+import Calderon.ActualMiddleSourceMatchedCutoff
 set_option autoImplicit false
 set_option maxSynthPendingDepth 10
 noncomputable section
@@ -69,25 +69,5 @@ theorem tsupport_referenceDensityScalarCutoffCommutator_subset
   exact hy (referenceDensityScalarCutoffCommutator_eq_zero_of_notMem_derivative_support
     g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 g2 q R chi u y hn)
 
-theorem exists_actual_cutoff_commutator_source_room
-    (tb : ℝ) (chi : R3 → ℝ) (hCompact : HasCompactSupport chi)
-    (hSupport : tsupport chi ⊆ interior MixedKernelConstructionTask.cylinder)
-    (hDeriv : tsupport (fderiv ℝ chi) ⊆
-      {z : R3 | z 2 < -(1/4 : ℝ)} ∪ {z : R3 | tb < referenceDepth L z}) :
-    ∃ U : Set R3, IsOpen U ∧
-      closure U ⊆ interior MixedKernelConstructionTask.cylinder ∩
-        ({z : R3 | z 2 < -(1/4 : ℝ)} ∪ {z : R3 | tb < referenceDepth L z}) ∧
-      (∀ n : ℕ, tsupport (iteratedFDeriv ℝ (n+1) chi) ⊆ U) ∧
-      ∀ (g2 : MatrixField) (q : ℝ) (R : R3 → ℝ)
-        (u : R3 → SphereSobolev (3/2 : ℝ)),
-        tsupport (referenceDensityScalarCutoffCommutator g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-          g2 q R chi u) ⊆ U := by
-  obtain ⟨U,hU,hEU,hClosure,hJets⟩ :=
-    MixedKernelConstructionTask.exists_actual_cutoff_all_derivative_source_room
-      L tb chi hCompact hSupport hDeriv
-  refine ⟨U,hU,hClosure,hJets,?_⟩
-  intro g2 q R u
-  exact (tsupport_referenceDensityScalarCutoffCommutator_subset
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 g2 q R chi u).trans hEU
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

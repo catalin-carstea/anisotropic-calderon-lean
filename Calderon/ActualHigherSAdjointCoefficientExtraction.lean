@@ -281,13 +281,6 @@ theorem weighted_reverseLift_negative (hreg : FixedDirichletRegularity)
   exact hw.trans (congrArg (fun v : R3 → Half =>
     referenceLowerWeightedHorizontalAction g L q (referenceRadius δr Ar p L) v x j) he)
 
-/-- Reverse compatibility is the original retained common-room identity. -/
-lemma reverse_profile_compat (hreg : FixedDirichletRegularity)
-    (δ0 : ℝ) (W : CoeffRoom δ0) (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (δr Ar : ℝ) (p : ℕ) (q : ℝ) (x : R3)
-    (hx : (Tq δr Ar p q) x ∈ ParamRoom δ) (j : Fin 3) (v : Hi) :
-    JL (PH δr Ar p q j x v) = PL δr Ar p q x j (IH v) :=
-  Cm.rev.compat j _ hx v
 
 /-- The genuine finite derivative input after reverse compatibility. -/
 lemma reverse_reference_input_negative (hreg : FixedDirichletRegularity)
@@ -567,25 +560,6 @@ theorem actual_higherS_adjoint_frame_coefficient (hreg : FixedDirichletRegularit
       simp only [hd,ContinuousLinearMap.zero_apply,map_zero,Finset.sum_const_zero,hu0,add_zero]
     exact (congrArg (JL : Half →L[ℝ] Neg) hn).trans ((map_zero JL).trans hr.symm)
 
-/-- One original retained W/room before every metric, profile and finite input;
-all adjoint coefficients are explicit and require no desired-estimate callback. -/
-theorem exists_retained_higherS_adjoint_coefficients (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ Cm : CRoom hreg δ0 W δ,
-      ∀ g2 : MatrixField, ∀ δr Ar : ℝ, ∀ p : ℕ, ∀ hδr : 0 < δr, ∀ hAr : 0 < Ar,
-      ∀ q : ℝ, ∀ F0 : smoothCompactFiniteSphereCore hO hD,
-      (∀ x ∈ TS F0, (Tq δr Ar p q) x ∈ ParamRoom δ) → ∀ x : R3,
-      JL (ADJ hreg δ0 W g2 δr Ar p hδr hAr q F0 x) =
-        (∑ m : Fin 3, BFdag g2 δr Ar p q x m
-          (IH (fderiv ℝ (Uin F0) x (referenceMetricGramFrame g L (q,x) m)))) +
-        CZdag g2 δr Ar p q x (Uin F0 x) := by
-  have hFull := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  rcases hFull with ⟨δ,Cm,_hJac⟩
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,?_⟩
-  intro g2 δr Ar p hδr hAr q F0 hT x
-  exact actual_higherS_adjoint_frame_coefficient g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm g2 δr Ar p hδr hAr q F0 hT x
 
 end Actual
 

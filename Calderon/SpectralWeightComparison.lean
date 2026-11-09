@@ -91,39 +91,7 @@ theorem norm_spectralGraph_tail_le
     rw [map_sub,map_sub,hv k,hs k,smul_sub]
   exact norm_spectralGraph_output_le hO hD w z C hC hw _ _ _ hbt hvt
 
-theorem exists_sphereBesselGraph_of_casimirGraph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (hs : s ≤ 2) (u v : SphereL2)
-    (hv : (u,v) ∈ spectralGraph hO hD casimirWeight) :
-    ∃ b : SphereL2, (u,b) ∈ sphereBesselGraph hO hD s := by
-  apply exists_spectralGraph_of_weight_le hO hD (besselWeight s) casimirWeight 2
-    (by norm_num) ?_ u v hv
-  intro k
-  rw [abs_of_nonneg (casimirWeight_pos k).le]
-  exact abs_besselWeight_le_two_casimirWeight s hs k
 
-theorem norm_sphereBesselGraph_output_le_casimirGraph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (hs : s ≤ 2) (u b v : SphereL2)
-    (hb : (u,b) ∈ sphereBesselGraph hO hD s)
-    (hv : (u,v) ∈ spectralGraph hO hD casimirWeight) : ‖b‖ ≤ 2 * ‖v‖ := by
-  apply norm_spectralGraph_output_le hO hD (besselWeight s) casimirWeight 2
-    (by norm_num) ?_ u b v hb hv
-  intro k
-  rw [abs_of_nonneg (casimirWeight_pos k).le]
-  exact abs_besselWeight_le_two_casimirWeight s hs k
 
-theorem norm_sphereBesselGraph_tail_le_casimirGraph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s : ℝ) (hs : s ≤ 2) (u b v : SphereL2)
-    (hb : (u,b) ∈ sphereBesselGraph hO hD s)
-    (hv : (u,v) ∈ spectralGraph hO hD casimirWeight) (n : ℕ) :
-    ‖b - sphereHarmonicPartialSum hO hD n b‖ ≤
-      2 * ‖v - sphereHarmonicPartialSum hO hD n v‖ := by
-  apply norm_spectralGraph_tail_le hO hD (besselWeight s) casimirWeight 2
-    (by norm_num) ?_ u b v hb hv n
-  intro k
-  rw [abs_of_nonneg (casimirWeight_pos k).le]
-  exact abs_besselWeight_le_two_casimirWeight s hs k
 
 end OAI.AnisotropicCalderon.SpectralWeightComparison

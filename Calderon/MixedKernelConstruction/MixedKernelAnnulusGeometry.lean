@@ -69,32 +69,6 @@ theorem native_closed_observation_subset_annulus (p : R3) (s : ℝ) (hs : 0 < s)
   rw [hcp,dist_eq_norm y p] at hhigh
   constructor <;> linarith
 
-/-- ONE original known-side ceiling works for the entire compact range of centers and scales. -/
-theorem exists_uniform_native_annulus_lower_buffers (S : KnownSideSourceData)
-    (B s0 s1 : ℝ) (hB : 0 < B) (hs0 : 0 < s0) (hss : s0 ≤ s1) :
-    ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam0 →
-      ∀ p : R3, ‖p‖ ≤ B → p 2 = 0 → ∀ s ∈ Icc s0 s1,
-        ∀ y ∈ closedBall (p-s • EuclideanSpace.single (2 : Fin 3) (1 : ℝ)) (s/8),
-          lam • y ∈ S.W := by
-  have hs1 : 0 < s1 := hs0.trans_le hss
-  obtain ⟨lam0,hpos,H⟩ := exists_uniform_scaled_lower_strip S (B+2*s1+1) (s0/2)
-    (by positivity) (half_pos hs0)
-  refine ⟨lam0,hpos,fun lam hlam hsmall p hp hp2 s hs y hy => ?_⟩
-  have hspos : 0 < s := hs0.trans_le hs.1
-  let c := p-s • EuclideanSpace.single (2 : Fin 3) (1 : ℝ)
-  have hyc : ‖y-c‖ ≤ s/8 := by simpa only [mem_closedBall,dist_eq_norm] using hy
-  have hc : ‖c‖ ≤ ‖p‖+s := by
-    have hh := norm_sub_le p (s • EuclideanSpace.single (2 : Fin 3) (1 : ℝ))
-    simpa [c,norm_smul,Real.norm_eq_abs,abs_of_pos hspos] using hh
-  have hnorm : ‖y‖ ≤ B+2*s1+1 := by
-    have hh := norm_add_le (y-c) c
-    rw [sub_add_cancel] at hh
-    linarith [hs.2]
-  have hcoord : (y-c) 2 ≤ ‖y-c‖ := (abs_le.mp (abs_coord_le_norm (y-c) 2)).2
-  have hc2 : c 2 = -s := by simp [c,PiLp.sub_apply,PiLp.smul_apply,hp2]
-  have hsum : y 2 = (y-c) 2+c 2 := by simp only [PiLp.sub_apply]; ring
-  have hheight : y 2 ≤ -(s0/2) := by linarith [hs.1]
-  exact H lam hlam hsmall y hnorm hheight
 
 /-- Actual output/compact margins around every point at the prescribed separation scale. -/
 theorem native_annulus_target_geometry (p : R3) (s : ℝ) (hs : 0 < s) :

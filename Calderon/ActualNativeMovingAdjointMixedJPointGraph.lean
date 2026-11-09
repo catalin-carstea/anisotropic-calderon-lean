@@ -1,4 +1,4 @@
-import Calderon.ActualNativeMovingAdjointMixedJBound
+import Calderon.ActualNativeMovingAdjointMixedJGraph
 import Calderon.SphereSobolevZeroLiftNegativeGraph
 
 /-! The actual mixed J graph at all points: the same original actual native graph. -/

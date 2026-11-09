@@ -222,10 +222,6 @@ def iteratedGradient (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     Lp (IteratedGradient E k) p (mu.restrict Omega) :=
   iteratedGradientL k u
 
-/-- Evaluating the continuous highest-derivative projection equals `iteratedGradient`. -/
-theorem iteratedGradientL_apply (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
-    iteratedGradientL k u = iteratedGradient k u :=
-  (rfl)
 
 /-- The continuous projection of a Sobolev function to its `Lᵖ` value component. -/
 def valueL : (k : ℕ) → Wkp mu Omega p k →L[ℝ] Lp ℝ p (mu.restrict Omega)

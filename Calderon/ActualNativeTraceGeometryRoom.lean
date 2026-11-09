@@ -34,14 +34,5 @@ theorem referenceFramedNormalizedJacobian_isInvertible_on_actual_drift_room
     (fun x => conformalReferenceGramFrameOperatorJoint g L (q,x)) ((y,r),z)
     (1/2) (by norm_num) hLower
 
-theorem reference_zero_center_mem_endpointDomain_on_actual_drift_room
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ) :
-    (y,0) ∈ B := by
-  rcases hData.1 with ⟨hMetric,hρ,hρε,hTail⟩
-  rcases hMetric with ⟨hEndpoint,hε,hC,hFrame,hBij,hSmooth,hRoom,hJets⟩
-  have hZeroRadius : |(0 : ℝ)| ≤ ε := by simpa only [abs_zero] using hε.le
-  have hZeroSpace : (0 : R3) ∈ closedBall (0 : R3) 2 := by simp
-  have hRoom0 := hRoom q hq y (hy.trans hρε) 0 hZeroRadius 0 hZeroSpace
-  simpa only [zero_smul] using hRoom0.1
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

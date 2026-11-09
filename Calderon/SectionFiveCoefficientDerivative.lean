@@ -43,35 +43,7 @@ theorem directionalDeriv_spectral_family
     directionalDeriv_harmonicCoordinate hO hD k i U hU x] at hd
   exact hd
 
-theorem coefficient_derivative_remainder_graph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (w : R3 → ℕ → ℝ) (i : R3) (U Q Qi : R3 → SphereL2)
-    (hU : ContDiff ℝ ∞ U) (hQ : ContDiff ℝ ∞ Q)
-    (hw : ∀ k, ContDiff ℝ ∞ (fun x => w x k))
-    (hgraph : ∀ x, (U x,Q x) ∈ spectralGraph hO hD (w x))
-    (hQi : ∀ x, (directionalDeriv i U x,Qi x) ∈ spectralGraph hO hD (w x)) (x : R3) :
-    (U x,directionalDeriv i Q x-Qi x) ∈
-      spectralGraph hO hD (fun k => directionalDeriv i (fun y => w y k) x) := by
-  intro k
-  rw [map_sub,directionalDeriv_spectral_family hO hD w i U Q hU hQ hw hgraph x k,hQi x k]
-  simp only [add_sub_cancel_right]
 
-/-- The lower remainder after one IBP has exactly the differentiated density-weight symbol. -/
-theorem weighted_coefficient_derivative_remainder_graph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (w : R3 → ℕ → ℝ) (i : R3) (h : R3 → ℝ) (U Q Qi : R3 → SphereL2)
-    (hh : ContDiff ℝ ∞ h) (hU : ContDiff ℝ ∞ U) (hQ : ContDiff ℝ ∞ Q)
-    (hw : ∀ k, ContDiff ℝ ∞ (fun x => w x k))
-    (hgraph : ∀ x, (U x,Q x) ∈ spectralGraph hO hD (w x))
-    (hQi : ∀ x, (directionalDeriv i U x,Qi x) ∈ spectralGraph hO hD (w x)) (x : R3) :
-    (U x,directionalDeriv i (fun y => h y • Q y) x-h x • Qi x) ∈
-      spectralGraph hO hD (fun k => directionalDeriv i h x * w x k +
-        h x * directionalDeriv i (fun y => w y k) x) := by
-  intro k
-  rw [directionalDeriv_smul i h Q hh hQ x,map_sub,map_add,map_smul,map_smul,map_smul,
-    hgraph x k,directionalDeriv_spectral_family hO hD w i U Q hU hQ hw hgraph x k,hQi x k]
-  simp only [smul_add,smul_smul,add_smul]
-  abel
 
 lemma directionalDeriv_mul (i : R3) (f g : R3 → ℝ)
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (x : R3) :

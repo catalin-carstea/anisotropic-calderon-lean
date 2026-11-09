@@ -1,4 +1,4 @@
-import Calderon.CovariantProjectedEnergy
+import Calderon.CovariantHarmonicEnergy
 import Calderon.SphereDerivativeAdjoint
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 

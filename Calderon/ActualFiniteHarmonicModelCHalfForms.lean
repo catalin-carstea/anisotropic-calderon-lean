@@ -14,39 +14,6 @@ private abbrev nativeWBoundsFunction :
     CoeFun (smoothCompactFiniteSphereCore hO hD) (fun _ => R3 → SphereL2) :=
   ⟨fun F => F.val⟩
 attribute [local instance] nativeWBoundsFunction
-theorem exists_nativeC_coordinate_word_uniform_threehalf_half_form_bound
-    (hF : SphereFischerInner) (g1 g2 : MatrixField) (hg1 : IsAdmissibleMetric g1)
-    (hg2 : IsAdmissibleMetric g2) (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-      ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ R : ℝ, 0 < R → ∀ p : ℕ, 1 ≤ p →
-      ∀ eps : ℝ, 0 ≤ eps → eps ≤ 1 → ∀ x ∈ K,
-      let beta := actualReferenceBeta g1 L lam δ R p x
-      1 ≤ beta →
-      coordinateH8 (referenceNormalizedPrincipalDifference g1 g2 L lam) x ≤
-        eps * referenceRadius δ R p L x →
-      referenceRadius δ R p L x * beta^2 ≤ eps →
-      ∀ w : List (Fin 3), w.length ≤ 2 →
-      ∀ F G : smoothCompactFiniteSphereCore hO hD,
-      |⟪coordinateFieldWordPartial w
-          (nativeCSecondAngularCoefficient hO hD hF g1 g2 hg1 L lam δ R p) x
-          (coreWeightOperator hO hD (besselWeight 2) F x), G x⟫_ℝ| ≤
-        ((C * eps) * beta^w.length) *
-          ‖coreWeightOperator hO hD (besselWeight (3/2 : ℝ)) F x‖ *
-          ‖coreWeightOperator hO hD (besselWeight (1/2 : ℝ)) G x‖ := by
-  obtain ⟨C,hC,hBounds⟩ := exists_nativeCSecondBalancedAngularCoefficient_uniform_coordinate_word_smallness
-    hO hD hF g1 g2 hg1 hg2 L hL K hK
-  refine ⟨C,hC,?_⟩
-  intro lam hlam δ hδ hδ1 R hR p hp eps heps heps1 x hx beta hb hH8 hsmall w hw F G
-  rw [coordinateFieldWordPartial_nativeC_secondAngular_inner_threehalf_half hO hD hF g1 g2 hg1
-    L lam δ R p hg2 hδ hR w F G x]
-  let A := coordinateFieldWordPartial w (nativeCSecondBalancedAngularCoefficient hO hD hF g1 g2 hg1 L lam δ R p) x
-  let U := coreWeightOperator hO hD (besselWeight (3/2 : ℝ)) F x
-  let V := coreWeightOperator hO hD (besselWeight (1/2 : ℝ)) G x
-  have hA : ‖A‖ ≤ (C*eps)*beta^w.length :=
-    hBounds lam hlam δ hδ hδ1 R hR p hp eps heps heps1 x hx hb hH8 hsmall w hw
-  exact (abs_real_inner_le_norm _ _).trans
-    (mul_le_mul_of_nonneg_right
-      ((A.le_opNorm U).trans (mul_le_mul_of_nonneg_right hA (norm_nonneg U))) (norm_nonneg V))
 
 
 theorem exists_nativeC_uniform_threehalf_half_form_bound

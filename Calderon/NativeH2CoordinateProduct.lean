@@ -127,29 +127,7 @@ lemma firstOrder_nativeH2CoordinateProduct (U : BallSobolev 2) :
         hM hm hg (TauCeti.Wkp.firstOrder 1 U) :=
   (exists_nativeH2CoordinateProduct hcalc k hM hm hg U).choose_spec
 
-lemma value_nativeH2CoordinateProduct_ae (U : BallSobolev 2) :
-    TauCeti.Wkp.value 2 (nativeH2CoordinateProduct hcalc k hM hm hg U)
-      =ᵐ[((volume : Measure R3).restrict ballOpens)]
-        fun x => x k * TauCeti.Wkp.value 2 U x := by
-  have h := congrArg TauCeti.W1p.value
-    (firstOrder_nativeH2CoordinateProduct hcalc k hM hm hg U)
-  rw [TauCeti.Wkp.value_firstOrder] at h
-  rw [h]
-  rw [TauCeti.W1p.contDiffSMulL_apply]
-  filter_upwards [TauCeti.W1p.value_contDiffSMul_ae (coordinateSmoothDatum k).2 hM hm hg
-    (TauCeti.Wkp.firstOrder 1 U)] with x hx
-  simpa only [coordinateSmoothDatum,smul_eq_mul,TauCeti.Wkp.value_firstOrder] using hx
 
-lemma coordinateDerivative_nativeH2CoordinateProduct (j : Fin 3) (U : BallSobolev 2) :
-    TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 j
-      (nativeH2CoordinateProduct hcalc k hM hm hg U)) =
-    TauCeti.W1p.contDiffSMulL (coordinateSmoothDatum k).1 (coordinateSmoothDatum k).2
-      hM hm hg (TauCeti.Wkp.firstOrder 0 (unitBallCoordinateDerivativeL hcalc 1 j U)) +
-        (if j=k then TauCeti.Wkp.firstOrder 1 U else 0) := by
-  apply TauCeti.W1p.ext_value
-  rw [TauCeti.Wkp.value_firstOrder,unitBallCoordinateDerivative_eq_coordinateGradient,
-    firstOrder_nativeH2CoordinateProduct]
-  exact (value_nativeH2CoordinateProductDerivative hcalc k hM hm hg j U).symm
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 

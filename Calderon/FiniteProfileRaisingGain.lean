@@ -189,48 +189,5 @@ theorem exists_referenceIntegratedCurvature_allFinite_uniform_bound (g : MatrixF
       integral_mono hE.abs (hU.const_mul _) hp
     _ = _ := integral_const_mul _ _
 
-theorem exists_referenceProfileRaisingEnergy_uniform_gain (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (K : Set R3) (hK : IsCompact K) :
-    ∃ L a nu : ℝ, 0 < L ∧ 0 < a ∧ 0 < nu ∧
-      ∀ ε : ℝ, 0 < ε → ∃ p : ℕ, 2 ≤ p ∧ ∃ R : ℝ, 0 < R ∧
-        (∀ lam ∈ Set.Icc (0:ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ x ∈ K,
-          ‖fderiv ℝ (referenceRadius δ R p L) x‖ ≤ ε ∧
-          referenceRadius δ R p L x * referenceProfileNorm g lam δ R p L x^2 ≤ ε) ∧
-        ∀ (τ : Type u) [Fintype τ], ∀ hF : SphereFischerInner,
-          ∀ lam ∈ Set.Icc (0:ℝ) 1, ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
-          ∀ m : ℕ, ∀ b : τ → MvPolynomial (Fin 3) ℝ,
-          (∀ j, b j ∈ harmonicHomogeneous (m+1)) →
-          ∀ c : R3 → τ → ℝ, ContDiff ℝ ∞ c → HasCompactSupport c →
-          (∀ x ∉ K, finitePolynomialField b c x = 0) →
-          referenceProfileFrameEnergy g lam δ R L p b c (m+1) 1 /2 +
-            (a/4)*(((m:ℝ)+1)+2)*referenceProfileWeightedFrameEnergy g lam δ R L p b c (m+1) 1 +
-            nu*((m:ℝ)+1)^3*referenceProfileMass g lam δ R L p b c ≤
-            sphereNormalization 3 (m+1)*(referenceRaisingEnergy g L lam b c (referenceLogRadius δ R p L) m -
-              referenceLoweringEnergy g L lam b c (referenceLogRadius δ R p L) m) := by
-  obtain ⟨L,c0,nu,J1,J2,D,hL,hc0,hnu,hJ1,hJ2,hD,hbounds⟩ := exists_referenceProfileBounds g hg K hK
-  obtain ⟨C,hC,hcurv⟩ := exists_referenceIntegratedCurvature_allFinite_uniform_bound.{u} g hg L hL K hK
-  let a := min (1:ℝ) (nu/8)
-  let beta0 := max (1:ℝ) (50*C/nu)
-  have ha : 0 < a := lt_min (by norm_num) (by positivity)
-  have hasmall : a ≤ nu/8 := min_le_right _ _
-  have ha1 : a ≤ 1 := min_le_left _ _
-  have hb0 : 1 ≤ beta0 := le_max_left _ _
-  have hab : a ≤ beta0 := ha1.trans hb0
-  have habsorb : 50*C ≤ nu*beta0 := by
-    have hh := (div_le_iff₀ hnu).mp (le_max_right (1:ℝ) (50*C/nu))
-    simpa only [beta0,mul_comm] using hh
-  refine ⟨L,a,nu,hL,ha,hnu,?_⟩
-  intro ε hε
-  obtain ⟨p,hp,R,hR,hprofile⟩ := referenceProfileBounds_choose_degree_radius g K L c0 nu J1 J2 D hc0 hbounds beta0 ε hε
-  refine ⟨p,hp,R,hR,?_,?_⟩
-  · intro lam hlam δ hδ hδ1 x hx
-    exact (hprofile lam hlam δ hδ hδ1 x hx).2
-  · intro τ inst hF lam hlam δ hδ hδ1 m b hb c hc hcompact hzero
-    have hhcurv : |referenceIntegratedFullCovectorCurvature g L lam b c| ≤
-        C*((m:ℝ)+1)^2*referenceFischerMass g L lam b c := by
-      simpa only [Nat.cast_add,Nat.cast_one] using hcurv τ hF lam hlam (m+1) (by omega) b hb c hc hcompact hzero
-    exact referenceProfileRaisingEnergy_gain hF g hg K hK.isClosed L c0 nu J1 J2 D hL hnu hbounds
-      lam hlam δ hδ hδ1 R hR p (by omega) m b hb c hc hcompact hzero a beta0 C ha hb0 hC.le
-      hasmall hab habsorb (fun x hx => (hprofile lam hlam δ hδ hδ1 x hx).1) hhcurv
 
 end OAI.AnisotropicCalderon.FiniteProfileRaisingGain

@@ -27,16 +27,6 @@ theorem exists_nativeH2_operator_of_strong_projection
   have hStored := strongDirichletProjectionL_apply 0 (R f)
   trace "SOURCE FREE STORED PROJECTION JOIN TYPE EVIDENCE"
   trace_state
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hRfH1 hStored
   trace "SOURCE FREE STORED PROJECTION TYPES NORMALIZED"
   have hProjection := hStored.symm.trans hRfH1
   trace "SOURCE FREE NATIVE H2 FIRST ORDER PROJECTION JOINED"

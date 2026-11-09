@@ -1,6 +1,5 @@
 import Calderon.ActualHigherSCoefficientExtraction
 import Calderon.ActualZeroCoefficientLinearity
-import Calderon.ClmInheritedStructureData
 
 /-! Native forward collected-zero algebra on opaque Sobolev CLMs only, with no physical
 endpoint or profile context. -/
@@ -37,9 +36,6 @@ theorem native_forward_collected_zero
     ((Alo i).comp (E j)+(El i).comp (Ahi j)))
   let Rs : Hi →L[ℝ] Neg := r^3 • (∑ i : Fin 3, ∑ j : Fin 3, Q i j • (El i).comp (E j))
   have hSplit0 := ActualZeroCoefficientLinearity.forward_zero_split (V := Hi) (H := Half) (N := Neg)
-  try simp only [clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hSplit0
   have hSplit := hSplit0 JL r Q b f Gamma E D T Ra Rs
   unfold ActualHigherSCoefficientExtraction.zeroCoefficient
   exact hSplit

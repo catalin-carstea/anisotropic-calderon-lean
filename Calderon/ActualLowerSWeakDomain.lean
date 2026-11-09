@@ -113,50 +113,5 @@ theorem actualLowerSWeakIdentity_of_common_room
     rw [hOld.2,hNew.2,hAd.2.2]
   exact ⟨hMixedActual.1,hNew.1,hMixedActual.2.1,hEq,hEq.symm.trans hMixedActual.2.2⟩
 
-/-- Original-profile producer, with the exact integral split retained. This
-asserts no coefficient estimate and no additional metric-neighborhood uniformity. -/
-theorem exists_actualLowerSWeakIdentity
-    (hL : 0 < L) (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ etaUS : ℝ, 0 < etaUS ∧ etaUS ≤ data.eta0 ∧ etaUS ≤ 1 ∧
-      ∀ q ∈ Icc (0 : ℝ) 1, ∀ dr : ℝ, ∀ hdr : 0 < dr, dr ≤ 1 →
-      ∀ Ar : ℝ, ∀ hAr : 0 < Ar, ∀ p : ℕ, 1 ≤ p →
-      ∀ eta : ℝ, 0 ≤ eta → eta ≤ etaUS →
-      ∀ K : Set R3, IsCompact K → K ⊆ ball y0 ρ →
-      ∀ F : smoothCompactFiniteSphereCore hO hD, tsupport F.val ⊆ K →
-      (∀ x ∈ K, 1 ≤ actualReferenceBeta g L q dr Ar p x) →
-      (∀ x ∈ K, referenceRadius dr Ar p L x *
-        (actualReferenceBeta g L q dr Ar p x)^2 ≤ eta) →
-      (∀ x ∈ K, CoordinateBootstrapJets.coordinateH8
-        (referenceNormalizedPrincipalDifference g g2 L q) x ≤ eta * referenceRadius dr Ar p L x) →
-      ActualLowerSWeakIdentity g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        Room hreg data g2 hg2 dr Ar p hdr hAr q F ∧
-      ActualLowerUSIntegralSplit.LowerUSIntegralSplit
-        g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        Room hreg data g2 hg2 dr Ar p hdr hAr q F := by
-  obtain ⟨δ,Cm,_hJac⟩ := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg hKernel data.δ0 data.δ0_pos data.germs
-  obtain ⟨etaRoom,hEtaRoom,hEtaRoom1,hGuard⟩ :=
-    exists_uniform_strict_higherSParam_guard g hg L hL y0 ρ δ Cm.rev.pos
-      (closedBall y0 ρ) (isCompact_closedBall _ _)
-  obtain ⟨etaSplit,hEtaSplit,hEtaSplit0,hEtaSplit1,hSplit⟩ :=
-    ActualLowerUSIntegralSplit.exists_lowerUSIntegralSplit
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-      Room hreg data g2 hg2 hL hKernel
-  refine ⟨min etaSplit etaRoom,lt_min hEtaSplit hEtaRoom,
-    (min_le_left _ _).trans hEtaSplit0,(min_le_left _ _).trans hEtaSplit1,?_⟩
-  intro q hq dr hdr hdr1 Ar hAr p hp eta heta hetaUS K hK hBall F hsupp hb hs hH8
-  have hTF (x : R3) (hx : x ∈ tsupport F.val) :
-      ActualHigherSFormation.higherSParam L dr Ar p q x ∈ ParamRoom δ := by
-    have ht := hGuard q hq dr hdr hdr1 Ar hAr p hp eta heta
-      (hetaUS.trans (min_le_right _ _)) x
-      (ball_subset_closedBall (hBall (hsupp hx))) (hBall (hsupp hx))
-      (hb x (hsupp hx)) (hs x (hsupp hx))
-    exact (higherSParam_eventually_mem y0 ρ δ L dr Ar q p hdr hAr x ht).self_of_nhds
-  exact ⟨actualLowerSWeakIdentity_of_common_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    Room hreg data g2 hg2 dr Ar p hdr hAr q δ Cm F hTF,
-    hSplit q hq dr hdr hdr1 Ar hAr p hp eta heta (hetaUS.trans (min_le_left _ _))
-      K hK hBall F hsupp hb hs hH8⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualLowerSWeakDomain

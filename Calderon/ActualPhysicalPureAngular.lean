@@ -247,18 +247,6 @@ lemma physicalPureAngularFields_eq_zero
     simp only [physicalPureAngularAdjoint,hDeriv,smul_zero,Finset.sum_const_zero]
   exact ⟨hU,hAdj,by rw [physicalPureAngularDefect,hAdj,hU,sub_self]⟩
 
-lemma hasCompactSupport_physicalPureAngularFields
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (physicalPureAngularRaising hF hO hD g L lam δ R p h G hG) ∧ HasCompactSupport (physicalPureAngularAdjoint hF hO hD g L lam δ R p h G hG) ∧ HasCompactSupport (physicalPureAngularDefect hF hO hD g L lam δ R p h G hG) := by
-  exact ⟨HasCompactSupport.intro hK (fun x hx =>
-    (physicalPureAngularFields_eq_zero hF hO hD g L lam δ R p h G hG K hz x hx).1),
-    HasCompactSupport.intro hK (fun x hx =>
-      (physicalPureAngularFields_eq_zero hF hO hD g L lam δ R p h G hG K hz x hx).2.1),
-    HasCompactSupport.intro hK (fun x hx =>
-      (physicalPureAngularFields_eq_zero hF hO hD g L lam δ R p h G hG K hz x hx).2.2)⟩
 
 lemma integrable_physicalPureAngular_density_pairs
     (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
@@ -321,18 +309,5 @@ theorem physicalPureAngularDefect_quadratic_zero
       _ = _ := (physicalPureAngular_inner_adjoint hF hO hD g L lam δ R p h G G hG hG x).symm
   rw [physicalPureAngularDefect,inner_sub_left,hAdj,sub_self]
 
-theorem integral_physicalPureAngularDefect_quadratic_zero
-    (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (L lam δ R : ℝ) (p : ℕ) (h : MatrixField)
-    (hg : IsAdmissibleMetric g) (hδ : 0 < δ) (hR : 0 < R)
-    (hh : ∀ i j, ContDiff ℝ ∞ (fun y => h y i j))
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    (∫ x, referenceDensityFamily g L (lam,x) *
-      ⟪physicalPureAngularDefect hF hO hD g L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ) = 0 := by
-  have hi := (integrable_physicalPureAngular_density_pairs hF hO hD g L lam δ R p h
-    hg hδ hR hh G G hG hG K hK hz).2.2
-  simp only [physicalPureAngularDefect_quadratic_zero hF hO hD g L lam δ R p h G hG,
-    mul_zero,integral_zero]
 
 end OAI.AnisotropicCalderon.ActualPhysicalPureAngular

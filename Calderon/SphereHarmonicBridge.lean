@@ -29,7 +29,6 @@ instance sphereProbability_probability : IsProbabilityMeasure sphereProbability 
   unfold sphereProbability
   infer_instance
 
-lemma sphereProbability_univ : sphereProbability Set.univ = 1 := measure_univ
 
 abbrev SphereL2 := Lp ℝ 2 sphereProbability
 
@@ -107,26 +106,5 @@ lemma polynomialSphereL2_mem (k : ℕ) (p : MvPolynomial (Fin 3) ℝ)
     polynomialSphereL2 p ∈ harmonicSphereSubspace k :=
   ⟨p, hp, rfl⟩
 
-lemma polynomialSphereL2_finite_pythagoras (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (s : Finset ℕ)
-    (p : ℕ → MvPolynomial (Fin 3) ℝ)
-    (hp : ∀ k ∈ s, p k ∈ harmonicHomogeneous k) :
-    ‖∑ k ∈ s, polynomialSphereL2 (p k)‖ ^ 2 =
-      ∑ k ∈ s, normalizedFischerSquare k (p k) := by
-  classical
-  rw [← real_inner_self_eq_norm_sq, sum_inner]
-  apply Finset.sum_congr rfl
-  intro k hk
-  rw [inner_sum]
-  have hdiag : (∑ m ∈ s, ⟪polynomialSphereL2 (p k), polynomialSphereL2 (p m)⟫_ℝ) =
-      ⟪polynomialSphereL2 (p k), polynomialSphereL2 (p k)⟫_ℝ := by
-    apply Finset.sum_eq_single k
-    · intro m hm hmk
-      exact hO k m (Ne.symm hmk) _ (polynomialSphereL2_mem k (p k) (hp k hk))
-        _ (polynomialSphereL2_mem m (p m) (hp m hm))
-    · intro hn
-      exact False.elim (hn hk)
-  rw [hdiag, hF k (p k) (p k) (hp k hk) (hp k hk)]
-  rfl
 
 end OAI.AnisotropicCalderon.SphereHarmonic

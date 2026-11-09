@@ -162,16 +162,5 @@ lemma actual_cubic_directional_skew {d : ℝ} (P : ARoom d)
   rw [ActualHigherSScalarCommutatorNativeForm.directional_halfInput hO hD F (OAI.AnisotropicCalderon.ReferenceDensityBounds.coordinateDirection k) x]
   exact h
 
-/-- Original hypotheses produce the all-Half pivot. -/
-theorem exists_same_packet_allAtom_full_half_pivot (hKernel : UnitBallValueTraceKernel τ0) :
-    ∃ d : ℝ, 0 < d ∧ d ≤ data.δ ∧ d ≤ data.δ0 ∧ d ≤ ρ ∧
-      ∃ P : ARoom d, ∀ t ∈ ParamRoom d, ∀ aa bb : ZeroAtom, ∀ x y : Half,
-        PP x (P.gainLow aa bb t y) = PP y (P.gainLow bb aa t x) := by
-  obtain ⟨d, hd, hdD, hd0, hdρ, _hRoom, ⟨P⟩⟩ :=
-    ActualAllAngularAtomGainedRoom.exists_same_packet_allAngularAtom_room
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data hKernel
-  exact ⟨d, hd, hdD, hd0, hdρ, P, fun t ht aa bb x y =>
-    allAtom_full_half_gained_pivot
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 Room hreg data P t ht aa bb x y⟩
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSActualCubicPairing

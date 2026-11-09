@@ -49,10 +49,6 @@ attribute [local instance] capsCorrectionNormed
 @[instance_reducible] private def capsCorrectionModule :
     NormedSpace ℝ (SphereSobolev 0 →L[ℝ] SphereSobolev 0) := capsOriginalCorrectionModule
 attribute [local instance] capsCorrectionModule
-private theorem capsParameterNormed_canonical : capsParameterNormed = capsOriginalParameterNormed := rfl
-private theorem capsParameterModule_canonical : capsParameterModule = capsOriginalParameterModule := rfl
-private theorem capsCorrectionNormed_canonical : capsCorrectionNormed = capsOriginalCorrectionNormed := rfl
-private theorem capsCorrectionModule_canonical : capsCorrectionModule = capsOriginalCorrectionModule := rfl
 
 /-! ### Compact parameter set -/
 

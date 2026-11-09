@@ -75,16 +75,5 @@ theorem native_adjoint_first_coefficient_eq (j : Fin 3) :
     Submodule.coe_sum,Submodule.coe_smul,Submodule.coe_neg,Pi.smul_apply,Pi.neg_apply,
     Finset.sum_apply,_root_.neg_one_smul ℝ,Finset.sum_neg_distrib]
 
-/-- Complete original T-adjoint-plus-Z operator with its literal shifted zero coefficient. -/
-theorem native_shifted_adjoint_eq_modelFirstOrder :
-    nativeTdag hO hD hF g hg L q dr Ar p hdr hAr+
-      nativeZ hO hD hF g hg L q dr Ar p hdr hAr=
-    modelFirstOrder (fun i => coreDirectionalDerivative hO hD (coordinateDirection i))
-      (nativeReferenceAdjointFirstCoefficient hO hD hF g hg L q dr Ar p hdr hAr)
-      (shiftedReferenceAdjointZeroCoefficient hO hD hF g hg L q dr Ar p hdr hAr) := by
-  rw [nativeTdag_eq_modelFirstOrder hO hD hF g hg L q dr Ar p hdr hAr,
-    nativeZ_eq_coreDefectAction hO hD hF g hg L q dr Ar p hdr hAr,
-    modelFirstOrder_add_zero,
-    adjoint_zero_add_defect_eq_shifted hO hD hF g hg L q dr Ar p hdr hAr]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualTSShiftedAdjointDictionary

@@ -21,16 +21,6 @@ theorem closedCoefficientMultiplierL_eq_on_smooth (hcalc : FixedSobolevCalculus)
     (denseRange_smoothCoefficientClosureInclusionL (k+1))
     ((show Isometry (smoothCoefficientClosureInclusionL (k+1)) from fun _ _ => rfl).isUniformInducing) F
 
-theorem norm_closedCoefficientMultiplierL_apply_le (hcalc : FixedSobolevCalculus) (k : ℕ)
-    (F : ClosedCoefficientJets (k+1)) :
-    ‖closedCoefficientMultiplierL hcalc k F‖ ≤ sobolevMultiplierBound hcalc k * ‖F‖ := by
-  have hm : ∀ G ∈ range (smoothCoefficientClosureInclusionL (k+1)),
-      ‖closedCoefficientMultiplierL hcalc k G‖ ≤ sobolevMultiplierBound hcalc k * ‖G‖ := by
-    rintro _ ⟨G,rfl⟩
-    rw [closedCoefficientMultiplierL_eq_on_smooth,norm_smoothCoefficientClosureInclusionL]
-    exact norm_coefficientMultiplier_le hcalc k G
-  exact (denseRange_smoothCoefficientClosureInclusionL (k+1)).induction hm
-    (isClosed_le (by fun_prop) (by fun_prop)) F
 
 variable {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
 

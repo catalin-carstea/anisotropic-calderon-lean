@@ -131,38 +131,7 @@ theorem hasCompactSupport_referenceHarmonicConstantRaising (hF : SphereFischerIn
   simp only [referenceHarmonicCovariantDerivative_eq_zero_of_notMem_tsupport
     g L lam 0 U x _ hnot,map_zero,Finset.sum_const_zero]
 
-theorem hasCompactSupport_referenceHarmonicDegreeOneRaisingAdjoint (hF : SphereFischerInner)
-    (g : MatrixField) (L lam : ℝ) (V : R3 → harmonicSphereSubspace 1)
-    (hcompact : HasCompactSupport V) :
-    HasCompactSupport (referenceHarmonicDegreeOneRaisingAdjoint hF g L lam V) := by
-  apply hcompact.mono'
-  intro x hx
-  by_contra hnot
-  simp only [Function.mem_support] at hx
-  apply hx
-  unfold referenceHarmonicDegreeOneRaisingAdjoint
-  simp only [referenceHarmonicCovariantDerivative_eq_zero_of_notMem_tsupport
-    g L lam 1 V x _ hnot,neg_zero,map_zero,Finset.sum_const_zero]
 
-theorem integrable_referenceHarmonicConstantRaising_pairings (hF : SphereFischerInner)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ)
-    (U : R3 → harmonicSphereSubspace 0) (V : R3 → harmonicSphereSubspace 1)
-    (hU : ContDiff ℝ ∞ U) (hV : ContDiff ℝ ∞ V) (hcompact : HasCompactSupport U) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪referenceHarmonicConstantRaising hF g L lam U x,V x⟫_ℝ) ∧
-    Integrable (fun x => referenceDensityFamily g L (lam,x) *
-      ⟪U x,referenceHarmonicDegreeOneRaisingAdjoint hF g L lam V x⟫_ℝ) := by
-  have hr : Continuous (fun x : R3 => referenceDensityFamily g L (lam,x)) :=
-    ((contDiff_referenceDensityFamily g hg L).comp
-      ((contDiff_const : ContDiff ℝ ∞ (fun _ : R3 => lam)).prodMk
-        (contDiff_id : ContDiff ℝ ∞ (fun x : R3 => x)))).continuous
-  have hT := contDiff_referenceHarmonicConstantRaising hF g hg L lam U hU
-  have hA := contDiff_referenceHarmonicDegreeOneRaisingAdjoint hF g hg L lam V hV
-  exact ⟨(hr.mul (hT.continuous.inner hV.continuous)).integrable_of_hasCompactSupport
-      (hasCompactSupport_real_inner_left _ _
-        (hasCompactSupport_referenceHarmonicConstantRaising hF g L lam U hcompact)).mul_left,
-    (hr.mul (hU.continuous.inner hA.continuous)).integrable_of_hasCompactSupport
-      (hasCompactSupport_real_inner_left _ _ hcompact).mul_left⟩
 
 /-- Full reference-volume endpoint adjunction, with no representation hypotheses. -/
 theorem compact_referenceHarmonicConstantRaising_adjoint

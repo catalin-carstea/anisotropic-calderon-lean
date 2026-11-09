@@ -73,10 +73,6 @@ def zeroCoefficientWith (g2 : MatrixField) (δr Ar : ℝ) (p : ℕ) (q : ℝ)
     (sphereSobolevAngularCoordinateTransposeL hF hO hD (1/2 : ℝ))
     (sphereSobolevAngularCoordinateTransposeL hF hO hD (3/2 : ℝ))
 
-lemma higherSZeroCoefficient_eq_with (g2 : MatrixField) (δr Ar : ℝ) (p : ℕ) (q : ℝ) (x : R3) :
-    CZ g2 δr Ar p q x =
-      zeroCoefficientWith g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        g2 δr Ar p q (PL δr Ar p q x) x := rfl
 
 /-- Canonical zero coefficient: the original moving `profileLow` is replaced by
 `canonicalLow (higherSParam x)` BEFORE any ambient differentiation.  The actual
@@ -145,21 +141,6 @@ theorem actual_higherS_canonical_zero_field
   exact (congrFun h1 x).trans (congrArg (fun z : Neg => (∑ l : Fin 3, BCC g2 δr Ar p q x l
     (IH (fderiv ℝ (UF F) x (coordinateDirection l)))) + z) hz)
 
-/-- Equality of iterated Frechet derivatives, justified ONLY by the preceding
-whole-field function equality (never by closed-room coefficient agreement). -/
-theorem iteratedFDeriv_actual_higherS_canonical_zero_field
-    (hreg : FixedDirichletRegularity) (δ0 : ℝ) (W : CoeffRoom δ0)
-    (δ : ℝ) (Cm : CRoom hreg δ0 W δ)
-    (hJac : ∀ z ∈ commonRoom y0 ρ δ, Jac z)
-    (g2 : MatrixField) (δr Ar : ℝ) (p : ℕ) (hδr : 0 < δr) (hAr : 0 < Ar)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (F : smoothCompactFiniteSphereCore hO hD)
-    (hTF : ∀ x ∈ tsupport F.val, (Tq δr Ar p q) x ∈ ParamRoom δ) (n : ℕ) :
-    iteratedFDeriv ℝ n (fun x => SN g2 q (referenceRadius δr Ar p L) (UF F) x) =
-      iteratedFDeriv ℝ n (fun x => (∑ l : Fin 3, BCC g2 δr Ar p q x l
-        (IH (fderiv ℝ (UF F) x (coordinateDirection l)))) + CZc g2 δr Ar p q x (UF F x)) :=
-  congrArg (iteratedFDeriv ℝ n) (actual_higherS_canonical_zero_field
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg δ0 W δ Cm hJac
-    g2 δr Ar p hδr hAr q hq F hTF)
 
 /-- Genuine C^∞ germ of the PHYSICAL derivative of the canonical `profileHigh`
 (the new ingredient of the zero coefficient), from the same common room. -/

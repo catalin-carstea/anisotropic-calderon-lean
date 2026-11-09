@@ -175,26 +175,6 @@ theorem referenceRaised_lowered_fock_difference_pointwise (hF : SphereFischerInn
     referenceWeightedFramePolynomialField,referenceLoweredWeightedTensorField,
     referenceWeightedCovectorPolynomialDerivative_partial,show (2:ℝ)*3=6 by norm_num] using h
 
-lemma integrable_referenceFockNumerator (g : MatrixField) (hg : IsAdmissibleMetric g)
-    (L lam : ℝ) (m : ℕ) (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (f : R3 → ℝ)
-    (hc : ContDiff ℝ ∞ c) (hf : ContDiff ℝ ∞ f) (hcompact : HasCompactSupport c) :
-    Integrable (fun x => referenceDensityFamily g L (lam,x)*referenceFockNumerator g L lam b c f m x) := by
-  have hr : ContDiff ℝ ∞ (fun x : R3 => referenceDensityFamily g L (lam,x)) :=
-    (contDiff_referenceDensityFamily g hg L).comp (contDiff_const.prodMk contDiff_id)
-  have hX := integrable_referenceWeightedFrameEnergy g hg L lam _ hr.continuous b c f ((m:ℝ)+1) 1 hc hf hcompact
-  have hC : Integrable (fun x => referenceDensityFamily g L (lam,x)*∑ i : Fin 3, ∑ j : Fin 3,
-      fischerInner (referenceLoweredWeightedTensorField g L lam b c f ((m:ℝ)+1) 1 x i j)
-        (referenceLoweredWeightedTensorField g L lam b c f ((m:ℝ)+1) 1 x j i)) := by
-    simp only [Finset.mul_sum]
-    exact integrable_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ =>
-      integrable_referenceLoweredWeightedTensor_pair g hg L lam b c f ((m:ℝ)+1) 1 1 hc hf hcompact i j j i))
-  have hp := integrable_referenceLoweredWeightedTrace_square g hg L lam b c f ((m:ℝ)+1) 1 hc hf hcompact
-  have hm := integrable_referenceLoweredWeightedTrace_square g hg L lam b c f ((m:ℝ)+1) (-1) hc hf hcompact
-  convert (((hX.add hC).sub (hp.const_mul (4/(4*(m:ℝ)+6)))).const_mul (3+2*((m:ℝ)+1))).sub
-    (hm.const_mul (3+2*(m:ℝ))) using 1
-  funext x
-  simp only [Pi.sub_apply,Pi.add_apply,referenceFockNumerator]
-  ring
 
 theorem referenceRaisingEnergy_sub_loweringEnergy_integral (hF : SphereFischerInner)
     (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam : ℝ) (m : ℕ)

@@ -26,18 +26,5 @@ theorem referenceSharpMidpointRadialTrace_zero_eq_degree
   rw [map_smul,sphereSobolevZeroEquiv_harmonic_subtype] at h
   exact h.trans (sphereSobolevDegreeL_single k u).symm
 
-theorem radialFirstDerivative_referenceSharpMidpointRadialTrace_eq_firstDrift
-    (hzero : SmoothBoundaryZeroClosure)
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (hreg : FixedDirichletRegularity)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ ρ) :
-    radialFirstDerivative (fun p : R3 × ℝ => referenceSharpMidpointRadialTraceFamily g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 (q,p)) (y,0) =
-      sphereSobolevFirstRadialDriftL hF hO hD (referenceCenterDrift g L q y) := by
-  apply sphereSobolev_clm_eq_of_single 1
-  intro k u
-  exact (radialFirstDerivative_referenceSharpMidpointRadialTrace_single
-    g L y0 Φ B ε C ρ H a w hData hzero hcalc hF hO hD τ0 hreg q hq y hy k u).trans
-    (sphereSobolevFirstRadialDriftL_single hF hO hD (referenceCenterDrift g L q y) k u).symm
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

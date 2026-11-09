@@ -75,8 +75,6 @@ theorem parametrixTestCutoff_eventuallyEq_one (z : R3)
   change ‖z‖ < (3/5 : ℝ)
   linarith
 
-theorem parametrixTestCutoff_zero : parametrixTestCutoff (0 : R3) = 1 := by
-  exact parametrixTestCutoff.eventuallyEq_one.eq_of_nhds
 
 def parametrixHarmonicTest (u : SmoothData) : 𝓓(ballOpens, ℝ) :=
   ⟨fun z => parametrixTestCutoff z * u.1 z,
@@ -84,9 +82,6 @@ def parametrixHarmonicTest (u : SmoothData) : 𝓓(ballOpens, ℝ) :=
     parametrixTestCutoff.hasCompactSupport.mul_right,
     tsupport_mul_subset_left.trans parametrixTestCutoff_tsupport_subset⟩
 
-theorem parametrixHarmonicTest_apply (u : SmoothData) (z : R3) :
-    parametrixHarmonicTest u z = parametrixTestCutoff z * u.1 z := by
-  rfl
 
 theorem parametrixHarmonicTest_eventuallyEq (u : SmoothData) (z : R3)
     (hz : z ∈ closedBall (0 : R3) (1/2)) :
@@ -119,12 +114,5 @@ theorem parametrixHarmonicTest_tsupport_subset_closedBall (u : SmoothData) :
   change tsupport (fun z => parametrixTestCutoff z * u.1 z) ⊆ _
   exact tsupport_mul_subset_left.trans (by rw [parametrixTestCutoff.tsupport_eq]; rfl)
 
-theorem parametrixHarmonicTest_commonCompactSupport :
-    ∃ K : Set R3, IsCompact K ∧ K ⊆ (ballOpens : Set R3) ∧
-      ∀ u : SmoothData, tsupport (parametrixHarmonicTest u : R3 → ℝ) ⊆ K := by
-  refine ⟨closedBall (0 : R3) (4/5),isCompact_closedBall _ _,?_,parametrixHarmonicTest_tsupport_subset_closedBall⟩
-  change closedBall (0 : R3) parametrixTestCutoff.rOut ⊆ _
-  rw [← parametrixTestCutoff.tsupport_eq]
-  exact parametrixTestCutoff_tsupport_subset
 
 end OAI.AnisotropicCalderon.ConnectionError

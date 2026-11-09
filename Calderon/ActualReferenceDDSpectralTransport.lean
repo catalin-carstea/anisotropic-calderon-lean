@@ -9,7 +9,7 @@ open SphereHarmonic SphereHilbertDecomposition SpectralCoreRegularity SpectralWe
   AngularShiftGraph BoundedAngularShift BoundedSpectralMultiplier SmoothSphereFields SmoothAngularApplication
   SmoothAmbientAngularCasimir AmbientAngularShift SmoothMetricFrame MovingFrameConnection
   AmbientReferenceRaising AmbientReferenceCovariantCore ActualReferenceParallelRaising
-  ActualReferenceScaledRaisingTransport ActualReferenceModelTrace ActualReferenceDecomposition
+   ActualReferenceModelTrace ActualReferenceDecomposition
   ActualReferenceOrdinaryPrincipal ActualReferenceDDNormalizedCoefficient ActualReferenceDDGeometryBounds
   ActualReferenceDDCoefficientSmallness ActualPhysicalPureAngular ActualPhysicalPureReferenceCancellation
   ActualPhysicalMixedReferenceCancellation ActualPhysicalMixedNative ActualPhysicalMixedFirst
@@ -261,50 +261,6 @@ lemma ambientBesselField_between_graph
     ambientBesselField_graph hO hD s hs G hG x k,smul_smul,← besselWeight_add]
   rw [sub_add_cancel]
 
-lemma directional_ambientBesselField_between_graph
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (s t : ℝ) (hs : s ≤ 2) (ht : t ≤ 2)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x X : R3) :
-    (directionalFDeriv X (ambientBesselField hO hD s hs G hG) x,
-      directionalFDeriv X (ambientBesselField hO hD t ht G hG) x) ∈ sphereBesselGraph hO hD (t-s) := by
-  exact directionalDeriv_besselGraph hO hD (t-s) X _ _
-    (contDiff_ambientBesselField hO hD s hs G hG)
-    (contDiff_ambientBesselField hO hD t ht G hG)
-    (ambientBesselField_between_graph hO hD s t hs ht G hG) x
 
-theorem referenceWeightedFirstBaseTrace_inner_half_identity
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ⟪referenceWeightedFirstBaseTrace hO hD g hg L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ =
-      ∑ j : Fin 3, ⟪referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j x
-        (directionalFDeriv (coordinateDirection j) (ambientBesselField hO hD (1/2) (by norm_num) G hG) x),
-        ambientBesselField hO hD (1/2) (by norm_num) G hG x⟫_ℝ := by
-  rw [referenceWeightedFirstBaseTrace_eq_normalizedCoefficient hO hD g hg L lam δ R p h G hG x,
-    sum_inner]
-  apply Finset.sum_congr rfl
-  intro j _
-  have hbetween := directional_ambientBesselField_between_graph hO hD 1 (1/2)
-    (by norm_num) (by norm_num) G hG x (coordinateDirection j)
-  have houtput := preservesSphereSpectralGraphs_referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j x
-    (besselWeight (-(1/2))) _ _ (by convert hbetween using 1 <;> norm_num [sphereBesselGraph])
-  exact inner_besselGraph_inverse_pair hO hD (1/2) _ _ _ _ houtput
-    (ambientBesselField_graph hO hD (1/2) (by norm_num) G hG x)
-
-theorem referenceWeightedZeroBaseTrace_inner_half_identity
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (h : MatrixField) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    ⟪referenceWeightedZeroBaseTrace hO hD g hg L lam δ R p h G hG x,ambientSphereL2 G hG x⟫_ℝ =
-      ⟪referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h x
-        (ambientBesselField hO hD (3/2) (by norm_num) G hG x),
-        ambientBesselField hO hD (1/2) (by norm_num) G hG x⟫_ℝ := by
-  rw [referenceWeightedZeroBaseTrace_eq_normalizedCoefficient hO hD g hg L lam δ R p h G hG x]
-  have hbetween := ambientBesselField_between_graph hO hD 2 (3/2)
-    (by norm_num) (by norm_num) G hG x
-  have houtput := preservesSphereSpectralGraphs_referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h x
-    (besselWeight (-(1/2))) _ _ (by convert hbetween using 1 <;> norm_num [sphereBesselGraph])
-  exact inner_besselGraph_inverse_pair hO hD (1/2) _ _ _ _ houtput
-    (ambientBesselField_graph hO hD (1/2) (by norm_num) G hG x)
 
 end OAI.AnisotropicCalderon.ActualReferenceDDSpectralTransport

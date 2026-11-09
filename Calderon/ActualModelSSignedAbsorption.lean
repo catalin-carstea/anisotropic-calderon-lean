@@ -128,22 +128,5 @@ theorem actual_model_S_positive_signed_absorption
     nlinarith only [hLow,hModel,hBudgetE]
   exact ⟨div_pos hc (by norm_num),hSigned,hSigned.trans (sub_le_self P hQ)⟩
 
-/-- Choose a positive absorption budget before every later profile and input. -/
-theorem exists_model_S_signed_absorption_budget
-    (CErr CRem cRaise eta0 : ℝ) (hErr : 0 ≤ CErr) (hRem : 0 ≤ CRem)
-    (hc : 0 < cRaise) (hEta0 : 0 < eta0) :
-    ∃ etaAbs : ℝ, 0 < etaAbs ∧ etaAbs ≤ eta0 ∧ etaAbs ≤ 1 ∧
-      ∀ eta : ℝ, 0 ≤ eta → eta ≤ etaAbs → (CErr+CRem)*eta ≤ cRaise/2 := by
-  let Csum := CErr+CRem
-  have hCsum : 0 ≤ Csum := add_nonneg hErr hRem
-  have hDen : 0 < 2*(Csum+1) := by positivity
-  let etaAbs := min eta0 (min 1 (cRaise/(2*(Csum+1))))
-  refine ⟨etaAbs,lt_min hEta0 (lt_min zero_lt_one (div_pos hc hDen)),
-    min_le_left _ _,(min_le_right _ _).trans (min_le_left _ _),?_⟩
-  intro eta heta hetaAbs
-  have hCap := hetaAbs.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hMul := (le_div_iff₀ hDen).mp hCap
-  change Csum*eta ≤ cRaise/2
-  nlinarith only [hMul,heta]
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualModelSMixedComparison

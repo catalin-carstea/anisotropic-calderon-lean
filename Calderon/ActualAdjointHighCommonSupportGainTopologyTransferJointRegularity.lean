@@ -2,7 +2,6 @@ import Calderon.ActualHighAdjointSmoothMultiplierBoundaryCommutator
 import Calderon.ActualHighSmoothMultiplierBoundaryTopology
 import Calderon.CoefficientFirstJetsCommonSupport
 import Calderon.ActualFinitePhysicalDomainCommonRoom
-import Calderon.LocalUniformTaylorRemainder
 
 set_option autoImplicit false
 noncomputable section
@@ -144,52 +143,8 @@ local instance referenceAdjointCommonSupportGainCompleteSpaceThreeHalf :
   letI : ∀ k : ℕ, CompleteSpace (harmonicSphereSubspace k) := instCompleteSpaceHarmonicSphereSubspace
   exact lp.completeSpace
 
-lemma exists_reference_commonRadius_adjointHighSmoothMultiplier_commonSupport_bound
-    (hreg : FixedDirichletRegularity) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ ρ ∧
-      ∀ Kt : Set T, IsCompact Kt → ∃ C0 : ℝ, 0 ≤ C0 ∧
-        ∀ q ∈ Icc (0 : ℝ) 1, ∀ y : R3, ‖y-y0‖ ≤ ρ →
-          ∀ t ∈ Kt, ∀ r : ℝ, |r| ≤ δ →
-            ‖secondTaylorRemainder (fun τ : ℝ =>
-              referenceHighAdjointSmoothMultiplierBoundaryCommutatorFamily
-                g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-                  (commonSupportCoefficientFamily 3 m hm Km hKm hmz t) (q,(y,τ))) r‖ ≤ C0/2 := by
-  obtain ⟨lam,Lam,d,_,hd,hdρ,hRoom⟩ := exists_reference_commonRadius_finitePhysicalDomain_room
-    g L y0 Φ B ε C ρ H a w hData hcalc hreg hF hO hD τ0
-  refine ⟨d/2,by positivity,(by linarith),?_⟩
-  intro Kt hKt
-  let Kbase : Set ((ℝ × R3) × T) :=
-    (Icc (0 : ℝ) 1 ×ˢ closedBall y0 ρ) ×ˢ Kt
-  have hKbase : IsCompact Kbase := (isCompact_Icc.prod (isCompact_closedBall _ _)).prod hKt
-  let F : (((ℝ × R3) × T) × ℝ) →
-      SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (3/2 : ℝ) := fun z =>
-    referenceHighAdjointSmoothMultiplierBoundaryCommutatorFamily
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        (commonSupportCoefficientFamily 3 m hm Km hKm hmz z.1.2) (z.1.1.1,(z.1.1.2,z.2))
-  have hPerm : ContDiff ℝ ∞ (fun z : (((ℝ × R3) × T) × ℝ) =>
-      ((z.1.1.1,(z.1.1.2,z.2)),z.1.2)) := by fun_prop
-  have hSmooth : ∀ z ∈ Kbase ×ˢ Icc (-(d/2)) (d/2), ContDiffAt ℝ ∞ F z := by
-    rintro ⟨⟨⟨q,y⟩,t⟩,r⟩ hz
-    have hqr : (q,(y,r)) ∈ Icc (0 : ℝ) 1 ×ˢ (closedBall y0 ρ ×ˢ Icc (-d) d) := by
-      exact ⟨hz.1.1.1,hz.1.1.2,by constructor <;> linarith [hz.2.1,hz.2.2]⟩
-    have hp : (q,(y,r)) ∈ referenceGaugeNormalHighInvertibleLocus
-        g L y0 Φ B ε C ρ H a w hData hcalc := by
-      unfold referenceGaugeNormalHighInvertibleLocus
-      exact (hRoom (q,(y,r)) hqr).2.2.2.1
-    exact (contDiffAt_referenceHighAdjointSmoothMultiplierBoundaryCommutator_commonSupport_joint
-      g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-        m hm Km hKm hmz (q,(y,r)) t hp).comp (((q,y),t),r) hPerm.contDiffAt
-  obtain ⟨C0,hC0,hBound⟩ := exists_compact_local_uniform_secondTaylorRemainder
-    F Kbase hKbase (d/2) (by positivity) hSmooth
-  refine ⟨C0,hC0,?_⟩
-  intro q hq y hy t ht r hr
-  have hyBall : y ∈ closedBall y0 ρ := by
-    simpa only [mem_closedBall,dist_eq_norm] using hy
-  simpa only [F] using (hBound ((q,y),t) ⟨⟨hq,hyBall⟩,ht⟩ r hr).2
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap
 
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.contDiff_nativeThreeHalfCoefficientMulL_rotation_commonSupport
 #print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.contDiffAt_referenceHighAdjointSmoothMultiplierBoundaryCommutator_commonSupport_joint
-
-#print axioms OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.exists_reference_commonRadius_adjointHighSmoothMultiplier_commonSupport_bound

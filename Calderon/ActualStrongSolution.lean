@@ -109,9 +109,6 @@ def unitBallStrongSolutionL :=
     (unitBallStrongSolutionBound hreg s hsmooth ha hcoeff)
     (norm_unitBallStrongSolution_le hreg s hsmooth ha hm hcoeff)
 
-theorem unitBallStrongSolutionL_apply (f : BallSobolev s) :
-    unitBallStrongSolutionL hreg s hsmooth ha hm hcoeff f =
-      unitBallStrongSolution hreg s hsmooth ha hm hcoeff f := rfl
 
 theorem unitBallStrongSolutionL_energy (f : BallSobolev s) (v : BallH1Zero) :
     TauCeti.PDE.energyFormH1L0 hcoeff

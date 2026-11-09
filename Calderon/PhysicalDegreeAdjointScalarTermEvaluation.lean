@@ -1,14 +1,11 @@
 import Calderon.PhysicalDegreeCasimirScalarFunctionalsCore
 import Calderon.PhysicalDegreeAdjointProjectionEvaluation
 import Calderon.InnerIsometryOperatorEvaluation
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 set_option autoImplicit false
 noncomputable section
 open scoped InnerProductSpace ENNReal
 namespace OAI.AnisotropicCalderon.PhysicalDegreeCasimirCompatibility
-open SphereHarmonic InnerIsometryOperatorEvaluation DirichletFamily.DriftBootstrap
+open SphereHarmonic InnerIsometryOperatorEvaluation
 /-! Evaluation of an additional actual scalar term. -/
 attribute [local irreducible] sphereSobolevZeroEquiv sphereSobolevInclusionL
   degreeAdjointProjectionL
@@ -27,27 +24,12 @@ lemma degreeAdjointScalarTerm_apply
   have hGeneric := innerSL_linear_isometry_equiv_eval_comp_apply
     (X := PhysicalDegreeCasimirData) (U := SphereSobolev 1)
     (V := SphereSobolev 0) (W := SphereL2)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hGeneric
   run_tac do let out ← IO.getStdout; out.putStrLn "ADJOINT_SCALAR_GENERIC_TYPED"; out.flush
   have hEvalTerm :
       ((innerSL ℝ a0).comp (Z.toContinuousLinearEquiv.toContinuousLinearMap.comp
         ((ContinuousLinearMap.apply ℝ (SphereSobolev 0) g).comp (degreeAdjointProjectionL ij)))) x =
       ⟪a0,Z ((degreeAdjointProjectionL ij x) g)⟫_ℝ := by
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq]
+    try simp only []
     exact hGeneric Z a0 g (degreeAdjointProjectionL ij) x
   run_tac do let out ← IO.getStdout; out.putStrLn "ADJOINT_SCALAR_TERM_EVALUATED"; out.flush
   have hTerm :

@@ -139,59 +139,9 @@ lemma preservesSphereSpectralGraphs_coordinateFieldWordPartial
       (coordinateFieldWordPartial w A) (contDiff_coordinateFieldWordPartial w A hA)
       (fun y => ih y) x (coordinateDirection k)
 
-lemma preservesSphereSpectralGraphs_coordinateWord_referenceWeightedZeroBaseNormalizedCoefficient
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (a : Fin 3) (w : List (Fin 3)) (x : R3) :
-    PreservesSphereSpectralGraphs hO hD
-      (coordinateFieldWordPartial w (referenceWeightedZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p a) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_referenceWeightedZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p hδ hR a)
-    (fun y => preservesSphereSpectralGraphs_referenceWeightedZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p a y) w x
 
-lemma preservesSphereSpectralGraphs_coordinateWord_referenceCovectorFirstBaseNormalizedCoefficient
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (a b j : Fin 3) (w : List (Fin 3)) (x : R3) :
-    PreservesSphereSpectralGraphs hO hD
-      (coordinateFieldWordPartial w (referenceCovectorFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p a b j) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_referenceCovectorFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p hδ hR a b j)
-    (fun y => preservesSphereSpectralGraphs_referenceCovectorFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p a b j y) w x
 
-lemma preservesSphereSpectralGraphs_coordinateWord_referenceWeightedFirstBaseNormalizedCoefficient
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField) (hh : ContDiff ℝ ∞ h) (j : Fin 3) (w : List (Fin 3)) (x : R3) :
-    PreservesSphereSpectralGraphs hO hD
-      (coordinateFieldWordPartial w (referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p hδ hR h hh j)
-    (fun y => preservesSphereSpectralGraphs_referenceWeightedFirstBaseNormalizedCoefficient hO hD g hg L lam δ R p h j y) w x
 
-lemma preservesSphereSpectralGraphs_coordinateWord_referenceCovectorZeroBaseNormalizedCoefficient
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (a b : Fin 3) (w : List (Fin 3)) (x : R3) :
-    PreservesSphereSpectralGraphs hO hD
-      (coordinateFieldWordPartial w (referenceCovectorZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p a b) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_referenceCovectorZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p hδ hR a b)
-    (fun y => preservesSphereSpectralGraphs_referenceCovectorZeroBaseNormalizedCoefficient hO hD g hg L lam δ R p a b y) w x
 
-lemma preservesSphereSpectralGraphs_coordinateWord_referenceWeightedZeroBaseNormalizedCoefficientTrace
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ)
-    (hδ : 0 < δ) (hR : 0 < R)
-    (h : MatrixField) (hh : ContDiff ℝ ∞ h) (w : List (Fin 3)) (x : R3) :
-    PreservesSphereSpectralGraphs hO hD
-      (coordinateFieldWordPartial w (referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h) x) := by
-  exact preservesSphereSpectralGraphs_coordinateFieldWordPartial hO hD _
-    (contDiff_referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p hδ hR h hh)
-    (fun y => preservesSphereSpectralGraphs_referenceWeightedZeroBaseNormalizedCoefficientTrace hO hD g hg L lam δ R p h y) w x
 
 end OAI.AnisotropicCalderon.ActualReferenceDDHigherSpectralGraphs

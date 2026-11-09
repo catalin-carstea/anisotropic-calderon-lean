@@ -54,8 +54,6 @@ attribute [local instance] highDualNormed highDualSpace
 def highEvaluationPairing : Hi →L[ℝ] (Hi →L[ℝ] ℝ) →L[ℝ] ℝ :=
   ContinuousLinearMap.apply ℝ ℝ
 
-theorem highEvaluationPairing_apply (v : Hi) (phi : Hi →L[ℝ] ℝ) :
-    highEvaluationPairing v phi=phi v := rfl
 
 local notation "EP" => highEvaluationPairing
 local notation "UF" => ActualHigherSFormation.higherSInput hO hD

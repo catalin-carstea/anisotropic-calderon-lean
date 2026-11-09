@@ -126,16 +126,6 @@ def ambientDegreeBesselField (hO : OrthogonalSphereHarmonics) (hD : DenseSphereH
   fun x => ambientBesselField hO hD 2 (by norm_num) G hG x-
     ambientBesselField hO hD 1 (by norm_num) G hG x
 
-lemma ambientDegreeBesselField_graph (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    (ambientDegreeField hO hD G hG x,ambientDegreeBesselField hO hD G hG x) ∈
-      sphereBesselGraph hO hD 1 := by
-  intro k
-  simp only [ambientDegreeBesselField,map_sub,
-    ambientBesselField_graph hO hD 2 (by norm_num) G hG x k,
-    ambientBesselField_graph hO hD 1 (by norm_num) G hG x k,
-    ambientDegreeField_coordinate,besselWeight,Real.rpow_two,Real.rpow_one]
-  module
 
 /-- Literal coordinate raising first part already used by the raw mixed collection. -/
 def referenceCoordinateRaising (hF : SphereFischerInner) (hO : OrthogonalSphereHarmonics)
@@ -179,33 +169,6 @@ def referenceProfileLowering (hF : SphereFischerInner) (hO : OrthogonalSphereHar
   ∑ i : Fin 3, referenceFrameDerivative g L lam i f x •
     normalizedDerivative hF hO hD i (ambientDegreeBesselField hO hD G hG x)
 
-/-- Full source T, with no degree omitted and no decomposition supplied as a premise. -/
-theorem referenceAllModeRaising_decomposition (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    referenceAllModeRaising hF hO hD g hg L lam f G hG x =
-      referenceCoordinateRaising hF hO hD g L lam G hG x +
-      referenceConnectionRaising hF hO hD g L lam G hG x +
-      referenceProfileRaising hF hO hD g L lam f G hG x := by
-  simp only [referenceAllModeRaising,referenceWeightedBesselField,
-    referenceHorizontalBesselField_expansion,one_smul,ambientDegreeBesselField,
-    map_add,map_smul,map_sum,Finset.sum_add_distrib]
-  simp only [referenceCoordinateRaising,frameRaisingFirst,referenceConnectionRaising,
-    referenceProfileRaising,referenceRotationBesselField,ambientRaisingField,
-    map_smul,map_sum]
-  have hfixed (i k : Fin 3) :
-      directionalFDeriv (coordinateDirection k) (ambientRaisingField hF hO hD i G hG) x =
-        normalizedRaising hF hO hD i
-          (directionalFDeriv (coordinateDirection k)
-            (ambientBesselField hO hD 1 (by norm_num) G hG) x) := by
-    change directionalFDeriv (coordinateDirection k)
-      (fun y => normalizedRaising hF hO hD i
-        (ambientBesselField hO hD 1 (by norm_num) G hG y)) x = _
-    exact directionalFDeriv_fixed_map _ _
-      (contDiff_ambientBesselField hO hD 1 (by norm_num) G hG) _ _
-  simp_rw [hfixed]
-  dsimp only [ambientDegreeBesselField]
 
 /-- Full source Tflat, retaining the degree-one to constant endpoint. -/
 theorem referenceAllModeLowering_decomposition (hF : SphereFischerInner)
@@ -379,154 +342,12 @@ lemma contDiff_referenceLogRadius_actual (δ R L : ℝ) (p : ℕ)
     (hδ : 0 < δ) (hR : 0 < R) : ContDiff ℝ ∞ (referenceLogRadius δ R p L) :=
   contDiff_log_referenceRadius_profile δ R L p hδ hR
 
-/-- Coordinate T0 has its genuine actual reference-density adjoint on this compact core. -/
-theorem compact_referenceCoordinateRaising_adjoint (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (G H : R3 × R3 → ℝ)
-    (hG : ContDiff ℝ ∞ G) (hH : ContDiff ℝ ∞ H) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    (∫ x : R3, referenceDensityFamily g L (lam,x) *
-      ⟪referenceCoordinateRaising hF hO hD g L lam G hG x,ambientSphereL2 H hH x⟫_ℝ) =
-      ∫ x : R3, referenceDensityFamily g L (lam,x) *
-        ⟪ambientSphereL2 G hG x,
-          frameRaisingFirstAdjoint (fun y => referenceDensityFamily g L (lam,y))
-            (fun i k y => referenceFrameEntryFamily g L i k (lam,y))
-            (fun i => ambientDerivativeField hF hO hD i H hH) x⟫_ℝ := by
-  apply compact_frameRaisingFirst_adjoint hF hO hD
-  · exact (contDiff_referenceDensityFamily g hg L).comp (contDiff_const.prodMk contDiff_id)
-  · intro i k
-    exact (contDiff_referenceFrameEntryFamily g hg L i k).comp (contDiff_const.prodMk contDiff_id)
-  · exact contDiff_ambientSphereL2 G hG
-  · intro i; exact contDiff_ambientRaisingField hF hO hD i G hG
-  · intro i; exact contDiff_ambientDerivativeField hF hO hD i H hH
-  · exact hasCompactSupport_ambientSphereL2 G hG K hK hz
-  · intro y; exact referenceDensityFamily_pos g hg L (lam,y)
-  · intro i y; exact ambientRaisingField_graph hF hO hD i G hG y
-  · intro i y; exact ambientDerivativeField_graph hF hO hD i H hH y
 
-lemma contDiff_referenceConnectionRaising (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (referenceConnectionRaising hF hO hD g L lam G hG) := by
-  apply ContDiff.sum; intro i _
-  apply ContDiff.const_smul (1/2 : ℝ)
-  apply ContDiff.sum; intro a _
-  apply ContDiff.sum; intro b _
-  exact (contDiff_referenceConnectionEntry g hg L lam i a b).smul
-    (contDiff_ambientRaisingField hF hO hD i (ambientAngularRotation a b G)
-      (contDiff_ambientAngularRotation a b G hG))
 
-lemma contDiff_referenceConnectionLowering (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (referenceConnectionLowering hF hO hD g L lam G hG) := by
-  apply ContDiff.sum; intro i _
-  apply ContDiff.const_smul (-1/2 : ℝ)
-  apply ContDiff.sum; intro a _
-  apply ContDiff.sum; intro b _
-  exact (contDiff_referenceConnectionEntry g hg L lam i a b).smul
-    (contDiff_ambientDerivativeField hF hO hD i (ambientAngularRotation a b G)
-      (contDiff_ambientAngularRotation a b G hG))
 
-lemma contDiff_referenceProfileParts (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ) (hf : ContDiff ℝ ∞ f)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (referenceProfileRaising hF hO hD g L lam f G hG) ∧
-    ContDiff ℝ ∞ (referenceProfileLowering hF hO hD g L lam f G hG) := by
-  have hb : ContDiff ℝ ∞ (ambientDegreeBesselField hO hD G hG) :=
-    (contDiff_ambientBesselField hO hD 2 (by norm_num) G hG).sub
-      (contDiff_ambientBesselField hO hD 1 (by norm_num) G hG)
-  constructor
-  · exact ContDiff.sum fun i _ => (contDiff_referenceFrameDerivative g hg L lam i f hf).smul
-      ((normalizedRaising hF hO hD i).contDiff.comp hb)
-  · exact ContDiff.sum fun i _ => (contDiff_referenceFrameDerivative g hg L lam i f hf).smul
-      ((normalizedDerivative hF hO hD i).contDiff.comp hb)
 
-lemma hasCompactSupport_referenceConnectionParts (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (L lam : ℝ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (referenceConnectionRaising hF hO hD g L lam G hG) ∧
-    HasCompactSupport (referenceConnectionLowering hF hO hD g L lam G hG) := by
-  constructor <;> apply HasCompactSupport.intro hK <;> intro x hx
-  · simp only [referenceConnectionRaising,
-      ambientRaisingField_eq_zero hF hO hD _ (ambientAngularRotation _ _ G)
-        (contDiff_ambientAngularRotation _ _ G hG) K
-        (ambientAngularRotation_sphere_zero _ _ G hG K hz) x hx,
-      smul_zero,Finset.sum_const_zero]
-  · simp only [referenceConnectionLowering,
-      ambientDerivativeField_eq_zero hF hO hD _ (ambientAngularRotation _ _ G)
-        (contDiff_ambientAngularRotation _ _ G hG) K
-        (ambientAngularRotation_sphere_zero _ _ G hG K hz) x hx,
-      smul_zero,Finset.sum_const_zero]
 
-lemma hasCompactSupport_referenceProfileParts (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (L lam : ℝ) (f : R3 → ℝ) (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G)
-    (K : Set R3) (hK : IsCompact K) (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    HasCompactSupport (referenceProfileRaising hF hO hD g L lam f G hG) ∧
-    HasCompactSupport (referenceProfileLowering hF hO hD g L lam f G hG) := by
-  have hb (x : R3) (hx : x ∉ K) : ambientDegreeBesselField hO hD G hG x = 0 := by
-    simp [ambientDegreeBesselField,ambientBesselField_eq_zero hO hD _ _ G hG K hz x hx]
-  constructor <;> apply HasCompactSupport.intro hK <;> intro x hx
-  · simp [referenceProfileRaising,hb x hx]
-  · simp [referenceProfileLowering,hb x hx]
 
-/-- Actual source f, full operators and the independently constructed expression are on the smooth compact core. -/
-theorem actual_referenceAllMode_core (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam δ R : ℝ) (p : ℕ) (hδ : 0 < δ) (hR : 0 < R)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (K : Set R3) (hK : IsCompact K)
-    (hz : ∀ x ∉ K, ∀ theta : UnitSphere, G (x,theta.val)=0) :
-    ContDiff ℝ ∞ (referenceAllModeRaising hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) ∧
-    ContDiff ℝ ∞ (referenceAllModeLowering hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) ∧
-    ContDiff ℝ ∞ (referenceAllModeAdjointExpression hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) ∧
-    HasCompactSupport (referenceAllModeRaising hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) ∧
-    HasCompactSupport (referenceAllModeLowering hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) ∧
-    HasCompactSupport (referenceAllModeAdjointExpression hF hO hD g hg L lam (referenceLogRadius δ R p L) G hG) := by
-  have hf := contDiff_referenceLogRadius_actual δ R L p hδ hR
-  exact ⟨contDiff_referenceAllModeRaising hF hO hD g hg L lam _ hf G hG,
-    contDiff_referenceAllModeLowering hF hO hD g hg L lam _ hf G hG,
-    contDiff_referenceAllModeAdjointExpression hF hO hD g hg L lam _ hf G hG,
-    hasCompactSupport_referenceAllModeRaising hF hO hD g hg L lam _ G hG K hK hz,
-    hasCompactSupport_referenceAllModeLowering hF hO hD g hg L lam _ G hG K hK hz,
-    hasCompactSupport_referenceAllModeAdjointExpression hF hO hD g hg L lam _ G hG K hK hz⟩
 
-/-- Full adjoint expression relative to the genuine coordinate density adjoint.
-The remaining terms are literal connection/profile/degree/density terms, without a form-bound premise. -/
-theorem referenceAllModeAdjointExpression_decomposition (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L lam : ℝ) (f : R3 → ℝ)
-    (G : R3 × R3 → ℝ) (hG : ContDiff ℝ ∞ G) (x : R3) :
-    referenceAllModeAdjointExpression hF hO hD g hg L lam f G hG x =
-      frameRaisingFirstAdjoint (fun y => referenceDensityFamily g L (lam,y))
-        (fun i k y => referenceFrameEntryFamily g L i k (lam,y))
-        (fun i => ambientDerivativeField hF hO hD i G hG) x +
-      referenceConnectionLowering hF hO hD g L lam G hG x +
-      referenceProfileLowering hF hO hD g L lam f G hG x -
-      referenceAllModeDefect hF hO hD g L lam f G hG x -
-      frameDensityZero (fun y => referenceDensityFamily g L (lam,y))
-        (fun i k y => referenceFrameEntryFamily g L i k (lam,y))
-        (fun i => ambientDerivativeField hF hO hD i G hG) x := by
-  have hm : ContDiff ℝ ∞ (fun y : R3 => referenceDensityFamily g L (lam,y)) :=
-    (contDiff_referenceDensityFamily g hg L).comp (contDiff_const.prodMk contDiff_id)
-  have hc (i k : Fin 3) : ContDiff ℝ ∞ (fun y : R3 => referenceFrameEntryFamily g L i k (lam,y)) :=
-    (contDiff_referenceFrameEntryFamily g hg L i k).comp (contDiff_const.prodMk contDiff_id)
-  have hcoef := frameRaisingFirstAdjoint_coefficient_form
-    (fun y => referenceDensityFamily g L (lam,y))
-    (fun i k y => referenceFrameEntryFamily g L i k (lam,y))
-    (fun i => ambientDerivativeField hF hO hD i G hG) hm hc
-    (fun i => contDiff_ambientDerivativeField hF hO hD i G hG)
-    (fun y => ne_of_gt (referenceDensityFamily_pos g hg L (lam,y))) x
-  have hd := referenceAllModeLowering_sub_adjointExpression hF hO hD g hg L lam f G hG x
-  have he : referenceAllModeAdjointExpression hF hO hD g hg L lam f G hG x =
-      referenceAllModeLowering hF hO hD g hg L lam f G hG x-
-        referenceAllModeDefect hF hO hD g L lam f G hG x := by
-    rw [sub_eq_iff_eq_add.mp hd]
-    module
-  rw [he,referenceAllModeLowering_decomposition,hcoef]
-  change _ = (referenceCoordinateLowering hF hO hD g L lam G hG x + _) + _ + _ - _ - _
-  module
 
 end OAI.AnisotropicCalderon.ActualReferenceDecomposition

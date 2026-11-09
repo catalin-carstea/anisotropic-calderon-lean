@@ -277,39 +277,7 @@ theorem referenceWeightedIndexedPolynomialHessian_mixed_commutator (g : MatrixFi
   simp only [map_mul,map_neg,map_one,map_ofNat]
   ring
 
-lemma hasCompactSupport_covariantDerivativeCoefficientFamily (g : MatrixField) (L lam : ℝ)
-    (c : R3 → ι → ℝ) (V : R3 → R3) (hc : HasCompactSupport c) :
-    HasCompactSupport (covariantDerivativeCoefficientFamily g L lam c V) := by
-  apply hc.mono'
-  intro x hx
-  by_contra hnot
-  have hc0 := image_eq_zero_of_notMem_tsupport hnot
-  have hd0 := fderiv_of_notMem_tsupport (𝕜 := ℝ) hnot
-  simp only [Function.mem_support] at hx
-  apply hx
-  funext a
-  rcases a with a | ⟨i,j,a⟩
-  · simp only [covariantDerivativeCoefficientFamily,hd0,ContinuousLinearMap.zero_apply,Pi.zero_apply]
-  · simp only [covariantDerivativeCoefficientFamily,hc0,Pi.zero_apply,mul_zero]
 
-lemma hasCompactSupport_weightedDerivativeCoefficientFamily (g : MatrixField) (L lam : ℝ)
-    (c : R3 → ι → ℝ) (f : R3 → ℝ) (k t : ℝ) (V : R3 → R3) (hc : HasCompactSupport c) :
-    HasCompactSupport (weightedDerivativeCoefficientFamily g L lam c f k t V) := by
-  apply hc.mono'
-  intro x hx
-  by_contra hnot
-  have hc0 := image_eq_zero_of_notMem_tsupport hnot
-  have hd0 := fderiv_of_notMem_tsupport (𝕜 := ℝ) hnot
-  simp only [Function.mem_support] at hx
-  apply hx
-  funext a
-  rcases a with a | a
-  · rcases a with a | ⟨i,j,a⟩ <;>
-      simp only [weightedDerivativeCoefficientFamily,joinedCoefficientFamily,Sum.elim_inl,
-        Pi.smul_apply,covariantDerivativeCoefficientFamily,hd0,hc0,
-        ContinuousLinearMap.zero_apply,Pi.zero_apply,smul_zero,mul_zero]
-  · simp only [weightedDerivativeCoefficientFamily,joinedCoefficientFamily,Sum.elim_inr,
-      Pi.smul_apply,hc0,Pi.zero_apply,smul_zero]
 
 lemma referenceWeightedCovectorPolynomialDerivative_partial (g : MatrixField) (L lam : ℝ)
     (b : ι → MvPolynomial (Fin 3) ℝ) (c : R3 → ι → ℝ) (f : R3 → ℝ)

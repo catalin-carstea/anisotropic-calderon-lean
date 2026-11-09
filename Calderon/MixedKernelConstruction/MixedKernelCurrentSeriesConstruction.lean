@@ -5,9 +5,7 @@ import Calderon.MixedKernelConstruction.MixedKernelCurrentCommonPair
 import Calderon.MixedKernelConstruction.MixedKernelProductOpenUCP
 import Calderon.MixedKernelConstruction.MixedKernelCenteredRooms
 import Calderon.MixedKernelConstruction.MixedKernelFiniteInterpolation
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideNearOne
 import Calderon.MixedKernelConstruction.MixedKernelAnnulusGeometry
-import Calderon.MixedKernelConstruction.MixedKernelKnownSideCompactBuffer
 import Calderon.MixedKernelConstruction.MixedKernelActualSeparatorAnchors
 import Calderon.MixedKernelConstruction.MixedKernelKnownSideNeighborhood
 import Calderon.MixedKernelConstruction.MixedKernelCompatibleGluing
@@ -103,33 +101,6 @@ theorem currentSeries_jet_tendstoUniformlyOn (F : R3 × R3 → ℝ) (S : KnownSi
     (fun i => (H1.1 (w i)).1) (fun i => (harms i).1.mono hO2D2) _ (hsumm.mul_left B) n hBn t ht
 
 
-theorem currentSeries_contDiffOn (F : R3 × R3 → ℝ) (S : KnownSideSourceData) (L lam : ℝ)
-    (D1 : Set R3) (hD1 : IsOpen D1) (O1 : Set R3) (hO1 : IsOpen O1) (hO1D1 : O1 ⊆ D1)
-    (T : Set R3) (hTD1 : T ⊆ D1) (D2 O2 S2 : Set R3) (hO2 : IsOpen O2) (hO2D2 : O2 ⊆ D2)
-    {K1i K2i γ1 γ2 : ℝ} {ι : Type}
-    (w : HilbertBasis ι ℝ (harmonicSub D1 hD1 (dilatedFirstPrincipal S lam)
-      (contDiff_dilatedFirstPrincipal S lam).contDiffOn)) (μ : ι → ℝ)
-    (h : CurrentCrossSeriesOn F S L lam D1 hD1 O1 hO1D1 T hTD1 D2 O2 S2 K1i K2i γ1 γ2 ι w μ)
-    (t : ℕ → Finset ι) (ht : Tendsto t atTop atTop) :
-    ContDiffOn ℝ ∞ (fun z => (∑' i, iteratedFDeriv ℝ 0 (fun z : R3 × R3 =>
-        restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-          (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i) z.1 *
-        currentSecondCoefficient F S lam D1 hD1 T hTD1 w μ i z.2) z).curry0) (O1 ×ˢ O2) := by
-  have hb : ∀ i, ContDiffOn ℝ ∞ (currentSecondCoefficient F S lam D1 hD1 T hTD1 w μ i) D2 := by
-    obtain ⟨-, -, -, M, -, harms, -⟩ := h
-    exact fun i => (harms i).1
-  have H1 := restrictRep_spec_and_jet_bound D1 hD1 (dilatedFirstPrincipal S lam)
-    (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-    (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1
-  exact series_contDiffOn_of_local_jets O1 O2 hO1 hO2
-    (fun i => restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-      (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-      (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i))
-    (fun i => currentSecondCoefficient F S lam D1 hD1 T hTD1 w μ i)
-    (fun i => (H1.1 (w i)).1) (fun i => (hb i).mono hO2D2) t
-    (fun K J hK hJ hKO1 hJO2 n => currentSeries_jet_tendstoUniformlyOn F S L lam D1 hD1 O1 hO1
-      hO1D1 T hTD1 D2 O2 S2 hO2 hO2D2 w μ h K J hK hJ hKO1 hJO2 t ht n)
 
 
 theorem currentSeries_limit_contDiffOn_and_jets (F : R3 × R3 → ℝ) (S : KnownSideSourceData) (L lam : ℝ)
@@ -170,7 +141,6 @@ theorem currentSeries_limit_contDiffOn_and_jets (F : R3 × R3 → ℝ) (S : Know
     (fun i => (H1.1 (w i)).1) (fun i => (hb i).mono hO2D2) t
     (fun K J hK hJ hKO1 hJO2 n => currentSeries_jet_tendstoUniformlyOn F S L lam D1 hD1 O1 hO1
       hO1D1 T hTD1 D2 O2 S2 hO2 hO2D2 w μ h K J hK hJ hKO1 hJO2 t ht n)
-
 
 
 theorem currentSeries_limit_ae_eq_tensor_limit (F : R3 × R3 → ℝ) (S : KnownSideSourceData) (L lam : ℝ)
@@ -393,54 +363,6 @@ theorem series_limit_bothPDE (O1 O2 : Set R3) (hO1 : IsOpen O1) (hO2 : IsOpen O2
       rw [← hRight2 _ hH p hp a c] at ht
       exact ht.congr (fun k => (hRight2 _ (hHs k) p hp a c).symm)
 
-/-- SL-10d (initial): the ACTUAL limit of the SAME series along any cofinal `t` solves the first
-equation (dilated first principal coefficient) in `x` and the LITERAL normalized second equation
-in `y` at every point of `O1 ×ˢ O2`. -/
-theorem actualSeries_limit_bothPDE (S : KnownSideSourceData) (L lam : ℝ)
-    (D1 : Set R3) (hD1 : IsOpen D1) (O1 : Set R3) (hO1 : IsOpen O1) (hO1D1 : O1 ⊆ D1)
-    (T : Set R3) (hTD1 : T ⊆ D1) (D2 O2 S2 : Set R3) (hO2 : IsOpen O2) (hO2D2 : O2 ⊆ D2)
-    {K1i K2i γ1 γ2 : ℝ} {ι : Type}
-    (w : HilbertBasis ι ℝ (harmonicSub D1 hD1 (dilatedFirstPrincipal S lam)
-      (contDiff_dilatedFirstPrincipal S lam).contDiffOn)) (μ : ι → ℝ)
-    (h : CrossSeriesOn S L lam D1 hD1 O1 hO1D1 T hTD1 D2 O2 S2 K1i K2i γ1 γ2 ι w μ)
-    (t : ℕ → Finset ι) (ht : Tendsto t atTop atTop) :
-    ∀ p ∈ O1 ×ˢ O2,
-      divCoeffGrad (dilatedFirstPrincipal S lam) (fun x => ∑' i,
-        restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-          (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i) x *
-        actualSecondCoefficient S lam D1 hD1 T hTD1 w μ i p.2) p.1 = 0 ∧
-      normalizedSecondLaplacian S.g1 S.g2 L lam (fun y => ∑' i,
-        restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-          (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-          (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i) p.1 *
-        actualSecondCoefficient S lam D1 hD1 T hTD1 w μ i y) p.2 = 0 := by
-  have hb : ∀ i, ContDiffOn ℝ ∞ (actualSecondCoefficient S lam D1 hD1 T hTD1 w μ i) D2 ∧
-      ∀ y ∈ D2, normalizedSecondLaplacian S.g1 S.g2 L lam
-        (actualSecondCoefficient S lam D1 hD1 T hTD1 w μ i) y = 0 := by
-    obtain ⟨-, -, -, M, -, harms, -⟩ := h
-    exact fun i => ⟨(harms i).1, (harms i).2.1⟩
-  have H1 := restrictRep_spec_and_jet_bound D1 hD1 (dilatedFirstPrincipal S lam)
-    (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-    (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1
-  have hdil : ContDiff ℝ ∞ (fun x : R3 => lam • x) :=
-    (lam • ContinuousLinearMap.id ℝ R3).contDiff
-  have hA : ContDiff ℝ ∞ (fun y : R3 => principalCoefficient S.g2 (lam • y)) :=
-    (contDiff_principalCoefficient S.g2 S.g2_admissible).comp hdil
-  intro p hp
-  obtain ⟨h1, h2⟩ := series_limit_bothPDE O1 O2 hO1 hO2
-    (fun i => restrictRep D1 hD1 (dilatedFirstPrincipal S lam)
-      (contDiff_dilatedFirstPrincipal S lam).contDiffOn
-      (fun x _ => dilatedFirstPrincipal_posDef S lam x) O1 hO1 hO1D1 (w i))
-    (fun i => actualSecondCoefficient S lam D1 hD1 T hTD1 w μ i)
-    (fun i => (H1.1 (w i)).1) (fun i => (hb i).1.mono hO2D2) t
-    (fun K J hK hJ hKO1 hJO2 n => actualSeries_jet_tendstoUniformlyOn S L lam D1 hD1 O1 hO1
-      hO1D1 T hTD1 D2 O2 S2 hO2 hO2D2 w μ h K J hK hJ hKO1 hJO2 t ht n)
-    (contDiff_dilatedFirstPrincipal S lam) hA (fun i => (H1.1 (w i)).2.2)
-    (fun i y hy => (normalizedSecondLaplacian_eq_zero_iff S.g1 S.g2 S.g1_admissible
-      S.g2_admissible L lam _ y).mp ((hb i).2 y (hO2D2 hy))) p hp
-  exact ⟨h1, (normalizedSecondLaplacian_eq_zero_iff S.g1 S.g2 S.g1_admissible S.g2_admissible
-    L lam _ p.2).mpr h2⟩
 
 /-- SL-10d (current): the same for the CURRENT series with `currentSecondCoefficient F`. -/
 theorem currentSeries_limit_bothPDE (F : R3 × R3 → ℝ) (S : KnownSideSourceData) (L lam : ℝ)

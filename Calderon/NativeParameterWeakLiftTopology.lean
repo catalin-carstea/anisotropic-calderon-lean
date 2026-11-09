@@ -1,8 +1,5 @@
 import Calderon.NativeParameterHalfAffineLiftFormula
 import Calderon.NativeCoefficientWeakInverse
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Calderon.NativeInvertibleWeakLiftTopology
 import Calderon.NativeHarmonicH1LiftCompletion
 
@@ -49,16 +46,6 @@ lemma contDiffAt_nativeParameterNativeZeroFunctionalInverse
     ContDiffAt ℝ ∞ (fun t => nativeZeroFunctionalInverse (A t)) p := by
   have hg := contDiffAt_nativeParameterFamily_congr
     (P := P) (W := StrongDual ℝ BallH1Zero →L[ℝ] BallH1Zero)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq] at hg
   exact hg (fun t => nativeZeroFunctionalInverse (A t)) (fun t => functionalInverse (A t)) p
     (contDiffAt_nativeParameterZeroFunctionalInverse A p hA hi)
     (fun t => nativeZeroFunctionalInverse_eq_functionalInverse (A t))

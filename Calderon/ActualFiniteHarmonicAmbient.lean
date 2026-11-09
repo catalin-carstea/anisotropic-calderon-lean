@@ -1,4 +1,7 @@
-import Calderon.ActualFiniteHarmonicCore
+import Calderon.ActualFiniteHarmonicCoreDerivative
+import Calderon.ActualFiniteHarmonicCoreLeibniz
+import Calderon.ActualFiniteHarmonicCoreRaising
+import Calderon.ActualFiniteHarmonicCoreRotation
 import Calderon.ActualNormalizedSecondModelCoefficients
 import Calderon.SmoothMovingFrameFields
 import Calderon.SmoothAngularCasimir

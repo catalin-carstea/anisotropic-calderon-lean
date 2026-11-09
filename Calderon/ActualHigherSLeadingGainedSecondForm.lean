@@ -79,46 +79,5 @@ section Form
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The complete leading gained two-base row is small in the original weighted coordinate energy. -/
-theorem leading_gained_second_form_bound
-    (M B0 B1 J : ℝ) (hM : 0 ≤ M) (hB0 : 0 ≤ B0) (hB1 : 0 ≤ B1) (hJ : 0 ≤ J)
-    (P : E →L[ℝ] F →L[ℝ] ℝ) (mu beta : R3 → ℝ) (u : R3 → E)
-    (R : R3 → ℝ) (a b : Fin 3 → R3 → ℝ)
-    (G : Fin 3 → Fin 3 → R3 → (E →L[ℝ] F)) (K : Set R3) (hK : IsCompact K)
-    (hm : ContDiff ℝ ∞ mu) (hbcont : Continuous beta) (hbpos : ∀ x, 0 < beta x)
-    (hu : ContDiff ℝ ∞ u) (h0 : ∀ x ∉ K, u x = 0)
-    (hR : ∀ x ∈ K, ContDiffAt ℝ ∞ R x)
-    (ha : ∀ i, ∀ x ∈ K, ContDiffAt ℝ ∞ (a i) x)
-    (hb : ∀ i, ∀ x ∈ K, ContDiffAt ℝ ∞ (b i) x)
-    (hG : ∀ i j, ∀ x ∈ K, ContDiffAt ℝ ∞ (G i j) x)
-    (h0a : ∀ i, ∀ x ∈ K, ‖a i x‖ ≤ M) (h1a : ∀ i, ∀ x ∈ K, ‖fderiv ℝ (a i) x‖ ≤ M)
-    (h0b : ∀ j, ∀ x ∈ K, ‖b j x‖ ≤ M) (h1b : ∀ j, ∀ x ∈ K, ‖fderiv ℝ (b j) x‖ ≤ M)
-    (h0G : ∀ i j, ∀ x ∈ K, ‖G i j x‖ ≤ B0) (h1G : ∀ i j, ∀ x ∈ K, ‖fderiv ℝ (G i j) x‖ ≤ B1)
-    (eps Md : ℝ) (heps : 0 ≤ eps) (heps1 : eps ≤ 1) (hMd : 0 ≤ Md)
-    (hmu : ∀ x, 0 ≤ mu x) (hbeta : ∀ x ∈ K, 1 ≤ beta x)
-    (hr : ∀ x ∈ K, 0 ≤ R x) (hsmall : ∀ x ∈ K, R x*(beta x)^2 ≤ eps)
-    (hjet : ∀ x ∈ K, ‖fderiv ℝ R x‖ ≤ J*R x*beta x) (i j : Fin 3)
-    (hdmu : ∀ x ∈ K, |directionalFDeriv (coordinateDirection i) mu x| ≤ Md*mu x) :
-    Integrable (fun x => mu x*P (u x)
-      (weightedGainedCoefficient R a b G x (directionalFDeriv (coordinateDirection i)
-        (directionalFDeriv (coordinateDirection j) u) x))) ∧
-    |∫ x, mu x*P (u x) (weightedGainedCoefficient R a b G x
-      (directionalFDeriv (coordinateDirection i) (directionalFDeriv (coordinateDirection j) u) x))| ≤
-      (‖P‖*leadingCoefficientBudget M B0 B1 J*(Md+3)*eps)*coordinateEnergy coordinateDirection mu beta u := by
-  have hc (x : R3) (hx : x ∈ K) := weightedGainedCoefficient_form_caps M B0 B1 J hM hB0 hB1 hJ
-    R a b G x (hR x hx) (fun i => ha i x hx) (fun i => hb i x hx) (fun i j => hG i j x hx)
-    (fun i => h0a i x hx) (fun i => h1a i x hx) (fun i => h0b i x hx) (fun i => h1b i x hx)
-    (fun i j => h0G i j x hx) (fun i j => h1G i j x hx)
-    (beta x) eps (hr x hx) (hbeta x hx) heps heps1 (hsmall x hx) (hjet x hx)
-  refine weighted_second_operator_form_bound P mu beta u (weightedGainedCoefficient R a b G) K hK
-    hm hbcont hbpos hu h0 (fun x hx => (hc x hx).1) (leadingCoefficientBudget M B0 B1 J) Md eps
-    (by unfold leadingCoefficientBudget; positivity) hMd heps hmu hbeta i j
-    (fun x hx => (hc x hx).2.1) ?_ hdmu
-  intro x hx
-  calc
-    _ ≤ ‖fderiv ℝ (weightedGainedCoefficient R a b G) x‖*‖coordinateDirection i‖ :=
-      (fderiv ℝ (weightedGainedCoefficient R a b G) x).le_opNorm _
-    _ = ‖fderiv ℝ (weightedGainedCoefficient R a b G) x‖ := by rw [norm_coordinateDirection,mul_one]
-    _ ≤ _ := (hc x hx).2.2
 end Form
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap.ActualHigherSLeadingGainedSecondForm

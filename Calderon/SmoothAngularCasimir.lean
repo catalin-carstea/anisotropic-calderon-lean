@@ -262,10 +262,5 @@ theorem summable_smooth_angular_weight (hO : OrthogonalSphereHarmonics)
     (angular_weight_le_shiftedCasimir m q k hq)
     (sq_nonneg ‖sphereHarmonicCoordinate hO hD k (smoothSphereLift F hF)‖)
 
-theorem summable_smooth_angular_weight_all (hO : OrthogonalSphereHarmonics)
-    (hD : DenseSphereHarmonics) (q : ℕ) (F : R3 → ℝ) (hF : ContDiff ℝ ∞ F) :
-    Summable (fun k : ℕ => (1+(k:ℝ))^q *
-      ‖sphereHarmonicCoordinate hO hD k (smoothSphereLift F hF)‖^2) :=
-  summable_smooth_angular_weight hO hD q q (by omega) F hF
 
 end OAI.AnisotropicCalderon.SmoothAngularCasimir

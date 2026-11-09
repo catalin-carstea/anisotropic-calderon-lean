@@ -500,26 +500,6 @@ theorem exists_actual_zero_coefficient_uniform_bound (hreg : FixedDirichletRegul
     (hJN.trans hNM) hQ hb hZ hPHn hPLn (fun i => (hAlN i).trans hNM) (fun j => (hAhN j).trans hNM)
   exact hfin
 
-/-- Final actual producer: one retained radius/room/Jacobian guard from the existing
-`exists_retained_common_formation_room` BEFORE `g2`, then for every admissible `g2`
-one `K` before all profiles. Only the explicit `hL : 0 < L` is added. -/
-theorem exists_retained_actual_zero_coefficient_bound (hreg : FixedDirichletRegularity)
-    (hKernel : UnitBallValueTraceKernel τ0) (δ0 : ℝ) (hδ0 : 0 < δ0) (W : CoeffRoom δ0)
-    (hL : 0 < L) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ0 ∧ δ ≤ ρ ∧ ∃ _Cm : CRoom hreg δ0 W δ, (∀ z ∈ commonRoom y0 ρ δ, Jac z) ∧
-      ∀ g2 : MatrixField, IsAdmissibleMetric g2 →
-      ∃ K : ℝ, 0 ≤ K ∧ ∀ δr Ar : ℝ, ∀ p : ℕ, 0 < δr → δr ≤ 1 → 0 < Ar → 1 ≤ p →
-        ∀ q : ℝ, q ∈ Icc (0 : ℝ) 1 → ∀ x : R3, (Tq δr Ar p q) x ∈ ParamRoom δ →
-        1 ≤ actualReferenceBeta g L q δr Ar p x →
-        referenceRadius δr Ar p L x * (actualReferenceBeta g L q δr Ar p x)^2 ≤ 1 →
-        ‖CZ g2 δr Ar p q x‖ ≤ K * referenceRadius δr Ar p L x := by
-  have hFull := ActualCommonQuadraticFormationConsumer.exists_retained_common_formation_room
-    g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0 hreg hKernel δ0 hδ0 W
-  rcases hFull with ⟨δ,Cm,hJac⟩
-  refine ⟨δ,Cm.rev.pos,Cm.rev.le0,Cm.rev.leρ,Cm,hJac,?_⟩
-  intro g2 hg2
-  exact exists_actual_zero_coefficient_uniform_bound g L y0 Φ B ε C ρ H a w hData hg hcalc hF hO hD τ0
-    hreg δ0 W δ Cm hJac hL g2 hg2
 
 end Actual
 

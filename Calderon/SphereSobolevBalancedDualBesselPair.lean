@@ -1,4 +1,4 @@
-import Calderon.SphereSobolevBalancedDualEndpointStructure
+import Calderon.SphereSobolevBalancedDualEndpointNormedSpace
 import Calderon.SphereSobolevBesselOrderCompatibility
 set_option autoImplicit false
 noncomputable section

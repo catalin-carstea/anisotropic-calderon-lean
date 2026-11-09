@@ -128,31 +128,5 @@ theorem exists_fixed_actual_reference_log_radius_uniform_frechet_jets
   exact (hBounds n lam hlam δ hδ hδ1 R hR p hp x hx hn).trans
     (mul_le_mul_of_nonneg_right hCoeff (pow_nonneg hb0 n))
 
-/-- The same actual L,p,R,lambda,delta witnesses simultaneously supply all
-selected log jets and the requested highest beta power; no h/r application is inferred. -/
-theorem exists_fixed_actual_reference_profile_power_and_log_jets
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L)
-    (K : Set R3) (hK : IsCompact K) (N q : ℕ) :
-    ∃ J : ℝ, 1 ≤ J ∧ ∃ p0 : ℕ, q ≤ p0 ∧ 2 ≤ p0 ∧
-      ∀ p : ℕ, p0 ≤ p → ∀ eta : ℝ, 0 < eta → eta ≤ 1 →
-      ∃ R : ℝ, 0 < R ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1,
-        ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ x ∈ K,
-          1 ≤ actualReferenceBeta g L lam δ R p x ∧
-          referenceRadius δ R p L x*(actualReferenceBeta g L lam δ R p x)^q ≤ eta ∧
-          referenceRadius δ R p L x ≤ eta ∧
-          (∀ n : ℕ, 1 ≤ n → n ≤ N →
-            ‖iteratedFDeriv ℝ n (fun y => Real.log (referenceRadius δ R p L y)) x‖ ≤
-              J^n*(actualReferenceBeta g L lam δ R p x)^n) := by
-  obtain ⟨J,hJ,hJets⟩ := exists_fixed_actual_reference_log_radius_uniform_frechet_jets g hg L hL K hK N
-  obtain ⟨p0,hq,hp02,hProfile⟩ := exists_fixed_actual_reference_beta_power_radius_profile g hg L hL K hK q
-  refine ⟨J,hJ,p0,hq,hp02,?_⟩
-  intro p hp eta heta heta1
-  obtain ⟨R,hR,hBounds⟩ := hProfile p hp eta heta heta1
-  refine ⟨R,hR,?_⟩
-  intro lam hlam δ hδ hδ1 x hx
-  obtain ⟨hb,hpwr,hr⟩ := hBounds lam hlam δ hδ hδ1 x hx
-  refine ⟨hb,hpwr,hr,?_⟩
-  intro n hn hN
-  exact hJets lam hlam δ hδ hδ1 R hR p (by omega) x hx n hn hN
 
 end OAI.AnisotropicCalderon.ActualHigherRadiusProfile

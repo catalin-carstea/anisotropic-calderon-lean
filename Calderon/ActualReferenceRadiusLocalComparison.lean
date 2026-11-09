@@ -89,53 +89,5 @@ theorem exists_uniform_referenceRadius_local_power_comparison
             rw [mul_pow]
             ring
 
-/-- A geometric small-distance condition converts the checked global two-power
-weighted moment into a local unweighted L² bound on an actual interpolation ball. -/
-theorem exists_local_eLpNorm_le_weighted_referenceRadius_moment
-    (L R : ℝ) (p : ℕ) (hR : 0 < R)
-    (μ : Measure R3) (chi V : R3 → ℝ) (hV : Continuous V) :
-    ∃ C : ℝ, 0 < C ∧ ∀ δ : ℝ, 0 < δ →
-      ∀ y ∈ closedBall (0 : R3) 3, ∀ s : ℝ, 0 ≤ s →
-        ball y s ⊆ cylinder → ball y s ⊆ closedBall (0 : R3) 3 →
-        (∀ z ∈ ball y s, chi z = 1) →
-        C * s ≤ (1/2 : ℝ) * softplus δ (referenceDepth L y) →
-          eLpNorm V 2 (μ.restrict (ball y s)) ≤
-            ENNReal.ofReal (((3/2 : ℝ)^p * referenceRadius δ R p L y)^2) *
-              eLpNorm (fun z => chi z * V z /
-                (referenceRadius δ R p L z)^2) 2 (μ.restrict cylinder) := by
-  obtain ⟨C,hC,hCompare⟩ := exists_uniform_referenceRadius_local_power_comparison L R p hR.le
-  refine ⟨C,hC,?_⟩
-  intro δ hδ y hy s hs hBallCylinder hBall3 hchi hsmall
-  let r : R3 → ℝ := referenceRadius δ R p L
-  let b : ℝ := (3/2 : ℝ)^p * r y
-  have hAE : ∀ᵐ z ∂(μ.restrict (ball y s)),
-      ‖V z‖ ≤ b^2 * ‖chi z * V z / (r z)^2‖ := by
-    filter_upwards [ae_restrict_mem isOpen_ball.measurableSet] with z hz
-    have hdist : ‖z - y‖ ≤ s := by
-      have := (mem_ball.mp hz).le
-      simpa [dist_eq_norm] using this
-    have hsmallZ : C * ‖z - y‖ ≤ (1/2 : ℝ) * softplus δ (referenceDepth L y) :=
-      (mul_le_mul_of_nonneg_left hdist hC.le).trans hsmall
-    have hrle : r z ≤ b := (hCompare δ hδ y hy z (hBall3 hz) hsmallZ).2
-    have hrz : 0 < r z := referenceRadius_pos δ R p L z hδ hR
-    have hr2 : (r z)^2 ≤ b^2 := pow_le_pow_left₀ hrz.le hrle 2
-    have hscaled : ‖chi z * V z / (r z)^2‖ = ‖V z‖ / (r z)^2 := by
-      simp only [hchi z hz, one_mul, norm_div, Real.norm_eq_abs,
-        abs_of_pos (pow_pos hrz 2)]
-    calc
-      ‖V z‖ = (r z)^2 * (‖V z‖ / (r z)^2) := by
-        field_simp [ne_of_gt hrz]
-      _ ≤ b^2 * (‖V z‖ / (r z)^2) :=
-        mul_le_mul_of_nonneg_right hr2 (div_nonneg (norm_nonneg _) (sq_nonneg _))
-      _ = b^2 * ‖chi z * V z / (r z)^2‖ := by rw [hscaled]
-  have hlocal := eLpNorm_le_mul_eLpNorm_of_ae_le_mul
-    (μ := μ.restrict (ball y s)) (f := V)
-    (g := fun z => chi z * V z / (r z)^2) hV.aestronglyMeasurable hAE (2 : ℝ≥0∞)
-  have hmono : eLpNorm (fun z => chi z * V z / (r z)^2) 2
-      (μ.restrict (ball y s)) ≤
-      eLpNorm (fun z => chi z * V z / (r z)^2) 2
-        (μ.restrict cylinder) :=
-    eLpNorm_mono_measure _ (Measure.restrict_mono hBallCylinder le_rfl)
-  simpa only [b, r] using hlocal.trans (mul_le_mul_of_nonneg_left hmono (by positivity))
 
 end OAI.AnisotropicCalderon.ConformalDepth

@@ -1,11 +1,14 @@
 import Calderon.ProfileMetricTensorJets
-import Calderon.CoordinateCurvature
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import Mathlib.Topology.Order.Compact
 
 set_option maxSynthPendingDepth 10
 noncomputable section
 open scoped ContDiff InnerProductSpace Topology
 namespace OAI.AnisotropicCalderon.ConformalDepth
-open RadiusProfile MetricOperator CoordinateCurvature
+open RadiusProfile MetricOperator
 
 lemma referenceConnection_spatial_fderiv_eq (g : MatrixField) (hg : IsAdmissibleMetric g)
     (L : ℝ) (z : ℝ × R3) :
@@ -39,39 +42,5 @@ theorem exists_referenceConnection_uniform_bounds (g : MatrixField)
   · exact (hC (lam,x) ⟨hlam,hx⟩).trans (by linarith [le_max_left C 0])
   · exact (hD (lam,x) ⟨hlam,hx⟩).trans (by linarith [le_max_left D 0])
 
-def referenceJacobiCurvature (g : MatrixField) (L lam : ℝ) (x v : R3) : R3 →L[ℝ] R3 :=
-  curvatureOperator (fun y => referenceConnectionFamily g L (lam,y)) x v
-
-theorem referenceJacobiCurvature_apply (g : MatrixField) (L lam : ℝ) (x v X : R3) :
-    referenceJacobiCurvature g L lam x v X =
-      (fderiv ℝ (fun y => referenceConnectionFamily g L (lam,y)) x X) v v -
-      (fderiv ℝ (fun y => referenceConnectionFamily g L (lam,y)) x v) X v +
-      referenceConnectionFamily g L (lam,x) X (referenceConnectionFamily g L (lam,x) v v) -
-      referenceConnectionFamily g L (lam,x) v (referenceConnectionFamily g L (lam,x) X v) := by
-  exact curvatureOperator_apply _ x v X
-
-theorem exists_referenceJacobiCurvature_uniform_norm_bound (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ v : R3,
-      ‖referenceJacobiCurvature g L lam x v‖ ≤ C * ‖v‖^2 := by
-  obtain ⟨C,D,hC,hD,hbounds⟩ := exists_referenceConnection_uniform_bounds g hg L K hK
-  refine ⟨2*(D+C^2),by positivity,?_⟩
-  intro lam hlam x hx v
-  exact norm_curvatureOperator_le_of_bounds _ x v C D ‖v‖ hC.le hD.le (norm_nonneg _)
-    (hbounds lam hlam x hx).1 (hbounds lam hlam x hx).2 le_rfl
-
-theorem exists_referenceJacobiCurvature_uniform_metric_unit_bound (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (hL : 0 < L) (K : Set R3) (hK : IsCompact K) :
-    ∃ C : ℝ, 0 < C ∧ ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K, ∀ v : R3,
-      ⟪metricOperatorField (referenceMetric (dilatedMetric g lam) L) x v,v⟫_ℝ ≤ 1 →
-      ‖referenceJacobiCurvature g L lam x v‖ ≤ C := by
-  obtain ⟨B,hB,hbounds⟩ := exists_referenceJacobiCurvature_uniform_norm_bound g hg L K hK
-  obtain ⟨c,hc,hmetric⟩ := exists_referenceMetric_uniform_quadratic_lower_bound_on_compact g hg L hL K hK
-  let D := Real.sqrt (1/c)
-  refine ⟨B*D^2+1,by positivity,?_⟩
-  intro lam hlam x hx v hv
-  have hnorm : ‖v‖ ≤ D := norm_le_sqrt_inv_of_quadratic_unit _ c hc (hmetric lam x hx) v hv
-  have hs : ‖v‖^2 ≤ D^2 := (sq_le_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).2 hnorm
-  exact (hbounds lam hlam x hx v).trans ((mul_le_mul_of_nonneg_left hs hB.le).trans (by linarith))
 
 end OAI.AnisotropicCalderon.ConformalDepth

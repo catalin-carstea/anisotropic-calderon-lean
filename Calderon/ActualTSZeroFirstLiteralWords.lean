@@ -186,12 +186,6 @@ private lemma native_zero_first_negative_graphs
     simpa only [genuineReferenceZeroReverseNegative,_root_.sum_apply,_root_.smul_apply,
       ContinuousLinearMap.comp_apply] using he
 
-private lemma correction_pairing_symmetric
-    {d : ℝ} (P : ARoom d) (q dr Ar : ℝ) (p : ℕ)
-    (F : smoothCompactFiniteSphereCore hO hD) (x : R3) (z : Half) :
-    PL z (JL (Corr P q dr Ar p x (UF F x)))=
-      PL (Corr P q dr Ar p x (UF F x)) (JL z) :=
-  half_pairing_symmetric hO hD z (Corr P q dr Ar p x (UF F x))
 
 private lemma zero_first_word_sum_algebra
     {d : ℝ} (P : ARoom d) (g2 : MatrixField) (q dr Ar : ℝ) (p : ℕ)

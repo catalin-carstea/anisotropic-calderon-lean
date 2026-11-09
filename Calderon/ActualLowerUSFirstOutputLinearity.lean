@@ -38,10 +38,6 @@ lemma nativeFirstOut_add (F G : smoothCompactFiniteSphereCore hO hD) (x : R3) :
   unfold nativeFirstOut finiteCoreSobolevLift
   simp only [map_add,Submodule.coe_add,Pi.add_apply]
 
-lemma nativeFirstOut_smul (r : ℝ) (F : smoothCompactFiniteSphereCore hO hD) (x : R3) :
-    Pout (r • F) x = r • Pout F x := by
-  unfold nativeFirstOut finiteCoreSobolevLift
-  simp only [map_smul,Submodule.coe_smul,Pi.smul_apply]
 
 lemma nativeFirstOut_sum {ι : Type*} [Fintype ι]
     (F : ι → smoothCompactFiniteSphereCore hO hD) (x : R3) :

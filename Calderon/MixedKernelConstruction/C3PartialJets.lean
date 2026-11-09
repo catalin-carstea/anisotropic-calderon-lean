@@ -58,13 +58,6 @@ theorem partialSecondJet_eq (n : ℕ) (F : R3 × R3 → ℝ)
   rw [hfun,iteratedFDerivWithin_of_isOpen n hW hxW,hjoint] at hcomp
   exact hcomp
 
-theorem norm_partialSecondJet_le_joint (n : ℕ) (F : R3 × R3 → ℝ)
-    (Ω : Set (R3 × R3)) (hΩ : IsOpen Ω) (hF : ContDiffOn ℝ ∞ F Ω)
-    (x y : R3) (hxy : (x,y) ∈ Ω) :
-    ‖partialSecondJet n F (x,y)‖ ≤ ‖iteratedFDeriv ℝ n F (x,y)‖ := by
-  rw [partialSecondJet_eq n F Ω hΩ hF x y hxy]
-  exact (iteratedFDeriv ℝ n F (x,y)).norm_compContinuous_linearIsometry_le
-    (fun _ => LinearIsometry.inr ℝ R3 R3)
 
 theorem continuousOn_partialSecondJet (n : ℕ) (F : R3 × R3 → ℝ)
     (Ω : Set (R3 × R3)) (hΩ : IsOpen Ω) (hF : ContDiffOn ℝ ∞ F Ω) :

@@ -1,6 +1,7 @@
 import Calderon.NativeSmoothMultiplierForcingTopology
 import Calderon.ActualReferenceSmoothMultiplierBoundaryCommutator
-import Calderon.ActualReferenceCoordinateCorrectionTopology
+import Calderon.ActualReferenceInvertibleWeakLiftTopology
+import Calderon.ActualReferenceRadialEndpointOpenLocus
 import Calderon.CompactInverseDerivativeBounds
 
 /-! Common-support commutator jets. The actual reference
@@ -85,14 +86,6 @@ lemma contDiffAt_referenceSmoothMultiplierStrongDefect_commonSupport_joint
   have hInv : ContDiffAt ℝ ∞ (fun u : ℝ × (R3 × ℝ) =>
       (referenceStrongDriftFamily g L y0 Φ B ε C ρ H a w hData hcalc 0 u.1 u.2).inverse) p := by
     have hMap := hStrong.contDiffAt_map_inverse (n := ∞)
-    try simp only [real_nontriviallyNormedField_normedField_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,clm_normedSpace_module_eq] at hMap
     simpa only [Function.comp_def] using hMap.comp p hA.contDiffAt
   have hInvJoint := hInv.comp (p,t) contDiffAt_fst
   have hQ := contDiff_referenceSmoothMultiplierForcing_commonSupport_joint

@@ -65,13 +65,6 @@ lemma sphereSobolevInclusionL_injective (s t : ℝ) (hts : t ≤ s) :
   have h := congrArg (sphereSobolevCoefficientL t k) huv
   simpa only [sphereSobolevCoefficientL_inclusion] using h
 
-lemma sphereSobolevInclusionL_refl (s : ℝ) :
-    sphereSobolevInclusionL s s (le_refl s) = ContinuousLinearMap.id ℝ (SphereSobolev s) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  apply sphereSobolev_ext s
-  intro k
-  exact sphereSobolevCoefficientL_inclusion s s (le_refl s) u k
 
 lemma sphereSobolevInclusionL_trans (s t r : ℝ) (hts : t ≤ s) (hrt : r ≤ t) :
     (sphereSobolevInclusionL t r hrt).comp (sphereSobolevInclusionL s t hts) =

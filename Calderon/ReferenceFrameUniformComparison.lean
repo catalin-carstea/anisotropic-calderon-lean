@@ -58,28 +58,6 @@ lemma contDiff_referenceGramConnectionCoefficient (g : MatrixField)
   exact ((contDiff_referenceMetricOperator_joint g hg L).clm_apply (hd.add hc)).inner ℝ
     (contDiff_referenceMetricGramFrame g hg L a)
 
-/-- Constants precede every dilation and shrinking parameter; no beta derivative occurs. -/
-theorem exists_reference_frame_comparison_uniform_bounds (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (K : Set R3) (hK : IsCompact K) :
-    ∃ B C : ℝ, 1 ≤ B ∧ 1 ≤ C ∧
-      ∀ lam ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ K,
-      (∀ k i, |referenceCoordinateDualCoefficient g L k i (lam,x)| ≤ B) ∧
-      (∀ i a b, |referenceGramConnectionCoefficient g L i a b (lam,x)| ≤ C) := by
-  obtain ⟨B,hB,hb⟩ := exists_uniform_bound_finite_family
-    (fun t : Fin 3 × Fin 3 => referenceCoordinateDualCoefficient g L t.1 t.2)
-    (fun t => (contDiff_referenceCoordinateDualCoefficient g hg L t.1 t.2).continuous) K hK
-  obtain ⟨C,hC,hc⟩ := exists_uniform_bound_finite_family
-    (fun t : Fin 3 × Fin 3 × Fin 3 => referenceGramConnectionCoefficient g L t.1 t.2.1 t.2.2)
-    (fun t => (contDiff_referenceGramConnectionCoefficient g hg L t.1 t.2.1 t.2.2).continuous) K hK
-  exact ⟨B,C,hB,hC,fun lam hlam x hx =>
-    ⟨fun k i => hb lam hlam x hx (k,i),fun i a b => hc lam hlam x hx (i,a,b)⟩⟩
 
-/-- The actual metric dual coefficients reconstruct the Euclidean coordinate vector. -/
-lemma coordinateDirection_eq_reference_frame_sum (g : MatrixField)
-    (hg : IsAdmissibleMetric g) (L : ℝ) (z : ℝ × R3) (k : Fin 3) :
-    coordinateDirection k = ∑ i : Fin 3,
-      referenceCoordinateDualCoefficient g L k i z • referenceMetricGramFrame g L z i :=
-  (metricFrame_sum_coordinates _ _
-    (referenceMetricGramFrame_isMetricOrthonormalFrame g hg L z) (coordinateDirection k)).symm
 
 end OAI.AnisotropicCalderon.ReferenceFrameUniformComparison

@@ -30,11 +30,6 @@ theorem halfGaugeCollarField_zero_outside_tsupport
   intro p z hz
   simp only [halfGaugeCollarField,image_eq_zero_of_notMem_tsupport hz,zero_mul,zero_div]
 
-theorem hasCompactSupport_halfGaugeCollarField
-    (s : P × R3 → ℝ) (θ ζ : R3 → ℝ) (hCompact : HasCompactSupport θ) (c0 : ℝ) (p : P) :
-    HasCompactSupport (fun z => halfGaugeCollarField s θ ζ c0 (p,z)) := by
-  exact SpatialJetFields.hasCompactSupport_spatial_slice (halfGaugeCollarField s θ ζ c0)
-    (tsupport θ) hCompact (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0) p
 
 theorem contDiff_halfGaugeCollarField
     (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
@@ -67,21 +62,7 @@ def halfGaugeCollarBCF
     (contDiff_halfGaugeCollarField s hs hne θ ζ hθ hζ b hb hZero c0).continuous (tsupport θ) hCompact
     (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0)
 
-theorem halfGaugeCollarBCF_apply
-    (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ) (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) (p : P) (z : R3) :
-    halfGaugeCollarBCF s hs hne θ ζ hθ hζ hCompact b hb hZero c0 p z =
-      halfGaugeCollarField s θ ζ c0 (p,z) := by rfl
 
-theorem contDiff_halfGaugeCollarBCF
-    (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ) (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) :
-    ContDiff ℝ ∞ (halfGaugeCollarBCF s hs hne θ ζ hθ hζ hCompact b hb hZero c0) := by
-  exact BoundedParameterSmoothness.contDiff_infty_commonSupportSlice
-    (halfGaugeCollarField s θ ζ c0) (contDiff_halfGaugeCollarField s hs hne θ ζ hθ hζ b hb hZero c0) (tsupport θ) hCompact
-    (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0)
 
 def halfGaugeCollarCoefficientJets (k : ℕ)
     (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
@@ -91,24 +72,7 @@ def halfGaugeCollarCoefficientJets (k : ℕ)
     (contDiff_halfGaugeCollarField s hs hne θ ζ hθ hζ b hb hZero c0) (tsupport θ) hCompact
     (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0)
 
-theorem halfGaugeCollarCoefficientJets_value (k : ℕ)
-    (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ) (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) (p : P) (z : R3) :
-    coefficientValue k (halfGaugeCollarCoefficientJets k s hs hne θ ζ hθ hζ hCompact b hb hZero c0 p) z =
-      halfGaugeCollarField s θ ζ c0 (p,z) := by
-  exact coefficientValue_commonSupportCoefficientFamily k (halfGaugeCollarField s θ ζ c0)
-    (contDiff_halfGaugeCollarField s hs hne θ ζ hθ hζ b hb hZero c0) (tsupport θ) hCompact
-    (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0) p z
 
-theorem contDiff_halfGaugeCollarCoefficientJets_val (k : ℕ)
-    (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ) (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) :
-    ContDiff ℝ ∞ (fun p => (halfGaugeCollarCoefficientJets k s hs hne θ ζ hθ hζ hCompact b hb hZero c0 p).1) := by
-  exact contDiff_commonSupportCoefficientFamily_val k (halfGaugeCollarField s θ ζ c0)
-    (contDiff_halfGaugeCollarField s hs hne θ ζ hθ hζ b hb hZero c0) (tsupport θ) hCompact
-    (halfGaugeCollarField_zero_outside_tsupport s θ ζ c0)
 
 def halfGaugeCollarSobolev (k : ℕ)
     (s : P × R3 → ℝ) (hs : ContDiff ℝ ∞ s) (hne : ∀ x, s x ≠ 0)
@@ -168,18 +132,6 @@ theorem tsupport_zeroExtended_halfGaugeRemainder_subset
     · exact indicator_of_notMem hzR _
   exact hz hZero
 
-theorem zeroExtended_halfGaugeRemainder_compact_interior
-    (s : P × R3 → ℝ) (θ ζ : R3 → ℝ) (c0 : ℝ) (p : P) (a R : ℝ) (haR : a < R)
-    (hθ : ∀ z ∈ ball (0 : R3) R, θ z = 1)
-    (hζ : ∀ z ∉ closedBall (0 : R3) a, ζ z = 1) :
-    HasCompactSupport ((ball (0 : R3) R).indicator (fun z => normalizedHalfGaugePotential s c0 p z -
-      halfGaugeCollarField s θ ζ c0 (p,z))) ∧
-    tsupport ((ball (0 : R3) R).indicator (fun z => normalizedHalfGaugePotential s c0 p z -
-      halfGaugeCollarField s θ ζ c0 (p,z))) ⊆ ball (0 : R3) R := by
-  have hSupp := tsupport_zeroExtended_halfGaugeRemainder_subset s θ ζ c0 p a R hθ hζ
-  refine ⟨(isCompact_closedBall (0 : R3) a).of_isClosed_subset (isClosed_tsupport _) hSupp,?_⟩
-  intro z hz
-  exact lt_of_le_of_lt (hSupp hz) haR
 
 def referencePhysicalHalfGaugeCollarField
     (g : MatrixField) (L : ℝ) (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3)
@@ -229,36 +181,6 @@ theorem contDiff_referencePhysicalHalfGaugeCollarSobolev
     (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
     (fun x => (referencePhysicalHalfGauge_pos g L Φ x).ne') θ ζ hθ hζ hCompact b hb hZero c0
 
-theorem referencePhysicalHalfGaugeCollarSobolev_value_ae (k : ℕ)
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ)
-    (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) (p : ℝ × (R3 × ℝ)) :
-    TauCeti.Wkp.value k (referencePhysicalHalfGaugeCollarSobolev k g hg L y0 Φ B ε C ρ H a w hData
-      θ ζ hθ hζ hCompact b hb hZero c0 p) =ᵐ[volume.restrict ballOpens]
-      (fun z => referencePhysicalHalfGaugeCollarField g L Φ θ ζ c0 (p,z)) := by
-  exact halfGaugeCollarSobolev_value_ae k (referencePhysicalHalfGauge g L Φ)
-    (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
-    (fun x => (referencePhysicalHalfGauge_pos g L Φ x).ne') θ ζ hθ hζ hCompact b hb hZero c0 p
 
-theorem exists_compact_uniform_referencePhysicalHalfGaugeCollarSobolev_bound
-    (g : MatrixField) (hg : IsAdmissibleMetric g) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w) (hcalc : FixedSobolevCalculus) (k : ℕ)
-    (θ ζ : R3 → ℝ) (hθ : ContDiff ℝ ∞ θ) (hζ : ContDiff ℝ ∞ ζ)
-    (hCompact : HasCompactSupport θ)
-    (b : ℝ) (hb : 0 < b) (hZero : ∀ z ∈ ball (0 : R3) b, ζ z = 0) (c0 : ℝ) (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) :
-    ∃ D : ℝ, 1 ≤ D ∧ ∀ p ∈ K,
-      ‖referencePhysicalHalfGaugeCollarSobolev k g hg L y0 Φ B ε C ρ H a w hData
-        θ ζ hθ hζ hCompact b hb hZero c0 p‖ ≤ D := by
-  exact exists_compact_uniform_halfGaugeCollarSobolev_bound hcalc k (referencePhysicalHalfGauge g L Φ)
-    (contDiff_referencePhysicalHalfGauge g hg L y0 Φ B ε C ρ H a w hData)
-    (fun x => (referencePhysicalHalfGauge_pos g L Φ x).ne') θ ζ hθ hζ hCompact b hb hZero c0 K hK
 
 end OAI.AnisotropicCalderon.ConnectionError

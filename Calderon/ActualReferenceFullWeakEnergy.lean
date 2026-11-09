@@ -130,16 +130,5 @@ theorem referenceFullWeakEnergyFamily_apply_zero (hcalc : FixedSobolevCalculus)
   exact (referenceFullWeakEnergyFamily_apply g L y0 Φ B ε C ρ H a w hData hcalc p u (v : BallH1)).trans
     (referenceWeakEnergyFamily_apply g L y0 Φ B ε C ρ H a w hData hcalc p u v).symm
 
-theorem referenceFullWeakEnergyFamily_restrict (hcalc : FixedSobolevCalculus)
-    (p : ℝ × (R3 × ℝ)) :
-    (((ContinuousLinearMap.compL ℝ BallH1Zero BallH1 ℝ).flip
-      (TauCeti.w1p0Submodule (volume : Measure R3) ballOpens 2).toSubmodule.subtypeL).comp
-        (referenceFullWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p)) =
-      referenceWeakEnergyFamily g L y0 Φ B ε C ρ H a w hData hcalc p := by
-  apply ContinuousLinearMap.ext
-  intro u
-  apply ContinuousLinearMap.ext
-  intro v
-  exact referenceFullWeakEnergyFamily_apply_zero g L y0 Φ B ε C ρ H a w hData hcalc p u v
 
 end OAI.AnisotropicCalderon.DirichletFamily.DriftBootstrap

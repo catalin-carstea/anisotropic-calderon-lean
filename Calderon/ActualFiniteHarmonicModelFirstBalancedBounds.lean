@@ -1,5 +1,4 @@
 import Calderon.ActualFiniteHarmonicModelFirstBalancedJets
-import Calderon.ActualFiniteHarmonicModelFirstNormalizedBounds
 
 set_option autoImplicit false
 noncomputable section

@@ -22,17 +22,6 @@ theorem apply_functionalInverse_of_isInvertible
   rw [functionalInverse_eq_inverse]
   exact congrArg (fun f : StrongDual ℝ V => f v) (hB.self_apply_inverse ell)
 
-theorem eq_functionalInverse_of_isInvertible
-    (B : V →L[ℝ] StrongDual ℝ V) (hB : B.IsInvertible)
-    (ell : StrongDual ℝ V) (u : V) (hu : ∀ v, B u v = ell v) :
-    u = functionalInverse B ell := by
-  have hBu : B u = ell := ContinuousLinearMap.ext hu
-  rw [functionalInverse_eq_inverse]
-  exact (hB.inverse_apply_eq.mpr hBu.symm).symm
 
-theorem eq_of_bilinear_test_eq_of_isInvertible
-    (B : V →L[ℝ] StrongDual ℝ V) (hB : B.IsInvertible)
-    (u v : V) (h : ∀ w, B u w = B v w) : u = v :=
-  hB.injective (ContinuousLinearMap.ext h)
 
 end OAI.AnisotropicCalderon.DirichletFamily

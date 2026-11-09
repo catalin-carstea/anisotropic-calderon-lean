@@ -33,8 +33,6 @@ def contr (i : Fin 3) : (j : ℕ) → IteratedGradient R3 (j + 1) →L[ℝ] Iter
   | j + 1 => ContinuousLinearMap.compL ℝ R3 (IteratedGradient R3 (j + 1))
       (IteratedGradient R3 j) (contr i j)
 
-theorem contr_succ_apply (i : Fin 3) (j : ℕ) (T : IteratedGradient R3 (j + 2)) (v : R3) :
-    contr i (j + 1) T v = contr i j (T v) := rfl
 
 theorem innerSL_contr_zero (i : Fin 3) (T : R3 →L[ℝ] R3) :
     innerSL ℝ (contr i 0 T) =

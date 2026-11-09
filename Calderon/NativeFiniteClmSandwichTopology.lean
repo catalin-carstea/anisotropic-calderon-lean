@@ -1,7 +1,4 @@
 import Calderon.NativeFiniteClmSandwichProof
-import Calderon.InheritedNormedStructureData
-import Calderon.LpInheritedStructureData
-import Calderon.ClmInheritedStructureData
 import Calderon.ActualJointReferenceCoefficientData
 import Calderon.CoordinateFluxEnergy
 import Calderon.ClosedCoefficientMultiplier
@@ -44,16 +41,7 @@ theorem nativeFiniteClmSandwichInterface_eq :
       (∑ i : Fin 3, ∑ j : Fin 3, (P i).comp ((M i j p).comp (D j))) +
         ∑ i : Fin 3, P0.comp ((Mc i p).comp (D i))))
  := by
-  simpa only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq]
+  simpa only []
 
 theorem contDiff_nativeFiniteClmSandwich
     (D : Fin 3 → BallH1 →L[ℝ] Lp ℝ 2 ((volume : Measure R3).restrict ballOpens))

@@ -29,17 +29,6 @@ theorem nativeHalfTraceL_referenceWeakHalfLiftFamily
   exact sphereHarmonicCoordinate_valueTraceL_referenceWeakHalfLiftFamily
     g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p f k
 
-theorem nativeHalfTraceL_comp_referenceWeakHalfLiftFamily
-    (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)
-    (hO : OrthogonalSphereHarmonics) (hD : DenseSphereHarmonics) (τ0 : UnitBallValueTrace)
-    (p : ℝ × (R3 × ℝ)) :
-    (nativeHalfTraceL hF hO hD τ0).comp
-      (referenceWeakHalfLiftFamily g L y0 Φ B ε C ρ H a w hData hcalc hF p) =
-    ContinuousLinearMap.id ℝ (SphereSobolev (1/2 : ℝ)) := by
-  apply ContinuousLinearMap.ext
-  intro f
-  exact nativeHalfTraceL_referenceWeakHalfLiftFamily
-    g L y0 Φ B ε C ρ H a w hData hcalc hF hO hD τ0 p f
 
 theorem nativeHalfTraceL_firstOrder_referenceHarmonicLiftFamily
     (hcalc : FixedSobolevCalculus) (hF : SphereFischerInner)

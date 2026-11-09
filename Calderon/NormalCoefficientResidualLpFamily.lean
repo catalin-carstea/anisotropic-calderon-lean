@@ -301,87 +301,15 @@ def actualReferenceRawResidualLpFamily
     χ hχ hCompact c0 R
 
 
-theorem contDiff_actualReferenceNativeResidualLpFamily
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) :
-    ContDiff ℝ ∞ (actualReferenceNativeResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R) := by
-  exact contDiff_normalCoefficientResidualLpFamily (a) (hData.1.2.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R
 
 
-theorem exists_compact_uniform_actualReferenceNativeResidualLpFamily_bound
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) :
-    ∃ D : ℝ, 1 ≤ D ∧ ∀ p ∈ K, ‖actualReferenceNativeResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R p‖ ≤ D := by
-  exact exists_compact_uniform_normalCoefficientResidualLpFamily_bound
-    (a) (hData.1.2.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R K hK
 
 
-theorem actualReferenceNativeResidualLpFamily_ae_divergence
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) (hg : IsAdmissibleMetric g)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) :
-    actualReferenceNativeResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R (q,(y,r)) =ᵐ[normalResidualMeasure R]
-      (fun z => χ z * (-coordinateFluxDivergence
-        (fun x => matrixOperatorMap (a ((q,(y,r)),x))
-          (gradient (inverseNormPotential c0) x)) z)) := by
-  have hJet := referenceNativePrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact normalCoefficientResidualLpFamily_ae_divergence_of_normal_jets
-    (a) (hData.1.2.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R (q,(y,r)) hJet.1 hJet.2.fderiv
 
 
-theorem contDiff_actualReferenceRawResidualLpFamily
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) :
-    ContDiff ℝ ∞ (actualReferenceRawResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R) := by
-  exact contDiff_normalCoefficientResidualLpFamily (matrixPrincipalCoefficient H) (contDiff_matrixPrincipalCoefficient H hData.1.2.2.2.2.2.2.1 hData.1.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R
 
 
-theorem exists_compact_uniform_actualReferenceRawResidualLpFamily_bound
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) (K : Set (ℝ × (R3 × ℝ))) (hK : IsCompact K) :
-    ∃ D : ℝ, 1 ≤ D ∧ ∀ p ∈ K, ‖actualReferenceRawResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R p‖ ≤ D := by
-  exact exists_compact_uniform_normalCoefficientResidualLpFamily_bound
-    (matrixPrincipalCoefficient H) (contDiff_matrixPrincipalCoefficient H hData.1.2.2.2.2.2.2.1 hData.1.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R K hK
 
 
-theorem actualReferenceRawResidualLpFamily_ae_divergence
-    (g : MatrixField) (L : ℝ) (y0 : R3)
-    (Φ : ℝ → (R3 × R3) → ℝ → R3 × R3) (B : Set (R3 × R3)) (ε C ρ : ℝ)
-    (H a : (ℝ × (R3 × ℝ)) × R3 → Matrix (Fin 3) (Fin 3) ℝ)
-    (w : (ℝ × (R3 × ℝ)) × R3 → ℝ)
-    (hData : JointConformalReferenceFramedDriftData g L y0 Φ B ε C ρ H a w)
-    (χ : R3 → ℝ) (hχ : ContDiff ℝ ∞ χ) (hCompact : HasCompactSupport χ) (c0 R : ℝ) (hg : IsAdmissibleMetric g)
-    (q : ℝ) (hq : q ∈ Icc (0 : ℝ) 1) (y : R3) (hy : ‖y-y0‖ ≤ 4*ρ)
-    (r : ℝ) (hr : |r| ≤ 4*ρ) :
-    actualReferenceRawResidualLpFamily g L y0 Φ B ε C ρ H a w hData χ hχ hCompact c0 R (q,(y,r)) =ᵐ[normalResidualMeasure R]
-      (fun z => χ z * (-coordinateFluxDivergence
-        (fun x => matrixOperatorMap (matrixPrincipalCoefficient H ((q,(y,r)),x))
-          (gradient (inverseNormPotential c0) x)) z)) := by
-  have hJet := referenceNormalPrincipalCoefficient_spatial_zero_jet
-    g hg L y0 Φ B ε C ρ H a w hData q hq y hy r hr
-  exact normalCoefficientResidualLpFamily_ae_divergence_of_normal_jets
-    (matrixPrincipalCoefficient H) (contDiff_matrixPrincipalCoefficient H hData.1.2.2.2.2.2.2.1 hData.1.2.2.2.2.2.2.2.1) χ hχ hCompact c0 R (q,(y,r)) hJet.1 hJet.2.fderiv
 
 end OAI.AnisotropicCalderon.ConnectionError

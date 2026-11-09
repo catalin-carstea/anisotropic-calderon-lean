@@ -71,19 +71,5 @@ lemma coefficientDerivative_angular_quadratic_scalar_word
       (coreAngularGenerator hO hD hF i*coreAngularGenerator hO hD hF j) = 0 := sub_eq_zero.mpr hcomm.eq
   rw [coefficientDerivative_coreScalar_mul,hz,mul_zero,add_zero]
 
-lemma coefficientDerivative_angular_quadratic_scalar_combination
-    (hF : SphereFischerInner) (v : R3)
-    (c : CoreAngularGeneratorIndex × CoreAngularGeneratorIndex → R3 → ℝ)
-    (hc : ∀ ij, ContDiff ℝ ∞ (c ij)) :
-    coefficientDerivative (coreDirectionalDerivative hO hD v)
-      (coreScalarCombination hO hD (fun ij => coreAngularGenerator hO hD hF ij.1*coreAngularGenerator hO hD hF ij.2) c hc) =
-    coreScalarCombination hO hD (fun ij => coreAngularGenerator hO hD hF ij.1*coreAngularGenerator hO hD hF ij.2)
-      (fun ij => directionalFDeriv v (c ij)) (fun ij => contDiff_directionalFDeriv v (c ij) (hc ij)) := by
-  unfold coreScalarCombination
-  change ActualModelCommutatorWords.commutator _ (∑ ij, _) = _
-  rw [ActualModelCommutatorWords.commutator_sum_right]
-  apply Finset.sum_congr rfl
-  intro ij _
-  exact coefficientDerivative_angular_quadratic_scalar_word hO hD hF v ij.1 ij.2 (c ij) (hc ij)
 
 end OAI.AnisotropicCalderon.ActualFiniteHarmonicModel

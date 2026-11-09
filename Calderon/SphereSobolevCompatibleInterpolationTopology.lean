@@ -8,7 +8,6 @@ open Set
 open scoped ContDiff
 open OAI.AnisotropicCalderon.SmoothKernelCodomainRestriction
 namespace OAI.AnisotropicCalderon.SphereHarmonic
-open DirichletFamily.DriftBootstrap
 
 def sphereInterpolationEndpointDefectL
     {A B C D : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -63,18 +62,7 @@ theorem contDiff_sphereSobolevCompatibleEndpointsOfKernelL :
       sphereSobolevEndpointDefectL.ker → sphereSobolevCompatibleEndpoints) := by
   have hg := ContinuousLinearMap.contDiff (𝕜 := ℝ)
     (E := sphereSobolevEndpointDefectL.ker) (F := sphereSobolevCompatibleEndpoints) (n := ∞)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    sphereSobolevEndpointKernelNormedSpace_module_eq,
-    sphereSobolevCompatibleEndpointsNormedSpace_module_eq] at hg
+  try simp only [sphereSobolevEndpointKernelNormedSpace_module_eq, sphereSobolevCompatibleEndpointsNormedSpace_module_eq] at hg
   exact hg sphereSobolevCompatibleEndpointsOfKernelL
 
 theorem contDiff_sphereSobolevCompatibleMidpointL :
@@ -82,18 +70,7 @@ theorem contDiff_sphereSobolevCompatibleMidpointL :
       sphereSobolevCompatibleEndpoints → (SphereSobolev 1 →L[ℝ] SphereSobolev 0)) := by
   have hg := ContinuousLinearMap.contDiff (𝕜 := ℝ)
     (E := sphereSobolevCompatibleEndpoints) (F := SphereSobolev 1 →L[ℝ] SphereSobolev 0) (n := ∞)
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    sphereSobolevEndpointKernelNormedSpace_module_eq,
-    sphereSobolevCompatibleEndpointsNormedSpace_module_eq] at hg
+  try simp only [sphereSobolevEndpointKernelNormedSpace_module_eq, sphereSobolevCompatibleEndpointsNormedSpace_module_eq] at hg
   exact hg sphereSobolevCompatibleMidpointL
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -114,17 +91,7 @@ theorem contDiffOn_sphereSobolevEndpointKernelRestriction
   have hg := contDiffOn_kernelCodomainRestriction (E := E)
     (F := SphereSobolevEndpointPair)
     (G := SphereSobolev (3/2 : ℝ) →L[ℝ] SphereSobolev (-1/2 : ℝ))
-  try simp only [real_nontriviallyNormedField_normedField_eq,
-    submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-    clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-    normedAddCommGroup_ofSeparation_eq,
-    submodule_seminormedAddCommGroup_topologicalSpace_eq,
-    submodule_seminormedAddCommGroup_addCommMonoid_eq,
-    submodule_normedSpace_module_eq,
-    lp_normedAddCommGroup_addCommMonoid_eq, lp_normedSpace_module_eq,
-    clm_seminormedAddCommGroup_topologicalSpace_eq,
-    clm_seminormedAddCommGroup_addCommMonoid_eq, clm_normedSpace_module_eq,
-    sphereSobolevEndpointKernelNormedSpace_module_eq] at hg
+  try simp only [sphereSobolevEndpointKernelNormedSpace_module_eq] at hg
   exact hg sphereSobolevEndpointDefectL T s hs.uniqueDiffOn hSmooth
     (fun x hx => (sphereSobolevEndpointDefectL_eq_zero_iff (T x)).mpr (hT x hx))
 
@@ -153,15 +120,5 @@ theorem contDiffOn_sphereSobolevCompatibleInterpolationFamily
   exact contDiff_sphereSobolevCompatibleMidpointL.comp_contDiffOn
     (contDiff_sphereSobolevCompatibleEndpointsOfKernelL.comp_contDiffOn hk)
 
-theorem contDiffOn_of_eq_compatibleInterpolation
-    (T : E → SphereSobolevEndpointPair) (s : Set E) (hs : IsOpen s)
-    (hT : ∀ x ∈ s, T x ∈ sphereSobolevCompatibleEndpoints)
-    (hSmooth : ContDiffOn ℝ ∞ T s)
-    (M : E → (SphereSobolev 1 →L[ℝ] SphereSobolev 0))
-    (hM : ∀ x (hx : x ∈ s), M x = sphereSobolevMidpointL (T x).1 (T x).2 (hT x hx)) :
-    ContDiffOn ℝ ∞ M s := by
-  apply (contDiffOn_sphereSobolevCompatibleInterpolationFamily T s hs hT hSmooth).congr
-  intro x hx
-  exact (hM x hx).trans (sphereSobolevCompatibleInterpolationFamily_of_mem T s hT x hx).symm
 
 end OAI.AnisotropicCalderon.SphereHarmonic

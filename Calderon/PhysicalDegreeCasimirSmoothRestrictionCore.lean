@@ -1,10 +1,5 @@
 import Calderon.PhysicalDegreeCasimirCompatibilitySpace
 import Calderon.ClosedScalarCompatibilityQuotient
-import Calderon.ProdInheritedStructureData
-import Calderon.PiInheritedStructureData
-import Calderon.InheritedNormedStructureData
-import Calderon.ClmInheritedStructureData
-import Calderon.LpInheritedStructureData
 import Calderon.PhysicalDegreeCasimirCompatibleNormedStructure
 import Calderon.PhysicalDegreeCasimirCanonicalStructureComparison
 import Calderon.PhysicalDegreeCasimirKernelStructureComparison
@@ -13,7 +8,7 @@ noncomputable section
 open Set
 open scoped ContDiff ENNReal
 namespace OAI.AnisotropicCalderon.PhysicalDegreeCasimirCompatibility
-open SphereHarmonic ClosedScalarCompatibility DirichletFamily.DriftBootstrap
+open SphereHarmonic ClosedScalarCompatibility
 /-! Literal actual-space specialization. The original zero-annihilation condition and full
 restricted norm remain. -/
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -28,52 +23,9 @@ def physicalDegreeCasimirRestriction
         ((Fin 3 × Fin 3) × SphereSobolev 1 × SphereSobolev 1)))
   have hRestriction := scalarCompatibilityRestriction (E := PhysicalDegreeCasimirData) (X := X) (I := ConstraintIndex)
   run_tac do let out ← IO.getStdout; out.putStrLn "PHYSICAL_RESTRICTION_CACHED"; out.flush
-  try simp only [PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] at hRestriction
+  try simp only [PhysicalDegreeCasimirData, SphereSobolevEndpointPair] at hRestriction
   run_tac do let out ← IO.getStdout; out.putStrLn "PHYSICAL_RESTRICTION_NORMALIZED"; out.flush
-  simpa only [id_eq, physicalDegreeCasimirCompatibleData,
-      PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] using
+  simpa only [id_eq, physicalDegreeCasimirCompatibleData, PhysicalDegreeCasimirData, SphereSobolevEndpointPair] using
     hRestriction (degreeCasimirConstraintL hO hD) f s hOriginal
 
 lemma physicalDegreeCasimirRestriction_coe_of_mem
@@ -87,53 +39,9 @@ lemma physicalDegreeCasimirRestriction_coe_of_mem
         ((Fin 3 × Fin 3) × SphereSobolev 1 × SphereSobolev 1)))
   have hValue := scalarCompatibilityRestriction_coe_of_mem (E := PhysicalDegreeCasimirData) (X := X) (I := ConstraintIndex)
   run_tac do let out ← IO.getStdout; out.putStrLn "PHYSICAL_RESTRICTION_VALUE_CACHED"; out.flush
-  try simp only [PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] at hValue
+  try simp only [PhysicalDegreeCasimirData, SphereSobolevEndpointPair] at hValue
   run_tac do let out ← IO.getStdout; out.putStrLn "PHYSICAL_RESTRICTION_VALUE_NORMALIZED"; out.flush
-  simpa only [id_eq, physicalDegreeCasimirRestriction,
-      physicalDegreeCasimirCompatibleData,
-      PhysicalDegreeCasimirData,
-      SphereSobolevEndpointPair,
-      real_nontriviallyNormedField_normedField_eq,
-      prod_normedAddCommGroup_seminormedAddCommGroup_eq,
-      prod_seminormedAddCommGroup_addCommMonoid_eq,
-      prod_normedSpace_module_eq,
-      prod_seminormedAddCommGroup_topologicalSpace_eq,
-      pi_normedAddCommGroup_seminormedAddCommGroup_eq,
-      pi_seminormedAddCommGroup_addCommMonoid_eq,
-      pi_normedSpace_module_eq,
-      pi_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_normedAddCommGroup_seminormedAddCommGroup_eq,
-      clm_normedAddCommGroup_seminormedAddCommGroup_eq,
-      normedAddCommGroup_ofSeparation_eq,
-      submodule_seminormedAddCommGroup_topologicalSpace_eq,
-      submodule_seminormedAddCommGroup_addCommMonoid_eq,
-      submodule_normedSpace_module_eq,
-      lp_normedAddCommGroup_addCommMonoid_eq,
-      lp_normedSpace_module_eq,
-      clm_seminormedAddCommGroup_topologicalSpace_eq,
-      clm_seminormedAddCommGroup_addCommMonoid_eq,
-      clm_normedSpace_module_eq] using
+  simpa only [id_eq, physicalDegreeCasimirRestriction, physicalDegreeCasimirCompatibleData, PhysicalDegreeCasimirData, SphereSobolevEndpointPair] using
     hValue (degreeCasimirConstraintL hO hD) f s hOriginal x hx
 
 
