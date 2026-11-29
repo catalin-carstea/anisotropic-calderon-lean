@@ -2,34 +2,52 @@
 
 **Project authors: Cătălin I. Cârstea and Lauri Oksanen.**
 
-Lean sources for the three-dimensional, full-boundary anisotropic Calderón
-uniqueness theorem on the unit ball. The metrics are smooth on Euclidean
-three-space and equal to the Euclidean metric outside the ball. Equality of
-their minimal Dirichlet energies for every smooth real boundary datum implies
-a smooth isometry fixing the exterior pointwise.
+Lean sources for full-boundary anisotropic Calderón uniqueness on the unit
+ball in every dimension `n ≥ 3`. The metrics are smooth on `ℝⁿ` and equal to
+the Euclidean metric outside the ball. Equality of their minimal Dirichlet
+energies for every smooth real boundary datum implies a smooth isometry fixing
+the exterior pointwise.
 
-The theorem is `OAI.AnisotropicCalderon.main`, in
-[`OAI/Analysis/AnisotropicCalderon/Main.lean`](OAI/Analysis/AnisotropicCalderon/Main.lean).
-It answers the comparator challenge of
-[`l-oksanen/openai-calderon`](https://github.com/l-oksanen/openai-calderon), commit
-`d1205fb493b3fbe04e55f72b76c6ff0761fb5a03`. The challenge statement and its
-comparator configuration are kept unchanged in
-[`ComparatorChallenges/`](ComparatorChallenges/). The proof uses the same ten
-definitions from
-[`OAI/Analysis/AnisotropicCalderon/Defs.lean`](OAI/Analysis/AnisotropicCalderon/Defs.lean).
+The theorem is `OAI.AnisotropicCalderonN.main`, in [`Solution.lean`](Solution.lean):
 
 ```lean
-theorem main (g₁ g₂ : MatrixField)
+theorem main {n : ℕ} (hn : 3 ≤ n) (g₁ g₂ : MatrixField n)
     (hg₁ : IsAdmissibleMetric g₁) (hg₂ : IsAdmissibleMetric g₂)
-    (hΛ : ∀ f : R3 → ℝ, ContDiff ℝ ∞ f → minimalEnergy g₁ f = minimalEnergy g₂ f) :
-    ∃ Φ : R3 ≃ R3, IsIsometryFixingExterior Φ g₁ g₂
+    (hΛ : ∀ f : Rn n → ℝ, ContDiff ℝ ∞ f → minimalEnergy g₁ f = minimalEnergy g₂ f) :
+    ∃ Φ : Rn n ≃ Rn n, IsIsometryFixingExterior Φ g₁ g₂
 ```
+
+Its ten definitions, in
+[`Proof/AnisotropicCalderonN/Defs.lean`](Proof/AnisotropicCalderonN/Defs.lean),
+are those of the three-dimensional comparator challenge with `Fin 3` replaced
+by `Fin n`. [`Consumer.lean`](Consumer.lean) applies the theorem to show
+rigidity of the Euclidean ball (`flat_of_euclidean_data`).
+
+## The three-dimensional challenge
+
+The case `n = 3` answers the comparator challenge of
+[`l-oksanen/openai-calderon`](https://github.com/l-oksanen/openai-calderon),
+commit `d1205fb493b3fbe04e55f72b76c6ff0761fb5a03`. The challenge statement and
+its comparator configuration are kept unchanged in
+[`ComparatorChallenges/`](ComparatorChallenges/), and the challenge's
+definitions are kept unchanged in
+[`OAI/Analysis/AnisotropicCalderon/Defs.lean`](OAI/Analysis/AnisotropicCalderon/Defs.lean).
+[`OAI/Analysis/AnisotropicCalderon/Main.lean`](OAI/Analysis/AnisotropicCalderon/Main.lean)
+derives the challenge theorem `OAI.AnisotropicCalderon.main` from the
+dimension-`n` theorem in a few lines.
+
+Earlier versions of this repository proved the three-dimensional theorem
+directly, with about 406,000 lines of Lean. That version remains in the Git
+history (commit `0f09786`). The present proof covers every `n ≥ 3` with
+about 160,000 lines in 1,248 files.
 
 ## Time and system requirements
 
-Allow **up to 12 hours** for a first build from source. Actual time depends on
-the machine; older or low-power computers may take even longer. Cached builds are
-much quicker.
+Once Mathlib has been fetched with `lake exe cache get`, the project's own
+1,248 files took about 30 minutes to build on a recent desktop with six Lean
+threads; a serial build should take roughly one and a half hours. The
+largest Lean process used about 5 GB of memory. Older or low-power computers take longer, and
+building Mathlib from source instead of fetching its cache adds many hours.
 
 Suggested starting requirements are:
 
@@ -38,12 +56,11 @@ Suggested starting requirements are:
 | Software | Pinned Lean toolchain, Git, and network access for dependencies |
 | Processor and OS | Modern 64-bit CPU on a [platform supported by Lean](https://lean-lang.org/doc/reference/latest/platforms/) |
 | Memory | 16 GiB system RAM for a serial build; 32 GiB recommended for parallel builds |
-| Free disk space | At least 50 GiB, preferably on an SSD |
+| Free disk space | At least 20 GiB, preferably on an SSD |
 
-An older computer with 8 GiB total RAM may lack sufficient memory for the
-largest modules once the operating system is included. These are planning
-recommendations; peak memory and completion time depend on the machine and
-toolchain. The build command below uses one Lean thread to reduce peak memory.
+These are planning recommendations; peak memory and completion time depend on
+the machine and toolchain. The build command below uses one Lean thread to
+reduce peak memory.
 
 ## Build and inspect the sources
 
@@ -55,14 +72,16 @@ LEAN_NUM_THREADS=1 lake build
 lake env lean Check.lean
 ```
 
-The build command limits parallelism to reduce peak memory use.
-
 `lean-toolchain` selects Lean **4.35.0-rc3**. Mathlib and its dependencies are
 locked by `lake-manifest.json`; the Mathlib revision is
 `f6090c7095e1e56b3464c1daba5f24631f1290d2`. Dependency retrieval needs network
 access. The used Tau Ceti sources are bundled here and need no separate checkout.
 
-`Check.lean` prints the theorem's type and axiom dependencies.
+`Check.lean` prints the types and axiom dependencies of the dimension-`n`
+theorem, the ball-rigidity caller and the three-dimensional challenge theorem.
+
+The proof files use Lean's `module` system. The challenge files and the
+three-dimensional bridge are ordinary files, which `allowNonModules` permits.
 
 ## Checking against the challenge
 
@@ -77,8 +96,8 @@ It needs [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`) on
 `PATH`. It builds the challenge and the solution in a sandbox, checks that
 `OAI.AnisotropicCalderon.main` has the same statement as in the challenge and
 uses only `propext`, `Quot.sound` and `Classical.choice`, and replays the proof
-through Lean's kernel. The replay takes a few hours. A plain `lake build` does
-not build the challenge module.
+through Lean's kernel. After a full build it took about ten minutes on a
+recent desktop. A plain `lake build` does not build the challenge module.
 
 To check that `ComparatorChallenges/` and `lean-toolchain` are identical to the
 [challenge repository](https://github.com/l-oksanen/openai-calderon) at the
@@ -92,17 +111,16 @@ bash check-challenge.sh
 
 - [Proof guide](docs/PROOF_GUIDE.md): principal files and the route to the theorem.
 - [Tau Ceti attribution](THIRD_PARTY_NOTICES.md): bundled upstream code, authorship,
-  revision, and license.
-- [Expansion](docs/expansion/README.md): preserved mathematical working text.
+  revisions, modifications, and license.
 
 ## Scope
 
-The result here concerns dimension three, full-boundary data, the unit ball,
-and metrics Euclidean on the exterior. The broader arbitrary-boundary-patch
+The result concerns full-boundary data on the unit ball of `ℝⁿ`, `n ≥ 3`, for
+metrics Euclidean on the exterior. The broader arbitrary-boundary-patch
 manuscript is background, outside the selected formalization target.
 
-This repository contains the selected proof sources and build instructions.
-The private project's workflow, check histories, review reports, build outputs,
+This repository contains the proof sources and build instructions. The
+private project's workflow, check histories, review reports, build outputs,
 and dependency caches are omitted. Building operates on the sources and pinned
 dependencies, without the private workflow.
 
@@ -129,7 +147,7 @@ responsibility for them.
 
 We thank the [Tau Ceti project](https://github.com/TauCetiProject/TauCeti) and
 its contributors for the analytic library used by this formalization. Their
-91 bundled source modules in `TauCeti/` are upstream work, with their original
-copyright and author notices intact. See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the pinned revision and
-license. We also acknowledge the Lean and Mathlib developers and contributors.
+99 bundled source files are upstream work, adapted for this project, with
+their original copyright and author notices intact. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+for revisions, modifications and license. We also acknowledge the Lean and
+Mathlib developers and contributors.

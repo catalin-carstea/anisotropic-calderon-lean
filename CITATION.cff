@@ -8,4 +8,4 @@ authors:
     given-names: "Cătălin I."
   - family-names: "Oksanen"
     given-names: "Lauri"
-abstract: "A Lean formalization of three-dimensional full-boundary anisotropic Calderón uniqueness on the unit ball for smooth metrics Euclidean outside the ball."
+abstract: "A Lean formalization of full-boundary anisotropic Calderón uniqueness on the unit ball in every dimension n ≥ 3, for smooth metrics Euclidean outside the ball. The three-dimensional case answers the comparator challenge of l-oksanen/openai-calderon."

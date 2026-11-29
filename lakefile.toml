@@ -12,8 +12,8 @@ rev = "f6090c7095e1e56b3464c1daba5f24631f1290d2"
 
 [[lean_lib]]
 name = "CalderonFormalization"
-roots = ["OAI.Analysis.AnisotropicCalderon.Main"]
-globs = ["Calderon.+", "OAI.+", "TauCeti.+"]
+roots = ["Solution", "Consumer", "OAI.Analysis.AnisotropicCalderon.Main"]
+globs = ["Solution", "Consumer", "Proof.+", "OAI.+"]
 
 [[lean_lib]]
 name = "ComparatorChallenges"
