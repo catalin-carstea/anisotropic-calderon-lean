@@ -28,9 +28,8 @@ rigidity of the Euclidean ball (`flat_of_euclidean_data`).
 The case `n = 3` answers the comparator challenge of
 [`l-oksanen/openai-calderon`](https://github.com/l-oksanen/openai-calderon),
 commit `d1205fb493b3fbe04e55f72b76c6ff0761fb5a03`. The challenge statement and
-its comparator configuration are kept unchanged in
-[`ComparatorChallenges/`](ComparatorChallenges/), and the challenge's
-definitions are kept unchanged in
+its Comparator configuration are in [`ComparatorChallenges/`](ComparatorChallenges/).
+The Lean sources use module headers and keep the original challenge definitions in
 [`OAI/Analysis/AnisotropicCalderon/Defs.lean`](OAI/Analysis/AnisotropicCalderon/Defs.lean).
 [`OAI/Analysis/AnisotropicCalderon/Main.lean`](OAI/Analysis/AnisotropicCalderon/Main.lean)
 derives the challenge theorem `OAI.AnisotropicCalderon.main` from the
@@ -99,13 +98,16 @@ uses only `propext`, `Quot.sound` and `Classical.choice`, and replays the proof
 through Lean's kernel. After a full build it took about ten minutes on a
 recent desktop. A plain `lake build` does not build the challenge module.
 
-To check that `ComparatorChallenges/` and `lean-toolchain` are identical to the
+To compare the 3D statement, Comparator configuration and toolchain with the
 [challenge repository](https://github.com/l-oksanen/openai-calderon) at the
 pinned commit (or at a revision given as argument), run
 
 ```sh
 bash check-challenge.sh
 ```
+
+The dimension-`n` challenge used for Palomar is in [`Challenge.lean`](Challenge.lean).
+Use `lake comparator` from the repository root to check it with Lean and NanoDa.
 
 ## Reading the sources
 

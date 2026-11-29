@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Anisotropic Calderón uniqueness in Lean
+  description: >-
+    Full-boundary anisotropic Calderón uniqueness on the unit ball in every
+    dimension n ≥ 3. For two smooth positive-definite matrix metrics on Euclidean
+    space that equal the Euclidean metric outside the open ball, equality of their
+    minimal Dirichlet energies for all smooth data implies that one is the pullback
+    of the other by a smooth diffeomorphism fixing the exterior pointwise.
+  authors:
+    - Cătălin I. Cârstea
+    - Lauri Oksanen
+  responsible_maintainers:
+    - Cătălin I. Cârstea
+  license: BSD-3-Clause
+classification:
+  arxiv: [math.AP]
+  msc2020: ['35R30', '03B35']
+sources:
+  - title: Smooth anisotropic uniqueness in the Calderón problem from one boundary patch
+    authors: [OpenAI]
+    type: preprint
+    location: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026/paper.pdf
+    relationship: adapts
+    note: >-
+      Corollary 1.2 gives the full-boundary result in general geometry. This
+      formalization adapts the argument to the unit ball and its Euclidean exterior.
+  - title: Three-dimensional anisotropic Calderón Comparator challenge
+    authors: [Lauri Oksanen]
+    type: formalization
+    location: https://github.com/l-oksanen/openai-calderon/tree/d1205fb493b3fbe04e55f72b76c6ff0761fb5a03
+    relationship: adapts
+    note: The challenge's ten definitions are generalized from Fin 3 to Fin n.
+  - title: Formal Proof of an Anisotropic Calderón Uniqueness Theorem
+    authors: [Cătălin I. Cârstea, Lauri Oksanen]
+    type: preprint
+    id: arXiv:2611.10537
+    location: https://arxiv.org/abs/2611.10537v1
+    relationship: background
+    note: Describes the earlier three-dimensional result.
+related_formalizations:
+  - id: https://github.com/catalin-carstea/anisotropic-calderon-lean/tree/0f09786282d0f2d3865fa0f175b63c35969d25f7
+    relationship: supersedes
+    note: The earlier implementation proves the three-dimensional challenge directly.
+status:
+  scope: >-
+    The theorem treats the full boundary of the Euclidean unit ball, assumes a
+    globally smooth Euclidean extension for both metrics, and expresses data
+    equality through the scalar minimal Dirichlet energy. The conclusion fixes
+    the whole exterior and includes the unit sphere. The arbitrary-boundary-patch
+    and general-manifold cases of the manuscript are outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, Anthropic Claude]
+      framework: Leanflow and interactive coding agents
+      tool_setup: Lean, Lake, and Comparator
+  notes: >-
+    Codex contributed proof development and checks under the authors' direction.
+    Claude refined and repackaged the proof, followed by local verification of the
+    exact GitHub sources. The model labels identify the tools used.
+fidelity:
+  divergences: >-
+    The proof uses a ball-specific route under the global Euclidean-exterior
+    hypothesis and states data equality in terms of scalar minimal Dirichlet
+    energies. The scope excludes a separate Lean formalization of boundary
+    Dirichlet-to-Neumann operators and their equivalence to that formulation.
+review:
+  status: agent-reviewed
+  reviewers: [Independent Codex proof reader]
+  notes: >-
+    An independent agent read the preceding Leanflow release's statements and
+    proof route before human ratification. The subsequent public refactor was
+    checked mechanically against the frozen statements and definitions.
+alignment:
+  namespace: OAI.AnisotropicCalderonN
+  statements:
+    - source: OpenAI preprint, Corollary 1.2
+      lean: OAI.AnisotropicCalderonN.main
+      module: Solution
+      status: adapted
+      note: Full-boundary unit-ball specialization with Euclidean exterior.
+acknowledgements: Mathlib, Lean, and Tau Ceti contributors, with attribution in THIRD_PARTY_NOTICES.md.

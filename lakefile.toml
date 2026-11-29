@@ -1,6 +1,5 @@
 name = "openai_calderon"
 defaultTargets = ["CalderonFormalization"]
-allowNonModules = true
 
 [leanOptions]
 maxHeartbeats = 200000
@@ -18,3 +17,7 @@ globs = ["Solution", "Consumer", "Proof.+", "OAI.+"]
 [[lean_lib]]
 name = "ComparatorChallenges"
 globs = ["ComparatorChallenges.+"]
+
+[[lean_lib]]
+name = "PalomarChallenge"
+roots = ["Challenge"]

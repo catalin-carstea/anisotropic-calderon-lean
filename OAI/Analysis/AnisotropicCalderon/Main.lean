@@ -1,5 +1,9 @@
-import OAI.Analysis.AnisotropicCalderon.Defs
-import Solution
+module
+
+public import OAI.Analysis.AnisotropicCalderon.Defs
+public import Solution
+
+public section
 
 /-!
 # The three-dimensional theorem as the case `n = 3`
